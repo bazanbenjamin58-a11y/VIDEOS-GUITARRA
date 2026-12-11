@@ -1,0 +1,26 @@
+{
+ "num": 3,
+ "name": "Nivel de manguera",
+ "voz_speed": 0.96,
+ "lines": [
+  {"text": "¿Tu terreno tiene *pendiente* y no sabes cuánta? A simple vista, el ojo te *engaña*.", "pausa": 0.15},
+  {"text": "Mídela con una manguera y *agua*. Es el nivel más barato que existe, y no *falla*.", "pausa": 0.2},
+  {"text": "Sirve para nivelar un piso, una *cerca*, o los cimientos de tu *cabaña*.", "pausa": 0.35},
+  {"text": "Necesitas una manguera *transparente* de diez metros, delgada, de un centímetro de grosor,"},
+  {"text": "agua, dos *estacas*, un marcador, una cinta de medir y un *ayudante*.", "pausa": 0.35},
+  {"text": "Paso uno: llena la manguera *despacio*, con las dos puntas hacia arriba, hasta que no quede ninguna *burbuja*."},
+  {"text": "Un truco: échale unas gotas de *colorante*, para ver mejor el agua.", "pausa": 0.4},
+  {"text": "Paso dos: junta las dos puntas. El agua debe quedar *igual* en las dos. Si no, hay aire *adentro*: vacía un poco y vuelve a llenar.", "pausa": 0.4},
+  {"text": "Paso tres: clava una estaca en cada extremo del terreno, y en la primera marca *un metro* desde el suelo.", "pausa": 0.4},
+  {"text": "Paso cuatro: pon una punta junto a esa marca, y súbela o bájala hasta que el agua quede justo en la *raya*. Tu ayudante sostiene la otra punta en la segunda estaca.", "pausa": 0.4},
+  {"text": "Paso cinco: esperen a que el agua se quede *quieta*, sin prisa, y marquen dónde quedó en la segunda estaca.", "pausa": 0.4},
+  {"text": "Esas dos marcas están *exactamente* al mismo nivel, aunque el suelo suba o baje."},
+  {"text": "Con un hilo *tenso* entre las dos, ya tienes tu línea de nivel.", "pausa": 0.4},
+  {"text": "Paso seis: mide de la segunda marca al suelo. Si da un metro *treinta*, el terreno baja *treinta centímetros*."},
+  {"text": "Y si da menos de un metro, el terreno *sube*.", "pausa": 0.5},
+  {"text": "El error más *común* es tapar las puntas con el dedo mientras mides: el agua no se *mueve*, y marcas mal.", "pausa": 0.3},
+  {"text": "Y revisa que la manguera no quede *doblada* ni pisada.", "pausa": 0.4},
+  {"text": "Así se nivelaba antes del láser, y sigue siendo igual de *exacto*.", "pausa": 0.2},
+  {"text": "¿Qué vas a nivelar tú? Cuéntame en los *comentarios*."}
+ ]
+}

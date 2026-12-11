@@ -1,0 +1,6 @@
+__pycache__/
+trabajo/*
+!trabajo/estilos_2d/
+trabajo/estilos_2d/*
+!trabajo/estilos_2d/gemini_*.pcm
+hoja*.jpg

@@ -1,0 +1,28 @@
+{
+ "num": 2,
+ "name": "Nevera sin luz de dos ollas",
+ "voz_speed": 0.96,
+ "lines": [
+  {"text": "¿Sin *luz*, y la verdura se te echa a perder en *dos días*?", "pausa": 0.15},
+  {"text": "Arma esta nevera de *barro*: enfría sola, sin *electricidad*, sólo con arena y agua.", "pausa": 0.2},
+  {"text": "En clima seco y caluroso, la verdura te dura varios días *más*.", "pausa": 0.35},
+  {"text": "Necesitas dos ollas de barro *sin esmalte*: una grande, y otra más chica que quepa adentro."},
+  {"text": "Además, un balde de *arena*, agua, un paño, y arcilla o un *corcho*.", "pausa": 0.35},
+  {"text": "Paso uno: si las ollas tienen un hoyo en el fondo, *tápalo* con la arcilla o el corcho.", "pausa": 0.4},
+  {"text": "Paso dos: pon en la olla grande una capa de arena de unos *cinco centímetros*."},
+  {"text": "Usa arena de río, *limpia* y sin piedras.", "pausa": 0.4},
+  {"text": "Paso tres: mete la olla chica al *centro*. Los dos bordes deben quedar a la misma *altura*."},
+  {"text": "Si queda muy baja, agrega más arena *debajo*.", "pausa": 0.4},
+  {"text": "Paso cuatro: rellena con arena el espacio entre las dos ollas, de unos *tres dedos* de ancho."},
+  {"text": "Aprieta la arena con un palito, para que no queden *huecos*.", "pausa": 0.4},
+  {"text": "Paso cinco: moja la arena *despacio*, hasta que ya no reciba más agua. Verás que el barro se *oscurece* por fuera.", "pausa": 0.4},
+  {"text": "Paso seis: guarda adentro la verdura y tápala con el paño *húmedo*. El paño también se moja cada día.", "pausa": 0.5},
+  {"text": "¿Por qué enfría? El agua *atraviesa* el barro y se evapora. Y al evaporarse, se lleva el *calor* de adentro.", "pausa": 0.4},
+  {"text": "Por eso, ponla a la *sombra*, donde corra *viento*, y levantada del suelo sobre unas piedras.", "pausa": 0.3},
+  {"text": "Y moja la arena *dos veces* al día: en la mañana y en la tarde.", "pausa": 0.4},
+  {"text": "El error más *común* es usar ollas esmaltadas o pintadas. Si el barro no *respira*, no enfría.", "pausa": 0.3},
+  {"text": "Prueba fácil: échale una gota de agua. Si el barro la *chupa* en segundos, sirve.", "pausa": 0.4},
+  {"text": "Y ojo: en clima muy *húmedo* enfría poco. Sirve para frutas y verduras, no para *carne* ni leche.", "pausa": 0.4},
+  {"text": "¿La probarías en tu casa, o ya la conocías? Cuéntame en los *comentarios*."}
+ ]
+}

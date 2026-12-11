@@ -1,0 +1,92 @@
+"""Adaptador: reemplaza la voz edge-tts del motor "Videos animados" por Gemini TTS (Kore / Charon).
+
+Uso:  python3 herramientas/gemini_voz.py proyectos/NN/video.py Charon   (mejor: herramientas/render.sh NN)
+El motor original pide los tiempos de cada palabra a edge-tts; Gemini no los da,
+así que se reparten a lo largo del audio real según el largo de cada palabra.
+"""
+import sys, os, json, base64, hashlib, subprocess, urllib.request, urllib.error
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKILL = os.path.join(REPO, "skill", "videos-animados")
+os.environ.setdefault("VIDEOS_ANIMADOS", REPO)
+sys.path.insert(0, os.path.join(SKILL, "motores", "estilos_2d"))
+sys.path.insert(0, os.path.join(SKILL, "motores"))
+import numpy as np
+import palitos
+
+VOZ = sys.argv[2] if len(sys.argv) > 2 else "Kore"
+BASE = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+# si un modelo agota su cupo diario (429) se pasa al siguiente; todos tienen la voz Charon/Kore
+MODELOS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts",
+           "gemini-3.8-flash-lite-tts"]
+
+
+def gemini_pcm(text, voice, cache_dir):
+    key = hashlib.sha1(f"{voice}|{text}".encode()).hexdigest()[:16]
+    path = os.path.join(cache_dir, f"gemini_{voice}_{key}.pcm")
+    if os.path.exists(path) and os.path.getsize(path) > 0:
+        return path
+    body = {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    last = None
+    for m in MODELOS:
+        req = urllib.request.Request(BASE.format(m), data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        try:
+            r = json.load(urllib.request.urlopen(req, timeout=180))
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                last = e
+                continue
+            raise
+        part = r["candidates"][0]["content"]["parts"][0]["inlineData"]
+        data = base64.b64decode(part["data"])
+        if "wav" in part.get("mimeType", ""):
+            import io, wave
+            with wave.open(io.BytesIO(data)) as wv:
+                assert wv.getsampwidth() == 2 and wv.getnchannels() == 1, "formato wav inesperado"
+                sr = wv.getframerate()
+                data = wv.readframes(wv.getnframes())
+            if sr != 24000:
+                data = subprocess.run([palitos.FF, "-loglevel", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1",
+                                       "-i", "-", "-ar", "24000", "-f", "s16le", "-"], input=data,
+                                      capture_output=True, check=True).stdout
+        print(f"   voz generada con {m}")
+        break
+    else:
+        raise last
+    with open(path, "wb") as fh:
+        fh.write(data)
+    return path
+
+
+def tts_gemini(text, voice, rate, pitch, base):
+    raw = gemini_pcm(text, VOZ, os.path.dirname(base))
+    try:
+        speed = 1 + int(str(rate).replace("%", "")) / 100
+    except ValueError:
+        speed = 1.0
+    speed = max(0.75, min(1.6, speed))
+    f32 = base + "_g.f32"
+    subprocess.run([palitos.FF, "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", raw,
+                    "-af", f"atempo={speed:.3f}", "-ac", "1", "-ar", str(palitos.SR), "-f", "f32le", f32], check=True)
+    a = np.fromfile(f32, np.float32)
+    thr = 0.01 * np.abs(a).max()
+    idx = np.where(np.abs(a) > thr)[0]
+    a = a[max(0, idx[0] - int(0.02 * palitos.SR)): idx[-1] + int(0.08 * palitos.SR)]
+    dur = len(a) / palitos.SR
+    toks = [t for t in text.split() if palitos._norm(t)]
+    # peso por letras + pausa extra tras puntuación
+    weights = [len(palitos._norm(t)) + 2 + (4 if t[-1] in ".,;:!?" else 0) for t in toks]
+    total = sum(weights)
+    words, t = [], 0.0
+    for tok, w in zip(toks, weights):
+        d = dur * w / total
+        words.append(dict(w=tok, t0=t, t1=t + d * 0.85))
+        t += d
+    return a, words
+
+
+palitos.tts = tts_gemini
+palitos.render(sys.argv[1])

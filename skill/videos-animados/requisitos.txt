@@ -1,0 +1,7 @@
+# Lo necesario para los estilos 2D, el motor de producción y la voz gratuita.
+# Instalar con:  pip install -r requisitos.txt
+numpy
+pillow>=10.1
+opencv-python
+imageio-ffmpeg
+edge-tts

@@ -1,0 +1,28 @@
+{
+ "num": 1,
+ "name": "Lavamanos de pedal",
+ "voz_speed": 0.97,
+ "lines": [
+  {"text": "¿Manos *sucias* y la llave del agua queda *lejos*?", "pausa": 0.15},
+  {"text": "Haz este lavamanos de *pedal*, sin llave y sin tubería: lo pisas, sale agua, y no tocas *nada*.", "pausa": 0.2},
+  {"text": "Se arma en una *tarde*, con cosas que ya tienes en la *parcela*.", "pausa": 0.35},
+  {"text": "Necesitas dos palos con horqueta de *dos metros*, dos palos rectos de *un metro*,"},
+  {"text": "un bidón de *cinco litros* con asa, cuerda, un clavo, un jabón y un balde de *grava*.", "pausa": 0.35},
+  {"text": "Paso uno: cava dos hoyos de *cincuenta centímetros* de hondo, separados unos *sesenta*.", "pausa": 0.5},
+  {"text": "Paso dos: mete los palos con la horqueta hacia arriba, rellena y *apisona* la tierra hasta que no se *muevan*.", "pausa": 0.4},
+  {"text": "Revisa que las dos horquetas queden a la misma *altura*.", "pausa": 0.4},
+  {"text": "Paso tres: calienta el clavo, sujétalo con una *pinza*, y perfora el bidón por un costado, un poco más abajo de la *tapa*. Cuidado, que *quema*.", "pausa": 0.3},
+  {"text": "Haz otro agujero en la tapa y amarra ahí la cuerda, con un *nudo* por dentro.", "pausa": 0.4},
+  {"text": "Paso cuatro: llena el bidón hasta justo *debajo* del agujero.", "pausa": 0.3},
+  {"text": "Pasa un palo recto por el *asa* y cuélgalo en las *horquetas*.", "pausa": 0.5},
+  {"text": "Paso cinco: amarra la otra punta de la cuerda al otro palo. Ese es el *pedal*, y debe quedar a un *palmo* del suelo.", "pausa": 0.4},
+  {"text": "Cuelga también el jabón de una cuerda, para que no se *ensucie*.", "pausa": 0.4},
+  {"text": "Paso seis: debajo, cava un hoyo poco profundo y llénalo de *grava*. Así no se hace *barro* ni se crían *mosquitos*.", "pausa": 0.5},
+  {"text": "Ahora pisa el pedal: el bidón se *inclina* y sale un chorrito. Lo sueltas, y se *cierra* solo.", "pausa": 0.3},
+  {"text": "Gastas muy poca agua y, como no tocas ninguna llave, no te vuelves a *ensuciar*.", "pausa": 0.4},
+  {"text": "El error más *común* es hacer el agujero muy *grande*: el agua se acaba en un rato.", "pausa": 0.3},
+  {"text": "Con un clavo *delgado*, un bidón alcanza para más de *cincuenta* lavadas.", "pausa": 0.3},
+  {"text": "Y no lo llenes más arriba del agujero, o va a *gotear* todo el día.", "pausa": 0.4},
+  {"text": "¿Dónde lo pondrías tú: en la *huerta* o junto al *baño*? Cuéntame en los *comentarios*."}
+ ]
+}

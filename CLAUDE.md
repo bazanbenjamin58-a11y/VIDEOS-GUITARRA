@@ -1,0 +1,60 @@
+# Serie "Curiosidades de guitarra": videos animados verticales
+
+Shorts 9:16 (1080x1920) de 20-25 s, en español rioplatense, para Instagram y TikTok. El usuario los pide
+muchas veces desde el celular: **entregá el video terminado** (MP4 + .txt) sin pasos intermedios, con
+respuestas cortas. Consultá solo si falta un dato que solo él tiene.
+
+## Cómo se hace un video
+
+1. Instalá dependencias si faltan: `pip install -r requisitos.txt`.
+2. Copiá un video parecido como base (por ejemplo `proyectos/48/video.py` o `proyectos/13/video.py`) a
+   `proyectos/NN/video.py` y cambiá `CFG` (num, nombre, texto) y `SPEC`.
+3. Prueba rápida: `SOLO="0.5,3,6,9,12,15,18,21" herramientas/render.sh NN`, luego
+   `python3 herramientas/hoja.py NN hojaNN.jpg`, y mirá la hoja. Revisá que nada se pise ni se corte.
+4. Video final: `herramientas/render.sh NN`. Sale en `listos/NN nombre.mp4`.
+5. Control: `python3 skill/videos-animados/motores/revisar.py "listos/NN nombre.mp4" revNN.jpg`. No tiene que
+   dar alertas de imagen quieta, negros ni silencios.
+6. Escribí `listos/NN nombre.txt` con el mismo formato que los otros: TÍTULO, 2 alternativas,
+   DESCRIPCIÓN, hashtags y la línea de crédito de música.
+7. Commit y push (MP4, txt, proyecto y `trabajo/estilos_2d/gemini_*.pcm`, que es la caché de voz). Mandale
+   al usuario el MP4 y el txt por el chat.
+
+## Formato (aprobado por el usuario, desde el #48 y en todos los huecos)
+
+Está en `proyectos/formato36.py`, y `F.modulo(SPEC, TT, ...)` arma todo:
+- Pregunta gancho grande en pantalla desde el cuadro 0 (`gancho`, que se va en `gancho_hasta`).
+- Golpe de "¡ERROR!" (`error`): sello rojo, flash, sacudida y golpe de sonido. El guion dice "¡Error!".
+- Tarjetas blancas con íconos o dibujos propios. La cámara da un golpe de zoom en cada tarjeta.
+- Cierre "Mandáselo a ese amigo que…" (`cta_card`).
+- Loop: el último segundo vuelve el primer fondo, la pose y la pregunta, para que empalme al repetirse.
+- Barra fija arriba: "CURIOSIDADES DE GUITARRA #NN".
+- Guion: 55-70 palabras. Si la voz pasa de `max_voz`, el motor la acelera; acortá el texto antes que
+  dejarlo a más de +12 %.
+
+## Reglas
+- Personaje: "vos", basado en el usuario (pelo corto oscuro, remera negra con cuello blanco y rayas,
+  pantalón beige, Strato crema). Está en `proyectos/personajes.py`. No usar otro.
+- Voz: **Charon** (masculina) por Gemini TTS. Los #31, #33 y #35 quedan con Kore: no rehacerlos.
+- Datos verificables, sin cifras inventadas. No nombrar plataformas de venta como inseguras.
+- Fondos: `fondos/fondo_NN_*.jpg` (vista general en `fondos/_hoja_de_fondos.jpg`). **No usar el 25 ni
+  el 35**, que tienen personas dibujadas. Algunos útiles: 07-09 salas de ensayo, 10-12 y 44-46 talleres,
+  14-16 y 29 livings y cuartos, 17-19 y 38-40 casas de música, 24 cuarto con lucecitas, 26-27 teatros,
+  31-33 escenarios, 20 cuarto de noche, 21-22 cuartos vacíos.
+- Música y efectos: los genera el motor (sin licencias de terceros).
+
+## Voz (Gemini TTS)
+- La clave está guardada como secreto de red del entorno (header `x-goog-api-key`). No la pidas ni la
+  escribas.
+- El plan gratis da 10 pedidos por día por modelo. `herramientas/gemini_voz.py` pasa solo a otro modelo
+  (3.1-flash-tts-preview, 3.8-flash-tts, 3.8-flash-lite-tts) cuando uno da 429. La voz Charon es la misma.
+- La voz se guarda en `trabajo/estilos_2d/gemini_*.pcm`. Si el texto no cambia, no se pide de nuevo.
+
+## Numeración
+- Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
+- Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
+- Los próximos van del **#49** en adelante. Idea pendiente: las uñas del guitarrista clásico.
+
+## Créditos
+El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia
+permite modificarla para uso propio y no permite revenderla. `herramientas/gemini_voz.py` reemplaza su
+voz edge-tts (que no conecta desde la nube) por Gemini.

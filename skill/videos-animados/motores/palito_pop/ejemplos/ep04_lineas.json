@@ -1,0 +1,80 @@
+{
+ "num": 4,
+ "name": "Plantar un árbol frutal",
+ "voz_speed": 0.96,
+ "lines": [
+  {
+   "text": "¿Plantaste un frutal y se te *secó* al primer verano?",
+   "pausa": 0.15
+  },
+  {
+   "text": "Casi siempre es por el *hoyo*. Te muestro cómo plantarlo bien, paso a paso, para que *prenda* a la primera.",
+   "pausa": 0.3
+  },
+  {
+   "text": "Necesitas el arbolito, una pala, *compost* maduro, un tutor de dos metros, una amarra blanda, veinte litros de *agua*, y paja u hojas secas.",
+   "pausa": 0.3
+  },
+  {
+   "text": "Elige un lugar con *sol*, al menos seis horas al día.",
+   "pausa": 0.35
+  },
+  {
+   "text": "Paso uno: cava un hoyo de *sesenta* centímetros de ancho y *sesenta* de hondo."
+  },
+  {
+   "text": "Deja la tierra de arriba a un lado, y la del fondo al otro. La de arriba es la más *fértil*.",
+   "pausa": 0.4
+  },
+  {
+   "text": "Paso dos: mezcla la tierra de arriba con el compost: *dos* paladas de tierra por *una* de compost. Nada de abono fresco: quema las raíces.",
+   "pausa": 0.4
+  },
+  {
+   "text": "Paso tres: clava el tutor *antes* de plantar, para no dañar las raíces. Ponlo del lado de donde viene el *viento*.",
+   "pausa": 0.4
+  },
+  {
+   "text": "Paso cuatro: saca el árbol de la bolsa, suelta un poco las raíces, y ponlo al centro, sobre un montoncito de mezcla."
+  },
+  {
+   "text": "El *cuello*, donde el tronco se junta con las raíces, debe quedar justo al *ras* del suelo.",
+   "pausa": 0.4
+  },
+  {
+   "text": "Paso cinco: rellena con la mezcla y apisona *suave* con el pie, para sacar el aire.",
+   "pausa": 0.4
+  },
+  {
+   "text": "Paso seis: haz alrededor una *taza* de tierra, y riega con *veinte litros*, despacio. El agua asienta la tierra mejor que tus pies.",
+   "pausa": 0.4
+  },
+  {
+   "text": "Cubre con diez centímetros de *paja*, sin tocar el tronco, y amarra el árbol al tutor con un *ocho* flojo.",
+   "pausa": 0.3
+  },
+  {
+   "text": "La paja guarda la *humedad* y frena la maleza.",
+   "pausa": 0.5
+  },
+  {
+   "text": "El error más *común* es enterrarlo muy hondo. Si tapas el cuello o el *injerto*, el tronco se pudre.",
+   "pausa": 0.3
+  },
+  {
+   "text": "El injerto, ese nudo del tronco, siempre va *sobre* la tierra.",
+   "pausa": 0.4
+  },
+  {
+   "text": "Y el primer verano, riégalo una o dos veces por *semana*.",
+   "pausa": 0.3
+  },
+  {
+   "text": "Con buen cuidado, en pocos años te dará su primera *cosecha*.",
+   "pausa": 0.3
+  },
+  {
+   "text": "¿Qué frutal vas a plantar tú? Cuéntame en los *comentarios*."
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# Solo si quieres usar TU PROPIA voz clonada (OmniVoice). Instala primero PyTorch (ver COMO_CLONAR_TU_VOZ.md).
+omnivoice
+openai-whisper
+soundfile
+imageio-ffmpeg
+numpy
