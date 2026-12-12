@@ -52,7 +52,7 @@ Está en `proyectos/formato36.py`, y `F.modulo(SPEC, TT, ...)` arma todo:
 ## Numeración
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#49** en adelante. Idea pendiente: las uñas del guitarrista clásico.
+- Los próximos van del **#50** en adelante (el #49, uñas del guitarrista clásico, ya está hecho).
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia
