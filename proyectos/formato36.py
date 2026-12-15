@@ -9,6 +9,7 @@ El cierre vuelve a la pregunta (loop): en el último segundo reaparece igual que
 Cámara: golpe de zoom en cada tarjeta, cambio de fondo y error (micro-movimiento cada ~1-1,5 s).
 """
 import math
+import numpy as np
 from PIL import Image
 from palitos import *
 import comun
@@ -158,8 +159,26 @@ def error(ctx, t, img):
 
 
 def draw_subs(ctx, t, img, subs):
+    if ctx.SPEC.get("acabado"):
+        img.paste(acabado(img, t))
     if t < ctx.dur - LOOP + 0.05:
         subs.draw(img, t)
+
+
+_VIÑETA = {}
+
+
+def acabado(img, t):
+    """viñeta suave y grano de película fino"""
+    if "v" not in _VIÑETA:
+        yy, xx = np.mgrid[0:img.height, 0:img.width].astype(np.float32)
+        r = np.sqrt(((xx - img.width / 2) / (img.width * 0.62)) ** 2 + ((yy - img.height * 0.46) / (img.height * 0.62)) ** 2)
+        _VIÑETA["v"] = (1 - 0.32 * np.clip(r - 0.45, 0, 1) ** 1.4)[..., None]
+        _VIÑETA["g"] = np.random.default_rng(1).normal(0, 4.0, (img.height + 64, img.width + 64)).astype(np.float32)
+    g = _VIÑETA["g"]
+    ox, oy = int(t * 997) % 64, int(t * 613) % 64
+    a = np.asarray(img, np.float32) * _VIÑETA["v"] + g[oy:oy + img.height, ox:ox + img.width, None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def final(ctx, t, img):

@@ -37,6 +37,43 @@ def fondo(n):
     return Image.composite(Image.new("RGB", im.size, (12, 8, 30)), im, sh)
 
 
+# ---------------------------------------------------------------- acabado (más definición y volumen)
+def fondo_profundo(im):
+    """fondo apenas desenfocado y con más contraste, para que el personaje y las tarjetas resalten"""
+    from PIL import ImageFilter, ImageEnhance
+    im = im.filter(ImageFilter.GaussianBlur(3.2))
+    im = ImageEnhance.Contrast(im).enhance(1.08)
+    return ImageEnhance.Color(im).enhance(1.1)
+
+
+def volumen(capa, luz=(-1, -1)):
+    """sombreado de volumen sobre una capa RGBA (personaje): borde iluminado arriba-izquierda,
+    sombra suave abajo-derecha y oclusión en los contornos"""
+    from PIL import ImageFilter, ImageChops
+    bb = capa.getbbox()
+    if not bb:
+        return capa
+    pad = 40
+    bb = (max(0, bb[0] - pad), max(0, bb[1] - pad), min(capa.width, bb[2] + pad), min(capa.height, bb[3] + pad))
+    c = capa.crop(bb)
+    a = np.asarray(c.split()[-1], np.float32) / 255
+    def corrida(dx, dy, r):
+        m = Image.fromarray((a * 255).astype(np.uint8)).transform(c.size, Image.AFFINE, (1, 0, -dx, 0, 1, -dy))
+        return np.asarray(m.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255
+    d = 14
+    sombra = np.clip(a - corrida(-luz[0] * d, -luz[1] * d, 7), 0, 1)       # lado opuesto a la luz
+    brillo = np.clip(a - corrida(luz[0] * d * 0.6, luz[1] * d * 0.6, 5), 0, 1)
+    ocl = np.clip(a - np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)),
+                                 np.float32) / 255, 0, 1)
+    rgb = np.asarray(c.convert("RGB"), np.float32)
+    k = 1 - 0.5 * sombra[..., None] - 0.22 * ocl[..., None]
+    rgb = rgb * k + (255 - rgb) * 0.45 * brillo[..., None]
+    out = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert("RGBA")
+    out.putalpha(c.split()[-1])
+    capa.paste(out, bb)
+    return capa
+
+
 def T(ctx, spec):
     """momento (segundos) de una palabra del guion"""
     if spec is None:
@@ -52,7 +89,10 @@ def T(ctx, spec):
 def setup(ctx, SPEC):
     ctx.SPEC = SPEC
     TEMA.update(SPEC.get("tema", {}))
+    TEMA["acabado"] = SPEC.get("acabado", False)
     ctx.fondos = [(T(ctx, a), fondo(n)) for a, n in SPEC["fondos"]]
+    if SPEC.get("acabado"):
+        ctx.fondos = [(a, fondo_profundo(im)) for a, im in ctx.fondos]
     ctx.poses = [(T(ctx, a), g) for a, g in SPEC.get("poses", [])]
     ctx.toca = [(T(ctx, a), T(ctx, b) if b else 1e9, kind) for a, b, kind in SPEC.get("toca", [])]
     ctx.caras = [(T(ctx, a), T(ctx, b) if b else 1e9, e) for a, b, e in SPEC.get("caras", [])]
@@ -182,6 +222,8 @@ def card_tile(img, cx, cy, w, h, ang, sc, draw_fn, shadow_col=NAVY):
     tp.rect(10, 14, w + 10, h + 14, fill=shadow_col + (255,), r=34)
     fondo_tarjeta(tp, w, h)
     draw_fn(tp, w, h)
+    if TEMA.get("acabado"):
+        tile = volumen(tile)
     if sc != 1:
         tile = tile.resize((max(1, int(tile.width * sc)), max(1, int(tile.height * sc))), Image.BICUBIC)
     tile = tile.rotate(ang, Image.BICUBIC, expand=True)
@@ -266,6 +308,17 @@ def base(ctx, t, entra=True):
             expr = e
     ps = dict(ps, head=ps["head"] + 4 * math.sin(t * 3))
     hip = GROUND - 0.43 * s + bob
+    if ctx.SPEC.get("acabado"):
+        from PIL import ImageFilter
+        som = Image.new("L", img.size, 0)
+        Pen(som).ellipse(x - 120, GROUND - 14, x + 120, GROUND + 22, fill=140)
+        som = som.filter(ImageFilter.GaussianBlur(18))
+        img.paste(Image.new("RGB", img.size, (10, 6, 20)), (0, 0), som)
+        capa = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        J = personaje(Pen(capa), "vos", x, hip, s, ps, facing, ctx.mouth(t), blink_at(t, 3), expr, holding=holding, t=t)
+        capa = volumen(capa)
+        img.paste(capa, (0, 0), capa)
+        return img, p, J
     p.ellipse(x - 90, GROUND - 8, x + 90, GROUND + 14, fill=(0, 0, 0, 60))
     J = personaje(p, "vos", x, hip, s, ps, facing, ctx.mouth(t), blink_at(t, 3), expr, holding=holding, t=t)
     return img, p, J
