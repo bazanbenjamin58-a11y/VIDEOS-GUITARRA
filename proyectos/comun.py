@@ -208,6 +208,9 @@ def fondo_tarjeta(tp, w, h):
         tp.rect(0, 0, w, h, fill=bor + (255,), r=20)
         tp.rect(14, 14, w - 14, h - 14, fill=fill, r=10)
         tp.rect(14, 14, w - 14, h - 14, outline=(0, 0, 0, 60), w=4, r=10)
+    elif est == "pergamino":
+        tp.rect(0, 0, w, h, fill=fill, outline=bor, w=5, r=12)
+        tp.rect(12, 12, w - 12, h - 12, outline=bor + (140,), w=2, r=6)
     else:
         tp.rect(0, 0, w, h, fill=fill, outline=bor, w=6, r=34)
 
@@ -418,7 +421,20 @@ def musica_lofi(d):
     return acordes + rhodes + bat + _norm_vol(crack, 0.012)
 
 
-MUSICA = dict(pop=musica_pop, rock=musica_rock, blues=musica_blues, lofi=musica_lofi)
+def musica_folk(d):
+    """arpegio tranquilo de cuerdas pulsadas, sin batería (modo dórico en Re), 70 bpm"""
+    beat = 60 / 70
+    notas = []
+    for ch in (("D3", "A3", "D4", "F4"), ("C3", "G3", "C4", "E4"), ("D3", "A3", "D4", "F4"), ("A2", "E3", "A3", "C4")):
+        f = [hz(n) for n in ch]
+        notas += [f[0], f[1], f[2], f[3], f[2], f[1]]
+    cuerdas = seq(notas, d, beat / 3, lambda f: pluck(f, 1.4), vol=0.11)
+    fondo = pad([chord("D3", "A3", "F4"), chord("C3", "G3", "E4"), chord("D3", "A3", "F4"), chord("A2", "E3", "C4")],
+                d, "sine", vol=0.035, bar=beat * 6, cutoff=900)
+    return cuerdas + fondo
+
+
+MUSICA = dict(folk=musica_folk, pop=musica_pop, rock=musica_rock, blues=musica_blues, lofi=musica_lofi)
 
 
 def audio(ctx, extra=()):
