@@ -31,6 +31,15 @@ Está en `proyectos/formato36.py`, y `F.modulo(SPEC, TT, ...)` arma todo:
 - Guion: 55-70 palabras. Si la voz pasa de `max_voz`, el motor la acelera; acortá el texto antes que
   dejarlo a más de +12 %.
 
+## Variantes de estética y música (desde el #50)
+- `SPEC["musica"]`: "pop" (la de siempre, por defecto), "rock", "blues" o "lofi" (en `comun.MUSICA`).
+- `SPEC["tema"]`: colores de barra (`barra`, `num`, `num_txt`), `gancho_borde`, tarjeta (`card`, `borde`,
+  `tinta`, `acento`) y `estilo`: "blanca", "neon", "cuaderno" o "pizarra".
+- `SPEC["sello"] = (texto, color)` cambia el "¡ERROR!" (p. ej. "¡VERDAD!"); `sello_sfx` su sonido; `error=None`
+  lo saca.
+- Secciones: #50 "Mito o verdad" (rock, neón), #51 "Historia en 20 segundos" (blues, cuaderno), #52 "Top 3"
+  (lo-fi, pizarrón).
+
 ## Reglas
 - Personaje: "vos", basado en el usuario (pelo corto oscuro, remera negra con cuello blanco y rayas,
   pantalón beige, Strato crema). Está en `proyectos/personajes.py`. No usar otro.
@@ -52,7 +61,7 @@ Está en `proyectos/formato36.py`, y `F.modulo(SPEC, TT, ...)` arma todo:
 ## Numeración
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#50** en adelante (el #49, uñas del guitarrista clásico, ya está hecho).
+- Los próximos van del **#53** en adelante (#49-#52 ya están hechos).
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia

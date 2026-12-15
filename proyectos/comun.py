@@ -21,6 +21,8 @@ RED = (230, 57, 70)
 YEL = (255, 214, 10)
 WHITE = (255, 255, 255)
 GROUND = 1430
+# estética por video (SPEC["tema"]): colores de tarjeta, tinta y estilo (blanca, cuaderno, pizarra, neon)
+TEMA = dict(card=WHITE, borde=NAVY, tinta=NAVY, estilo="blanca", acento=PINK)
 SUB = dict(font="arialblack", size=74, col=(255, 255, 255), hi=(255, 214, 10), stroke=9, stroke_col=NAVY, y=1610,
            maxw=900, upper=True, pop=0.08, shadow=NAVY, maxwords=4)
 
@@ -49,6 +51,7 @@ def T(ctx, spec):
 
 def setup(ctx, SPEC):
     ctx.SPEC = SPEC
+    TEMA.update(SPEC.get("tema", {}))
     ctx.fondos = [(T(ctx, a), fondo(n)) for a, n in SPEC["fondos"]]
     ctx.poses = [(T(ctx, a), g) for a, g in SPEC.get("poses", [])]
     ctx.toca = [(T(ctx, a), T(ctx, b) if b else 1e9, kind) for a, b, kind in SPEC.get("toca", [])]
@@ -146,6 +149,29 @@ def icon(tp, kind, x, y, r, t, k=1.0):
         heart(tp, x, y - r * 0.15, r * 0.6)
 
 
+def fondo_tarjeta(tp, w, h):
+    est, fill, bor = TEMA["estilo"], TEMA["card"] + (255,), TEMA["borde"]
+    if est == "neon":
+        tp.rect(-8, -8, w + 8, h + 8, outline=bor + (90,), w=12, r=40)
+        tp.rect(0, 0, w, h, fill=fill, outline=bor, w=6, r=34)
+        tp.rect(10, 10, w - 10, h - 10, outline=bor + (120,), w=2, r=26)
+    elif est == "cuaderno":
+        tp.rect(0, 0, w, h, fill=fill, outline=bor, w=6, r=20)
+        y = 52
+        while y < h - 14:
+            tp.line([(8, y), (w - 8, y)], 2, (150, 185, 230))
+            y += 46
+        tp.line([(30, 6), (30, h - 6)], 3, (225, 90, 90))
+        for yy in (h * 0.25, h * 0.5, h * 0.75):
+            tp.circle(15, yy, 6, fill=(205, 190, 160))
+    elif est == "pizarra":
+        tp.rect(0, 0, w, h, fill=bor + (255,), r=20)
+        tp.rect(14, 14, w - 14, h - 14, fill=fill, r=10)
+        tp.rect(14, 14, w - 14, h - 14, outline=(0, 0, 0, 60), w=4, r=10)
+    else:
+        tp.rect(0, 0, w, h, fill=fill, outline=bor, w=6, r=34)
+
+
 def card_tile(img, cx, cy, w, h, ang, sc, draw_fn, shadow_col=NAVY):
     if sc <= 0.01:
         return
@@ -154,7 +180,7 @@ def card_tile(img, cx, cy, w, h, ang, sc, draw_fn, shadow_col=NAVY):
     tile = Image.new("RGBA", (int((w + pad * 2) * SS), int((h + pad * 2) * SS)), (0, 0, 0, 0))
     tp = Pen(tile, SS, ox=pad, oy=pad)
     tp.rect(10, 14, w + 10, h + 14, fill=shadow_col + (255,), r=34)
-    tp.rect(0, 0, w, h, fill=WHITE + (255,), outline=NAVY, w=6, r=34)
+    fondo_tarjeta(tp, w, h)
     draw_fn(tp, w, h)
     if sc != 1:
         tile = tile.resize((max(1, int(tile.width * sc)), max(1, int(tile.height * sc))), Image.BICUBIC)
@@ -182,6 +208,7 @@ def draw_cards(ctx, t, img):
             tot = sum(sz * 1.22 for _, sz, _ in lines)
             y = h / 2 - tot / 2
             for txt, sz, col in lines:
+                col = TEMA["tinta"] if col == NAVY else col
                 y += sz * 0.61
                 if ic or c.get("left"):
                     tp.text(x0, y, txt, "arialblack", sz, col, anchor="lm")
@@ -191,7 +218,7 @@ def draw_cards(ctx, t, img):
             if ic:
                 icon(tp, ic, (w - 80) if right else 72, h / 2, c.get("r", 48), t, ki if c.get("i") or right else 1.0)
         card_tile(img, c["x"] + 8 * math.sin(t * 2 + j), c["y"] + 10 * math.sin(t * 2.4 + j), c["w"], c["h"],
-                  c.get("ang", 0), k, fn, shadow_col=c.get("shadow", NAVY))
+                  c.get("ang", 0), k, fn, shadow_col=TEMA["acento"] if c.get("shadow") == "acento" else c.get("shadow", NAVY))
 
 
 # ---------------------------------------------------------------- cuadro base
@@ -248,15 +275,102 @@ def camera(t):
     return (1.0 + 0.03 * smooth(ramp(t, 0, 4)) + 0.01 * math.sin(t * 0.6), 540, 960)
 
 
-def audio(ctx, extra=()):
-    d = ctx.dur
+# ---------------------------------------------------------------- música (SPEC["musica"])
+def musica_pop(d):
     bpm = 96
     beat = 60 / bpm
     notas = []
     for ch in (("G3", "B3", "D4", "G4"), ("D3", "A3", "D4", "F#4"), ("E3", "B3", "E4", "G4"), ("C3", "G3", "C4", "E4")):
         notas += [hz(n) for n in ch] + [hz(ch[2]), hz(ch[1]), hz(ch[3]), hz(ch[2])]
     mus = seq(notas, d, beat / 2, lambda f: pluck(f, 0.9), vol=0.12)
-    mus = mus + drums(d, bpm, "k...s...k.k.s...", vol=0.05)
+    return mus + drums(d, bpm, "k...s...k.k.s...", vol=0.05)
+
+
+def _norm_vol(x, vol):
+    return x / (np.abs(x).max() + 1e-6) * vol
+
+
+def musica_rock(d):
+    """power chords distorsionados en corcheas, 132 bpm, E5-C5-D5-A5"""
+    bpm = 132
+    st = 60 / bpm / 2
+    def chug(root, largo):
+        f = hz(root)
+        L = st * (1.9 if largo else 0.9)
+        x = sum(tone(f * m, L, "saw") for m in (1, 1.4983, 2)) * 0.5
+        x += tone(f / 2, L, "square") * 0.25
+        x = np.tanh(x * 4).astype(np.float32) * adsr(len(x), 0.003, 0.03)
+        return fft_filter(x, 70, 3200)
+    out = np.zeros(int(round(d * SR)), np.float32)
+    prog = ["E2", "C3", "D3", "A2"]
+    i, t = 0, 0.0
+    while t < d:
+        root = prog[(i // 8) % 4]
+        largo = i % 8 in (0, 6)
+        x = chug(root, largo)[:len(out) - int(t * SR)]
+        out[int(t * SR):int(t * SR) + len(x)] += x
+        i += 2 if largo else 1
+        t += st * (2 if largo else 1)
+    gt = _norm_vol(out, 0.06)
+    bat = drums(d, bpm, "k.h.s.h.kkh.s.h.", vol=0.07)
+    return gt + bat
+
+
+def musica_blues(d):
+    """shuffle en La, 88 bpm: bajo boogie + acordes de séptima + batería en tresillos"""
+    bpm = 88
+    beat = 60 / bpm
+    trip = beat / 3
+    bars = ["A", "D", "A", "A", "D", "D", "A", "A", "E", "D", "A", "E"]
+    boog = [0, 4, 7, 9, 10, 9, 7, 4]
+    base = dict(A=hz("A2"), D=hz("D2") * 1.0, E=hz("E2"))
+    notas = []
+    for b in bars:
+        for j, semi in enumerate(boog):
+            f = base[b] * 2 ** (semi / 12)
+            notas += [f, None] if j % 2 == 0 else [f]
+    bajo = seq(notas, d, trip, lambda f: pluck(f, 0.5), vol=0.10)
+    out = np.zeros(int(round(d * SR)), np.float32)
+    for k in range(int(d / beat) + 1):
+        if k % 2 == 1:
+            b = bars[(k // 4) % 12]
+            r = base[b] * 2
+            s = int(k * beat * SR)
+            x = sum(pluck(r * 2 ** (m / 12), 0.35, seed=m) for m in (4, 10, 12, 16))
+            x = x[:max(0, len(out) - s)]
+            out[s:s + len(x)] += x
+    stabs = _norm_vol(out, 0.05)
+    bat = drums(d, bpm * 1.5, "k.hs.hk.hs.h", vol=0.06)
+    return bajo + stabs + bat
+
+
+def musica_lofi(d):
+    """lo-fi tranquilo, 74 bpm: acordes de séptima suaves, melodía de piano eléctrico y crujido de vinilo"""
+    bpm = 74
+    beat = 60 / bpm
+    ch = [chord("F3", "A3", "C4", "E4"), chord("E3", "G3", "B3", "D4"), chord("D3", "F3", "A3", "C4"),
+          chord("C3", "E3", "G3", "B3")]
+    acordes = pad(ch, d, "sine", vol=0.07, bar=beat * 4, cutoff=1400)
+    mel = [hz("A4"), None, hz("C5"), None, None, hz("G4"), None, None, hz("E4"), None, hz("G4"), None, None, None,
+           hz("D4"), None]
+    rhodes = seq(mel, d, beat / 2, lambda f: tone(f, 1.2, "sine", decay=0.45) + tone(f * 2, 1.2, "sine", decay=0.2) * 0.3,
+                 vol=0.06)
+    bat = fft_filter(drums(d, bpm, "k...s..kk...s...", vol=0.07), None, 5000)
+    rng = np.random.default_rng(7)
+    crack = np.zeros(int(round(d * SR)), np.float32)
+    pos = rng.integers(0, len(crack) - 200, int(d * 14))
+    for q in pos:
+        crack[q:q + 40] += rng.standard_normal(40).astype(np.float32) * np.exp(-np.arange(40) / 8)
+    crack = fft_filter(crack, 1500, 7000)
+    return acordes + rhodes + bat + _norm_vol(crack, 0.012)
+
+
+MUSICA = dict(pop=musica_pop, rock=musica_rock, blues=musica_blues, lofi=musica_lofi)
+
+
+def audio(ctx, extra=()):
+    d = ctx.dur
+    mus = MUSICA[ctx.SPEC.get("musica", "pop")](d)
     ev = [(0.0, sfx("whoosh"), 0.25)]
     for tf, _ in ctx.fondos[1:]:
         ev.append((tf - 0.3, sfx("whoosh", 0.6), 0.3))

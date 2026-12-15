@@ -94,10 +94,11 @@ def barra(ctx, img):
     x0 = 540 - w / 2
     y0 = 168
     p.rect(x0 + 5, y0 + 6, x0 + w + 5, y0 + 62, fill=(0, 0, 0, 90), r=31)
-    p.rect(x0, y0, x0 + w, y0 + 56, fill=NAVY + (235,), r=28)
+    tm = ctx.SPEC.get("tema", {})
+    p.rect(x0, y0, x0 + w, y0 + 56, fill=tm.get("barra", NAVY) + (235,), r=28)
     p.text(x0 + 28 + tw / 2, y0 + 29, SERIE, "arialblack", 30, WHITE)
-    p.rect(x0 + w - 104, y0 + 7, x0 + w - 8, y0 + 49, fill=YEL, r=21)
-    p.text(x0 + w - 56, y0 + 29, f"#{num}", "arialblack", 28, NAVY)
+    p.rect(x0 + w - 104, y0 + 7, x0 + w - 8, y0 + 49, fill=tm.get("num", YEL), r=21)
+    p.text(x0 + w - 56, y0 + 29, f"#{num}", "arialblack", 28, tm.get("num_txt", NAVY))
 
 
 def gancho(ctx, t, img):
@@ -113,11 +114,12 @@ def gancho(ctx, t, img):
         w, h = tw + 70, size * 1.32
         ang = (-3, 2.5, -2)[i % 3] + 0.8 * math.sin(t * 2.2 + i)
         sc = (0.92 + 0.08 * k) * (1 + 0.02 * math.sin(t * 5 + i))
-        fg = NAVY if bg in (YEL, WHITE) else WHITE
+        bo = ctx.SPEC.get("tema", {}).get("gancho_borde", NAVY)
+        fg = bo if sum(bg) > 450 else WHITE
 
-        def fn(tp, w, h, txt=txt, bg=bg, fg=fg, size=size):
-            tp.rect(8, 10, w + 8, h + 10, fill=NAVY + (255,), r=26)
-            tp.rect(0, 0, w, h, fill=bg + (255,), outline=NAVY + (255,), w=6, r=26)
+        def fn(tp, w, h, txt=txt, bg=bg, fg=fg, size=size, bo=bo):
+            tp.rect(8, 10, w + 8, h + 10, fill=bo + (255,), r=26)
+            tp.rect(0, 0, w, h, fill=bg + (255,), outline=bo + (255,), w=6, r=26)
             tp.text(w / 2, h / 2 + 2, txt, "arialblack", size, fg + (255,))
         tile_x = 540 + (i % 2 * 2 - 1) * 8
         if k < 1:
@@ -134,13 +136,14 @@ def error(ctx, t, img):
     if te is None or t < te - 0.05 or t > te + 1.3:
         return
     # flash rojo en los bordes
+    txt, sc_col = ctx.SPEC.get("sello", ("¡ERROR!", (230, 30, 50)))
     a = math.exp(-(t - te) / 0.18) if t >= te else 0
     if a > 0.02:
         ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
         po = Pen(ov, 1)
         for i in range(6):
-            po.rect(-40 + i * 22, -40 + i * 22, 1120 - i * 22, 1960 - i * 22, outline=(230, 30, 50, int(70 * a)), w=26)
-        po.rect(0, 0, 1080, 1920, fill=(230, 30, 50, int(55 * a)))
+            po.rect(-40 + i * 22, -40 + i * 22, 1120 - i * 22, 1960 - i * 22, outline=sc_col + (int(70 * a),), w=26)
+        po.rect(0, 0, 1080, 1920, fill=sc_col + (int(55 * a),))
         img.paste(Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB"))
     k = pop(t, te, 0.22) * (1 - ramp(t, te + 1.0, 0.25))
     if k <= 0:
@@ -148,9 +151,9 @@ def error(ctx, t, img):
     sc = k * (1 + 0.35 * math.exp(-max(0, t - te) / 0.07))
 
     def fn(tp, w, h):
-        tp.rect(0, 0, w, h, fill=(230, 30, 50, 255), outline=WHITE + (255,), w=10, r=22)
+        tp.rect(0, 0, w, h, fill=sc_col + (255,), outline=WHITE + (255,), w=10, r=22)
         tp.rect(16, 16, w - 16, h - 16, outline=WHITE + (255,), w=4, r=14)
-        tp.text(w / 2, h / 2 + 4, "¡ERROR!", "arialblack", 120, WHITE + (255,))
+        tp.text(w / 2, h / 2 + 4, txt, "arialblack", 120 if len(txt) <= 7 else 104, WHITE + (255,))
     sticker(img, 560, 840, 640, 190, 9, sc, fn)
 
 
@@ -169,7 +172,7 @@ def final(ctx, t, img):
 def audio(ctx, extra=()):
     ev = list(extra)
     if ctx.t_error is not None:
-        ev += [(ctx.t_error, sfx("boom", 0.6), 0.5), (ctx.t_error, sfx("buzz"), 0.35)]
+        ev += [(ctx.t_error, sfx("boom", 0.6), 0.5), (ctx.t_error, sfx(ctx.SPEC.get("sello_sfx", "buzz")), 0.35)]
     ev.append((ctx.dur - LOOP - 0.2, sfx("whoosh", 0.7), 0.35))
     mus, evs = comun.audio(ctx, ev)
     return mus, evs
@@ -179,10 +182,10 @@ def audio(ctx, extra=()):
 def cta(l2, l3):
     """tarjeta 'MANDÁSELO' con avioncito"""
     def fn(tp, w, h, t, ki):
-        tp.text(150, 70, "MANDÁSELO", "arialblack", 54, PINK, anchor="lm")
+        tp.text(150, 70, "MANDÁSELO", "arialblack", 54, comun.TEMA["acento"], anchor="lm")
         for y, l in ((132, l2), (172, l3)):
             sz = min(30, 30 * (w - 180) / max(1, tp.textsize(l, "arialblack", 30)[0]))
-            tp.text(150, y, l, "arialblack", sz, NAVY, anchor="lm")
+            tp.text(150, y, l, "arialblack", sz, comun.TEMA["tinta"], anchor="lm")
         cx, cy = 76, 120 + 6 * math.sin(t * 6)
         r = 46 * ki
         if r > 1:
@@ -193,7 +196,7 @@ def cta(l2, l3):
 
 
 def cta_card(a, l2, l3):
-    return dict(a=a, b=None, x=580, y=600, w=600, h=220, ang=2, i=a, shadow=PINK, draw=cta(l2, l3))
+    return dict(a=a, b=None, x=580, y=600, w=600, h=220, ang=2, i=a, shadow="acento", draw=cta(l2, l3))
 
 
 def modulo(SPEC, TT, tt=None, extra=None):
