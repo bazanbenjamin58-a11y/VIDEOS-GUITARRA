@@ -37,6 +37,10 @@ Está en `proyectos/formato36.py`, y `F.modulo(SPEC, TT, ...)` arma todo:
   `tinta`, `acento`) y `estilo`: "blanca", "neon", "cuaderno" o "pizarra".
 - `SPEC["sello"] = (texto, color)` cambia el "¡ERROR!" (p. ej. "¡VERDAD!"); `sello_sfx` su sonido; `error=None`
   lo saca.
+- `SPEC["acabado"] = True` (desde el #53, aprobado por el usuario): volumen en personaje y tarjetas, fondo
+  apenas desenfocado, viñeta y grano fino (los subtítulos y la barra quedan sin grano).
+- Exportación en alta calidad para que el acabado sobreviva a la compresión de Instagram: H.264 CRF 15,
+  preset slow, hasta 16 Mbps, audio AAC estéreo 44,1 kHz (en `palitos.py`).
 - Secciones: #50 "Mito o verdad" (rock, neón), #51 "Historia en 20 segundos" (blues, cuaderno), #52 "Top 3"
   (lo-fi, pizarrón).
 

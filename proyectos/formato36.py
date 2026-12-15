@@ -174,7 +174,7 @@ def acabado(img, t):
         yy, xx = np.mgrid[0:img.height, 0:img.width].astype(np.float32)
         r = np.sqrt(((xx - img.width / 2) / (img.width * 0.62)) ** 2 + ((yy - img.height * 0.46) / (img.height * 0.62)) ** 2)
         _VIÑETA["v"] = (1 - 0.32 * np.clip(r - 0.45, 0, 1) ** 1.4)[..., None]
-        _VIÑETA["g"] = np.random.default_rng(1).normal(0, 4.0, (img.height + 64, img.width + 64)).astype(np.float32)
+        _VIÑETA["g"] = np.random.default_rng(1).normal(0, 3.0, (img.height + 64, img.width + 64)).astype(np.float32)
     g = _VIÑETA["g"]
     ox, oy = int(t * 997) % 64, int(t * 613) % 64
     a = np.asarray(img, np.float32) * _VIÑETA["v"] + g[oy:oy + img.height, ox:ox + img.width, None]

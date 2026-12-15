@@ -938,8 +938,11 @@ def render(cual):
 
     final = os.path.join(SALIDA, f"{num:02d} {cfg['nombre']}.mp4")
     cmd = [FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-           "-threads", "4", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+           "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "16M", "-bufsize", "32M",
+           "-profile:v", "high", "-level", "4.2", "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
+           "-color_trc", "bt709", "-colorspace", "bt709",
+           "-threads", "4", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "2", "-ar", "44100", "-c:a", "aac",
+           "-b:a", "192k",
            "-shortest", "-movflags", "+faststart", final]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     only = os.environ.get("SOLO")  # SOLO="1.5,4.2" -> guarda pngs de prueba y no codifica
