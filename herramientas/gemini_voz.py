@@ -17,8 +17,8 @@ import palitos
 VOZ = sys.argv[2] if len(sys.argv) > 2 else "Kore"
 BASE = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 # si un modelo agota su cupo diario (429) se pasa al siguiente; todos tienen la voz Charon/Kore
-MODELOS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts",
-           "gemini-3.8-flash-lite-tts"]
+MODELOS = ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts",
+           "gemini-2.5-flash-preview-tts"]
 
 
 # estilo de voz opcional: CFG(estilo_voz="energica") en el video.py (desde el #58)
@@ -50,13 +50,17 @@ def gemini_pcm(text, voice, cache_dir):
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     last = None
+    # control de ritmo: a veces un modelo devuelve una toma el doble de lenta (o atropellada).
+    # Se espera ~0,35 s por palabra; fuera de 0,22-0,50 s/palabra se descarta y se prueba otro modelo.
+    n_pal = max(1, len(text[len(ESTILO):].split()) if ESTILO else len(text.split()))
+    tomas = []
     for m in MODELOS:
         req = urllib.request.Request(BASE.format(m), data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         try:
             r = json.load(urllib.request.urlopen(req, timeout=180))
         except urllib.error.HTTPError as e:
-            if e.code == 429:
+            if e.code in (429, 500, 503):
                 last = e
                 continue
             raise
@@ -72,10 +76,18 @@ def gemini_pcm(text, voice, cache_dir):
                 data = subprocess.run([palitos.FF, "-loglevel", "error", "-f", "s16le", "-ar", str(sr), "-ac", "1",
                                        "-i", "-", "-ar", "24000", "-f", "s16le", "-"], input=data,
                                       capture_output=True, check=True).stdout
-        print(f"   voz generada con {m}")
+        spp = len(data) / 48000 / n_pal
+        if not 0.22 <= spp <= 0.50:
+            print(f"   toma descartada de {m}: {len(data) / 48000:.1f}s para {n_pal} palabras", flush=True)
+            tomas.append((abs(spp - 0.35), data, m))
+            continue
+        print(f"   voz generada con {m}", flush=True)
         break
     else:
-        raise last
+        if not tomas:
+            raise last
+        _, data, m = min(tomas)
+        print(f"   ninguna toma normal: uso la más cercana ({m}, {len(data) / 48000:.1f}s)", flush=True)
     with open(path, "wb") as fh:
         fh.write(data)
     return path
