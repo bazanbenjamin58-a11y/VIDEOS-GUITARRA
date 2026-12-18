@@ -69,6 +69,11 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
   14-16 y 29 livings y cuartos, 17-19 y 38-40 casas de música, 24 cuarto con lucecitas, 26-27 teatros,
   31-33 escenarios, 20 cuarto de noche, 21-22 cuartos vacíos.
 - Música y efectos: los genera el motor (sin licencias de terceros).
+- Fondos nuevos sin pagar plataformas (pedido del usuario 2026-12-18: combinar las dos cosas, "sobre todo creemos"):
+  `python3 herramientas/fondos_nuevos.py [NN ...]` los genera en `fondos/`. Dibujados de cero: 51 Belén de noche,
+  52 templo con candelabro, 53 desierto al atardecer, 54 calle navideña nevada. Variantes: 55 living navideño (del 14),
+  56 casa de música de noche (del 17), 57 teatro dorado (del 26). Para sumar una escena, agregá una función al
+  diccionario `FONDOS`. Priorizá escenas dibujadas nuevas para que la serie cambie de aspecto.
 
 ## Voz (Gemini TTS)
 - La clave está guardada como secreto de red del entorno (header `x-goog-api-key`). No la pidas ni la
