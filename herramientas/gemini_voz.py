@@ -54,7 +54,7 @@ def gemini_pcm(text, voice, cache_dir):
     # Se espera ~0,35 s por palabra; fuera de 0,22-0,50 s/palabra se descarta y se prueba otro modelo.
     n_pal = max(1, len(text[len(ESTILO):].split()) if ESTILO else len(text.split()))
     tomas = []
-    for m in MODELOS:
+    for m in MODELOS * 4:
         req = urllib.request.Request(BASE.format(m), data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         try:
@@ -62,6 +62,9 @@ def gemini_pcm(text, voice, cache_dir):
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 503):
                 last = e
+                if m == MODELOS[-1]:
+                    import time
+                    time.sleep(40)
                 continue
             raise
         part = r["candidates"][0]["content"]["parts"][0]["inlineData"]
@@ -80,6 +83,9 @@ def gemini_pcm(text, voice, cache_dir):
         if not 0.22 <= spp <= 0.50:
             print(f"   toma descartada de {m}: {len(data) / 48000:.1f}s para {n_pal} palabras", flush=True)
             tomas.append((abs(spp - 0.35), data, m))
+            if m == MODELOS[-1]:
+                import time
+                time.sleep(40)  # los modelos rápidos suelen volver tras el límite por minuto
             continue
         print(f"   voz generada con {m}", flush=True)
         break
