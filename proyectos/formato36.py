@@ -151,11 +151,17 @@ def error(ctx, t, img):
         return
     sc = k * (1 + 0.35 * math.exp(-max(0, t - te) / 0.07))
 
+    size = 120 if len(txt) <= 7 else 104
+    tw = font("arialblack", size).getbbox(txt)
+    tw = tw[2] - tw[0]
+    ancho = int(min(900, max(640, tw + 90)))          # el sello crece con el texto (hasta 900 px)
+    size = min(size, size * (ancho - 70) / max(1, tw))  # y si igual no entra, achica la letra
+
     def fn(tp, w, h):
         tp.rect(0, 0, w, h, fill=sc_col + (255,), outline=WHITE + (255,), w=10, r=22)
         tp.rect(16, 16, w - 16, h - 16, outline=WHITE + (255,), w=4, r=14)
-        tp.text(w / 2, h / 2 + 4, txt, "arialblack", 120 if len(txt) <= 7 else 104, WHITE + (255,))
-    sticker(img, 560, 840, 640, 190, 9, sc, fn)
+        tp.text(w / 2, h / 2 + 4, txt, "arialblack", size, WHITE + (255,))
+    sticker(img, max(560, ancho / 2 + 40), 840, ancho, 190, 9, sc, fn)
 
 
 def draw_subs(ctx, t, img, subs):
