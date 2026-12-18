@@ -14,7 +14,7 @@ TINTA = (60, 35, 20)
 CFG = dict(num=93, nombre="El sonido no sale del agujero", voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2,
            texto="¿Creés que el sonido de tu guitarra sale por el agujero? ¡No! El que suena es la tapa: la madera "
-                 "vibra como un parlante. El agujero ayuda a que el aire de adentro resuene y refuerce los graves. "
+                 "vibra como un parlante. El agujero ayuda a que el aire resuene y refuerce los graves. "
                  "¿Vos lo sabías?",
            sub=dict(comun.SUB, hi=NARANJA, stroke_col=MARRON, shadow=MARRON))
 
