@@ -53,6 +53,9 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Cierre con `pregunta_card(a, l1, l2)` ("COMENTÁ" + pregunta) en vez de "Mandáselo a ese amigo".
 - Caption: título + dato + una pregunta para comentar.
 - Cola: intercalar nuevos con los viejos pendientes; nunca publicar en tanda el mismo día.
+- Voz enérgica (desde el #58, pedido del usuario): `CFG(estilo_voz="energica", rate="+0%")`. `gemini_voz.py` le
+  antepone a Gemini una indicación de estilo (narrador entusiasta, ritmo rápido, énfasis). Guion que le hable
+  directo al que mira ("¿Sabías que…?", "¡…!") y cierre con pregunta.
 
 ## Reglas
 - Personaje: "vos", basado en el usuario (pelo corto oscuro, remera negra con cuello blanco y rayas,
@@ -75,7 +78,7 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 ## Numeración
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#58** en adelante (#49-#57 ya están hechos).
+- Los próximos van del **#62** en adelante (#49-#61 ya están hechos).
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia

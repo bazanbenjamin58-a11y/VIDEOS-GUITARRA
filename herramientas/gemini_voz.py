@@ -21,7 +21,27 @@ MODELOS = ["gemini-2.5-flash-preview-tts", "gemini-3.1-flash-tts-preview", "gemi
            "gemini-3.8-flash-lite-tts"]
 
 
+# estilo de voz opcional: CFG(estilo_voz="energica") en el video.py (desde el #58)
+ESTILOS = {
+    "energica": "Read this Spanish text from Argentina aloud, in a Rioplatense accent, like an enthusiastic, "
+                "high-energy viral short-video narrator: fast pace, lively and expressive, punchy emphasis on key "
+                "words, short dramatic pause before the reveal, sounding excited and talking directly to the viewer. "
+                "Read only the text after the colon, nothing else:\n",
+}
+
+
+def estilo_del_video(path):
+    import re
+    m = re.search(r'estilo_voz\s*=\s*"([a-z_]+)"', open(path, encoding="utf-8").read())
+    return ESTILOS.get(m.group(1), "") if m else ""
+
+
+ESTILO = estilo_del_video(sys.argv[1]) if len(sys.argv) > 1 else ""
+
+
 def gemini_pcm(text, voice, cache_dir):
+    if ESTILO:
+        text = ESTILO + text
     key = hashlib.sha1(f"{voice}|{text}".encode()).hexdigest()[:16]
     path = os.path.join(cache_dir, f"gemini_{voice}_{key}.pcm")
     if os.path.exists(path) and os.path.getsize(path) > 0:
