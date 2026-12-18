@@ -44,15 +44,17 @@ def gemini_pcm(text, voice, cache_dir):
         text = ESTILO + text
     key = hashlib.sha1(f"{voice}|{text}".encode()).hexdigest()[:16]
     path = os.path.join(cache_dir, f"gemini_{voice}_{key}.pcm")
+    n_pal = max(1, len(text[len(ESTILO):].split()) if ESTILO else len(text.split()))
     if os.path.exists(path) and os.path.getsize(path) > 0:
-        return path
+        if 0.22 <= os.path.getsize(path) / 48000 / n_pal <= 0.50:
+            return path
+        print("   la toma guardada tiene un ritmo raro: se pide de nuevo", flush=True)
     body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     last = None
     # control de ritmo: a veces un modelo devuelve una toma el doble de lenta (o atropellada).
     # Se espera ~0,35 s por palabra; fuera de 0,22-0,50 s/palabra se descarta y se prueba otro modelo.
-    n_pal = max(1, len(text[len(ESTILO):].split()) if ESTILO else len(text.split()))
     tomas = []
     for m in MODELOS * 4:
         req = urllib.request.Request(BASE.format(m), data=json.dumps(body).encode(),

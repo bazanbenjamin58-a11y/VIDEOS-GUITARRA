@@ -38,7 +38,7 @@ def burrito(tp, w, h, t, ki):
 
 SPEC = dict(
     num=85, acabado=True, musica="pop", tema=TEMA_N,
-    gancho=[("LA VOZ DE", WHITE), ("MI BURRITO SABANERO", ROJO_N), ("¡ERA UN NENE!", WHITE)],
+    gancho=[("LA VOZ DEL", WHITE), ("BURRITO SABANERO", ROJO_N), ("¡ERA UN NENE!", WHITE)],
     gancho_hasta="Ricardo",
     error="ocho",
     sello=("¡8 AÑOS!", VERDE_N),
