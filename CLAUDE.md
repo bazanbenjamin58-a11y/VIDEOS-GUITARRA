@@ -44,6 +44,16 @@ Está en `proyectos/formato36.py`, y `F.modulo(SPEC, TT, ...)` arma todo:
 - Secciones: #50 "Mito o verdad" (rock, neón), #51 "Historia en 20 segundos" (blues, cuaderno), #52 "Top 3"
   (lo-fi, pizarrón).
 
+## Fórmula nueva (desde el #54, por métricas de Instagram del 2026-12-18)
+Los reels nuevos no pasaban el lote de prueba de Instagram (≈1.100-1.400 vistas): skip en 3 s subió de ~31 % a ~38 %
+y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
+- Guion de 38-48 palabras (15-17 s de voz): `max_voz=17.0`, `max_dur=19.0`.
+- Gancho afirmativo con algo en juego (plata, un famoso con giro, la vida del principiante). Nada de "¿X? Error".
+- `heroe(draw, b)`: tarjeta grande visible desde el cuadro 0, abajo de la pregunta y al lado del personaje.
+- Cierre con `pregunta_card(a, l1, l2)` ("COMENTÁ" + pregunta) en vez de "Mandáselo a ese amigo".
+- Caption: título + dato + una pregunta para comentar.
+- Cola: intercalar nuevos con los viejos pendientes; nunca publicar en tanda el mismo día.
+
 ## Reglas
 - Personaje: "vos", basado en el usuario (pelo corto oscuro, remera negra con cuello blanco y rayas,
   pantalón beige, Strato crema). Está en `proyectos/personajes.py`. No usar otro.
@@ -65,7 +75,7 @@ Está en `proyectos/formato36.py`, y `F.modulo(SPEC, TT, ...)` arma todo:
 ## Numeración
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#53** en adelante (#49-#52 ya están hechos).
+- Los próximos van del **#58** en adelante (#49-#57 ya están hechos).
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia

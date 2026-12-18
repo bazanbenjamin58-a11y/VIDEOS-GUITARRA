@@ -258,3 +258,29 @@ def tarjeta(a, b, l1, l2, col=PINK, icono=None, y=560, x=600, w=580, h=170, ang=
     if sfx:
         c["sfx"] = sfx
     return c
+
+
+# ---------------------------------------------------------------- fórmula nueva (desde el #54)
+def pregunta(l1, l2):
+    """tarjeta de cierre que invita a comentar: globito con '?' + pregunta en dos líneas"""
+    def fn(tp, w, h, t, ki):
+        tp.text(150, 64, "COMENTÁ", "arialblack", 52, comun.TEMA["acento"], anchor="lm")
+        for y, l in ((128, l1), (170, l2)):
+            sz = min(32, 32 * (w - 180) / max(1, tp.textsize(l, "arialblack", 32)[0]))
+            tp.text(150, y, l, "arialblack", sz, comun.TEMA["tinta"], anchor="lm")
+        cx, cy = 76, 112 + 5 * math.sin(t * 6)
+        r = 44 * ki
+        if r > 1:
+            tp.rect(cx - r, cy - r * 0.8, cx + r, cy + r * 0.7, fill=(255, 196, 40), r=r * 0.45)
+            tp.poly([(cx - r * 0.5, cy + r * 0.5), (cx - r * 0.75, cy + r * 1.15), (cx, cy + r * 0.6)], fill=(255, 196, 40))
+            tp.text(cx, cy - r * 0.05, "?", "arialblack", r * 1.2, (40, 30, 20))
+    return fn
+
+
+def pregunta_card(a, l1, l2):
+    return dict(a=a, b=None, x=580, y=600, w=600, h=220, ang=2, i=a, shadow="acento", draw=pregunta(l1, l2))
+
+
+def heroe(draw, b, w=540, h=420, x=660, y=1010, ang=-2, shadow="acento"):
+    """tarjeta grande visible desde el cuadro 0 (debajo de la pregunta, al lado del personaje)"""
+    return dict(a=None, b=b, x=x, y=y, w=w, h=h, ang=ang, shadow=shadow, draw=draw)
