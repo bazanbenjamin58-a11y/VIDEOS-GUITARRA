@@ -74,6 +74,8 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
   52 templo con candelabro, 53 desierto al atardecer, 54 calle navideña nevada. Variantes: 55 living navideño (del 14),
   56 casa de música de noche (del 17), 57 teatro dorado (del 26). Para sumar una escena, agregá una función al
   diccionario `FONDOS`. Priorizá escenas dibujadas nuevas para que la serie cambie de aspecto.
+- Permisos: `.claude/settings.json` deja usar Higgsfield y Windsor sin pedir permiso (pedido del usuario 2026-12-18).
+  Subir videos y publicar lo de la cola no necesita consulta. Gastar créditos o tocar anuncios y presupuestos, sí.
 
 ## Voz (Gemini TTS)
 - La clave está guardada como secreto de red del entorno (header `x-goog-api-key`). No la pidas ni la
