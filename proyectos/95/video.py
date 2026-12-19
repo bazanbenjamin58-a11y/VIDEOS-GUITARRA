@@ -37,7 +37,7 @@ SPEC = dict(
     num=95, acabado=True, musica="pop",
     tema=dict(barra=AZUL, num=CYAN, num_txt=AZUL, gancho_borde=AZUL, card=WHITE, borde=AZUL, tinta=TINTA,
               estilo="pizarra", acento=CYAN),
-    gancho=[("LA FICHA DE TU CABLE", WHITE), ("TIENE CASI", CYAN), ("¡150 AÑOS!", WHITE)],
+    gancho=[("TU CABLE", WHITE), ("TIENE CASI", CYAN), ("¡150 AÑOS!", WHITE)],
     gancho_hasta="plug",
     error="cincuenta",
     sello=("¡150 AÑOS!", CYAN),

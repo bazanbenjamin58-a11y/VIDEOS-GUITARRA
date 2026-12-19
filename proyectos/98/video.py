@@ -12,7 +12,7 @@ TT = {}
 CFG = dict(num=98, nombre="El último salmo es una banda", voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2,
            texto="El último salmo de la Biblia es… ¡una lista de instrumentos! Trompeta, arpa, pandero, cuerdas, "
-                 "flauta y címbalos, todos alabando juntos. Y termina así: todo lo que respira, alabe al Señor. Es el "
+                 "flauta y címbalos. Y termina así: todo lo que respira, alabe al Señor. Es el "
                  "Salmo ciento cincuenta. ¿Vos con qué instrumento te sumarías?",
            sub=SUB)
 

@@ -34,7 +34,7 @@ def arpas(tp, w, h, t, ki):
 
 SPEC = dict(
     num=99, acabado=True, musica="blues", tema=TEMA,
-    gancho=[("COLGARON SUS ARPAS", WHITE), ("EN LOS ÁRBOLES", DORADO), ("¿POR QUÉ?", WHITE)],
+    gancho=[("COLGARON", WHITE), ("SUS ARPAS EN", DORADO), ("¡LOS ÁRBOLES!", WHITE)],
     gancho_hasta="Estaban",
     error="arboles",
     sello=("¡COLGADAS!", TERRA),

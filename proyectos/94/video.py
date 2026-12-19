@@ -23,7 +23,7 @@ def cuerdas(tp, w, h, t, ki):
     k = smooth(ramp(t, 0.3, 1.4))
     for i in range(6):
         y = 90 + i * 40
-        col = (220, 190, 140) if k < 0.5 else (245, 245, 250)
+        col = (200, 160, 100) if k < 0.5 else (130, 130, 160)
         pts = [(40 + j * 20, y + (6 * math.sin(j * 0.9 + t * 9) if i < 3 else 0)) for j in range(21)]
         tp.line(pts, 3 + i * 1.2, col)
     tp.text(w / 2, 40, "TRIPA" if k < 0.5 else "NYLON", "arialblack", 54, ROSA)
