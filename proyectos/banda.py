@@ -14,7 +14,8 @@ FORMAS = {
     "RE": ((None, None, 0, 2, 3, 2), (0, 0, 0, 1, 3, 2)), "MI m": ((0, 2, 2, 0, 0, 0), (0, 2, 3, 0, 0, 0)),
     "LA m": ((None, 0, 2, 2, 1, 0), (0, 0, 2, 3, 1, 0)), "FA": ((1, 3, 3, 2, 1, 1), (1, 3, 4, 2, 1, 1)),
     "RE7": ((None, None, 0, 2, 1, 2), (0, 0, 0, 2, 1, 3)), "SOL7": ((3, 2, 0, 0, 0, 1), (3, 2, 0, 0, 0, 1)),
-    "MI": ((0, 2, 2, 1, 0, 0), (0, 2, 3, 1, 0, 0)), "LA": ((None, 0, 2, 2, 2, 0), (0, 0, 1, 2, 3, 0))}
+    "MI": ((0, 2, 2, 1, 0, 0), (0, 2, 3, 1, 0, 0)), "LA": ((None, 0, 2, 2, 2, 0), (0, 0, 1, 2, 3, 0)),
+    "SI7": ((None, 2, 1, 2, 0, 2), (0, 2, 1, 3, 0, 4))}
 
 
 def notas_acorde(nom):
@@ -171,7 +172,7 @@ def sonido(v):
         rasga(ev, T(tot) if e["acomp"] in ("contra", "potencia") else T(tot) + 0.02, notas_acorde(acs[-1][1]), 78, True, dur - T(tot), 0.03)
     else:
         rasga(ev, T(tot), notas_acorde(acs[0][1]), 86, True, dur - T(tot), 0.03)
-    x = toca(ev, 30 if e["acomp"] == "potencia" else 27 if e["acomp"] == "contra" else 25, dur)
+    x = toca(ev, 27 if acordes and e["acomp"] == "potencia" else 30 if e["acomp"] == "potencia" else 27 if e["acomp"] == "contra" else 25, dur)
     st["mel" if acordes else "gtr"] = eq(x, agudos(70 if acordes else 190 if e["acomp"] != "potencia" else 110))
 
     # bajo
