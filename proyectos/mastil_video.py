@@ -202,6 +202,36 @@ def ficha(num, s, r, viva):
     return np.asarray(im.resize((n, n), Image.LANCZOS))
 
 
+def locutor(frase):
+    """voz Charon enérgica (misma caché que los demás videos)"""
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ar, sys.argv = sys.argv, ["x", os.path.join(raiz, "proyectos", "121", "video.py"), "Charon"]
+    sys.path.insert(0, os.path.join(raiz, "herramientas"))
+    import gemini_voz as g
+    sys.argv = ar
+    os.makedirs(os.path.join(raiz, "trabajo", "estilos_2d"), exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        d = np.fromfile(g.gemini_pcm(frase, "Charon", os.path.join(raiz, "trabajo", "estilos_2d")), "<i2") / 32768
+    z = np.where(np.abs(d) > 0.01 * np.abs(d).max())[0]
+    d = d[max(0, z[0] - 480):z[-1] + 2400]
+    return np.interp(np.arange(int(len(d) * SR / 24000)) * 24000 / SR, np.arange(len(d)), d)
+
+
+def con_voz(v, x):
+    """la voz arriba y la música baja sola mientras habla"""
+    if not v.voz:
+        return x
+    x, baja, voz = x.copy(), np.ones(len(x)), np.zeros(len(x))
+    for d, t in zip(v.voz, (0.1, v.fin + 0.35)):
+        a = int(t * SR)
+        b = min(len(x), a + len(d))
+        voz[a:b] += d[:b - a] / (np.percentile(np.abs(d), 99) + 1e-9) * 0.62
+        baja[max(0, a - 4000):b + 6000] = 0.28
+    baja = np.convolve(np.pad(baja, 4000, "edge"), np.ones(8001) / 8001, "valid")[:len(x)]
+    x = x * baja[:, None] + voz[:, None]
+    return np.tanh(x * 1.05) * 0.9
+
+
 class Video:
     def __init__(self, c):
         self.c = c
@@ -213,16 +243,19 @@ class Video:
         balada = c.get("estilo", "balada") == "balada"
         bb = np.arange(0, self.total + 0.01, 0.05)
         k = 1 + (0.025 * np.sin(2 * np.pi * bb / (4 * c.get("compas", 4))) + 0.35 * np.clip((bb - self.total + 3) / 3, 0, 1) ** 2 if balada else 0 * bb)
-        tt = INICIO + self.p * np.concatenate([[0], np.cumsum(k[:-1] * 0.05)])
+        self.voz = [locutor(q) for q in c.get("voz", ())]      # (presentación, cierre)
+        self.ini = max(INICIO, len(self.voz[0]) / SR + 0.45) if self.voz else INICIO
+        self.cola = max(COLA, len(self.voz[1]) / SR + 1.3) if len(self.voz) > 1 else COLA
+        tt = self.ini + self.p * np.concatenate([[0], np.cumsum(k[:-1] * 0.05)])
         self.T = lambda b: float(np.interp(b, bb, tt)) + max(0, b - self.total) * self.p
-        self.B = lambda t: float(np.interp(t, tt, bb)) + min(0, t - INICIO) / self.p + max(0, t - tt[-1]) / self.p
+        self.B = lambda t: float(np.interp(t, tt, bb)) + min(0, t - self.ini) / self.p + max(0, t - tt[-1]) / self.p
         b, self.notas = 0, []
         for nom, d in pares(c.get("notas", "")):
             s, f = donde(nom)
             self.notas.append(dict(t=self.T(b), d=self.T(b + d) - self.T(b), s=s, f=f, e=f"DEDO {f}" if f else None, b=b))
             b += d
         self.fin = self.T(self.total)
-        self.dur = self.fin + COLA
+        self.dur = self.fin + self.cola
         b, self.acs = 0, []
         for nom, d in acs:
             self.acs.append((b, nom))
@@ -254,7 +287,7 @@ class Video:
         cx, cy = a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
         medio = (fy(fs[0]) + fy(fs[1])) / 2 - 60
         cerca = (cx, medio + cy + 8 * math.sin(t * 0.8), z * (1 + 0.025 * math.sin(t * 0.5)), 885)
-        k = suave((t - 0.45) / 1.0) * (1 - suave((t - self.fin - 0.35) / 1.1))
+        k = suave((t - self.ini + 1.3) / 1.0) * (1 - suave((t - self.fin - 0.35) / 1.1))
         zz = math.exp(math.log(lejos[2]) + (math.log(cerca[2]) - math.log(lejos[2])) * k)
         q = (zz - lejos[2]) / (cerca[2] - lejos[2])
         giro = math.radians(1.1 * math.sin(t * 0.43) + 0.5 * math.sin(t * 0.91 + 1)) * k
@@ -352,7 +385,7 @@ class Video:
                 if f:
                     x, y = a(sx(6 - q, ny(f)), ny(f))
                     pega(img, ficha(str(d), 6 - q, 38, False), x, y, 0.75 * op * suave((1.3 - sig[0] + bt) / 0.4))
-        ent = suave((t - self.T(self.acs[i][0]) + 0.05) / 0.12) if bt >= 0 else suave((t - 1.2) / 0.4)
+        ent = suave((t - self.T(self.acs[i][0]) + 0.05) / 0.12) if bt >= 0 else suave((t - self.ini + 0.55) / 0.4)
         for q, (f, d) in enumerate(zip(*self.forma(ac))):
             s = 6 - q
             x, y = a(sx(s, ny(f or 0)), ny(f or 0) + (0 if f else -8))
@@ -401,7 +434,7 @@ class Video:
                 z = img[y0 - 80:y1 + 4]
                 z[:] = (base * (1 - op) + z * op).astype(np.uint8)
         # títulos: grandes al principio y al final, chicos mientras se toca
-        g = max(1 - suave((t - 1.15) / 0.35), suave((t - self.fin - 0.5) / 0.4))
+        g = max(1 - suave((t - self.ini + 0.6) / 0.35), suave((t - self.fin - 0.5) / 0.4))
         cierre = t > self.fin
         if g > 0:
             y = 300 - 30 * (1 - g)
@@ -410,7 +443,7 @@ class Video:
             l = c["cierre"] if cierre else c["bajada"]
             pega(img, texto(l, min(56, int(1580 / len(l))), (24, 18, 26, 255), ORO + (255,), 30, 15, 22), 540, y + 128, g)
         if g < 1:
-            pega(img, texto(c["titulo"] + "  ·  " + c["bajada"], min(34, int(1500 / len(c["titulo"] + c["bajada"]))), ORO + (255,), (16, 14, 24, 235), 24, 13, 20), 540, 262, 1 - g)
+            pega(img, texto(c["titulo"] + "  ·  " + c["bajada"], min(46, int(1500 / len(c["titulo"] + c["bajada"]))), ORO + (255,), (16, 14, 24, 235), 24, 13, 20), 540, 262, 1 - g)
         pega(img, texto(f"TOCALO EN GUITARRA  #{c['num']}", 30, (24, 18, 26, 255), CREMA + (255,), 24, 11, 22), 540, 190)
         pega(img, texto("@mundoguitarrab", 28, (240, 236, 246, 255), (16, 14, 24, 225), 18, 9, 18), 540, Y + 5 * DY + 82, 0.9)
 
@@ -439,7 +472,7 @@ def hacer(c, salida):
         wav = tmp + "/a.wav"
         with wave.open(wav, "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-            w.writeframes((banda.sonido(v)[0] * 32767).astype("<i2").tobytes())
+            w.writeframes((con_voz(v, banda.sonido(v)[0]) * 32767).astype("<i2").tobytes())
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
                                "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-maxrate", "16M", "-bufsize", "32M",
                                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", salida], stdin=subprocess.PIPE)

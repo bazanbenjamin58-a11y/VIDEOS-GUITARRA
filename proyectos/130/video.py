@@ -6,10 +6,11 @@ from mastil_video import hacer
 CANCION = dict(
     num=130,
     tipo='acordes',
-    cierre='GUARDALO Y PRACTICALO',
+    cierre='TOCALA EN TU IGLESIA',
     compas=4,
     titulo='OCÉANOS',
-    bajada='ESTROFA: 4 ACORDES',
+    bajada='HILLSONG',
+    voz=('¡Así se toca Océanos, de Hillsong, con solo cuatro acordes!', 'Guardalo, practicalo, ¡y tocala en tu iglesia!'),
     bpm=66,
     estilo='pop',
     cuerpo=(24, 96, 130),

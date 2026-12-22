@@ -128,5 +128,6 @@ def tts_gemini(text, voice, rate, pitch, base):
     return a, words
 
 
-palitos.tts = tts_gemini
-palitos.render(sys.argv[1])
+if __name__ == "__main__":
+    palitos.tts = tts_gemini
+    palitos.render(sys.argv[1])
