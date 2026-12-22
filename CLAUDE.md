@@ -59,6 +59,14 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
   antepone a Gemini una indicación de estilo (narrador entusiasta, ritmo rápido, énfasis). Guion que le hable
   directo al que mira ("¿Sabías que…?", "¡…!") y cierre con pregunta.
 
+## Videos de práctica y fondos variados (desde el #110, pedido del usuario 2026-12-22: "que no sea tan repetitivo")
+- `proyectos/practica.py`: `spec(...)` arma el SPEC, y `diagrama` / `mastil` dibujan acordes y mástil. Base: `proyectos/110/video.py`.
+- `SPEC["vivo"]` mueve el fondo despacio; `transicion`: "barrido", "circulo", "persiana" o "fundido"; `ambiente`:
+  "luces", "notas" u "hojas"; `lado="der"` pone al personaje a la derecha (espejado).
+- Fondos 58-71 dibujados: terraza, fogón, playa, lago, estudio, synthwave, pared de amplis, dentro de la guitarra,
+  diapasón, plaza, explosión, pampa, calle de colores, aula. En cada tanda, que cada video abra con un fondo distinto,
+  alternar lado y transición, y sumar escenas nuevas.
+
 ## Reglas
 - Personaje: "vos", basado en el usuario (pelo corto oscuro, remera negra con cuello blanco y rayas,
   pantalón beige, Strato crema). Está en `proyectos/personajes.py`. No usar otro.
@@ -88,7 +96,7 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Manejo del perfil y criterios de publicación: ver `ESTRATEGIA.md`.
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#110** en adelante (#49-#109 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Mandáselo a quien lo necesite.", 5 hashtags); la cola publica 6 por día.
+- Los próximos van del **#122** en adelante (#49-#121 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia

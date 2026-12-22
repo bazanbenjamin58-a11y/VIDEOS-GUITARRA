@@ -23,7 +23,8 @@ def setup(ctx, SPEC):
     comun.setup(ctx, SPEC)
     f = SPEC["fondos"]
     if f[-1][1] != f[0][1]:
-        ctx.fondos.append((ctx.dur - LOOP, comun.fondo(f[0][1])))
+        # con "vivo" vuelve el mismo fondo ya tratado, así el loop empalma justo
+        ctx.fondos.append((ctx.dur - LOOP, ctx.fondos[0][1] if SPEC.get("vivo") else comun.fondo(f[0][1])))
     ctx.g_hasta = T(ctx, SPEC["gancho_hasta"])
     ctx.t_error = T(ctx, SPEC["error"]) if SPEC.get("error") else None
     golpes = [c["ta"] - 0.1 for c in ctx.cards] + [tf - 0.3 for tf, _ in ctx.fondos[1:]]

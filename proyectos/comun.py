@@ -93,6 +93,8 @@ def setup(ctx, SPEC):
     ctx.fondos = [(T(ctx, a), fondo(n)) for a, n in SPEC["fondos"]]
     if SPEC.get("acabado"):
         ctx.fondos = [(a, fondo_profundo(im)) for a, im in ctx.fondos]
+    if SPEC.get("vivo"):  # fondo un 7 % más grande, para que se pueda mover
+        ctx.fondos = [(a, im.resize((int(W * SS * 1.07), int(H * SS * 1.07)), Image.BICUBIC)) for a, im in ctx.fondos]
     ctx.poses = [(T(ctx, a), g) for a, g in SPEC.get("poses", [])]
     ctx.toca = [(T(ctx, a), T(ctx, b) if b else 1e9, kind) for a, b, kind in SPEC.get("toca", [])]
     ctx.caras = [(T(ctx, a), T(ctx, b) if b else 1e9, e) for a, b, e in SPEC.get("caras", [])]
@@ -266,6 +268,64 @@ def draw_cards(ctx, t, img):
                   c.get("ang", 0), k, fn, shadow_col=TEMA["acento"] if c.get("shadow") == "acento" else c.get("shadow", NAVY))
 
 
+# ---------------------------------------------------------------- fondo vivo (desde el #110)
+def encuadre(ctx, im, t):
+    """recorte que se desplaza despacio; da una vuelta entera en el video, así el loop empalma"""
+    w, h = W * SS, H * SS
+    if im.width == w:
+        return im.copy()
+    a = 2 * math.pi * t / ctx.dur
+    mx, my = im.width - w, im.height - h
+    x, y = int(mx * (0.5 + 0.48 * math.sin(a))), int(my * (0.5 + 0.3 * math.sin(a * 2)))
+    return im.crop((x, y, x + w, y + h))
+
+
+def transicion(tipo, a, b, k):
+    k = smooth(k)
+    if tipo == "fundido":
+        return Image.blend(a, b, k)
+    m = Image.new("L", a.size, 0)
+    d = ImageDraw.Draw(m)
+    w, h = a.size
+    if tipo == "circulo":
+        r = k * math.hypot(w, h) * 0.62
+        d.ellipse((w / 2 - r, h * 0.5 - r, w / 2 + r, h * 0.5 + r), fill=255)
+    elif tipo == "persiana":
+        for i in range(9):
+            y = i * h / 9
+            d.rectangle((0, y, w, y + k * h / 9 + 1), fill=255)
+    else:  # barrido en diagonal
+        x = -h * 0.25 + k * (w + h * 0.25)
+        d.polygon([(0, 0), (x + h * 0.25, 0), (x, h), (0, h)], fill=255)
+    a.paste(b, (0, 0), m)
+    return a
+
+
+def ambiente(p, tipo, t):
+    """partículas suaves detrás del personaje"""
+    for i in range(16):
+        r1, r2, r3 = (i * 0.618) % 1, (i * 0.377 + 0.2) % 1, (i * 0.739 + 0.5) % 1
+        u = (r2 + t * (0.05 + 0.05 * r3)) % 1
+        x = 1080 * r1 + 40 * math.sin(t * (0.8 + r3) + i)
+        a = int(190 * math.sin(math.pi * u))
+        if tipo == "hojas":
+            y, s, q = 1500 * u, 9 + 8 * r3, t * 2 + i
+            c = ((250, 190, 80), (240, 130, 70), (150, 200, 90))[i % 3]
+            p.poly([(x + s * 1.6 * math.cos(q), y + s * 1.6 * math.sin(q)), (x - s * 0.6 * math.sin(q), y + s * 0.6 * math.cos(q)),
+                    (x - s * 1.6 * math.cos(q), y - s * 1.6 * math.sin(q)), (x + s * 0.6 * math.sin(q), y - s * 0.6 * math.cos(q))], fill=c + (a,))
+        elif tipo == "notas":
+            if i % 2:
+                continue
+            y, s = 1400 * (1 - u), 13 + 7 * r3
+            c = (255, 255, 255, a)
+            p.circle(x, y, s, fill=c)
+            p.line([(x + s * 0.8, y), (x + s * 0.8, y - s * 3.6), (x + s * 2.3, y - s * 2.6)], s * 0.45, c)
+        else:  # luces
+            y, s = 1450 * (1 - u), 4 + 7 * r3
+            p.circle(x, y, s * 2.2, fill=(255, 210, 130, a // 4))
+            p.circle(x, y, s, fill=(255, 232, 170, a))
+
+
 # ---------------------------------------------------------------- cuadro base
 def base(ctx, t, entra=True):
     """fondo + personaje; devuelve (img, pen, joints)"""
@@ -274,14 +334,16 @@ def base(ctx, t, entra=True):
     for n in range(len(fs)):
         if t >= fs[n][0] - 0.3:
             i = n
-    img = fs[i][1].copy()
+    img = encuadre(ctx, fs[i][1], t)
     if i > 0:
         k = ramp(t, fs[i][0] - 0.3, 0.4)
         if k < 1:
-            img = Image.blend(fs[i - 1][1], fs[i][1], k)
+            img = transicion(ctx.SPEC.get("transicion", "fundido"), encuadre(ctx, fs[i - 1][1], t), img, k)
     p = Pen(img)
+    if ctx.SPEC.get("ambiente"):
+        ambiente(p, ctx.SPEC["ambiente"], t)
     s = 560
-    x = lerp(-200, 250, elastic(clamp(t / 0.7))) if entra else 250
+    x = lerp(-200, 250, elastic(clamp(t / 0.7))) if entra else ctx.SPEC.get("pos_x", 250)
     facing = 1
     for tf, f in ctx.gira:
         if t >= tf:
@@ -318,7 +380,10 @@ def base(ctx, t, entra=True):
         som = som.filter(ImageFilter.GaussianBlur(18))
         img.paste(Image.new("RGB", img.size, (10, 6, 20)), (0, 0), som)
         capa = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        J = personaje(Pen(capa), "vos", x, hip, s, ps, facing, ctx.mouth(t), blink_at(t, 3), expr, holding=holding, t=t)
+        esp = ctx.SPEC.get("espejo")  # personaje a la derecha: se dibuja igual y se espeja entero
+        J = personaje(Pen(capa), "vos", W - x if esp else x, hip, s, ps, facing, ctx.mouth(t), blink_at(t, 3), expr, holding=holding, t=t)
+        if esp:
+            capa = capa.transpose(Image.FLIP_LEFT_RIGHT)
         capa = volumen(capa)
         img.paste(capa, (0, 0), capa)
         return img, p, J
