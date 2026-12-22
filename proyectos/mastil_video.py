@@ -1,0 +1,486 @@
+"""Formato "Tocalo en guitarra" (desde el #122): mástil en primer plano, sin personaje ni voz.
+
+Cada nota se ilumina justo cuando suena, se anticipa la que viene, y abajo corre la tablatura.
+Todo (guitarra dibujada y sonido) lo genera este archivo.
+CANCION = dict(num, titulo, bajada, bpm, notas=[(pulsos, cuerda, traste, etiqueta|None), ...],
+               acordes=[(pulsos, "SOL"), ...], cierre=(l1, l2))   cuerda 1 = la finita
+Uso:  python3 proyectos/122/video.py [salida.mp4]     prueba: SOLO="0.5,3,8" python3 proyectos/122/video.py hoja.jpg
+"""
+import math, os, subprocess, sys, tempfile, wave
+from functools import lru_cache
+from multiprocessing import Pool
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+W, H, FPS, SR = 1080, 1920, 30, 44100
+FUENTE = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+COL = {6: (176, 124, 255), 5: (92, 146, 255), 4: (64, 214, 214), 3: (104, 222, 108), 2: (255, 184, 66), 1: (255, 98, 122)}
+AIRE = {6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64}
+ACORDES = {"SOL": (43, 47, 50, 55), "DO": (48, 52, 55, 60), "RE": (50, 54, 57, 62), "MI m": (40, 47, 52, 55), "LA m": (45, 52, 57, 60),
+           "RE7": (50, 54, 57, 60), "LA": (45, 52, 57, 61), "MI": (40, 47, 52, 56), "FA": (41, 48, 53, 57)}
+CREMA, ORO, NOCHE = (247, 236, 208), (255, 205, 92), (13, 13, 22)
+# mundo: x=0 centro del mástil, y=0 cejuela; escala de 3400
+L, X0, Y0, WW, WH = 3400, 900, 960, 1800, 5240
+INICIO, COLA = 1.75, 2.7
+
+
+def fy(f):
+    return L * (1 - 2 ** (-f / 12))
+
+
+def sx(s, y):
+    return (3.5 - s) * (64 + 20 * max(0, y) / L)
+
+
+def ny(f):
+    return -46 if f == 0 else fy(f - 1) + (fy(f) - fy(f - 1)) * 0.56
+
+
+def suave(k):
+    k = min(1, max(0, k))
+    return k * k * (3 - 2 * k)
+
+
+@lru_cache(None)
+def letra(n):
+    return ImageFont.truetype(FUENTE, n)
+
+
+# ------------------------------------------------------------------ la guitarra
+def curva(p, n=14):
+    out = []
+    for i in range(len(p)):
+        a, b, c, d = (np.array(p[(i + k) % len(p)], float) for k in (-1, 0, 1, 2))
+        for t in np.linspace(0, 1, n, endpoint=False):
+            out.append(tuple(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)))
+    return out
+
+
+def madera(w, h, base, fuerza, semilla):
+    r = np.random.default_rng(semilla)
+    n = cv2.resize(r.normal(0, 1, (h // 90 + 2, w // 2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+    m = cv2.resize(r.normal(0, 1, (h // 14 + 2, w)).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
+    k = 1 + fuerza * (0.6 * n + 0.5 * m)
+    return np.clip(np.array(base, np.float32) * k[..., None], 0, 255)
+
+
+def guitarra():
+    """RGBA del mundo"""
+    im = Image.new("RGBA", (WW, WH), (0, 0, 0, 0))
+    P = lambda pts: [(x + X0, y + Y0) for x, y in pts]
+
+    def pieza(pts, tex, luz=0.35, sombra=22):
+        nonlocal im
+        m = Image.new("L", im.size, 0)
+        ImageDraw.Draw(m).polygon(P(pts), fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(1.2))
+        if sombra:
+            s = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            s.putalpha(m.filter(ImageFilter.GaussianBlur(sombra)).point(lambda v: int(v * 0.6)))
+            im = Image.alpha_composite(im, s)
+        a = np.asarray(m, np.float32) / 255
+        b = cv2.GaussianBlur(a, (0, 0), 16)
+        borde = np.clip((a - b) * 2, 0, 1)
+        gx = cv2.Sobel(b, cv2.CV_32F, 1, 0) + cv2.Sobel(b, cv2.CV_32F, 0, 1)
+        rel = np.clip(gx * 14, -1, 1) * luz
+        t = tex.astype(np.float32) * (1 - 0.35 * borde[..., None])
+        t = np.where(rel[..., None] > 0, t + (255 - t) * rel[..., None], t * (1 + rel[..., None]))
+        q = Image.fromarray(np.clip(t, 0, 255).astype(np.uint8)).convert("RGBA")
+        q.putalpha(m)
+        im = Image.alpha_composite(im, q)
+
+    liso = lambda c: np.full((WH, WW, 3), c, np.float32)
+    cuerpo = [(-235, 2360), (-300, 2170), (-430, 1950), (-530, 1930), (-575, 2070), (-545, 2350), (-485, 2600), (-480, 2760), (-570, 3010), (-650, 3350),
+              (-610, 3750), (-390, 4060), (0, 4140), (390, 4060), (610, 3750), (650, 3350), (570, 3010), (480, 2780), (485, 2580), (545, 2380),
+              (530, 2200), (440, 2170), (330, 2340), (235, 2430)]
+    pieza(curva(cuerpo), liso(CREMA), 0.5, 30)
+    guarda = [(-300, 2430), (-400, 2250), (-455, 2300), (-420, 2620), (-395, 2800), (-420, 3060), (-300, 3230), (0, 3260), (250, 3290), (380, 3640),
+              (480, 3780), (520, 3560), (450, 3080), (390, 2800), (410, 2540), (380, 2420), (250, 2450)]
+    pieza(curva(guarda), liso((36, 34, 40)), 0.35, 8)
+    for y, inc in ((2590, 0), (2830, 0), (3080, 26)):
+        pieza(curva([(-215, y - 42 + inc), (215, y - 42 - inc), (240, y - inc), (215, y + 42 - inc), (-215, y + 42 + inc), (-240, y + inc)], 8), liso((240, 236, 226)), 0.4, 8)
+    for x, y in ((365, 3330), (430, 3480), (475, 3640)):
+        pieza([(x + 58 * math.cos(a), y + 58 * math.sin(a)) for a in np.linspace(0, 6.28, 40)], liso((244, 240, 230)), 0.5, 10)
+    pieza([(-235, 3350), (235, 3350), (235, 3500), (-235, 3500)], liso((186, 188, 198)), 0.5, 10)
+    pala = [(-200, 0), (-204, -70), (-255, -190), (-322, -330), (-330, -560), (-318, -760), (-225, -868), (-60, -890), (90, -840), (150, -700), (140, -480), (165, -250), (204, -70), (200, 0)]
+    pieza(curva(pala, 10), madera(WW, WH, (226, 178, 112), 0.05, 3), 0.45, 26)
+    fin = fy(22) + 40
+    pieza([(-200, 0), (200, 0), (242, fin), (-242, fin)], madera(WW, WH, (104, 62, 40), 0.13, 5), 0.25, 26)
+    d = ImageDraw.Draw(im)
+    for f in range(1, 23):
+        y, a = fy(f), 200 + 42 * fy(f) / fin
+        d.line(P([(-a, y + 5), (a, y + 5)]), fill=(20, 12, 10, 170), width=8)
+        d.line(P([(-a, y), (a, y)]), fill=(198, 198, 206, 255), width=9)
+        d.line(P([(-a, y - 2), (a, y - 2)]), fill=(250, 250, 255, 255), width=3)
+    for f in (3, 5, 7, 9, 12, 15, 17, 19, 21):
+        y = (fy(f) + fy(f - 1)) / 2
+        for x in ((-74, 74) if f == 12 else (0,)):
+            r = 19 if f < 12 else 14
+            d.ellipse((x - r + X0, y - r + Y0, x + r + X0, y + r + Y0), fill=(240, 232, 212, 255), outline=(190, 176, 150, 255), width=3)
+    d.rounded_rectangle((X0 - 206, Y0 - 17, X0 + 206, Y0 + 9), 6, fill=(246, 240, 224, 255), outline=(170, 160, 140, 255), width=2)
+    for s in range(1, 7):   # clavijas en línea, de la 6ª (cerca) a la 1ª (lejos)
+        x, y = clavija(s)
+        d.rounded_rectangle((X0 - 432, Y0 + y - 26, X0 - 350, Y0 + y + 26), 18, fill=(214, 216, 224, 255), outline=(130, 132, 142, 255), width=4)
+        d.rectangle((X0 - 356, Y0 + y - 9, X0 - 300, Y0 + y + 9), fill=(180, 182, 192, 255))
+        d.ellipse((X0 + x - 30, Y0 + y - 30, X0 + x + 30, Y0 + y + 30), fill=(206, 208, 216, 255), outline=(120, 122, 132, 255), width=4)
+        d.ellipse((X0 + x - 13, Y0 + y - 13, X0 + x + 13, Y0 + y + 13), fill=(120, 122, 132, 255))
+    return np.asarray(im).copy()
+
+
+def clavija(s):
+    k = 6 - s
+    return -232 + k * 26, -230 - k * 112
+
+
+def fondo():
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    im = np.zeros((H, W, 3), np.float32) + np.array(NOCHE, np.float32)
+    for cx, cy, r, c, k in ((250, 500, 800, (86, 50, 130), 0.62), (900, 1350, 850, (30, 84, 128), 0.6), (560, 1750, 600, (150, 84, 40), 0.35)):
+        im += (np.exp(-(((x - cx) ** 2 + (y - cy) ** 2) / (2 * (r * 0.5) ** 2))) * k)[..., None] * np.array(c, np.float32)
+    im += np.random.default_rng(2).normal(0, 1.3, (H, W, 1))
+    return np.clip(im, 0, 255).astype(np.uint8)
+
+
+# ------------------------------------------------------------------ dibujitos en pantalla
+def pega(img, sp, cx, cy, op=1.0):
+    """pega un sprite RGBA (numpy) centrado"""
+    h, w = sp.shape[:2]
+    x, y = int(round(cx - w / 2)), int(round(cy - h / 2))
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if x0 >= x1 or y0 >= y1 or op <= 0.01:
+        return
+    q = sp[y0 - y:y1 - y, x0 - x:x1 - x]
+    a = q[..., 3:].astype(np.float32) / 255 * op
+    z = img[y0:y1, x0:x1]
+    z[:] = (z * (1 - a) + q[..., :3] * a).astype(np.uint8)
+
+
+def brilla(img, cx, cy, r, c, k):
+    r = int(r)
+    x0, y0, x1, y1 = max(0, int(cx) - r), max(0, int(cy) - r), min(W, int(cx) + r), min(H, int(cy) + r)
+    if x0 >= x1 or y0 >= y1 or k <= 0.01:
+        return
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    g = np.clip(1 - np.hypot(xx - cx, yy - cy) / r, 0, 1) ** 2.2 * k
+    z = img[y0:y1, x0:x1]
+    z[:] = np.clip(z + g[..., None] * np.array(c, np.float32), 0, 255).astype(np.uint8)
+
+
+@lru_cache(4000)
+def texto(s, n, col, fondo=None, px=0, py=0, r=0, borde=None):
+    f = letra(n)
+    b = f.getbbox(s, stroke_width=0)
+    w, h = b[2] - b[0] + 2 * px + 12, int(n * 1.0) + 2 * py + 12
+    im = Image.new("RGBA", (w * 2, h * 2), col[:3] + (0,) if fondo is None else fondo[:3] + (0,))
+    d = ImageDraw.Draw(im)
+    if fondo:
+        d.rounded_rectangle((8, 8, w * 2 - 9, h * 2 - 9), r * 2, fill=fondo, outline=borde, width=5 if borde else 0)
+    d.text((w, h), s, font=letra(n * 2), fill=col, anchor="mm")
+    return np.asarray(im.resize((w, h), Image.LANCZOS))
+
+
+@lru_cache(4000)
+def ficha(num, s, r, viva):
+    c = COL[s]
+    k = 4
+    n = r * 2 + 16
+    im = Image.new("RGBA", (n * k, n * k), c + (0,))
+    d = ImageDraw.Draw(im)
+    m, q = n * k / 2, r * k
+    if viva:
+        d.ellipse((m - q, m - q, m + q, m + q), fill=c + (255,), outline=(255, 255, 255, 255), width=5 * k)
+    else:
+        d.ellipse((m - q, m - q, m + q, m + q), fill=(18, 16, 24, 225), outline=c + (255,), width=5 * k)
+    d.text((m, m), num, font=letra(int(r * 1.05 * k)), fill=(18, 14, 22, 255) if viva else c + (255,), anchor="mm")
+    return np.asarray(im.resize((n, n), Image.LANCZOS))
+
+
+class Video:
+    def __init__(self, c):
+        self.c = c
+        self.p = 60 / c["bpm"]
+        t, self.notas = INICIO, []
+        for dur, s, f, *e in c["notas"]:
+            self.notas.append(dict(t=t, d=dur * self.p, s=s, f=f, e=e[0] if e else None, b=(t - INICIO) / self.p))
+            t += dur * self.p
+        self.fin = t
+        self.dur = t + COLA
+        t, self.acs = INICIO, []
+        for dur, a in c["acordes"]:
+            self.acs.append((t, a))
+            t += dur * self.p
+        self.gtr, self.fon = guitarra(), fondo()
+        self.gtr[..., :3][self.gtr[..., 3] == 0] = 0
+
+    def camara(self, t):
+        lejos = (0, 1640, 0.375, 960)               # x, y del mundo que va al centro, escala, y de pantalla
+        fs = self.c.get("trastes", (0, 4))
+        z = 1.33 if fs[0] == 0 else 1.7
+        i = max([k for k, n in enumerate(self.notas) if n["t"] <= t + 0.25] or [0])
+        # la cámara sigue apenas a la nota
+        def foco(k):
+            n = self.notas[min(k, len(self.notas) - 1)]
+            return sx(n["s"], 200) * 0.16, (ny(n["f"]) - 300) * 0.10
+        a, b = foco(max(0, i - 1)), foco(i)
+        k = suave((t + 0.25 - self.notas[i]["t"]) / 0.45)
+        cx, cy = a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
+        medio = (fy(fs[0]) + fy(fs[1])) / 2 - 60
+        cerca = (cx, medio + cy + 8 * math.sin(t * 0.8), z * (1 + 0.025 * math.sin(t * 0.5)), 885)
+        k = suave((t - 0.45) / 1.0) * (1 - suave((t - self.fin - 0.35) / 1.1))
+        zz = math.exp(math.log(lejos[2]) + (math.log(cerca[2]) - math.log(lejos[2])) * k)
+        q = (zz - lejos[2]) / (cerca[2] - lejos[2])
+        return [lejos[j] + (cerca[j] - lejos[j]) * (k if j == 3 else q ** 0.8) for j in (0, 1)] + [zz, lejos[3] + (cerca[3] - lejos[3]) * k, k]
+
+    def cuadro(self, t):
+        cx, cy, z, py, k = self.camara(t)
+        a = lambda x, y: (540 + (x - cx) * z, py + (y - cy) * z)
+        img = self.fon.copy()
+        for i in range(22):          # motas de luz
+            u = (i * 0.377 + t * (0.02 + 0.02 * ((i * 0.739) % 1))) % 1
+            brilla(img, W * ((i * 0.618) % 1) + 30 * math.sin(t * 0.7 + i), H * (1 - u), 9 + 16 * ((i * 0.29) % 1), (255, 214, 150), 0.6 * math.sin(math.pi * u))
+        M = np.float32([[z, 0, 540 - (cx + X0) * z], [0, z, py - (cy + Y0) * z]])
+        if z < 0.8:
+            chica = cv2.resize(self.gtr, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+            M2 = M.copy(); M2[:, :2] *= 2
+            g = cv2.warpAffine(chica, M2, (W, H), flags=cv2.INTER_AREA)
+        else:
+            g = cv2.warpAffine(self.gtr, M, (W, H), flags=cv2.INTER_LINEAR)
+        al = g[..., 3:].astype(np.float32) / 255
+        img = (img * (1 - al) + g[..., :3] * al).astype(np.uint8)
+
+        act = [n for n in self.notas if n["t"] <= t]
+        for s in range(6, 0, -1):    # cuerdas: vibran al sonar
+            u = [n for n in act if n["s"] == s]
+            amp = 7 * math.exp(-(t - u[-1]["t"]) * 2.6) if u else 0
+            y0 = 0 if not u or u[-1]["f"] == 0 else fy(u[-1]["f"])
+            ys = np.linspace(0, L, 90)
+            f = np.where(ys > y0, np.sin(np.clip((ys - y0) / max(1, L - y0), 0, 1) * math.pi) ** 0.5, 0)
+            xs = np.array([sx(s, y) for y in ys]) + amp * f * math.sin(t * 95)
+            q = clavija(s)
+            pts = np.array([a(*q)] + [a(x, y) for x, y in zip(xs, ys)] + [a(sx(s, L), L + 60)])
+            pts = (pts * 16).astype(np.int32).reshape(-1, 1, 2)
+            gr = (2.0 + (s - 1) * 0.75) * max(0.8, z)
+            c = np.array(COL[s], float)
+            viva = min(1, amp / 4)
+            met = np.array((214, 210, 204), float)
+            col = met + (c - met) * (0.35 + 0.65 * k)
+            cv2.polylines(img, [pts + 48], False, (12, 8, 8), max(1, int(gr)), cv2.LINE_AA, 4)
+            cv2.polylines(img, [pts], False, tuple(col + (255 - col) * 0.55 * viva), max(1, int(round(gr + viva * 2))), cv2.LINE_AA, 4)
+
+        if k > 0.05:                 # números de traste
+            for f in range(1, 16):
+                x, y = a(-262, (fy(f) + fy(f - 1)) / 2)
+                if 340 < y < 1330:
+                    pega(img, texto(str(f), 40, (206, 200, 214, 255)), x, y, k * (1 if f in (3, 5, 7, 9, 12, 15) else 0.6))
+        # notas: la que viene (con anillo que se cierra) y la que suena
+        prox = [n for n in self.notas if n["t"] > t][:3]
+        R = 50
+        for j, n in reversed(list(enumerate(prox))):
+            x, y = a(sx(n["s"], ny(n["f"])), ny(n["f"]))
+            ap = suave((t - (n["t"] - 2.2)) / 0.4) * (1, 0.62, 0.4)[j] * k
+            pega(img, ficha(str(n["f"]), n["s"], (42, 36, 32)[j], False), x, y, ap)
+            if j == 0:
+                q = (n["t"] - t) / 0.6
+                if 0 < q < 1:
+                    cv2.circle(img, (int(x * 16), int(y * 16)), int((R + 62 * q) * 16), COL[n["s"]], 5, cv2.LINE_AA, 4)
+        if act:
+            n = act[-1]
+            e = t - n["t"]
+            op = 1 - suave((e - n["d"] + 0.05) / 0.3) if n is not self.notas[-1] else 1 - suave((t - self.fin) / 0.5)
+            x, y = a(sx(n["s"], ny(n["f"])), ny(n["f"]))
+            if op > 0:
+                brilla(img, x, y, 210, COL[n["s"]], (0.75 * math.exp(-e * 2.2) + 0.28) * op)
+                if e < 0.45:
+                    cv2.circle(img, (int(x * 16), int(y * 16)), int((R + 130 * e / 0.45) * 16), tuple(int(v) for v in COL[n["s"]]), max(1, int(7 * (1 - e / 0.45))), cv2.LINE_AA, 4)
+                r = int(R * (1 + 0.28 * math.exp(-e * 14)))
+                pega(img, ficha(str(n["f"]), n["s"], r, True), x, y, op)
+                et = n["e"] or ("AL AIRE" if n["f"] == 0 else None)
+                if et:
+                    pega(img, texto(et, 30, (255, 255, 255, 255), (16, 14, 22, 235), 14, 9, 12), x, y + 84, op)
+        self.carteles(img, t, k)
+        return img
+
+    def carteles(self, img, t, k):
+        c = self.c
+        # degradé para leer arriba y abajo
+        # tablatura que corre
+        X, Y, DY, PB = 250, 1420, 34, 132
+        op = suave((k - 0.6) / 0.4)
+        if op > 0:
+            y0, y1 = Y - 44, Y + 5 * DY + 40
+            img[y0:y1] = (img[y0:y1] * (1 - 0.9 * op) + np.array((12, 11, 20)) * 0.9 * op).astype(np.uint8)
+            base = img[y0 - 80:y1 + 4].copy()
+            for s in range(1, 7):
+                cv2.line(img, (0, Y + (s - 1) * DY), (W, Y + (s - 1) * DY), tuple(int(v * 0.62) for v in COL[s]), 3, cv2.LINE_AA)
+            b = (t - INICIO) / self.p
+            for (ta, nom) in self.acs:
+                x = X + ((ta - INICIO) / self.p - b) * PB
+                if -80 < x < W + 80:
+                    pega(img, texto(nom, 34, ORO + (255,), (24, 20, 30, 240), 16, 8, 14), x, y0 - 34)
+            for n in self.notas:
+                x = X + (n["b"] - b) * PB
+                if -40 < x < W + 40:
+                    ya = n["t"] <= t < n["t"] + n["d"]
+                    pega(img, ficha(str(n["f"]), n["s"], 25 if ya else 21, ya), x, Y + (n["s"] - 1) * DY, 1 if n["t"] + n["d"] > t else 0.4)
+            cv2.line(img, (X, y0 + 6), (X, y1 - 6), (255, 255, 255), 4, cv2.LINE_AA)
+            if op < 1:
+                z = img[y0 - 80:y1 + 4]
+                z[:] = (base * (1 - op) + z * op).astype(np.uint8)
+        # títulos: grandes al principio y al final, chicos mientras se toca
+        g = max(1 - suave((t - 1.15) / 0.35), suave((t - self.fin - 0.5) / 0.4))
+        cierre = t > self.fin
+        if g > 0:
+            y = 300 - 30 * (1 - g)
+            tit = c["titulo"]
+            pega(img, texto(tit, min(104, int(1500 / len(tit))), (255, 255, 255, 255), (18, 14, 28, 235), 34, 20, 26, ORO + (255,)), 540, y, g)
+            l = c["cierre"] if cierre else c["bajada"]
+            pega(img, texto(l, min(56, int(1580 / len(l))), (24, 18, 26, 255), ORO + (255,), 30, 15, 22), 540, y + 128, g)
+        if g < 1:
+            pega(img, texto(c["titulo"] + "  ·  " + c["bajada"], min(34, int(1500 / len(c["titulo"] + c["bajada"]))), ORO + (255,), (16, 14, 24, 235), 24, 13, 20), 540, 262, 1 - g)
+        pega(img, texto(f"TOCALO EN GUITARRA  #{c['num']}", 30, (24, 18, 26, 255), CREMA + (255,), 24, 11, 22), 540, 190)
+        pega(img, texto("@mundoguitarrab", 28, (240, 236, 246, 255), (16, 14, 24, 225), 18, 9, 18), 540, Y + 5 * DY + 82, 0.9)
+
+
+# ------------------------------------------------------------------ sonido
+def hz(m):
+    return 440 * 2 ** ((m - 69) / 12)
+
+
+def fft_eq(x, f):
+    n = len(x)
+    return np.fft.irfft(np.fft.rfft(x) * f(np.fft.rfftfreq(n, 1 / SR)), n)
+
+
+def cuerda(f, dur, semilla=0, brillo=0.5, dec=0.9985, pua=0.17):
+    """cuerda pulsada (Karplus-Strong a 4x para que afine), por bloques"""
+    sr, n = SR * 4, int(dur * SR) * 4
+    p = int(round(sr / f - 0.5))
+    r = np.random.default_rng(semilla)
+    e = r.uniform(-1, 1, p)
+    kk = np.ones(max(1, int(p * (0.02 + 0.10 * (1 - brillo)))))
+    kk /= kk.size
+    e = np.real(np.fft.ifft(np.fft.fft(e) * np.fft.fft(kk, p)))
+    e -= np.roll(e, int(p * pua))      # posición de la púa
+    e -= e.mean()
+    out = np.empty(n + p + 1)
+    out[0] = 0
+    out[1:p + 1] = e / (np.abs(e).max() + 1e-9)
+    i = p + 1
+    while i < len(out):
+        m = min(p, len(out) - i)
+        out[i:i + m] = dec ** (440 / f * 0.0 + 1) * (0.5 * out[i - p:i - p + m] + 0.5 * out[i - p - 1:i - p - 1 + m])
+        i += m
+    y = out[1:n + 1].reshape(-1, 4).mean(1)
+    y[:60] *= np.linspace(0, 1, 60)
+    return y
+
+
+def sonido(v):
+    N = int(v.dur * SR)
+    mel, arp, baj, pad = (np.zeros(N) for _ in range(4))
+
+    def pon(dst, x, t, g):
+        i = int(t * SR)
+        x = x[:max(0, N - i)]
+        dst[i:i + len(x)] += x * g
+
+    for i, n in enumerate(v.notas):
+        sig = [m["t"] for m in v.notas[i + 1:] if m["s"] == n["s"]]
+        largo = min(n["d"] + 0.12, (sig[0] - n["t"] + 0.01) if sig else 9, v.dur - n["t"])
+        if i == len(v.notas) - 1:
+            largo = v.dur - n["t"]
+        x = cuerda(hz(AIRE[n["s"]] + n["f"]), largo, i % 5, 0.62, 0.9990)
+        q = min(len(x), int(0.10 * SR))
+        x[-q:] *= np.linspace(1, 0, q)
+        pon(mel, x, n["t"], 1.0 if abs(n["b"] % 1) < 0.01 else 0.82)
+    for q, m in enumerate(ACORDES[v.acs[0][1]] + (ACORDES[v.acs[0][1]][1] + 12, ACORDES[v.acs[0][1]][0] + 24)):   # rasgueo de entrada
+        pon(mel, 0.42 * cuerda(hz(m), INICIO + 0.4, 40 + q, 0.6, 0.999), 0.05 + 0.035 * q, 1)
+    mel = np.tanh(mel * 1.5) / 1.5
+    mel = fft_eq(mel, lambda f: 1 / (1 + (f / 4200) ** 4) * (1 - 0.8 / (1 + (f / 90) ** 4)) * (1 + 0.5 * np.exp(-((f - 1700) / 900) ** 2)))
+
+    fin = [a[0] for a in v.acs[1:]] + [v.dur]
+    for j, ((t0, nom), t1) in enumerate(zip(v.acs, fin)):
+        ns = ACORDES[nom]
+        d = min(t1 + 0.5, v.dur) - t0
+        tt = np.arange(int(d * SR)) / SR
+        env = np.clip(tt / 0.6, 0, 1) * np.clip((d - tt) / 0.5, 0, 1)
+        x = np.zeros_like(tt)
+        for m in ns[1:]:
+            for de in (-0.06, 0.05):
+                f = hz(m + 12 + de)
+                x += np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt + de * 9) + 0.12 * np.sin(6 * np.pi * f * tt)
+        pon(pad, x * env, t0, 0.05)
+        pul = 0
+        t = t0
+        while t < min(t1, v.fin + v.p) - 0.02:
+            if pul % 3 == 0:
+                pon(baj, cuerda(hz(ns[0] - (12 if ns[0] >= 43 else 0)), min(v.p * 3, v.dur - t), 9, 0.1, 0.9985), t, 0.9)
+            pon(arp, cuerda(hz(ns[(1, 2, 3)[pul % 3]] + 12), min(1.6, v.dur - t), 20 + pul % 4, 0.75, 0.9965), t, 0.55)
+            pon(arp, cuerda(hz(ns[(3, 3, 2)[pul % 3]] + 12), min(1.4, v.dur - t), 30 + pul % 4, 0.7, 0.9965), t + v.p / 2, 0.34)
+            pul += 1
+            t += v.p
+    baj = fft_eq(baj, lambda f: 1 / (1 + (f / 420) ** 4))
+    arp = fft_eq(arp, lambda f: (f / 260) ** 2 / (1 + (f / 260) ** 2))
+    # reverberación larga y eco suave, en estéreo
+    r = np.random.default_rng(4)
+    n = int(2.6 * SR)
+    tt = np.arange(n) / SR
+    est = []
+    for ch in (0, 1):
+        ir = r.normal(0, 1, n) * np.exp(-tt * 2.6) * np.clip(tt / 0.02, 0, 1)
+        ir = fft_eq(ir, lambda f: 1 / (1 + (f / 3800) ** 2) * (f / 180) ** 2 / (1 + (f / 180) ** 2))
+        ir /= np.sqrt((ir ** 2).sum())
+        nf = N + n
+        rev = lambda x: np.fft.irfft(np.fft.rfft(x, nf) * np.fft.rfft(ir, nf), nf)[:N]
+        eco = np.zeros(N)
+        for q in range(1, 4):
+            dd = int((v.p * 0.75 * q + 0.011 * ch) * SR)
+            if dd < N:
+                eco[dd:] += mel[:N - dd] * 0.22 ** q * (1.25 if (q + ch) % 2 else 0.7)
+        x = mel * 1.0 + eco + 0.30 * rev(mel)
+        x += 0.085 * arp * (1.15 if ch else 0.85) + 0.05 * rev(arp) + 0.34 * baj + 0.4 * pad + 0.25 * rev(pad)
+        est.append(x)
+    x = np.stack(est, 1)
+    f = np.ones(N)
+    q = int(1.0 * SR)
+    f[-q:] = np.linspace(1, 0, q) ** 1.5
+    x = x * f[:, None]
+    return x / np.abs(x).max() * 0.92
+
+
+_V = None
+
+
+def _cuadro(i):
+    return cv2.cvtColor(_V.cuadro(i / FPS), cv2.COLOR_RGB2BGR).tobytes()
+
+
+def hacer(c, salida):
+    global _V
+    cv2.setNumThreads(1)
+    v = _V = Video(c)
+    print(f"{v.dur:.1f} s, {len(v.notas)} notas")
+    if os.environ.get("SOLO"):
+        ts = [float(x) for x in os.environ["SOLO"].split(",")]
+        ims = [Image.fromarray(v.cuadro(t)) for t in ts]
+        e = 1 if len(ims) == 1 else 0.4
+        o = Image.new("RGB", (int(W * e) * min(5, len(ims)), int(H * e) * ((len(ims) + 4) // 5)))
+        for i, im in enumerate(ims):
+            o.paste(im.resize((int(W * e), int(H * e)), Image.LANCZOS), (i % 5 * int(W * e), i // 5 * int(H * e)))
+        return o.save(salida, quality=90)
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = tmp + "/a.wav"
+        with wave.open(wav, "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+            w.writeframes((sonido(v) * 32767).astype("<i2").tobytes())
+        ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
+                               "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-maxrate", "16M", "-bufsize", "32M",
+                               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", salida], stdin=subprocess.PIPE)
+        with Pool(4) as p:
+            for b in p.imap(_cuadro, range(int(v.dur * FPS)), chunksize=8):
+                ff.stdin.write(b)
+        ff.stdin.close()
+        if ff.wait():
+            sys.exit("ffmpeg falló")
+    print("OK", salida)
