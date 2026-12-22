@@ -71,6 +71,8 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Mástil en primer plano, sin personaje ni voz: la nota se ilumina cuando suena, tablatura o rasgueo abajo. Se intercalan con
   los videos de siempre. **Lo que le gusta al usuario: adoración actual, baladas en español y rock/pop cristiano** (himnos viejos,
   solo los muy conocidos; 124-127 quedaron guardados sin armar ni publicar). **Siempre canciones cristianas evangélicas**, famosas y viejitas, de todo estilo (rock, pop, baladas, góspel).
+- **Tiene que sonar la melodía principal o el riff, para que se reconozca la canción** (pedido del usuario, 2026-12-22), sola o con
+  acordes de fondo. No hacer más videos de solo acordes: 128-136 quedaron en la cola como `guardado_acordes` y no se publican.
 - Motor: `proyectos/mastil_video.py` (imagen) y `proyectos/banda.py` (sonido). Cada video es un `CANCION` corto; copiá el 122
   (melodía) o el 128 (acordes). Video final: `python3 proyectos/NN/video.py` (1,5 min). Prueba: `SOLO="1,5,9" python3 proyectos/NN/video.py hoja.jpg`.
 - Antes, si falta: `apt-get install -y fluidsynth musescore-general-soundfont` (sonidos grabados, licencia MIT).
