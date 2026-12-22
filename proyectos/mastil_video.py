@@ -2,8 +2,9 @@
 
 Cada nota se ilumina justo cuando suena, se anticipa la que viene, y abajo corre la tablatura.
 Todo (guitarra dibujada y sonido) lo genera este archivo.
-CANCION = dict(num, titulo, bajada, bpm, notas=[(pulsos, cuerda, traste, etiqueta|None), ...],
-               acordes=[(pulsos, "SOL"), ...], cierre=(l1, l2))   cuerda 1 = la finita
+CANCION = dict(num, titulo, bajada, cierre, bpm, estilo="balada|pop|gospel|rock", compas=4, anacrusa=pulsos previos,
+               notas="D3:1 G3:2 ...", acordes="SOL:7 DO:3 ..." (nota:pulsos), cuerpo=(r,g,b), luces=((r,g,b),(r,g,b)))
+         o tipo="acordes", acordes="DO:4 SOL:4 ...", golpes=((0,"d"),(1,"d"),(1.5,"u"),...)  -> rasgueo por compás
 Uso:  python3 proyectos/122/video.py [salida.mp4]     prueba: SOLO="0.5,3,8" python3 proyectos/122/video.py hoja.jpg
 """
 import math, os, subprocess, sys, tempfile, wave
@@ -12,13 +13,11 @@ from multiprocessing import Pool
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import banda
 
 W, H, FPS, SR = 1080, 1920, 30, 44100
 FUENTE = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 COL = {6: (176, 124, 255), 5: (92, 146, 255), 4: (64, 214, 214), 3: (104, 222, 108), 2: (255, 184, 66), 1: (255, 98, 122)}
-AIRE = {6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64}
-ACORDES = {"SOL": (43, 47, 50, 55), "DO": (48, 52, 55, 60), "RE": (50, 54, 57, 62), "MI m": (40, 47, 52, 55), "LA m": (45, 52, 57, 60),
-           "RE7": (50, 54, 57, 60), "LA": (45, 52, 57, 61), "MI": (40, 47, 52, 56), "FA": (41, 48, 53, 57)}
 CREMA, ORO, NOCHE = (247, 236, 208), (255, 205, 92), (13, 13, 22)
 # mundo: x=0 centro del mástil, y=0 cejuela; escala de 3400
 L, X0, Y0, WW, WH = 3400, 900, 960, 1800, 5240
@@ -35,6 +34,13 @@ def sx(s, y):
 
 def ny(f):
     return -46 if f == 0 else fy(f - 1) + (fy(f) - fy(f - 1)) * 0.56
+
+
+def donde(nom):
+    """nota ("F#3") -> cuerda y traste en primera posición"""
+    m = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[nom[0]] + ("#" in nom) - ("b" in nom[1:]) + 12 * int(nom[-1]) + 12
+    s = next(s for s in (1, 2, 3, 4, 5, 6) if m >= banda.AIRE[s])
+    return s, m - banda.AIRE[s]
 
 
 def suave(k):
@@ -65,7 +71,7 @@ def madera(w, h, base, fuerza, semilla):
     return np.clip(np.array(base, np.float32) * k[..., None], 0, 255)
 
 
-def guitarra():
+def guitarra(color=CREMA):
     """RGBA del mundo"""
     im = Image.new("RGBA", (WW, WH), (0, 0, 0, 0))
     P = lambda pts: [(x + X0, y + Y0) for x, y in pts]
@@ -94,7 +100,7 @@ def guitarra():
     cuerpo = [(-235, 2360), (-300, 2170), (-430, 1950), (-530, 1930), (-575, 2070), (-545, 2350), (-485, 2600), (-480, 2760), (-570, 3010), (-650, 3350),
               (-610, 3750), (-390, 4060), (0, 4140), (390, 4060), (610, 3750), (650, 3350), (570, 3010), (480, 2780), (485, 2580), (545, 2380),
               (530, 2200), (440, 2170), (330, 2340), (235, 2430)]
-    pieza(curva(cuerpo), liso(CREMA), 0.5, 30)
+    pieza(curva(cuerpo), liso(color), 0.5, 30)
     guarda = [(-300, 2430), (-400, 2250), (-455, 2300), (-420, 2620), (-395, 2800), (-420, 3060), (-300, 3230), (0, 3260), (250, 3290), (380, 3640),
               (480, 3780), (520, 3560), (450, 3080), (390, 2800), (410, 2540), (380, 2420), (250, 2450)]
     pieza(curva(guarda), liso((36, 34, 40)), 0.35, 8)
@@ -133,10 +139,10 @@ def clavija(s):
     return -232 + k * 26, -230 - k * 112
 
 
-def fondo():
+def fondo(luces):
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     im = np.zeros((H, W, 3), np.float32) + np.array(NOCHE, np.float32)
-    for cx, cy, r, c, k in ((250, 500, 800, (86, 50, 130), 0.62), (900, 1350, 850, (30, 84, 128), 0.6), (560, 1750, 600, (150, 84, 40), 0.35)):
+    for cx, cy, r, c, k in ((250, 500, 800, luces[0], 0.62), (900, 1350, 850, luces[1], 0.6), (560, 1750, 600, (150, 84, 40), 0.35)):
         im += (np.exp(-(((x - cx) ** 2 + (y - cy) ** 2) / (2 * (r * 0.5) ** 2))) * k)[..., None] * np.array(c, np.float32)
     im += np.random.default_rng(2).normal(0, 1.3, (H, W, 1))
     return np.clip(im, 0, 255).astype(np.uint8)
@@ -200,17 +206,34 @@ class Video:
     def __init__(self, c):
         self.c = c
         self.p = 60 / c["bpm"]
-        t, self.notas = INICIO, []
-        for dur, s, f, *e in c["notas"]:
-            self.notas.append(dict(t=t, d=dur * self.p, s=s, f=f, e=e[0] if e else None, b=(t - INICIO) / self.p))
-            t += dur * self.p
-        self.fin = t
-        self.dur = t + COLA
-        t, self.acs = INICIO, []
-        for dur, a in c["acordes"]:
-            self.acs.append((t, a))
-            t += dur * self.p
-        self.gtr, self.fon = guitarra(), fondo()
+        pares = lambda x: [(a.replace("_", " "), float(b)) for a, b in (q.split(":") for q in x.split())]
+        acs = pares(c["acordes"])
+        self.total = sum(d for _, d in (pares(c["notas"]) if "notas" in c else acs))
+        # el tempo respira apenas y afloja al final, como tocando de verdad
+        balada = c.get("estilo", "balada") == "balada"
+        bb = np.arange(0, self.total + 0.01, 0.05)
+        k = 1 + (0.025 * np.sin(2 * np.pi * bb / (4 * c.get("compas", 4))) + 0.35 * np.clip((bb - self.total + 3) / 3, 0, 1) ** 2 if balada else 0 * bb)
+        tt = INICIO + self.p * np.concatenate([[0], np.cumsum(k[:-1] * 0.05)])
+        self.T = lambda b: float(np.interp(b, bb, tt)) + max(0, b - self.total) * self.p
+        self.B = lambda t: float(np.interp(t, tt, bb)) + min(0, t - INICIO) / self.p + max(0, t - tt[-1]) / self.p
+        b, self.notas = 0, []
+        for nom, d in pares(c.get("notas", "")):
+            s, f = donde(nom)
+            self.notas.append(dict(t=self.T(b), d=self.T(b + d) - self.T(b), s=s, f=f, e=f"DEDO {f}" if f else None, b=b))
+            b += d
+        self.fin = self.T(self.total)
+        self.dur = self.fin + COLA
+        b, self.acs = 0, []
+        for nom, d in acs:
+            self.acs.append((b, nom))
+            b += d
+        self.golpes = []
+        if c.get("tipo") == "acordes":
+            q = 0
+            while q < self.total - 0.01:
+                self.golpes += [(q + o, d) for o, d in c["golpes"]]
+                q += c.get("compas", 4)
+        self.gtr, self.fon = guitarra(c.get('cuerpo', CREMA)), fondo(c.get('luces', ((86, 50, 130), (30, 84, 128))))
         self.gtr[..., :3][self.gtr[..., 3] == 0] = 0
 
     def camara(self, t):
@@ -218,28 +241,34 @@ class Video:
         fs = self.c.get("trastes", (0, 4))
         z = 1.33 if fs[0] == 0 else 1.7
         i = max([k for k, n in enumerate(self.notas) if n["t"] <= t + 0.25] or [0])
+        if not self.notas:
+            i = 0
         # la cámara sigue apenas a la nota
         def foco(k):
+            if not self.notas:
+                return 0, 0
             n = self.notas[min(k, len(self.notas) - 1)]
             return sx(n["s"], 200) * 0.16, (ny(n["f"]) - 300) * 0.10
         a, b = foco(max(0, i - 1)), foco(i)
-        k = suave((t + 0.25 - self.notas[i]["t"]) / 0.45)
+        k = suave((t + 0.25 - self.notas[i]["t"]) / 0.6) if self.notas else 1
         cx, cy = a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k
         medio = (fy(fs[0]) + fy(fs[1])) / 2 - 60
         cerca = (cx, medio + cy + 8 * math.sin(t * 0.8), z * (1 + 0.025 * math.sin(t * 0.5)), 885)
         k = suave((t - 0.45) / 1.0) * (1 - suave((t - self.fin - 0.35) / 1.1))
         zz = math.exp(math.log(lejos[2]) + (math.log(cerca[2]) - math.log(lejos[2])) * k)
         q = (zz - lejos[2]) / (cerca[2] - lejos[2])
-        return [lejos[j] + (cerca[j] - lejos[j]) * (k if j == 3 else q ** 0.8) for j in (0, 1)] + [zz, lejos[3] + (cerca[3] - lejos[3]) * k, k]
+        giro = math.radians(1.1 * math.sin(t * 0.43) + 0.5 * math.sin(t * 0.91 + 1)) * k
+        return [lejos[j] + (cerca[j] - lejos[j]) * (k if j == 3 else q ** 0.8) for j in (0, 1)] + [zz, lejos[3] + (cerca[3] - lejos[3]) * k, k, giro]
 
     def cuadro(self, t):
-        cx, cy, z, py, k = self.camara(t)
-        a = lambda x, y: (540 + (x - cx) * z, py + (y - cy) * z)
+        cx, cy, z, py, k, g = self.camara(t)
+        co, se = z * math.cos(g), z * math.sin(g)
+        a = lambda x, y: (540 + (x - cx) * co - (y - cy) * se, py + (x - cx) * se + (y - cy) * co)
         img = self.fon.copy()
         for i in range(22):          # motas de luz
             u = (i * 0.377 + t * (0.02 + 0.02 * ((i * 0.739) % 1))) % 1
             brilla(img, W * ((i * 0.618) % 1) + 30 * math.sin(t * 0.7 + i), H * (1 - u), 9 + 16 * ((i * 0.29) % 1), (255, 214, 150), 0.6 * math.sin(math.pi * u))
-        M = np.float32([[z, 0, 540 - (cx + X0) * z], [0, z, py - (cy + Y0) * z]])
+        M = np.float32([[co, -se, 540 - (cx + X0) * co + (cy + Y0) * se], [se, co, py - (cx + X0) * se - (cy + Y0) * co]])
         if z < 0.8:
             chica = cv2.resize(self.gtr, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
             M2 = M.copy(); M2[:, :2] *= 2
@@ -250,8 +279,14 @@ class Video:
         img = (img * (1 - al) + g[..., :3] * al).astype(np.uint8)
 
         act = [n for n in self.notas if n["t"] <= t]
+        bt = self.B(t)
+        ras = [q for q in self.golpes if q[0] <= bt]
+        ac = next((n for b, n in self.acs[::-1] if b <= bt + 0.02), self.acs[0][1])
         for s in range(6, 0, -1):    # cuerdas: vibran al sonar
             u = [n for n in act if n["s"] == s]
+            if ras and self.forma(ac)[0][6 - s] is not None:
+                u = [dict(t=self.T(ras[-1][0]) + (6 - s) * 0.012, f=self.forma(ac)[0][6 - s])]
+                u = u if u[0]["t"] <= t else []
             amp = 7 * math.exp(-(t - u[-1]["t"]) * 2.6) if u else 0
             y0 = 0 if not u or u[-1]["f"] == 0 else fy(u[-1]["f"])
             ys = np.linspace(0, L, 90)
@@ -298,8 +333,38 @@ class Video:
                 et = n["e"] or ("AL AIRE" if n["f"] == 0 else None)
                 if et:
                     pega(img, texto(et, 30, (255, 255, 255, 255), (16, 14, 22, 235), 14, 9, 12), x, y + 84, op)
+        if self.golpes and k > 0.3:
+            self.acorde(img, t, bt, ac, a, k)
         self.carteles(img, t, k)
         return img
+
+    def forma(self, nom):
+        return banda.FORMAS[nom]
+
+    def acorde(self, img, t, bt, ac, a, k):
+        """dedos del acorde que suena y, tenue, el que viene"""
+        i = max([q for q, (b, _) in enumerate(self.acs) if b <= bt + 0.02] or [0])
+        sig = self.acs[i + 1] if i + 1 < len(self.acs) else None
+        gol = next((self.T(b) for b, d in self.golpes[::-1] if b <= bt), -9)
+        op = k * (1 - suave((t - self.fin) / 0.4))
+        if sig and sig[0] - bt < 1.3 and sig[1] != ac:
+            for q, (f, d) in enumerate(zip(*self.forma(sig[1]))):
+                if f:
+                    x, y = a(sx(6 - q, ny(f)), ny(f))
+                    pega(img, ficha(str(d), 6 - q, 38, False), x, y, 0.75 * op * suave((1.3 - sig[0] + bt) / 0.4))
+        ent = suave((t - self.T(self.acs[i][0]) + 0.05) / 0.12) if bt >= 0 else suave((t - 1.2) / 0.4)
+        for q, (f, d) in enumerate(zip(*self.forma(ac))):
+            s = 6 - q
+            x, y = a(sx(s, ny(f or 0)), ny(f or 0) + (0 if f else -8))
+            if f:
+                brilla(img, x, y, 170, COL[s], (0.55 * math.exp(-(t - gol) * 4) + 0.2) * op)
+                pega(img, ficha(str(d), s, int(48 * (1 + 0.14 * math.exp(-(t - gol) * 12))), True), x, y, op * ent)
+            else:
+                pega(img, texto("O" if f == 0 else "X", 40, (COL[s] if f == 0 else (255, 90, 90)) + (255,), (16, 14, 22, 235), 6, 4, 14), x, y, op * ent)
+        pega(img, texto(ac, 78 if len(ac) < 4 else 64, (24, 18, 26, 255), ORO + (255,), 22, 16, 22), 945, 640, op * ent)
+        if sig:
+            pega(img, texto("SIGUE " + sig[1], 30, (240, 236, 246, 255), (16, 14, 24, 235), 14, 10, 14), 945, 745, op)
+        pega(img, texto("N° = DEDO", 26, (206, 200, 214, 255), (16, 14, 24, 215), 12, 9, 12), 945, 812, op)
 
     def carteles(self, img, t, k):
         c = self.c
@@ -311,18 +376,26 @@ class Video:
             y0, y1 = Y - 44, Y + 5 * DY + 40
             img[y0:y1] = (img[y0:y1] * (1 - 0.9 * op) + np.array((12, 11, 20)) * 0.9 * op).astype(np.uint8)
             base = img[y0 - 80:y1 + 4].copy()
-            for s in range(1, 7):
+            for s in range(1, 7) if self.notas else ():
                 cv2.line(img, (0, Y + (s - 1) * DY), (W, Y + (s - 1) * DY), tuple(int(v * 0.62) for v in COL[s]), 3, cv2.LINE_AA)
-            b = (t - INICIO) / self.p
+            b = self.B(t)
             for (ta, nom) in self.acs:
-                x = X + ((ta - INICIO) / self.p - b) * PB
+                x = X + (ta - b) * PB
                 if -80 < x < W + 80:
-                    pega(img, texto(nom, 34, ORO + (255,), (24, 20, 30, 240), 16, 8, 14), x, y0 - 34)
+                    pega(img, texto(nom, 34 if self.notas else 44, ORO + (255,), (24, 20, 30, 240), 16, 8, 14), x, y0 - 34)
             for n in self.notas:
                 x = X + (n["b"] - b) * PB
                 if -40 < x < W + 40:
                     ya = n["t"] <= t < n["t"] + n["d"]
                     pega(img, ficha(str(n["f"]), n["s"], 25 if ya else 21, ya), x, Y + (n["s"] - 1) * DY, 1 if n["t"] + n["d"] > t else 0.4)
+            for q, d in self.golpes:
+                x = int(X + (q - b) * PB)
+                if -40 < x < W + 40:
+                    ya = q <= b < q + 0.4
+                    col = ORO if ya else (150, 144, 164) if q > b else (74, 70, 84)
+                    m, l, s = Y + 85, 74 if d == "d" else 54, 1 if d == "d" else -1
+                    cv2.line(img, (x, m - l * s), (x, m + (l - 26) * s), col, 14 if d == "d" else 10, cv2.LINE_AA)
+                    cv2.fillPoly(img, [np.array([(x - 26, m + (l - 34) * s), (x + 26, m + (l - 34) * s), (x, m + l * s)], np.int32)], col, cv2.LINE_AA)
             cv2.line(img, (X, y0 + 6), (X, y1 - 6), (255, 255, 255), 4, cv2.LINE_AA)
             if op < 1:
                 z = img[y0 - 80:y1 + 4]
@@ -340,113 +413,6 @@ class Video:
             pega(img, texto(c["titulo"] + "  ·  " + c["bajada"], min(34, int(1500 / len(c["titulo"] + c["bajada"]))), ORO + (255,), (16, 14, 24, 235), 24, 13, 20), 540, 262, 1 - g)
         pega(img, texto(f"TOCALO EN GUITARRA  #{c['num']}", 30, (24, 18, 26, 255), CREMA + (255,), 24, 11, 22), 540, 190)
         pega(img, texto("@mundoguitarrab", 28, (240, 236, 246, 255), (16, 14, 24, 225), 18, 9, 18), 540, Y + 5 * DY + 82, 0.9)
-
-
-# ------------------------------------------------------------------ sonido
-def hz(m):
-    return 440 * 2 ** ((m - 69) / 12)
-
-
-def fft_eq(x, f):
-    n = len(x)
-    return np.fft.irfft(np.fft.rfft(x) * f(np.fft.rfftfreq(n, 1 / SR)), n)
-
-
-def cuerda(f, dur, semilla=0, brillo=0.5, dec=0.9985, pua=0.17):
-    """cuerda pulsada (Karplus-Strong a 4x para que afine), por bloques"""
-    sr, n = SR * 4, int(dur * SR) * 4
-    p = int(round(sr / f - 0.5))
-    r = np.random.default_rng(semilla)
-    e = r.uniform(-1, 1, p)
-    kk = np.ones(max(1, int(p * (0.02 + 0.10 * (1 - brillo)))))
-    kk /= kk.size
-    e = np.real(np.fft.ifft(np.fft.fft(e) * np.fft.fft(kk, p)))
-    e -= np.roll(e, int(p * pua))      # posición de la púa
-    e -= e.mean()
-    out = np.empty(n + p + 1)
-    out[0] = 0
-    out[1:p + 1] = e / (np.abs(e).max() + 1e-9)
-    i = p + 1
-    while i < len(out):
-        m = min(p, len(out) - i)
-        out[i:i + m] = dec ** (440 / f * 0.0 + 1) * (0.5 * out[i - p:i - p + m] + 0.5 * out[i - p - 1:i - p - 1 + m])
-        i += m
-    y = out[1:n + 1].reshape(-1, 4).mean(1)
-    y[:60] *= np.linspace(0, 1, 60)
-    return y
-
-
-def sonido(v):
-    N = int(v.dur * SR)
-    mel, arp, baj, pad = (np.zeros(N) for _ in range(4))
-
-    def pon(dst, x, t, g):
-        i = int(t * SR)
-        x = x[:max(0, N - i)]
-        dst[i:i + len(x)] += x * g
-
-    for i, n in enumerate(v.notas):
-        sig = [m["t"] for m in v.notas[i + 1:] if m["s"] == n["s"]]
-        largo = min(n["d"] + 0.12, (sig[0] - n["t"] + 0.01) if sig else 9, v.dur - n["t"])
-        if i == len(v.notas) - 1:
-            largo = v.dur - n["t"]
-        x = cuerda(hz(AIRE[n["s"]] + n["f"]), largo, i % 5, 0.62, 0.9990)
-        q = min(len(x), int(0.10 * SR))
-        x[-q:] *= np.linspace(1, 0, q)
-        pon(mel, x, n["t"], 1.0 if abs(n["b"] % 1) < 0.01 else 0.82)
-    for q, m in enumerate(ACORDES[v.acs[0][1]] + (ACORDES[v.acs[0][1]][1] + 12, ACORDES[v.acs[0][1]][0] + 24)):   # rasgueo de entrada
-        pon(mel, 0.42 * cuerda(hz(m), INICIO + 0.4, 40 + q, 0.6, 0.999), 0.05 + 0.035 * q, 1)
-    mel = np.tanh(mel * 1.5) / 1.5
-    mel = fft_eq(mel, lambda f: 1 / (1 + (f / 4200) ** 4) * (1 - 0.8 / (1 + (f / 90) ** 4)) * (1 + 0.5 * np.exp(-((f - 1700) / 900) ** 2)))
-
-    fin = [a[0] for a in v.acs[1:]] + [v.dur]
-    for j, ((t0, nom), t1) in enumerate(zip(v.acs, fin)):
-        ns = ACORDES[nom]
-        d = min(t1 + 0.5, v.dur) - t0
-        tt = np.arange(int(d * SR)) / SR
-        env = np.clip(tt / 0.6, 0, 1) * np.clip((d - tt) / 0.5, 0, 1)
-        x = np.zeros_like(tt)
-        for m in ns[1:]:
-            for de in (-0.06, 0.05):
-                f = hz(m + 12 + de)
-                x += np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt + de * 9) + 0.12 * np.sin(6 * np.pi * f * tt)
-        pon(pad, x * env, t0, 0.05)
-        pul = 0
-        t = t0
-        while t < min(t1, v.fin + v.p) - 0.02:
-            if pul % 3 == 0:
-                pon(baj, cuerda(hz(ns[0] - (12 if ns[0] >= 43 else 0)), min(v.p * 3, v.dur - t), 9, 0.1, 0.9985), t, 0.9)
-            pon(arp, cuerda(hz(ns[(1, 2, 3)[pul % 3]] + 12), min(1.6, v.dur - t), 20 + pul % 4, 0.75, 0.9965), t, 0.55)
-            pon(arp, cuerda(hz(ns[(3, 3, 2)[pul % 3]] + 12), min(1.4, v.dur - t), 30 + pul % 4, 0.7, 0.9965), t + v.p / 2, 0.34)
-            pul += 1
-            t += v.p
-    baj = fft_eq(baj, lambda f: 1 / (1 + (f / 420) ** 4))
-    arp = fft_eq(arp, lambda f: (f / 260) ** 2 / (1 + (f / 260) ** 2))
-    # reverberación larga y eco suave, en estéreo
-    r = np.random.default_rng(4)
-    n = int(2.6 * SR)
-    tt = np.arange(n) / SR
-    est = []
-    for ch in (0, 1):
-        ir = r.normal(0, 1, n) * np.exp(-tt * 2.6) * np.clip(tt / 0.02, 0, 1)
-        ir = fft_eq(ir, lambda f: 1 / (1 + (f / 3800) ** 2) * (f / 180) ** 2 / (1 + (f / 180) ** 2))
-        ir /= np.sqrt((ir ** 2).sum())
-        nf = N + n
-        rev = lambda x: np.fft.irfft(np.fft.rfft(x, nf) * np.fft.rfft(ir, nf), nf)[:N]
-        eco = np.zeros(N)
-        for q in range(1, 4):
-            dd = int((v.p * 0.75 * q + 0.011 * ch) * SR)
-            if dd < N:
-                eco[dd:] += mel[:N - dd] * 0.22 ** q * (1.25 if (q + ch) % 2 else 0.7)
-        x = mel * 1.0 + eco + 0.30 * rev(mel)
-        x += 0.085 * arp * (1.15 if ch else 0.85) + 0.05 * rev(arp) + 0.34 * baj + 0.4 * pad + 0.25 * rev(pad)
-        est.append(x)
-    x = np.stack(est, 1)
-    f = np.ones(N)
-    q = int(1.0 * SR)
-    f[-q:] = np.linspace(1, 0, q) ** 1.5
-    x = x * f[:, None]
-    return x / np.abs(x).max() * 0.92
 
 
 _V = None
@@ -473,7 +439,7 @@ def hacer(c, salida):
         wav = tmp + "/a.wav"
         with wave.open(wav, "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-            w.writeframes((sonido(v) * 32767).astype("<i2").tobytes())
+            w.writeframes((banda.sonido(v)[0] * 32767).astype("<i2").tobytes())
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
                                "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-maxrate", "16M", "-bufsize", "32M",
                                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", salida], stdin=subprocess.PIPE)

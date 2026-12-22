@@ -67,6 +67,17 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
   diapasón, plaza, explosión, pampa, calle de colores, aula. En cada tanda, que cada video abra con un fondo distinto,
   alternar lado y transición, y sumar escenas nuevas.
 
+## "Tocalo en guitarra": canciones cristianas en el mástil (desde el #122, aprobado por el usuario 2026-12-22)
+- Mástil en primer plano, sin personaje ni voz: la nota se ilumina cuando suena, tablatura o rasgueo abajo. Se intercalan con
+  los videos de siempre. **Siempre canciones cristianas evangélicas**, famosas y viejitas, de todo estilo (rock, pop, baladas, góspel).
+- Motor: `proyectos/mastil_video.py` (imagen) y `proyectos/banda.py` (sonido). Cada video es un `CANCION` corto; copiá el 122
+  (melodía) o el 128 (acordes). Video final: `python3 proyectos/NN/video.py` (1,5 min). Prueba: `SOLO="1,5,9" python3 proyectos/NN/video.py hoja.jpg`.
+- Antes, si falta: `apt-get install -y fluidsynth musescore-general-soundfont` (sonidos grabados, licencia MIT).
+- El usuario pidió que no suene robótico: fuerza y tiempo variables, vibrato, rasgueo cuerda por cuerda, tempo que afloja al final.
+- Derechos: melodía completa solo de himnos en dominio público (autor muerto hace más de 70 años). De las canciones actuales,
+  solo la progresión de acordes (verificada en dos fuentes), sin melodía, letra ni grabación.
+- Variar `cuerpo` (color de la guitarra), `luces` y `estilo` en cada uno.
+
 ## Reglas
 - Personaje: "vos", basado en el usuario (pelo corto oscuro, remera negra con cuello blanco y rayas,
   pantalón beige, Strato crema). Está en `proyectos/personajes.py`. No usar otro.
@@ -96,7 +107,7 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Manejo del perfil y criterios de publicación: ver `ESTRATEGIA.md`.
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#122** en adelante (#49-#121 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
+- Los próximos van del **#130** en adelante (#49-#129 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia
