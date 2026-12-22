@@ -12,7 +12,7 @@ AMAR = (255, 210, 70)
 
 CFG = dict(num=104, nombre="Se escribe una octava más aguda", voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2,
-           texto="La música para guitarra se escribe… ¡una octava más aguda de lo que suena! Si no, casi todas las "
+           texto="La música para guitarra se escribe… ¡una octava más aguda de lo que suena! Si no, muchísimas "
                  "notas quedarían debajo del pentagrama, llenas de rayitas. Por eso la clave de sol de guitarra a "
                  "veces lleva un ocho chiquito abajo. ¿Vos leés partitura o tablatura?",
            sub=dict(comun.SUB, hi=AMAR, stroke_col=PIZARRA, shadow=PIZARRA))
@@ -38,7 +38,7 @@ def pentagrama(tp, w, h, t, ki):
     for yy in range(240, int(yb) + 14, 26):
         tp.line([(xs + 85, yy), (xs + 135, yy)], 3, AMAR)
     tp.text(xs, 60, "ESCRITA", "arialblack", 24, TIZA)
-    tp.text(xs + 110, h - 30, "SUENA", "arialblack", 24, AMAR)
+    tp.text(xs + 80, h - 45, "SUENA", "arialblack", 24, AMAR)
 
 
 SPEC = dict(
@@ -56,7 +56,7 @@ SPEC = dict(
     caras=[(None, None, "feliz")],
     cards=[
         heroe(pentagrama, "clave", x=705, w=480, h=380, y=1050),
-        tarjeta("quedarian", "clave", "SI NO, TODO", "LLENO DE RAYITAS", AMAR, s1=48, s2=42, w=580, h=180),
+        tarjeta("quedarian", "clave", "SI NO, NOTAS", "LLENAS DE RAYITAS", AMAR, s1=48, s2=42, w=580, h=180),
         tarjeta("clave", "partitura", "CLAVE DE SOL", "CON UN 8 ABAJO", AMAR, s1=48, s2=44, w=580, h=180),
         pregunta_card("partitura", "¿Partitura", "o tablatura?"),
     ],

@@ -87,7 +87,7 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 ## Numeración
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#100** en adelante (#49-#99 ya están hechos). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Mandáselo a quien lo necesite.", 5 hashtags); la cola publica 4 por día.
+- Los próximos van del **#110** en adelante (#49-#109 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Mandáselo a quien lo necesite.", 5 hashtags); la cola publica 6 por día.
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia

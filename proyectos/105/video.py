@@ -27,8 +27,8 @@ def himno(tp, w, h, t, ki):
         tp.text(110, y, a, "arialblack", 40, TERRA)
         tp.text(300, y, b, "georgia_i", 32, TINTA)
     if t > 1.3:
-        tp.line([(80, 320), (140, 350)], 6, ROJO_N)
-        tp.text(110, 360, "DO", "arialblack", 40, ROJO_N)
+        tp.line([(75, 64), (145, 36)], 7, ROJO_N)
+        tp.text(w / 2, 362, "UT → DO", "arialblack", 44, ROJO_N)
 
 
 SPEC = dict(

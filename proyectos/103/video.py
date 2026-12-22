@@ -12,7 +12,7 @@ TINTA = (40, 25, 60)
 
 CFG = dict(num=103, nombre="La guitarra de 12 cuerdas", voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2,
-           texto="La guitarra de doce cuerdas… ¡no tiene cuerdas repetidas! En los cuatro pares graves, una cuerda "
+           texto="La guitarra de doce cuerdas… ¡no son seis cuerdas repetidas! En los cuatro pares graves, una cuerda "
                  "va afinada una octava más aguda. Los dos pares agudos van iguales. Por eso suena tan brillante, "
                  "como dos guitarras juntas. ¿Vos tocaste alguna de doce?",
            sub=dict(comun.SUB, hi=LILA, stroke_col=VIOLETA, shadow=VIOLETA))
@@ -36,7 +36,7 @@ SPEC = dict(
     num=103, acabado=True, musica="pop",
     tema=dict(barra=VIOLETA, num=LILA, num_txt=VIOLETA, gancho_borde=VIOLETA, card=(248, 244, 255), borde=VIOLETA,
               tinta=TINTA, estilo="cuaderno", acento=(150, 70, 220)),
-    gancho=[("LA DE 12 CUERDAS", WHITE), ("NO TIENE CUERDAS", LILA), ("¡REPETIDAS!", WHITE)],
+    gancho=[("LAS 12 CUERDAS", WHITE), ("NO SON 6 CUERDAS", LILA), ("¡REPETIDAS!", WHITE)],
     gancho_hasta="cuatro",
     error="repetidas",
     sello=("¡OCTAVAS!", (150, 70, 220)),
