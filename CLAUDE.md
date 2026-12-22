@@ -76,6 +76,8 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Motor: `proyectos/mastil_video.py` (imagen) y `proyectos/banda.py` (sonido). Cada video es un `CANCION` corto; copiá el 122
   (melodía) o el 128 (acordes). Video final: `python3 proyectos/NN/video.py` (1,5 min). Prueba: `SOLO="1,5,9" python3 proyectos/NN/video.py hoja.jpg`.
 - Antes, si falta: `apt-get install -y fluidsynth musescore-general-soundfont` (sonidos grabados, licencia MIT).
+- Guitarras: `proyectos/cuerdas.py` toca con grabaciones reales (Karoryfer, CC0; varias tomas y fuerzas por nota) que baja solo a
+  `~/.cache/guitarras`. En estilo rock el acompañamiento todavía tapa parte de la melodía: revisarlo antes de usarlo.
 - El usuario pidió que no suene robótico: fuerza y tiempo variables, vibrato, rasgueo cuerda por cuerda, tempo que afloja al final.
 - Derechos: melodía completa solo de himnos en dominio público (autor muerto hace más de 70 años). De las canciones actuales,
   solo la progresión de acordes (verificada en dos fuentes), sin melodía, letra ni grabación.

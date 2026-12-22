@@ -4,9 +4,12 @@ Necesita:  apt-get install -y fluidsynth musescore-general-soundfont
 """
 import math, os, struct, subprocess, tempfile, wave
 import numpy as np
+import cuerdas
 
 SR = 44100
 SF = "/usr/share/sounds/sf3/MuseScore_General_Full.sf3"
+REALES = {25: ((("mic", 1.0), ("pas", 0.35)), 0), 26: ((("pas", 1.0), ("mic", 0.3)), 0), 27: ((("twang", 1.0),), 0),
+          29: ((("twang", 1.0),), 3.0), 30: ((("twang", 1.0),), 5.0)}
 AIRE = {6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64}
 # trastes de la 6ª a la 1ª y dedos
 FORMAS = {
@@ -32,6 +35,9 @@ def _var(n):
 
 def toca(ev, programa, dur, canal=0):
     """ev: [(t, bytes)] -> wav mono/estéreo como numpy (N, 2)"""
+    if canal == 0 and programa in REALES:          # las guitarras salen de grabaciones con varias tomas por nota
+        b, dr = REALES[programa]
+        return cuerdas.toca(ev, b, dur, programa, dr)
     ev = sorted([(0.0, bytes([0xC0 | canal, programa]))] * (canal != 9) + ev, key=lambda e: e[0])
     out, ult = b"", 0
     for t, m in ev:
@@ -73,10 +79,10 @@ def agudos(fc):
 
 # por estilo: programa de la melodía, batería, nivel de cada parte en dB (respecto de la melodía)
 ESTILOS = dict(
-    balada=dict(mel=25, acomp="arpegio", pad=48, bat=None, niv=dict(gtr=-10, bajo=-7, pad=-15), sala=0.30, gira=0.03),
-    pop=dict(mel=25, acomp="rasgueo", pad=89, bat="pop", niv=dict(gtr=-11, bajo=-6, pad=-16, bat=-8), sala=0.2, gira=0.0),
+    balada=dict(mel=25, acomp="arpegio", pad=48, bat=None, niv=dict(gtr=-15, bajo=-12, pad=-24), sala=0.34, gira=0.03),
+    pop=dict(mel=25, acomp="rasgueo", pad=89, bat="pop", niv=dict(gtr=-11, bajo=-8, pad=-23, bat=-10), sala=0.24, gira=0.0),
     gospel=dict(mel=26, acomp="contra", pad=17, bat="shuffle", niv=dict(gtr=-13, bajo=-5, pad=-14, bat=-9), sala=0.18, gira=0.0),
-    rock=dict(mel=29, acomp="potencia", pad=None, bat="rock", niv=dict(gtr=-13, bajo=-8, bat=-8), sala=0.15, gira=0.0))
+    rock=dict(mel=29, acomp="potencia", pad=None, bat="rock", niv=dict(gtr=-20, bajo=-10, bat=-10), sala=0.15, gira=0.0))
 
 
 def sonido(v):
@@ -98,29 +104,29 @@ def sonido(v):
 
     # melodía
     if not acordes:
-        ev = []
+        ev, der = [], 0.0
         for i, n in enumerate(v.notas):
-            t = T(sw(n["b"])) + 0.004 + j()
+            der = 0.75 * der + r.normal(0, 0.007)
+            largo = n["d"] > 1.6 * v.p
+            t = T(sw(n["b"])) + 0.006 + float(np.clip(der + (0.012 if largo else 0), -0.022, 0.030))
             sig = [m for m in v.notas[i + 1:] if m["s"] == n["s"]]
             fin = min(n["t"] + n["d"] + 0.10, T(sw(sig[0]["b"])) - 0.012 if sig else 1e9, dur - 0.05)
             if i == len(v.notas) - 1:
                 fin = dur - 0.1
             m = AIRE[n["s"]] + n["f"]
             fr = math.sin(math.pi * ((n["b"] - anac) % (4 * comp)) / (4 * comp)) * 8        # la frase crece y descansa
-            ev += [(t, on(0, m, 84 + fuerte(n["b"]) + fr + r.normal(0, 3.5))), (fin, off(0, m)), (t - 0.004, bend(0, 0))]
-            if n["f"] >= 2 and n["d"] > 0.5:       # llega apenas de abajo, como un dedo real
+            ev += [(t, on(0, m, 72 + 1.3 * fuerte(n["b"]) + 1.6 * fr + (5 if largo else 0) + r.normal(0, 5))), (fin, off(0, m)), (t - 0.004, bend(0, 0))]
+            if n["f"] >= 2 and n["d"] > 0.5 and r.random() < 0.6:       # llega apenas de abajo, como un dedo real
                 for k in range(6):
-                    ev.append((t + 0.009 * k, bend(0, -38 * (1 - k / 5))))
+                    ev.append((t + 0.012 * k, bend(0, -(70 if e["mel"] == 29 else 45) * (1 - k / 5) ** 1.3)))
             if n["d"] > 0.85:                      # vibrato que entra de a poco
                 q = t + 0.32
-                ra = r.uniform(4.8, 5.6)
+                ra, va = r.uniform(4.3, 5.4), r.uniform(0.5, 1.2)
                 while q < min(fin, n["t"] + n["d"]) - 0.03:
                     u = min(1, (q - t - 0.32) / 0.5)
-                    ev.append((q, bend(0, (13 if n["f"] else 5) * u * math.sin(2 * math.pi * ra * (q - t)))))
+                    ev.append((q, bend(0, ((16 if e["mel"] == 29 else 11) * va if n["f"] else 0) * u * math.sin(2 * math.pi * ra * (q - t)))))
                     q += 0.015
         x = toca(ev, e["mel"], dur)
-        if e["mel"] == 29:
-            x = 0.7 * x + 0.3 * toca(ev, 27, dur)
         st["mel"] = eq(x, lambda f: agudos(85)(f) * (1 + 0.45 * np.exp(-((f - 2300) / 1300) ** 2)))
 
     fin_b = tot
@@ -144,10 +150,14 @@ def sonido(v):
             if k < 0.01:
                 n = [ns[0], alto[1]]
             else:
-                n = [alto[int(k * 2) % 3]] if int(k * 2) % 4 != 2 else [alto[2], alto[0]]
+                if k == 0.5:
+                    dib = [(0, 1, 2, 1, 0, 1, 2), (0, 2, 1, 2, 0, 2, 1), (1, 2, 0, 1, 2, 1, 0)][r.integers(3)]
+                n = [alto[dib[(int(k * 2) - 1) % 7]]]
+                if abs(k % 1 - 0.5) < 0.01 and r.random() < 0.22:      # a veces deja respirar
+                    n = []
             for q in n:
                 t = T(b) + j(0.009)
-                ev += [(t, on(0, q, 62 + fuerte(b) + r.normal(0, 5))), (min(t + 1.7, dur), off(0, q))]
+                ev += [(t, on(0, q, 58 + fuerte(b) + r.normal(0, 7))), (min(t + r.uniform(1.2, 2.2), dur), off(0, q))]
             b += 0.5
     elif e["acomp"] == "rasgueo":
         b = anac
