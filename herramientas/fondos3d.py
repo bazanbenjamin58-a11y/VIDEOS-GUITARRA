@@ -473,6 +473,9 @@ def render(nombre, exposicion=0, contraste="AgX - Medium High Contrast"):
     s.render.image_settings.file_format, s.render.image_settings.quality = "JPEG", 95
     s.render.filepath = f"{SALIDA}/{nombre}.jpg"
     bpy.ops.render.render(write_still=True)
+    from PIL import Image, ImageStat
+    if ImageStat.Stat(Image.open(s.render.filepath).convert("L")).mean[0] < 12:
+        raise SystemExit("Error: salió negro " + nombre)
 
 
 # ---------- escenas ----------
@@ -860,10 +863,11 @@ def globos():
     for k, m in enumerate(petalo):
         o = [bola(.03 * math.cos(q * 1.047), .03 * math.sin(q * 1.047), 0, .024, m, (1, 1, .4)) for q in range(6)] + [bola(0, 0, .006, .017, centro)]
         bpy.ops.object.select_all(action="DESELECT")
-        o[0].data = o[0].data.copy()
         for q in o:
+            q.data = q.data.copy()
             q.select_set(True)
         C.view_layer.objects.active = o[0]
+        bpy.ops.object.transform_apply()
         bpy.ops.object.join()
         C.object.location = (0, -90, 0)
         flores.append(C.object)
