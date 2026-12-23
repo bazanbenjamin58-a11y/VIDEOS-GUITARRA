@@ -502,7 +502,114 @@ def musica_folk(d):
     return cuerdas + fondo
 
 
-MUSICA = dict(folk=musica_folk, pop=musica_pop, rock=musica_rock, blues=musica_blues, lofi=musica_lofi)
+def _mezcla(d, golpes, vol):
+    """golpes: (segundo, onda). Suma y normaliza"""
+    out = np.zeros(int(round(d * SR)), np.float32)
+    for t, x in golpes:
+        i = int(t * SR)
+        if i >= len(out):
+            continue
+        x = x[:len(out) - i]
+        out[i:i + len(x)] += x
+    return _norm_vol(out, vol)
+
+
+def musica_vals(d):
+    """vals clásico de guitarra en La menor, 3/4, sin batería"""
+    beat = 60 / 116
+    prog = [("A2", "E4", "A4", "C5"), ("E2", "E4", "G#4", "B4"), ("A2", "E4", "A4", "C5"), ("D3", "F4", "A4", "D5"),
+            ("A2", "E4", "A4", "C5"), ("B2", "D4", "F4", "B4"), ("E2", "D4", "G#4", "B4"), ("A2", "C4", "E4", "A4")]
+    mel = ["E5", "D5", "C5", "F5", "E5", "D5", "B4", "A4"]
+    g = []
+    for k in range(int(d / (beat * 3)) + 1):
+        b, *ac = prog[k % 8]
+        t0 = k * beat * 3
+        g.append((t0, pluck(hz(b), 1.6) * 1.1))
+        g.append((t0, pluck(hz(mel[k % 8]), 1.2, seed=k) * 0.75))
+        for j in (1, 2):
+            for m, n in enumerate(ac):
+                g.append((t0 + beat * j + m * 0.012, pluck(hz(n), 0.6, seed=m + j) * 0.38))
+    return _mezcla(d, g, 0.19)
+
+
+def musica_milonga(d):
+    """milonga campera en Mi menor: bordona 3-3-2 y acordes arriba, 84 bpm"""
+    beat = 60 / 84
+    st = beat / 4
+    prog = [("E2", "B2", "E4", "G4", "B4"), ("E2", "B2", "E4", "G4", "B4"), ("B2", "F#3", "D#4", "A4", "B4"),
+            ("E2", "B2", "E4", "G4", "B4")]
+    g = []
+    for k in range(int(d / (beat * 2)) + 1):
+        b, q, *ac = prog[k % 4]
+        t0 = k * beat * 2
+        for paso, n, v in ((0, b, 1.1), (3, q, 0.9), (6, b, 1.0)):
+            g.append((t0 + paso * st, pluck(hz(n), 0.9, seed=paso) * v))
+        for paso, i in ((1, 0), (2, 1), (4, 2), (5, 1), (7, 0)):
+            g.append((t0 + paso * st, pluck(hz(ac[i]), 0.8, seed=paso + 9) * 0.6))
+    return _mezcla(d, g, 0.12)
+
+
+def musica_reggae(d):
+    """reggae soleado en Sol, 76 bpm: guitarra a contratiempo, bajo y batería one drop"""
+    bpm = 76
+    beat = 60 / bpm
+    prog = [("G2", ("G3", "B3", "D4")), ("C3", ("G3", "C4", "E4")), ("G2", ("G3", "B3", "D4")), ("D3", ("F#3", "A3", "D4"))]
+    ch, bj = [], []
+    for k in range(int(d / (beat * 4)) + 1):
+        b, ac = prog[k % 4]
+        t0 = k * beat * 4
+        for j in range(4):
+            for m, n in enumerate(ac):
+                ch.append((t0 + beat * (j + 0.5) + m * 0.006, pluck(hz(n) * 2, 0.16, seed=m)))
+        for pos, m, l in ((0, 1, 0.8), (1.5, 1.5, 0.4), (2, 1, 0.5), (3, 1.25, 0.4)):
+            f = hz(b) / 2 * m
+            ch_ = tone(f * 2, beat * l, "sine", decay=0.35) + tone(f * 4, beat * l, "sine", decay=0.12) * 0.25
+            bj.append((t0 + pos * beat, ch_))
+    return _mezcla(d, ch, 0.05) + _mezcla(d, bj, 0.075) + drums(d, bpm, "h.h.h.h.k.h.h.h.", vol=0.05)
+
+
+def musica_epica(d):
+    """marcha de tambores graves con cuerdas en Re menor, 96 bpm (historias de batallas)"""
+    bpm = 96
+    beat = 60 / bpm
+    rng = np.random.default_rng(5)
+    n = int(0.7 * SR)
+    tt = np.arange(n) / SR
+    tambor = (np.sin(2 * np.pi * (62 * tt + 26 * (1 - np.exp(-tt * 22)) / 22)) * np.exp(-tt * 7)).astype(np.float32)
+    parche = (rng.standard_normal(n) * np.exp(-tt * 40)).astype(np.float32) * 0.25
+    golpe = tambor + fft_filter(parche, 90, 1200)
+    tam = []
+    for k in range(int(d / (beat * 4)) + 1):
+        for pos, v in ((0, 1.0), (0.75, 0.55), (1.5, 0.6), (2, 0.95), (3, 0.6), (3.25, 0.45), (3.5, 0.7)):
+            tam.append(((k * 4 + pos) * beat, golpe * v))
+    cuer = pad([chord("D3", "A3", "D4", "F4"), chord("A#2", "F3", "D4", "F4"), chord("F3", "A3", "C4", "F4"),
+                chord("C3", "G3", "C4", "E4")], d, "saw", vol=0.05, bar=beat * 4, cutoff=1100)
+    ost = []
+    esc = ["D4", "D4", "F4", "D4", "A4", "G4", "F4", "E4"]
+    for k in range(int(d / (beat / 2)) + 1):
+        ost.append((k * beat / 2, pluck(hz(esc[k % 8]), 0.35, seed=k % 8)))
+    return _mezcla(d, tam, 0.12) + cuer + _mezcla(d, ost, 0.05)
+
+
+def musica_bossa(d):
+    """bossa nova suave, 124 bpm: bajo, acordes con séptima y escobillas"""
+    bpm = 124
+    beat = 60 / bpm
+    prog = [("D3", ("F4", "A4", "C5")), ("G2", ("F4", "B4", "D5")), ("C3", ("E4", "G4", "B4")), ("A2", ("G4", "C#5", "E5"))]
+    g, bj = [], []
+    for k in range(int(d / (beat * 4)) + 1):
+        b, ac = prog[k % 4]
+        t0 = k * beat * 4
+        for pos in (0, 1.5, 3, 3.5) if k % 2 else (0, 1, 2.5):
+            for m, n in enumerate(ac):
+                g.append((t0 + pos * beat + m * 0.008, pluck(hz(n), 0.55, seed=m)))
+        for pos, m in ((0, 1), (1.5, 1), (2, 1.5), (3.5, 1.5)):
+            bj.append((t0 + pos * beat, pluck(hz(b) * m, 0.7, seed=3)))
+    return _mezcla(d, g, 0.10) + _mezcla(d, bj, 0.12) + drums(d, bpm, "h.hhh.hhh.hhh.hh", vol=0.022)
+
+
+MUSICA = dict(folk=musica_folk, pop=musica_pop, rock=musica_rock, blues=musica_blues, lofi=musica_lofi,
+              vals=musica_vals, milonga=musica_milonga, reggae=musica_reggae, epica=musica_epica, bossa=musica_bossa)
 
 
 def audio(ctx, extra=()):

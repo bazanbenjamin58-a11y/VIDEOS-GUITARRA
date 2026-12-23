@@ -15,6 +15,11 @@ PALETAS = dict(
     rojo=((90, 20, 30), (255, 135, 105), (255, 250, 240), (60, 20, 25), (210, 45, 45), "cuaderno"),
     verde=((18, 60, 45), (170, 240, 60), WHITE, (20, 40, 30), (35, 130, 50), "blanca"),
     violeta=((30, 16, 55), (255, 130, 230), (32, 20, 52), WHITE, (255, 130, 230), "neon"),
+    naranja=((74, 32, 10), (255, 176, 66), WHITE, (54, 26, 12), (226, 96, 22), "blanca"),
+    turquesa=((8, 54, 62), (122, 240, 226), (255, 253, 245), (10, 48, 56), (0, 136, 142), "cuaderno"),
+    oro=((30, 23, 12), (255, 208, 96), (32, 27, 20), WHITE, (255, 208, 96), "neon"),
+    lima=((18, 32, 22), (190, 255, 86), (22, 32, 26), WHITE, (190, 255, 86), "neon"),
+    lacre=((62, 34, 14), (255, 190, 92), (244, 226, 184), (66, 38, 18), (176, 58, 34), "pergamino"),
 )
 
 
@@ -26,7 +31,7 @@ def sub(pal, size=74):
 def spec(num, pal, musica, gancho, hasta, error, sello, fondos, poses, dibujo, tarjetas, preg, sfx="chime",
          lado="izq", transicion="barrido", ambiente="luces"):
     o, c, card, tinta, ac, est = PALETAS[pal]
-    sello_col = ac if est in ("blanca", "cuaderno") else (200, 60, 40)
+    sello_col = ac if est in ("blanca", "cuaderno", "pergamino") else (200, 60, 40)
     der = lado == "der"
     s = -1 if der else 1
 
@@ -38,7 +43,7 @@ def spec(num, pal, musica, gancho, hasta, error, sello, fondos, poses, dibujo, t
     return dict(
         num=num, acabado=True, musica=musica, vivo=True, transicion=transicion, ambiente=ambiente,
         pos_x=830 if der else 250, espejo=der,
-        tema=dict(barra=o, num=c, num_txt=o, gancho_borde=o, card=card, borde=o if est in ("blanca", "cuaderno") else c,
+        tema=dict(barra=o, num=c, num_txt=o, gancho_borde=o, card=card, borde=o if est in ("blanca", "cuaderno", "pergamino") else c,
                   tinta=tinta, estilo=est, acento=ac),
         gancho=[(g, c if i == 1 else WHITE) for i, g in enumerate(gancho)],
         gancho_hasta=hasta, error=error, sello=(sello, sello_col), sello_sfx=sfx,
