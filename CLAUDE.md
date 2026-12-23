@@ -116,11 +116,20 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
   (3.1-flash-tts-preview, 3.8-flash-tts, 3.8-flash-lite-tts) cuando uno da 429. La voz Charon es la misma.
 - La voz se guarda en `trabajo/estilos_2d/gemini_*.pcm`. Si el texto no cambia, no se pide de nuevo.
 
+## Fondos 3D de alta calidad (desde el #151, pedido del usuario 2026-12-23: "que se noten de muy buena calidad")
+- `herramientas/fondos3d.py` los modela y renderiza con Blender (gratis, luz y materiales reales). El encabezado del archivo dice cómo
+  instalar `bpy` y cómo probar en chico. Final 1080x1920: varios minutos cada uno, de a uno por vez (usa todos los núcleos).
+- Hechos: 78 estación espacial, 79 altiplano, 80 taller de violines, 81 iglesia de madera, 82 micro de noche, 83 disquería,
+  84 globos, 85 bosque de otoño, 86 ladrillo con neón, 87 estudio de grabación, 88 pared de guitarras, 89 azotea de noche,
+  90 sala con piano, 91 teatro. **Son los preferidos**: usar estos y sumar escenas 3D nuevas en cada tanda en vez de los dibujados planos.
+- Para una escena nueva: función con piezas ya hechas (`guitarra`, `violin`, `ampli`, `maceta`, `lampara`, `bombitas`, `piso_tablas`,
+  `ladrillos`, `terreno`...), `camara()` al final y una línea en `ESCENAS`. El centro de abajo queda libre para el personaje.
+
 ## Numeración
 - Manejo del perfil y criterios de publicación: ver `ESTRATEGIA.md`.
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#151** en adelante (#49-#150 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
+- Los próximos van del **#166** en adelante (#49-#165 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia

@@ -27,21 +27,24 @@ SUB = dict(font="arialblack", size=74, col=(255, 255, 255), hi=(255, 214, 10), s
            maxw=900, upper=True, pop=0.08, shadow=NAVY, maxwords=4)
 
 
+F3D = range(78, 1000)  # fondos 3D (herramientas/fondos3d.py): se muestran nítidos
+
+
 def fondo(n):
     im = Image.open(glob.glob(FONDOS + f"fondo_{n:02d}_*.jpg")[0]).convert("RGB").resize((W * SS, H * SS), Image.LANCZOS)
     sh = Image.new("L", (1, H * SS))
     for y in range(H * SS):
         k = clamp((y / (H * SS) - 0.62) / 0.3)
-        sh.putpixel((0, y), int(150 * smooth(k)))
+        sh.putpixel((0, y), int((95 if n in F3D else 150) * smooth(k)))
     sh = sh.resize((W * SS, H * SS))
     return Image.composite(Image.new("RGB", im.size, (12, 8, 30)), im, sh)
 
 
 # ---------------------------------------------------------------- acabado (más definición y volumen)
-def fondo_profundo(im):
+def fondo_profundo(im, n=0):
     """fondo apenas desenfocado y con más contraste, para que el personaje y las tarjetas resalten"""
     from PIL import ImageFilter, ImageEnhance
-    im = im.filter(ImageFilter.GaussianBlur(3.2))
+    im = im.filter(ImageFilter.GaussianBlur(0.9 if n in F3D else 3.2))
     im = ImageEnhance.Contrast(im).enhance(1.08)
     return ImageEnhance.Color(im).enhance(1.1)
 
@@ -92,7 +95,7 @@ def setup(ctx, SPEC):
     TEMA["acabado"] = SPEC.get("acabado", False)
     ctx.fondos = [(T(ctx, a), fondo(n)) for a, n in SPEC["fondos"]]
     if SPEC.get("acabado"):
-        ctx.fondos = [(a, fondo_profundo(im)) for a, im in ctx.fondos]
+        ctx.fondos = [(a, fondo_profundo(im, n)) for (a, im), (_, n) in zip(ctx.fondos, SPEC["fondos"])]
     if SPEC.get("vivo"):  # fondo un 7 % más grande, para que se pueda mover
         ctx.fondos = [(a, im.resize((int(W * SS * 1.07), int(H * SS * 1.07)), Image.BICUBIC)) for a, im in ctx.fondos]
     ctx.poses = [(T(ctx, a), g) for a, g in SPEC.get("poses", [])]

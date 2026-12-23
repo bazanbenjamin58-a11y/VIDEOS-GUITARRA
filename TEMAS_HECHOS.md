@@ -161,5 +161,20 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 148 La Frankenstein de 130 dólares
 - 149 Way Maker nació en Nigeria
 - 150 Océanos, 61 semanas en el uno
+- 151 Fa sin cejilla
+- 152 Cambiá de nota sin levantar el dedo
+- 153 Una canción sin púa ni rasgueo
+- 154 El truco del metrónomo
+- 155 Tu primer acorde lleva dos dedos
+- 156 Tu solo suena a robot
+- 157 Le cortó el parlante al ampli
+- 158 La falla que inventó el fuzz
+- 159 Stradivari también hacía guitarras
+- 160 La guitarra que salió sin nombre
+- 161 El instrumento hecho con un animal
+- 162 La guitarra que no necesita correa
+- 163 La madrina del rock tocaba góspel
+- 164 Canta al Señor nació en un piano desafinado
+- 165 La escribió en diez minutos
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
