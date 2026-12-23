@@ -192,3 +192,82 @@ def carita(tp, x, y, r, col, feliz=1.0, borde=(30, 30, 40)):
 def lerp3(a, b, k):
     k = max(0, min(1, k))
     return tuple(int(x + (y - x) * k) for x, y in zip(a, b))
+
+
+def giro(x, y, s=1.0, ang=0):
+    """para dibujar piezas giradas: devuelve f(a, b), que lleva puntos propios a la tarjeta"""
+    q = math.radians(ang)
+    c, n = math.cos(q) * s, math.sin(q) * s
+    return lambda a, b: (x + a * c - b * n, y + a * n + b * c)
+
+
+def disco(tp, x, y, r, col, t, vueltas=0.5):
+    """vinilo que gira"""
+    tp.circle(x, y, r, fill=(20, 20, 26), outline=(70, 70, 82), w=3)
+    for k in (0.84, 0.68, 0.52):
+        tp.circle(x, y, r * k, outline=(62, 62, 74), w=2)
+    q = t * vueltas * 2 * math.pi
+    for d in (0, math.pi):
+        tp.line([(x + r * k * math.cos(q + d + j), y + r * k * math.sin(q + d + j)) for k, j in ((0.44, 0), (0.92, 0.06))], 4, (110, 110, 126))
+    tp.circle(x, y, r * 0.36, fill=col)
+    tp.circle(x + r * 0.22 * math.cos(q), y + r * 0.22 * math.sin(q), r * 0.055, fill=WHITE)
+    tp.circle(x, y, r * 0.05, fill=(20, 20, 26))
+
+
+def monigote(tp, x, y, s, ropa, pelo=(52, 34, 26), piel=(236, 188, 150), brazos=(18, 18), boca=0.0, borde=(28, 28, 38), pant=None, espalda=False):
+    """personita genérica de apoyo (no es el conductor). x, y = pies; brazos en grados: 0 colgando, 90 al costado, 180 arriba"""
+    pant = pant or tuple(int(c * 0.45) for c in ropa)
+    for g, dx in ((5 * s, 1), (0, 0)):
+        o = bool(dx)
+        for d in (-1, 1):
+            tp.line([(x + d * 9 * s, y - 46 * s), (x + d * 10 * s, y - 4 * s)], 14 * s + g, borde if o else pant)
+        for d, a in zip((-1, 1), brazos):
+            q = math.radians(a)
+            x0, y0 = x + d * 18 * s, y - 84 * s
+            x1, y1 = x0 + d * 36 * s * math.sin(q), y0 + 36 * s * math.cos(q)
+            tp.line([(x0, y0), (x1, y1)], 11 * s + g, borde if o else ropa)
+            tp.circle(x1, y1, 7 * s + g / 2, fill=borde if o else piel)
+        tp.rect(x - 21 * s - g / 2, y - 96 * s - g / 2, x + 21 * s + g / 2, y - 38 * s + g / 2, fill=borde if o else ropa, r=11 * s)
+        tp.circle(x, y - 116 * s, 20 * s + g / 2, fill=borde if o else (pelo if espalda else piel))
+    if espalda:
+        return
+    tp.poly([(x + 20.5 * s * math.cos(a), y - 116 * s + 20.5 * s * math.sin(a)) for a in [math.pi + 0.12 + i * (math.pi - 0.24) / 14 for i in range(15)]]
+            + [(x + 10 * s, y - 124 * s), (x - 6 * s, y - 126 * s)], fill=pelo)
+    for d in (-1, 1):
+        tp.circle(x + d * 7 * s, y - 116 * s, 2.4 * s, fill=borde)
+    if boca > 0.06:
+        tp.ellipse(x - 5 * s, y - 107 * s - 5 * s * boca, x + 5 * s, y - 107 * s + 5 * s * boca, fill=(120, 30, 40))
+    else:
+        tp.line([(x - 5 * s, y - 107 * s), (x, y - 105 * s), (x + 5 * s, y - 107 * s)], 2.4 * s, borde)
+
+
+def teclado(tp, x0, y0, x1, y1, n, activas=(), col=(255, 150, 60), borde=(28, 28, 38)):
+    """piano de frente, n teclas blancas; activas = índices de teclas blancas apretadas"""
+    a = (x1 - x0) / n
+    for i in range(n):
+        tp.rect(x0 + i * a, y0, x0 + (i + 1) * a, y1, fill=col if i in activas else WHITE, outline=borde, w=3, r=4)
+    for i in range(n - 1):
+        if i % 7 not in (2, 6):
+            tp.rect(x0 + (i + 1) * a - a * 0.3, y0, x0 + (i + 1) * a + a * 0.3, y0 + (y1 - y0) * 0.6, fill=(26, 26, 32), r=4)
+
+
+def libro(tp, x, y, s, lineas, tapa, hoja=(252, 246, 228), tinta=(60, 44, 30), size=26):
+    """libro abierto, con texto en las dos hojas: lineas = (izquierda, derecha), cada una lista de renglones"""
+    tp.poly([(x - 172 * s, y - 92 * s), (x, y - 76 * s), (x + 172 * s, y - 92 * s), (x + 172 * s, y + 96 * s), (x, y + 112 * s), (x - 172 * s, y + 96 * s)], fill=tapa)
+    for d in (-1, 1):
+        tp.poly([(x, y - 82 * s), (x + d * 80 * s, y - 104 * s), (x + d * 160 * s, y - 98 * s), (x + d * 160 * s, y + 82 * s), (x + d * 80 * s, y + 76 * s), (x, y + 98 * s)], fill=hoja)
+        ls = lineas[0 if d < 0 else 1]
+        for i, l in enumerate(ls):
+            yy = y + (i - (len(ls) - 1) / 2) * 38 * s
+            if l:
+                tp.text(x + d * 81 * s, yy, l, "arialblack", min(size, 138 / (0.7 * len(l))) * s, tinta)
+            else:
+                tp.line([(x + d * 26 * s, yy), (x + d * 138 * s, yy)], 4 * s, (206, 194, 168))
+    tp.line([(x, y - 82 * s), (x, y + 98 * s)], 4 * s, (190, 176, 146))
+
+
+def cartel(tp, x, y, w, h, s, fondo, col, ang=0, size=40, borde=None):
+    """cartelito girado con texto"""
+    f = giro(x, y, 1, ang)
+    tp.poly([f(-w / 2, -h / 2), f(w / 2, -h / 2), f(w / 2, h / 2), f(-w / 2, h / 2)], fill=fondo, outline=borde, w=5)
+    tp.text(x, y, s, "arialblack", min(size, (w - 16) / (0.7 * len(s))), col)

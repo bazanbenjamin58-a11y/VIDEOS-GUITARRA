@@ -367,14 +367,14 @@ def sol(rot, fuerza, h="fff0d8", ang=.02):
     l.energy, l.color, l.angle = fuerza, rgb(h)[:3], ang
 
 
-def area(loc, hacia, fuerza, tam=1, h="ffffff", tam2=None):
+def area(loc, hacia, fuerza, tam=1, h="ffffff", tam2=None, brillo=True):
     bpy.ops.object.light_add(type="AREA", location=loc)
     o = C.object
     o.rotation_euler = (Vector(hacia) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     o.data.energy, o.data.size, o.data.color = fuerza, tam, rgb(h)[:3]
     if tam2:
         o.data.shape, o.data.size_y = "RECTANGLE", tam2
-    o.visible_camera = False
+    o.visible_camera, o.visible_glossy = False, brillo
 
 
 def foco(loc, hacia, fuerza, abre=40, h="ffffff", blando=.6, r=.05):
@@ -3096,6 +3096,1594 @@ def biblioteca():
     camara()
 
 
+def torno(perfil, mat, loc=(0, 0, 0), rot=(0, 0, 0), n=48, esc=1):
+    """cuerpo de revolución: perfil [(radio, z)] de abajo hacia arriba"""
+    v = [(r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n), z) for r, z in perfil for k in range(n)]
+    f = [(j * n + k, j * n + (k + 1) % n, (j + 1) * n + (k + 1) % n, (j + 1) * n + k) for j in range(len(perfil) - 1) for k in range(n)]
+    me = bpy.data.meshes.new("to")
+    me.from_pydata(v, [], f)
+    o = objeto("to", me, loc, rot)
+    o.scale = esc if isinstance(esc, tuple) else (esc,) * 3
+    return pone(o, mat, 0, True)
+
+
+def letrero(txt, x, y, z, tam, mat, grosor=.02, rot=(math.pi / 2, 0, 0), fuente=None):
+    """texto en relieve, centrado, mirando a cámara"""
+    cu = bpy.data.curves.new("l", "FONT")
+    cu.body, cu.size, cu.extrude, cu.bevel_depth, cu.align_x, cu.align_y = txt, tam, grosor, tam * .012, "CENTER", "CENTER"
+    if fuente:
+        cu.font = bpy.data.fonts.load(fuente)
+    o = bpy.data.objects.new("l", cu)
+    C.collection.objects.link(o)
+    cu.materials.append(mat)
+    o.location, o.rotation_euler = (x, y, z), rot
+    return o
+
+
+def damero(c1, c2, escala, rug=.2, barniz=.5):
+    m, nt, b = nuevo("damero")
+    t = textura(nt, "ShaderNodeTexChecker", escala)
+    t.inputs["Color1"].default_value, t.inputs["Color2"].default_value = rgb(c1), rgb(c2)
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value, b.inputs["Coat Weight"].default_value = rug, barniz
+    return m
+
+
+def antorcha(x, y, z, s=1, fuerza=30):
+    hi = liso("2a2420", .5, .6)
+    cil(x, y, z - .28 * s, .028 * s, .6 * s, madera("3a2214", "7a4e2c", "z", .8, 0), n=16)
+    cil(x, y, z + .02, .05 * s, .12 * s, hi, r2=.085 * s, n=20)
+    for k in range(5):
+        llama(x + .03 * math.cos(k * 1.3) * s, y + .03 * math.sin(k * 1.3) * s, z + .05 * s, (.34 - .03 * k) * s, .055 * s, k + 3)
+    punto((x, y - .12, z + .3 * s), fuerza, "ff9a48", .1)
+
+
+def organo():
+    """nave de piedra con órgano de tubos, rosetón y velas"""
+    caja(0, -2, -.06, 8, 12, .1, damero("d2c6ac", "54463c", 1.55, .16, .6), 0)
+    pie, pie2 = revoque("a2926f", "c8b892", 2.2, .35), revoque("857558", "ab9b7b", 3, .35)
+    caja(0, 1.0, 3.6, 8, .2, 8, pie, 0)
+
+    def ojiva(y, a, z0, alto, g, mat):
+        q = [(a * u, (max(0, 1 - ((abs(u) * a + .45 * a) / (1.45 * a)) ** 2)) ** .5) for u in [k / 24 - 1 for k in range(49)]]
+        top = max(b for _, b in q)
+        caño([(x, y, z0 + alto * b / top) for x, b in q], g, mat)
+    for y in (.45, -1.6, -3.7):
+        for s in (-1, 1):
+            x = s * 2.35
+            for dx, dy, r in ((0, 0, .2), (-s * .18, 0, .085), (0, -.18, .085), (-s * .13, -.13, .07), (-s * .13, .13, .07)):
+                cil(x + dx, y + dy, 1.95, r, 3.9, pie, n=32, bisel=0)
+            caja(x, y, .15, .62, .62, .3, pie2, .03)
+            torno([(.2, 0), (.24, .05), (.24, .1), (.33, .24), (.35, .3)], pie2, (x, y, 3.68))
+        ojiva(y, 2.25, 3.95, 1.75, .1, pie2)
+        ojiva(y, 2.05, 3.95, 1.5, .05, pie)
+    for s in (-1, 1):
+        caja(s * 2.95, -2, 3, .2, 8, 7, pie, 0)
+        for y in (-.6, -2.7):
+            for z0, col in ((1.7, "c83a20"), (2.3, "2a5ac8"), (2.9, "e0a020")):
+                caja(s * 2.83, y, z0, .04, .62, .54, liso(col, .3, emite=1.5), .01)
+            foco((s * 2.7, y, 3.2), (0, y - 1.2, 0), 130, 50, "ffcf90", .8, .2)
+    est, oro = liso("dcd8cc", .16, 1), liso("e0a838", .22, 1)
+    mad, madx = madera("34190c", "7a4422", "z", .32, .5), madera("34190c", "7a4422", "x", .32, .5)
+    osc = liso("120a06", .9)
+    caja(0, .6, .95, 4.0, .7, 1.9, mad, .02)
+    for k in range(7):
+        caja(-1.71 + k * .57, .23, 1.2, .44, .05, .96, madx, .03)
+        caja(-1.71 + k * .57, .2, 1.2, .3, .03, .78, mad, .03)
+    for z in (1.9, .62):
+        caja(0, .5, z, 4.12, .84, .09, madx, .02)
+        caja(0, .06, z + .05, 4.12, .02, .025, oro, .004)
+
+    def tubo(x, y, z, r, h):
+        cil(x, y, z + .13, r * .3, .26, est, r2=r, n=28, bisel=0)
+        cil(x, y, z + .26 + h / 2, r, h, est, n=28, bisel=0)
+        caja(x, y - r * .86, z + .33, r * 1.15, r * .36, .055 + r * .4, osc, .006)
+        aro(x, y, z + .28, r * 1.01, .004, oro)
+    for cx, n, r, h, paso, dh, a in ((0, 4, .066, 2.5, .15, .25, 1.18), (-1.5, 3, .058, 2.0, .135, .22, .92), (1.5, 3, .058, 2.0, .135, .22, .92)):
+        for k in range(-n + 1, n):
+            tubo(cx + k * paso, .42 - .26 * math.cos(k * .5), 1.96, r, h - dh * abs(k))
+        for s in (-1, 1):
+            caja(cx + s * a / 2, .5, 1.96 + h * .5, .07, .5, h * .98, mad, .015)
+            caja(cx + s * a / 2, .24, 1.96 + h * .5, .03, .02, h * .96, oro, .004)
+        pts = [(cx + a * .56 * u, .3, 1.96 + h * (.98 + .34 * (1 - abs(u)) ** .8)) for u in [q / 10 - 1 for q in range(21)]]
+        caño(pts, .055, mad)
+        caño([(x, y - .05, z + .02) for x, y, z in pts], .016, oro)
+        bola(cx, .3, 1.96 + h * 1.36 + .06, .07, oro)
+    for s in (-1, 1):
+        for k in range(4):
+            tubo(s * (.67 + k * .1), .34, 1.96, .034, .85 + .16 * k)
+        caja(s * .82, .5, 3.6 - .42, .5, .4, .06, mad, .01)
+    # consola: teclados, atril y banqueta
+    caja(0, -.1, .55, 1.25, .5, 1.1, mad, .02)
+    for f in range(2):
+        z, y = 1.03 + f * .09, -.36 + f * .12
+        caja(0, y, z - .02, 1.1, .16, .03, liso("f6f0e0", .25, barniz=.5), .004)
+        for k in range(34):
+            caja(-.53 + k * .0325, y - .001, z - .003, .002, .16, .006, osc, 0)
+            if k % 7 not in (2, 6):
+                caja(-.514 + k * .0325, y + .03, z + .004, .016, .09, .02, osc, .003)
+    caja(0, -.02, 1.36, .8, .02, .34, madx, .01, (-.2, 0, 0))
+    caja(0, -.06, 1.38, .5, .01, .3, liso("f4ead0", .8), .002, (-.2, 0, 0))
+    # rosetón
+    cols = [liso(c, .2, emite=1.7) for c in ("e02a1c", "2458d0", "f0a818", "1c9a58", "9a30b8", "20a0c8")]
+    zr = 5.35
+    for r0, nn, r in ((.86, 16, .15), (.52, 10, .13)):
+        for k in range(nn):
+            q = 2 * math.pi * k / nn
+            cil(r0 * math.cos(q), .88, zr + r0 * math.sin(q), r, .03, cols[(k + (r0 > .6)) % 6], (math.pi / 2, 0, 0), 0, n=24)
+        aro(0, .86, zr, r0 + r + .03, .035, pie2, (math.pi / 2, 0, 0))
+    cil(0, .88, zr, .3, .03, liso("ffe8a8", .2, emite=3), (math.pi / 2, 0, 0), 0)
+    aro(0, .86, zr, .32, .035, pie2, (math.pi / 2, 0, 0))
+    for s in (-1, 1):
+        torno([(.2, 0), (.2, .03), (.06, .08), (.03, .16), (.03, 1.1), (.07, 1.16), (.05, 1.2)], oro, (s * 1.45, -1.15, 0))
+        for k in range(5):
+            x, z = s * 1.45 + (k - 2) * .13, 1.42 - .05 * abs(k - 2)
+            caño([(s * 1.45, -1.15, 1.15), (x, -1.15, z - .16), (x, -1.15, z - .1)], .011, oro)
+            cil(x, -1.15, z, .02, .2, liso("fff4dc", .5), n=16)
+            llama(x, -1.15, z + .1, .09, .016, k)
+        punto((s * 1.45, -1.3, 1.7), 26, "ffb060", .1)
+    guitarra((1.5, -1.95, .54), "acustica", "d09a5a", 1.4, (math.radians(-10), 0, math.radians(-26)))
+    for x in (-.5, .5):
+        foco((x, .7, 5.6), (x * 1.4, -4.4, 0), 620, 34, "ffe0a8", .7, .15)
+    area((0, -5.8, 5), (0, .4, 2.6), 330, 3, "ffe6c4")
+    niebla(.014, "ffeccc", ((0, -2.2, 3.2), (5.6, 6.2, 6.4)))
+    cielo("ffe0b8", .32)
+    camara(-6.3, 1.5, 2.0, 72)
+
+
+def helicoptero(loc, esc=1, ang=0, color="d8402c"):
+    pin, bl = liso(color, .2, barniz=1), liso("f4f0e6", .25, barniz=.8)
+    vi, gr = liso("0e2230", .04, .3, barniz=1), liso("2a2c30", .35, .7)
+    o = [bola(0, .1, 1.35, .8, pin, (.86, 1.35, .9)), bola(0, -.42, 1.42, .72, vi, (.9, 1.0, .88)),
+         cil(0, 2.5, 1.62, .24, 2.9, pin, (-math.pi / 2, 0, 0), .01, .09), cil(0, 2.2, 1.625, .23, .28, bl, (-math.pi / 2, 0, 0), 0, .212)]
+    for x in (-.3, 0, .3):
+        o.append(caño([(x * 1.02, -.42 - .72 * math.sqrt(max(0, 1 - (x / .65) ** 2)) * math.cos(q), 1.42 + .64 * math.sqrt(max(0, 1 - (x / .65) ** 2)) * math.sin(q)) for q in [k * math.pi / 20 - .4 for k in range(17)]], .013, gr))
+    o += [caja(0, .15, 2.1, .5, .9, .3, pin, .1), cil(0, .15, 2.36, .055, .34, gr), cil(0, .15, 2.54, .13, .1, gr),
+          caja(0, 3.85, 2.05, .05, .42, .95, pin, .02, (.3, 0, 0)), caja(0, 3.55, 1.72, .9, .24, .035, bl, .012)]
+    for k, q in enumerate((.35, .35 + math.pi / 2)):
+        o.append(caja(0, .15, 2.58 + k * .012, 4.9, .19, .022, gr, .006, (0, 0, q)))
+        for s in (-1, 1):
+            o.append(caja(s * 2.3 * math.cos(q), .15 + s * 2.3 * math.sin(q), 2.58 + k * .012, .3, .195, .026, liso("f0c020", .4), .006, (0, 0, q)))
+    for q in (.4, .4 + math.pi / 2):
+        o.append(caja(.1, 3.95, 2.1, .02, .06, .95, gr, .004, (q, 0, 0)))
+    for s in (-1, 1):
+        o.append(caño([(s * .72, -1.25, .3), (s * .72, -1.12, .1), (s * .72, -1.0, .05), (s * .72, 1.2, .05)], .042, gr))
+        for y in (-.6, .75):
+            o.append(caño([(s * .34, y, .78), (s * .66, y, .4), (s * .72, y, .06)], .032, gr))
+        o.append(caja(s * .665, .35, 1.32, .03, .62, .78, bl, .012, (0, 0, 0)))
+        o.append(caja(s * .685, .35, 1.5, .02, .46, .34, vi, .02))
+        o.append(bola(s * .3, -1.02, .92, .075, liso("fff0c8", .2, emite=14)))
+    return grupo(o, loc, esc, (0, 0, ang))
+
+
+def hangar():
+    """hangar abierto al atardecer, con helicóptero y banco de luthier"""
+    cielo_degrade([(0, "ffd090"), (.16, "ff9a68"), (.42, "a878b8"), (1, "2c3c88")], 1.0)
+    caja(0, -1, -.05, 14, 13, .1, liso("767c84", .3, barniz=.25), 0)
+    caja(0, 40, -.06, 160, 70, .1, revoque("3c3c44", "505058", .6, .2), 0)
+    for k in range(9):
+        caja(0, 7 + k * 3.4, .0, .22, 1.7, .012, liso("f0ece0", .7), 0)
+    terreno(lambda x, y: 6 * max(0, .4 + .7 * ruido(x * .03, y * .03, 9, 4)), -110, 110, 62, 110, 90, liso("4a3a6a", 1))
+    bola(-6, 108, 9, 5, liso("ffe0a0", .8, emite=3.5))
+    am = liso("f0b820", .5)
+    for s in (-1, 1):
+        caja(s * 1.55, -.8, .002, .09, 9, .006, am, 0)
+    chapa, vig = liso("8e98a2", .34, .85), liso("38485a", .4, .6)
+    R, zc = 3.05, 2.35
+    n, v, f = 220, [], []
+    for y in (-6, 4.6):
+        for k in range(n + 1):
+            q = math.pi * k / n
+            r = R + .03 * math.sin(k * 1.2)
+            v.append((r * math.cos(q), y, zc + r * .98 * math.sin(q)))
+    f = [(k, k + 1, n + 2 + k, n + 1 + k) for k in range(n)]
+    me = bpy.data.meshes.new("te")
+    me.from_pydata(v, [], f)
+    pone(objeto("te", me, (0, 0, 0), (0, 0, 0)), chapa, 0, True)
+    for s in (-1, 1):
+        for k in range(120):
+            cil(s * R, -6 + k * .089, zc / 2, .034, zc, chapa, n=8, bisel=0)
+    for y in (-3.2, -.9, 1.4, 3.7):
+        a = [(q, R - .06) for q in [math.pi * k / 30 for k in range(31)]]
+        for r in (R - .07, R - .4):
+            caño([(r * math.cos(q), y, zc + r * .98 * math.sin(q)) for q, _ in a], .034, vig)
+        for k in range(30):
+            q0, q1 = math.pi * k / 30, math.pi * (k + 1) / 30
+            r0, r1 = (R - .07, R - .4) if k % 2 else (R - .4, R - .07)
+            caño([(r0 * math.cos(q0), y, zc + r0 * .98 * math.sin(q0)), (r1 * math.cos(q1), y, zc + r1 * .98 * math.sin(q1))], .016, vig)
+        for s in (-1, 1):
+            caja(s * (R - .22), y, zc / 2, .14, .14, zc, vig, .01)
+    for x, y in ((-1.15, -.9), (1.15, -.9), (0, 1.4)):
+        lampara(x, y, 4.0, 5.0, 55, "28323c", "ffe0b0")
+    helicoptero((.15, 2.1, 0), 1.0, .5)
+    # banco con guitarra de caja redonda
+    t = madera("6b4022", "b57c44", "x", .5, .1)
+    caja(-1.72, -1.15, .86, 1.2, .62, .07, t, .012)
+    for x in (-2.2, -1.2):
+        caja(x, -1.15, .42, .08, .5, .84, vig, .01)
+    guitarra((-1.42, -1.1, 1.24), "acustica", "d8a45c", 1.2, (math.radians(-12), 0, math.radians(16)))
+    torno([(0, 0), (.12, .02), (.2, .08), (.245, .17), (.25, .22)], liso("16181c", .28, barniz=.6), (-1.8, -1.3, .9), (0, 0, 0))
+    roj = liso("b8241c", .3, barniz=.6)
+    caja(1.66, -1.0, .52, .8, .5, .86, roj, .03)
+    for k in range(5):
+        caja(1.66, -1.26, .2 + k * .165, .72, .02, .14, liso("d0342a", .3, barniz=.6), .01)
+        caja(1.66, -1.285, .235 + k * .165, .4, .025, .018, liso("e0e0e4", .2, 1), .005)
+    for s in (-1, 1):
+        cil(1.66 + s * .3, -1.1, .05, .05, .04, liso("141414", .8), (0, math.pi / 2, 0), n=20)
+    guitarra((1.6, -1.05, 1.28), "acustica", "7a3a1c", 1.15, (math.radians(-8), 0, math.radians(-14)))
+    area((0, 6.5, 3), (0, 0, 1.6), 380, 4, "ffb878", 3, False)
+    area((0, -5.8, 4.4), (0, 1, 1.4), 330, 3.5, "ffeedd", None, False)
+    niebla(.008, "ffd0a8", ((0, -.6, 2.6), (6, 10, 5.4)))
+    camara(-5.7, 1.45, 1.75, 71)
+
+
+def vaca(loc, ang=0, s=1, sem=0, base="f6f0e6", manchas="241a16"):
+    rnd = random.Random(sem)
+    bl, ne, ro, cu = liso(base, .7), liso(manchas, .7), liso("e89a92", .55), liso("d8c8a0", .4)
+    oj = liso("0a0606", .15, barniz=1)
+    o = [bola(0, 0, .98, .47, bl, (1.62, .92, 1.0)), bola(-.45, 0, 1.03, .42, bl, (1.05, .95, 1.0)), bola(.5, 0, 1.02, .4, bl, (1.1, .9, 1.05)),
+         bola(.82, 0, 1.2, .27, bl, (1.2, .74, 1.1)), bola(1.08, 0, 1.38, .21, bl, (1.25, .86, .95)), bola(1.3, 0, 1.28, .145, ro, (.86, 1.1, .85)),
+         bola(-.32, 0, .56, .17, ro, (1.1, 1, .8))]
+    for sy in (-1, 1):
+        o += [bola(1.4, sy * .06, 1.31, .024, ne, (.6, 1, 1)), bola(1.15, sy * .155, 1.47, .035, oj), bola(.98, sy * .27, 1.47, .1, bl, (.45, 1.35, .7)),
+              bola(.985, sy * .27, 1.465, .075, ro, (.45, 1.3, .6)), caño([(1.0, sy * .1, 1.55), (1.0, sy * .2, 1.62), (1.03, sy * .22, 1.74)], .024, cu)]
+        for x in (-.52, .52):
+            o += [cil(x, sy * .24, .38, .078, .76, bl, n=20, bisel=0, r2=.1), cil(x, sy * .24, .05, .088, .1, ne, n=20)]
+    for x, y, z, r in ((.12, -.36, 1.12, .27), (-.62, -.3, 1.22, .24), (.55, -.34, .92, .17), (-.2, .36, 1.2, .3), (.5, .32, 1.15, .22), (-.05, -.05, 1.4, .24), (-.75, .1, 1.1, .26)):
+        o.append(bola(x + rnd.uniform(-.06, .06), y, z + rnd.uniform(-.05, .05), r, ne, (1.15, .42 if abs(y) > .2 else 1, .9 if abs(y) > .2 else .3)))
+    o.append(bola(1.02, .1, 1.47, .13, ne, (1, .72, .85)))
+    o.append(caño([(-.82, 0, 1.25), (-.98, .02, 1.05), (-.97, .03, .7), (-.96, .02, .55)], .018, bl))
+    o.append(bola(-.96, .02, .5, .055, ne, (.8, .8, 1.7)))
+    return grupo(o, loc, s, (0, 0, ang))
+
+
+def granja():
+    """granja al amanecer: galpón rojo, vacas y fardos"""
+    cielo_degrade([(0, "ffe6ac"), (.14, "ffc48a"), (.38, "a4c8f0"), (1, "3f7ed6")], 1.05)
+    pasto = por_altura([(0, "3e6c24"), (.45, "628f34"), (1, "93ba4c")], -.6, 3.4, .5, .6)
+    terreno(lambda x, y: 3.4 * max(0, .25 + .8 * ruido(x * .045, y * .045, 4, 3)) * smooth((y - 14) / 22) - .02, -60, 60, 9, 80, 160, pasto)
+    terreno(lambda x, y: .1 * ruido(x * .5, y * .5, 2, 3) * smooth(abs(x) - .7), -14, 14, -6, 15, 120, pasto)
+    tie = revoque("a8825a", "c8a274", 3, .5)
+    terreno(lambda x, y: .035 + .03 * ruido(x, y, 7, 3) - .2 * smooth((abs(x - .25 * math.sin(y * .5)) - .55) * 3), -1.2, 1.2, -6, 13, 90, tie)
+    bola(-7, 78, 9.5, 4.2, liso("fff0c0", .8, emite=4))
+    # galpón
+    rojo, bco, te = madera("8a1c14", "bc3426", "z", .7, 0), liso("f6f0e4", .6), liso("5c6068", .4, .5)
+    bx, by, ba = 2.55, 9.5, 2.15
+    for k in range(22):
+        x = -ba + (k + .5) * 2 * ba / 22
+        u = abs(x) / ba
+        h = 4.3 - (u / .72) * .95 if u < .72 else 3.35 - (u - .72) / .28 * 1.0
+        caja(bx + x, by, h / 2, 2 * ba / 22 - .01, .1, h, rojo, .006)
+    caja(bx - ba, by + 2, 1.15, .1, 4, 2.3, rojo, 0)
+    per = [(-2.36, 2.2), (-1.62, 3.42), (0, 4.42), (1.62, 3.42), (2.36, 2.2)]
+    for (x0, z0), (x1, z1) in zip(per, per[1:]):
+        l, q = math.hypot(x1 - x0, z1 - z0), math.atan2(z1 - z0, x1 - x0)
+        caja(bx + (x0 + x1) / 2, by + 1.9, (z0 + z1) / 2 + .06, l + .06, 4.3, .09, te, .01, (0, -q, 0))
+        caja(bx + (x0 + x1) / 2, by - .1, (z0 + z1) / 2, l, .1, .15, bco, .01, (0, -q, 0))
+    for x, z, a, h in ((0, 1.05, 1.5, 2.1), (0, 3.25, .7, .72)):
+        caja(bx + x, by - .08, z, a, .08, h, rojo, .01)
+        for s in (-1, 1):
+            caja(bx + x + s * a / 2, by - .13, z, .1, .08, h + .1, bco, .01)
+            caja(bx + x, by - .13, z + s * h / 2, a + .1, .08, .1, bco, .01)
+        q = math.atan2(h, a)
+        for s in (-1, 1):
+            caja(bx + x, by - .13, z, math.hypot(a, h), .06, .09, bco, .01, (0, s * q, 0))
+    met = liso("c4ccd2", .3, .9)
+    cil(-.1, 13, 2.6, .95, 5.2, met, n=40)
+    for z in range(10):
+        aro(-.1, 13, .3 + z * .52, .955, .025, met)
+    torno([(1.0, 0), (.9, .3), (.6, .62), (.15, .82), (0, .86)], liso("a8b2ba", .3, .9), (-.1, 13, 5.2))
+    # alambrado de madera
+    pal = madera("6a5a48", "b09a7c", "x", .85, 0)
+    for s in (-1, 1):
+        for y0, y1 in ((-.4, 6.2),):
+            for k in range(5):
+                y = y0 + (y1 - y0) * k / 4
+                x = s * (1.35 + .13 * (y - y0))
+                caja(x, y, .5, .1, .1, 1.05, pal, .015)
+            for z in (.42, .82):
+                xa, xb = s * 1.35, s * (1.35 + .13 * (y1 - y0))
+                l = math.hypot(xb - xa, y1 - y0)
+                caja((xa + xb) / 2, (y0 + y1) / 2, z, l, .04, .11, pal, .012, (0, 0, math.atan2(y1 - y0, xb - xa)))
+    vaca((-2.0, 1.9, 0), -1.0, 1.02, 1)
+    vaca((2.35, 2.9, 0), math.pi + .75, 1.0, 2, "f6f0e6", "7a4322")
+    vaca((-3.4, 6.2, 0), .3, 1.0, 3)
+    vaca((.9, 7.4, 0), math.pi - .2, .95, 4)
+    # fardos
+    paja = madera("a87a28", "ecc668", "x", .95, 0, 6)
+    pj = liso("d8ac48", .9)
+    for x, y, z, q in ((-1.72, -.95, .42, .25), (1.78, -1.05, .42, -.3)):
+        cil(x, y, z, .43, .72, paja, (math.pi / 2, 0, q), .03)
+        for r in (.12, .22, .32, .4):
+            aro(x + math.sin(q) * .36, y - math.cos(q) * .36, z, r, .012, pj, (math.pi / 2, 0, q))
+    guitarra((1.42, -1.42, .56), "acustica", "d89a50", 1.4, (math.radians(-14), 0, math.radians(-18)))
+    ver = [liso(c, .75) for c in ("4a7a2c", "5f9438", "3a6424")]
+    m1 = [mata(46, .12, .3, v, k) for k, v in enumerate(ver)]
+    fl = [liso(c, .6) for c in ("ffffff", "f8d040", "f07a9a")]
+    rnd = random.Random(10)
+    for _ in range(520):
+        y = rnd.uniform(-4, 9)
+        x = rnd.choice((-1, 1)) * rnd.uniform(.72, 1.6 + (y + 5.5) * .42)
+        copia(rnd.choice(m1), (x, y, .0), rnd.uniform(.6, 1.3), (0, 0, rnd.uniform(0, 6)))
+        if rnd.random() < .3:
+            bola(x + .05, y, rnd.uniform(.16, .3), .026, rnd.choice(fl))
+    copa = [hojas(1500, 1, .17, [liso(c, .8) for c in p], k) for k, p in enumerate((("3c6a28", "567f34", "2c521e"), ("6a8a30", "86a640", "4a6a24")))]
+    tr = madera("3a2618", "6a4a30", "z", .9, 0)
+    for k, (x, y, s) in enumerate(((-4.4, 12, 1.5), (-6.6, 17, 1.9), (7.6, 15, 1.8), (-2.6, 20, 1.6), (-9, 24, 2.4), (5, 24, 2))):
+        cil(x, y, s * .8, .13 * s, s * 1.6, tr, n=16)
+        for q in range(4):
+            copia(copa[k % 2], (x + .45 * s * math.cos(q * 1.6), y + .3 * s * math.sin(q * 1.6), s * (1.95 + .24 * (q % 2))), s * .82, (0, 0, q))
+    nube3d(6, 74, 27, 4, 2, "fff4e4")
+    nube3d(-14, 76, 32, 3.6, 5, "fff4e4")
+    sol((70, 0, 158), 4.2, "ffd49a", .02)
+    area((0, -5.4, 4.6), (0, 0, .9), 260, 3.6, "fff0dc")
+    camara(-5.5, 1.42, 1.75)
+
+
+def laboratorio():
+    """laboratorio moderno: pantalla con ondas, microscopio y frascos que brillan"""
+    caja(0, -2.5, -.05, 7, 8, .1, damero("8fa6b8", "a6bccb", 1.7, .16, .6), 0)
+    pan, bor = liso("a9bfce", .4, barniz=.25), liso("7e929f", .3, .4)
+    cy, vi, na = liso("38d8ff", .3, emite=7), liso("9a5cff", .3, emite=6), liso("ff9a3a", .3, emite=6)
+    osc = liso("10161e", .3)
+    for i in range(-3, 4):
+        for j in range(6):
+            caja(i * .82, .16, .42 + j * .86, .79, .1, .83, pan, .03)
+    for x in (-1.64, 1.64):
+        caja(x - .41, .09, 2.6, .022, .03, 5.2, cy, 0)
+        caja(x + .41, .09, 2.6, .022, .03, 5.2, cy, 0)
+    for s in (-1, 1):
+        for j in range(6):
+            for k in range(5):
+                caja(s * 2.5, -.6 - k * 1.1, .42 + j * .86, .1, 1.07, .83, pan, .03)
+        caja(s * 2.43, -2.5, 3.44, .03, 6, .025, vi if s < 0 else na, 0)
+    caja(0, -2.5, 5.15, 7, 8, .1, pan, 0)
+    # aro de luz en el techo
+    for r, g in ((1.25, .045), (.82, .03)):
+        aro(0, -1.6, 4.86, r, g, liso("eaf6ff", .3, emite=4))
+    punto((0, -1.6, 4.6), 42, "e8f4ff", .6)
+    # pantalla grande con ondas
+    caja(0, .06, 3.2, 2.72, .1, 1.66, bor, .05)
+    caja(0, .0, 3.2, 2.56, .04, 1.5, liso("04121c", .15, barniz=.6, emite=.15), .02)
+    lin = liso("0e3a4a", .4, emite=1.4)
+    for k in range(1, 8):
+        caja(-1.28 + k * .32, -.022, 3.2, .005, .004, 1.46, lin, 0)
+    for k in range(1, 5):
+        caja(0, -.022, 2.45 + k * .3, 2.52, .004, .005, lin, 0)
+    for f, a, m, g, d in ((7, .34, cy, .016, 0), (11, .2, vi, .011, 1.2), (4, .42, na, .009, 2.4)):
+        caño([(-1.24 + 2.48 * k / 160, -.045, 3.3 + a * math.sin(f * k / 160 * 2.4 + d) * math.exp(-((k - 80) / 52) ** 2)) for k in range(161)], g, m)
+    for k in range(30):
+        h = .06 + .22 * abs(math.sin(k * .9) * math.cos(k * .37))
+        caja(-1.18 + k * .0814, -.03, 2.5 + h / 2, .046, .01, h, cy if k % 5 else na, 0)
+    # mesadas
+    mes, gab = liso("f8fafb", .2, barniz=.6), liso("5a6f80", .35, barniz=.3)
+    for s in (-1, 1):
+        x = s * 1.72
+        caja(x, -.6, .94, 1.35, .8, .07, mes, .02)
+        caja(x, -.55, .46, 1.28, .68, .86, gab, .02)
+        for k in (-1, 1):
+            caja(x + k * .32, -.9, .46, .58, .03, .76, liso("6d8496", .35, barniz=.3), .02)
+            caja(x + k * .12, -.93, .68, .03, .03, .2, bor, .01)
+        caja(x, -.93, .06, 1.28, .03, .025, cy, 0)
+    # microscopio
+    neg, met = liso("1c222a", .3, .3, barniz=.4), liso("d8dee2", .2, .9)
+    bl = liso("f4f6f8", .25, barniz=.7)
+    mi = [caja(0, 0, .035, .3, .4, .07, bl, .03), caja(0, .13, .3, .09, .09, .52, bl, .03), caja(0, -.03, .2, .24, .22, .025, neg, .01),
+          caja(0, .03, .56, .11, .26, .1, bl, .03), cil(0, -.05, .47, .05, .16, met), cil(0, -.05, .36, .026, .1, met), cil(0, -.05, .28, .016, .07, met),
+          cil(0, .0, .72, .05, .26, neg, (.55, 0, 0)), cil(0, -.075, .845, .058, .06, neg, (.55, 0, 0)),
+          cil(.075, .13, .26, .05, .05, neg, (0, math.pi / 2, 0)), cil(-.075, .13, .26, .05, .05, neg, (0, math.pi / 2, 0)), bola(0, -.05, .12, .03, liso("fff0c0", .3, emite=20))]
+    grupo(mi, (-1.45, -.68, .975), 1.12, (0, 0, .5))
+    # frascos con líquido que brilla
+    vid = liso("f4fcff", .02, vidrio=1)
+    for x, y, c, t, e in ((1.32, -.78, "18d8a0", 0, 1.0), (1.62, -.62, "ff5aa0", 1, 1.1), (1.92, -.76, "ffb020", 0, .9), (-1.95, -.62, "4a9cff", 1, 1.0)):
+        q = liso(c, .3, emite=2.6)
+        if t:
+            torno([(0, 0), (.09, .0), (.145, .07), (.15, .13), (.12, .22), (.05, .29), (.042, .4), (.055, .41)], vid, (x, y, .98), esc=e)
+            torno([(0, .012), (.084, .012), (.135, .072), (.14, .12), (.137, .15), (0, .15)], q, (x, y, .98), esc=e)
+        else:
+            torno([(0, 0), (.15, 0), (.155, .02), (.05, .27), (.048, .38), (.06, .39)], vid, (x, y, .98), esc=e)
+            torno([(0, .012), (.143, .012), (.146, .03), (.098, .15), (0, .15)], q, (x, y, .98), esc=e)
+        punto((x, y - .05, 1.2), 5, c, .05)
+    for k in range(5):
+        cil(1.38 + k * .09, -.42, 1.12, .024, .26, vid, n=16)
+        cil(1.38 + k * .09, -.42, 1.06, .02, .13, liso(("ff5a5a", "ffd040", "50e090", "50b0ff", "c070ff")[k], .3, emite=2), n=16)
+    caja(1.56, -.42, 1.1, .5, .1, .03, liso("e8d0a0", .6), .005)
+    # laterales: monitores con barras y una guitarra en su pie, con sensores
+    for s, m in ((-1, vi), (1, cy)):
+        caja(s * 1.86, .04, 2.0, .78, .08, .56, osc, .03)
+        for k in range(8):
+            h = .08 + .3 * abs(math.sin(k * 1.3 + s))
+            caja(s * 1.86 - .29 + k * .083, -.01, 1.78 + h / 2, .055, .01, h, m, 0)
+    guitarra((1.36, -1.85, .56), "electrica", "f0762a", 1.4, (math.radians(-9), 0, math.radians(-16)))
+    guitarra((-1.36, -1.85, .56), "acustica", "d8a05a", 1.34, (math.radians(-9), 0, math.radians(18)))
+    for k, (dx, dz) in enumerate(((-.12, .5), (.1, .42), (.02, .85))):
+        bola(-1.36 + dx, -1.98 + dz * .1, dz, .024, liso(("ff4a4a", "40e080", "ffd040")[k], .3, emite=9))
+    area((0, -5.6, 4.6), (0, 0, 1.6), 135, 3.4, "f2f8ff", None, False)
+    cielo("bcd8ff", .16)
+    camara(-5.6, 1.45, 1.75, 71)
+
+
+def muralla():
+    """ciudad antigua amurallada al atardecer, con antorchas y palmeras"""
+    cielo_degrade([(0, "ffd894"), (.16, "ff9e62"), (.42, "c06a88"), (1, "33307a")], 1.0)
+    are = revoque("b08a5a", "d2aa72", 1.6, .5)
+    terreno(lambda x, y: .1 * ruido(x * .4, y * .4, 6, 3) * smooth(abs(x) - .7) - .01, -16, 16, -6, 24, 160, are)
+    terreno(lambda x, y: 9 * max(0, .32 + .8 * ruido(x * .035, y * .035, 8, 4)) - .3, -90, 90, 40, 100, 120, liso("8a5a78", 1))
+    bola(8, 98, 15, 4.6, liso("ffe6a8", .8, emite=4))
+    rnd = random.Random(112)
+    ms = [revoque(a, b, 7, .55) for a, b in (("b08c60", "d0ae7c"), ("a07c54", "c09a6c"), ("c09c6e", "e0bd8c"), ("94724c", "b48e62"))]
+    base = [caja(0, -90, 0, .52, .3, .29, m, .022) for m in ms]
+    jun = revoque("6a5038", "80624a", 6, .5)
+
+    def muro(x0, x1, y, z0, z1, hueco=None):
+        z, f = z0, 0
+        while z < z1 - .01:
+            x = x0 - (.265 if f % 2 else 0)
+            while x < x1:
+                c = x + .265
+                if not (hueco and hueco(c, z + .15)) and x0 - .1 < c < x1 + .1:
+                    copia(rnd.choice(base), (c, y + rnd.uniform(-.018, .018), z + .15), 1, (0, 0, 0))
+                x += .53
+            z += .3
+            f += 1
+
+    def almenas(x0, x1, y, z):
+        n = int((x1 - x0) / .62)
+        for k in range(n + 1):
+            x = x0 + (k + .5) * (x1 - x0) / (n + 1)
+            caja(x, y, z + .2, .36, .34, .42, rnd.choice(ms), .03)
+            caja(x, y, z + .43, .42, .4, .07, rnd.choice(ms), .02)
+    hueco = lambda x, z: abs(x) < .86 and (z < 1.7 or (x * x + (z - 1.7) ** 2) < .86 ** 2)
+    muro(-7, 7, 2.6, 0, 3.6, hueco)
+    for s in (-1, 1):
+        caja(s * 4.0, 2.86, 1.8, 6.1, .2, 3.6, jun, 0)
+    caja(0, 2.86, 3.15, 2.2, .2, .95, jun, 0)
+    almenas(-7, 7, 2.55, 3.6)
+    for s in (-1, 1):
+        x = s * 1.72
+        muro(x - .72, x + .72, 2.05, 0, 4.7)
+        caja(x, 2.7, 2.35, 1.42, 1.1, 4.7, jun, .02)
+        caja(x, 2.45, 4.72, 1.75, 1.35, .14, ms[2], .03)
+        almenas(x - .84, x + .84, 1.92, 4.78)
+        for z in (2.5, 3.6):
+            caja(x, 1.87, z, .2, .05, .5, liso("ffb050", .5, emite=3.5), .01)
+            for d in (-.15, .15):
+                caja(x + d, 1.86, z, .09, .1, .62, ms[1], .02)
+        tel = tela("a01c28" if s < 0 else "1c4a8a", None, 60)
+        caja(x, 1.84, 1.55, .62, .02, 1.15, tel, .004)
+        caja(x, 1.83, 1.55, .48, .012, .95, liso("e8b040", .5, .4), 0)
+        caja(x, 1.825, 1.55, .42, .014, .89, tel, 0)
+        o = bola(x, 1.82, 1.6, .11, liso("e8b040", .4, .6), (1, .2, 1))
+        caño([(x - .03, 1.86, 2.16), (x + .03, 1.86, 2.16)], .02, liso("3a2618", .7))
+    # arco de piedra, portones abiertos y calle iluminada
+    for k in range(13):
+        q = math.pi * k / 12
+        caja(.98 * math.cos(q), 2.42, 1.7 + .98 * math.sin(q), .3, .34, .25, ms[k % 3], .025, (0, -q, 0))
+    for s in (-1, 1):
+        for k in range(6):
+            caja(s * .98, 2.42, .15 + k * .285, .3 + .05 * (k % 2), .34, .275, ms[(k + 1) % 3], .025)
+    por = madera("3a2010", "7a4a26", "z", .7, .1)
+    hie = liso("2a2624", .5, .7)
+    for s in (-1, 1):
+        pz = [caja(-s * .4, 0, 1.15, .8, .08, 2.3, por, .015)]
+        for z in (.5, 1.2, 1.9):
+            pz.append(caja(-s * .4, -.05, z, .78, .03, .08, hie, .006))
+            pz += [bola(-s * (.12 + k * .19), -.07, z, .022, hie) for k in range(4)]
+        grupo(pz, (s * .84, 2.95, 0), 1, (0, 0, -s * 1.15))
+    adob = [revoque(a, b, 3, .3) for a, b in (("d8b484", "ecd0a4"), ("c89c6c", "dcb688"), ("e4c69a", "f4dcb8"))]
+    luz = liso("ffc060", .5, emite=3)
+    for k in range(34):
+        fila = k // 9
+        x, y = -7.4 + (k % 9) * 1.85 + rnd.uniform(-.3, .3), 7.5 + fila * 4.2
+        a, h = rnd.uniform(1.3, 1.9), 5.3 + fila * 2.0 + rnd.uniform(-.5, 1.0)
+        if abs(x) < .9 and fila == 0:
+            continue
+        caja(x, y, h / 2, a, 1.6, h, adob[k % 3], .03)
+        caja(x, y, h + .05, a + .1, 1.7, .1, adob[(k + 1) % 3], .02)
+        if k % 4 == 1:
+            bola(x, y, h + .05, a * .4, adob[2], (1, 1, .95))
+        for w in range(4):
+            caja(x + rnd.uniform(-.4, .4) * a, y - .81, h - rnd.uniform(.35, 1.7), .15, .03, .27, luz, .005)
+    tem = revoque("f0dcb4", "fff0d0", 2, .15)
+    caja(.2, 27, 7.4, 5.2, 3, 14.8, tem, .05)
+    oro = liso("f0b840", .25, .9)
+    caja(.2, 27, 14.9, 5.6, 3.4, .35, oro, .04)
+    for k in range(4):
+        cil(-1.6 + k * 1.2, 25.3, 11.8, .24, 5.6, oro, n=24)
+    caja(.2, 25.4, 11.4, 1.0, .1, 4.2, liso("ffce70", .5, emite=2.2), .02)
+    for s in (-1, 1):
+        antorcha(s * 1.08, 1.62, 1.72, 1.15, 42)
+        antorcha(s * 1.95, -.6, 1.25, 1.1, 24)
+        cil(s * 1.95, -.6, .5, .05, 1.0, por, n=16)
+    palmera(-2.75, 1.0, 4.0, -.35, 21, 0, ("2f5a28", "4c7a34", "6a9440"))
+    palmera(2.85, .8, 4.4, .3, 22, 0, ("2f5a28", "4c7a34", "6a9440"))
+    barro = [revoque(c, d, 8, .3) for c, d in (("9a4a28", "b8623a"), ("7a3820", "a05030"), ("c08048", "d89a60"))]
+    for k, (x, y, s) in enumerate(((-1.5, -1.2, .95), (-1.86, -.95, 1.15), (1.55, -1.35, .75))):
+        torno([(.07, 0), (.12, .04), (.19, .18), (.2, .3), (.14, .44), (.07, .5), (.075, .58), (.1, .6)], barro[k], (x, y, 0), esc=s)
+    for y in range(-6, 4):
+        for x in (-.55, -.18, .19, .56):
+            caja(x + rnd.uniform(-.04, .04), y * .7 + rnd.uniform(-.05, .05), .0, .35, .62, .09, ms[rnd.randrange(4)], .03, (0, 0, rnd.uniform(-.03, .03)))
+    # trompetas apoyadas
+    pla = liso("e0c070", .2, 1)
+    for k, a in enumerate((-.18, .06)):
+        torno([(.012, 0), (.014, .75), (.03, .95), (.09, 1.06), (.1, 1.07)], pla, (1.62 + k * .16, -1.5 - k * .05, .02), (.1, a, 0))
+    sol((64, 0, 156), 2.6, "ffb070", .02)
+    area((0, -5.6, 4.6), (0, 1, 1.2), 420, 3.6, "ffd8b4", None, False)
+    niebla(.005, "ffc490", ((0, 8, 4), (24, 26, 9)))
+    camara(-5.6, 1.42, 1.85, 71)
+
+
+def observatorio():
+    """cima de noche: cúpula abierta, telescopio y la Vía Láctea"""
+    cielo_degrade([(0, "4a5a9a"), (.14, "232c66"), (.5, "0a0f2c"), (1, "03040f")], 1.0)
+    # banda de la Vía Láctea: nebulosa con ruido + miles de estrellas
+    m, nt, b = nuevo("via")
+    tc, mp, sx = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping"), nt.nodes.new("ShaderNodeSeparateXYZ")
+    mp.inputs["Rotation"].default_value = (0, math.radians(-27), 0)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], sx.inputs[0])
+    ab, mr = nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeMapRange")
+    ab.operation = "ABSOLUTE"
+    nt.links.new(sx.outputs["X"], ab.inputs[0])
+    nt.links.new(ab.outputs[0], mr.inputs["Value"])
+    mr.interpolation_type = "SMOOTHSTEP"
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0, 24
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 1, 0
+    t = textura(nt, "ShaderNodeTexNoise", .055, (1, 1, 1), Detail=12, Roughness=.62, Distortion=.8)
+    mu = nt.nodes.new("ShaderNodeMath")
+    mu.operation = "MULTIPLY"
+    nt.links.new(t.outputs["Fac"], mu.inputs[0])
+    nt.links.new(mr.outputs["Result"], mu.inputs[1])
+    r = rampa(nt, mu.outputs[0], [(0, "02030c"), (.2, "0c1238"), (.36, "4a3a8a"), (.5, "b070b8"), (.62, "ffd8c0"), (.8, "ffffff")])
+    nt.links.new(r.outputs["Color"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 1.0
+    b.inputs["Base Color"].default_value = rgb("000000")
+    b.inputs["Roughness"].default_value = 1
+    gr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mr.outputs["Result"], mx.inputs["Fac"])
+    nt.links.new(gr.outputs[0], mx.inputs[1])
+    nt.links.new(b.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    caja(0, 118, 48, 150, .1, 140, m, 0)
+    rnd = random.Random(113)
+    bl = [liso(c, 1, emite=e) for c, e in (("ffffff", 6), ("cfe0ff", 5), ("ffe2c0", 5))]
+    for _ in range(1500):
+        if rnd.random() < .62:
+            u, w = rnd.uniform(-75, 75), rnd.gauss(0, 7)
+            q = math.radians(27)
+            x, z = u * math.sin(q) + w * math.cos(q), 48 + u * math.cos(q) - w * math.sin(q)
+        else:
+            x, z = rnd.uniform(-60, 60), rnd.uniform(4, 100)
+        if z > 3:
+            bola(x, 110, z, rnd.choice([.05, .06, .07, .09, .14, .2]), rnd.choice(bl))
+    ro = por_altura([(0, "141a2c"), (.5, "24304a"), (1, "3c4a68")], -.5, 1.2, .5, 1.2)
+    terreno(lambda x, y: .22 * ruido(x * .35, y * .35, 3, 4) * smooth(abs(x) * .8 - .3) - .5 * smooth((y - 8) / 6), -14, 14, -6, 16, 150, ro)
+    terreno(lambda x, y: 13 * max(0, .12 + .8 * ruido(x * .03, y * .03, 6, 5)) - 2, -90, 90, 45, 104, 150, liso("1a2150", 1))
+    # observatorio
+    bco, met, cal = liso("e6eaf4", .5), liso("aab4c8", .3, .8), liso("ffb860", .4, emite=5)
+    ox, oy = -1.15, 4.4
+    cil(ox, oy, .75, 1.5, 1.9, bco, n=80)
+    aro(ox, oy, 1.72, 1.52, .07, met)
+    ran = math.radians(-52)
+    v, f, n, mm = [], [], 96, 30
+    for j in range(mm + 1):
+        th = math.pi / 2 * j / mm
+        for i in range(n):
+            q = 2 * math.pi * i / n
+            v.append((1.5 * math.cos(th) * math.cos(q), 1.5 * math.cos(th) * math.sin(q), 1.5 * math.sin(th)))
+    for j in range(mm):
+        for i in range(n):
+            a = [v[j * n + i], v[(j + 1) * n + i]]
+            cx, cy_ = (a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2
+            lx, ly = cx * math.cos(ran) + cy_ * math.sin(ran), -cx * math.sin(ran) + cy_ * math.cos(ran)
+            if lx > -.12 and abs(ly) < .24:
+                continue
+            f.append((j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i))
+    me = bpy.data.meshes.new("cu")
+    me.from_pydata(v, [], f)
+    o = objeto("cu", me, (ox, oy, 1.75), (0, 0, 0))
+    pone(o, bco, 0, True)
+    sd = o.modifiers.new("s", "SOLIDIFY")
+    sd.thickness = .06
+    punto((ox, oy, 2.2), 130, "ff9a50", .2)
+    dx, dy = math.cos(ran), math.sin(ran)
+    cil(ox + dx * .55, oy + dy * .55, 2.75, .2, 1.9, met, (0, math.radians(38), ran), .02)
+    cil(ox + dx * 1.1, oy + dy * 1.1, 3.45, .25, .3, liso("2a3040", .4, .4), (0, math.radians(38), ran), .02)
+    caja(ox + .25, oy - 1.47, .62, .52, .08, 1.2, liso("6a4a30", .6), .02, (0, 0, .16))
+    for q in (-2.25, -1.0):
+        caja(ox + 1.5 * math.cos(q), oy + 1.5 * math.sin(q), 1.05, .34, .06, .4, cal, .02, (0, 0, q + math.pi / 2))
+    # telescopio del que mira
+    tx, ty = 1.42, -1.15
+    for k in range(3):
+        q = k * 2.094 + .5
+        caño([(tx, ty, .95), (tx + .42 * math.cos(q), ty + .42 * math.sin(q), .02)], .022, madera("4a2c18", "9a6a3a", "z", .4, .4))
+    bola(tx, ty, .98, .07, met)
+    R = (0, math.radians(-36), math.radians(62))
+    d = Euler(R).to_matrix() @ Vector((0, 0, 1))
+    for u, r, l, mt in ((.12, .095, .95, bco), (.6, .11, .16, liso("2a3040", .4, .4)), (-.42, .05, .18, met), (-.55, .035, .12, liso("14181f", .4))):
+        cil(tx + d.x * u, ty + d.y * u, 1.05 + d.z * u, r, l, mt, R, .008)
+    # manta, farol y guitarra
+    caja(-1.35, -1.3, .055, 1.1, .9, .02, tela("a8343c", "c04a4a", 90), .008, (0, 0, .2))
+    guitarra((-1.42, -1.1, .62), "acustica", "d89a50", 1.36, (math.radians(-14), 0, math.radians(18)))
+    neg = liso("14161c", .4, .5)
+    caja(-.92, -1.55, .16, .17, .17, .03, neg, .01)
+    caja(-.92, -1.55, .27, .11, .11, .19, liso("ffc060", .3, emite=9), .02)
+    caja(-.92, -1.55, .39, .17, .17, .03, neg, .01)
+    aro(-.92, -1.55, .46, .055, .008, neg, (math.pi / 2, 0, 0))
+    punto((-.92, -1.75, .42), 16, "ffb060", .08)
+    som = liso("0c1a1c", .9)
+    for k, (x, y, h) in enumerate(((3.4, 5, 3.6), (4.4, 6.5, 4.6), (2.6, 8, 3.0), (-4.4, 5.5, 3.8), (-5.6, 7.5, 4.8), (5.8, 8.5, 5))):
+        pino(x, y, h, som, k, None, -.35)
+    sol((48, 0, 38), 1.0, "9ab4ff", .05)
+    area((0, -5.6, 4.4), (0, 0, .8), 330, 3.6, "b8c8ff", None, False)
+    camara(-5.6, 1.35, 1.95, 72)
+
+
+def altillo():
+    """altillo con haz de sol, baúles, gramófono y una guitarra olvidada"""
+    piso_tablas(madera("4a2c18", "946038", "y", .6, .05))
+    ty, tz = madera("4e2f1a", "94643c", "y", .75, 0), madera("5a3820", "a2703f", "z", .75, 0)
+    vig, vigx = madera("33200f", "6a4424", "y", .7, 0), madera("33200f", "6a4424", "x", .7, 0)
+    A, z0, zt = 2.75, .85, 5.15
+    q = math.atan2(zt - z0, A)
+    for s in (-1, 1):
+        for k in range(26):
+            t = (k + .5) / 26
+            caja(s * A * (1 - t), -2.9, z0 + (zt - z0) * t, .19, 6.6, .04, ty, .006, (0, s * q, 0))
+        caja(s * A, -2.9, z0 / 2, .06, 6.6, z0, ty, 0)
+        for y in (-.35, -1.75, -3.15):
+            caja(s * A / 2 * .965, y, (z0 + zt) / 2 - .1, math.hypot(A, zt - z0), .13, .17, vigx, .02, (0, s * q, 0))
+    caja(0, -2.9, zt - .16, .2, 6.6, .24, vig, .02)
+    for y in (-.35, -1.75):
+        caja(0, y, 3.72, 1.95, .13, .17, vigx, .02)
+    zw, rw = 2.62, .6
+    for k in range(28):
+        x = -A + (k + .5) * 2 * A / 28
+        top = z0 + (zt - z0) * (1 - abs(x) / A)
+        if abs(x) < rw:
+            h = math.sqrt(rw * rw - x * x)
+            caja(x, .1, (zw - h) / 2, 2 * A / 28 - .006, .06, zw - h, tz, .006)
+            caja(x, .1, (zw + h + top) / 2, 2 * A / 28 - .006, .06, top - zw - h, tz, .006)
+        else:
+            caja(x, .1, top / 2, 2 * A / 28 - .006, .06, top, tz, .006)
+    osc = liso("1c1008", 1)
+    for s in (-1, 1):
+        caja(s * (rw + 1.5), .16, 2.6, 3.0, .03, 5.4, osc, 0)
+        caja(s * A / 2 * 1.02, -2.9, (z0 + zt) / 2 + .1, math.hypot(A, zt - z0) + .2, 6.8, .02, osc, 0, (0, s * q, 0))
+    caja(0, .16, zw + rw + 1.2, 1.3, .03, 2.4, osc, 0)
+    caja(0, .16, (zw - rw) / 2, 1.3, .03, zw - rw, osc, 0)
+    mar = madera("e0d4bc", "fbf4e4", "x", .5, .1)
+    aro(0, .06, zw, rw + .03, .06, mar, (math.pi / 2, 0, 0))
+    caja(0, .06, zw, 2 * rw, .05, .05, mar, .01)
+    caja(0, .06, zw, .05, .05, 2 * rw, mar, .01)
+    caja(0, 5, 3, 14, .1, 12, liso("ffe6b4", 1, emite=2.6), 0)
+    cue, met = liso("5a3018", .55, barniz=.2), liso("c89a48", .3, .9)
+
+    def baul(x, y, a, p, h, ang, c="6a3a1c", z=0):
+        mb = madera("3a1e0e", c, "x", .5, .2)
+        o = [caja(0, 0, h / 2, a, p, h, mb, .015)]
+        n = 20
+        v = [(sx * a / 2, -p / 2 * math.cos(math.pi * k / n), h + .02 + p * .3 * math.sin(math.pi * k / n)) for sx in (-1, 1) for k in range(n + 1)]
+        f = [(k, k + 1, n + 2 + k, n + 1 + k) for k in range(n)] + [tuple(range(n + 1)), tuple(range(2 * n + 1, n, -1))]
+        me = bpy.data.meshes.new("ba")
+        me.from_pydata(v, [], f)
+        o.append(pone(objeto("ba", me, (0, 0, 0), (0, 0, 0)), mb))
+        for sx in (-.38, .38):
+            o.append(caja(sx * a, -p / 2 - .008, h / 2, .07, .02, h, cue, .004))
+            o.append(caño([(sx * a, -p / 2 * 1.02 * math.cos(math.pi * k / n), h + .02 + p * .305 * math.sin(math.pi * k / n)) for k in range(n + 1)], .018, cue))
+            for zz in (.18, .82):
+                o.append(bola(sx * a, -p / 2 - .02, h * zz, .018, met))
+        for sx in (-1, 1):
+            for zz in (.04, .96):
+                o.append(caja(sx * (a / 2 - .035), -p / 2 - .006, h * zz, .1, .025, .07, met, .006))
+        o.append(caja(0, -p / 2 - .02, h * .92, .12, .03, .15, met, .012))
+        return grupo(o, (x, y, z), 1, (0, 0, ang))
+    baul(-1.62, -.62, 1.15, .62, .55, .22)
+    baul(1.85, -.5, .95, .55, .45, -.25, "7a4a28")
+    for x, y, z, a, h, c, g in ((-1.75, -.6, .82, .72, .19, "8a5a34", .1), (-1.7, -.58, 1.02, .6, .17, "3a5a60", .3), (1.9, -.5, .69, .66, .2, "a04a30", -.1)):
+        caja(x, y, z, a, .42, h, liso(c, .55, barniz=.2), .035, (0, 0, g))
+        for d in (-.2, .2):
+            caja(x + d * math.cos(g), y - .215 + d * math.sin(g), z, .05, .02, h, cue, .005, (0, 0, g))
+        caño([(x - .07, y - .225, z + .02), (x - .05, y - .27, z + .05), (x + .05, y - .27, z + .05), (x + .07, y - .225, z + .02)], .012, cue)
+    car = revoque("a87c4c", "c69a68", 8, .1)
+    for x, y, z, a, h, g in ((-2.1, -1.65, .24, .6, .48, .3), (2.15, -1.5, .22, .55, .44, -.3), (2.12, -1.46, .58, .42, .28, .1)):
+        caja(x, y, z, a, a * .85, h, car, .008, (0, 0, g))
+        caja(x, y, z + h / 2 + .002, .07, a * .86, .004, liso("d8b884", .4), 0, (0, 0, g))
+    # gramófono sobre el baúl
+    gx, gy, gz = -1.42, -.85, .0
+    cil(gx, gy, .36, .28, .04, vigx, n=40)
+    cil(gx, gy, .18, .045, .34, vig, n=20)
+    caja(gx, gy, .48, .42, .42, .2, madera("3a1c0e", "9a5a2c", "x", .3, .6), .02, (0, 0, .3))
+    cil(gx, gy, .6, .17, .025, liso("0c0c0e", .25, barniz=.6), n=48)
+    cil(gx, gy, .614, .06, .006, liso("c83028", .5), n=32)
+    bro = liso("d8a23c", .22, .95)
+    caño([(gx + .1, gy, .62), (gx + .2, gy + .1, .68), (gx + .2, gy + .16, .84), (gx + .12, gy + .12, .96)], .02, bro)
+    torno([(.02, 0), (.03, .12), (.055, .26), (.11, .4), (.2, .5), (.33, .57), (.345, .58)], bro, (gx + .14, gy + .13, .92), (math.radians(40), math.radians(-14), 0), 40, 1.0)
+    # estuche abierto con la guitarra
+    es = silueta([(x * 1.2, z * 1.12) for x, z in espejo(AC)], .12, liso("1a1412", .6), .02)
+    te = silueta([(x * 1.12, z * 1.06) for x, z in espejo(AC)], .02, tela("8a1420", "a82432", 120), .004)
+    te.location.y = -.068
+    man = caja(0, 0, .52, .17, .12, .75, liso("1a1412", .6), .03)
+    ma2 = caja(0, -.062, .52, .13, .02, .7, tela("8a1420", "a82432", 120), .004)
+    grupo([es, te, man, ma2], (1.36, -1.3, .52), 1.72, (math.radians(-13), 0, math.radians(-16)))
+    guitarra((1.35, -1.5, .54), "acustica", "c88a44", 1.5, (math.radians(-13), 0, math.radians(-16)))
+    # lámpara vieja, cuadros y telarañas de luz
+    cil(-2.15, -.1, .85, .02, 1.7, liso("a87a38", .3, .9), n=16)
+    torno([(.3, 0), (.17, .34), (.165, .34)], tela("e8cf9a", None, 60), (-2.15, -.1, 1.62))
+    for x, z, a, h, c in ((1.28, 1.35, .62, .8, "3a6a80"), (-1.28, 2.0, .42, .52, "a85a3a")):
+        caja(x, .02, z, a, .05, h, met, .015, (.0, .06, 0))
+        caja(x, -.01, z, a - .1, .03, h - .1, revoque(c, "e0c090", 3, .1), .004, (0, .06, 0))
+    rnd = random.Random(114)
+    pol = liso("fff0c8", .5, emite=5)
+    for _ in range(90):
+        k = rnd.uniform(0, 1)
+        bola(rnd.uniform(-.5, .5) + .7 * k, -.3 - 4 * k, 2.7 - 2.3 * k + rnd.uniform(-.5, .5), rnd.uniform(.002, .0045), pol)
+    bpy.ops.object.light_add(type="SUN", rotation=(math.radians(-61), 0, math.radians(-10)))
+    C.object.data.energy, C.object.data.color, C.object.data.angle = 34, rgb("ffd8a0")[:3], .012
+    area((0, -5.5, 3.6), (0, -.5, 1.0), 300, 2.6, "ffe4c4", None, False)
+    punto((0, -1.2, 2.9), 46, "ffe0b0", .4)
+    lampara(0, -2.4, 3.6, 4.7, 24, "3a2a1c", "ffc070")
+    niebla(.017, "ffe4bc", ((0, -2.6, 2.4), (5.2, 5.4, 5.0)))
+    cielo("ffe0b0", .22)
+    camara(-5.6, 1.45, 1.75, 71)
+
+
+def conventillo():
+    """patio de conventillo de chapas de colores, con farolitos y faroles"""
+    cielo_degrade([(0, "ffe8b8"), (.25, "8ad0f4"), (1, "2a80d8")], 1.0)
+    rnd = random.Random(115)
+    lo = [caja(0, -90, 0, .43, .43, .06, revoque(a, b, 5, .35, .5), .015) for a, b in (("8a8078", "a89c90"), ("948a80", "b4a89c"), ("7c746c", "9a9086"))]
+    caja(0, 2, -.06, 12, 20, .05, liso("3c342e", 1), 0)
+    for j in range(-14, 26):
+        for i in range(-7, 8):
+            copia(rnd.choice(lo), (i * .445, j * .445, -.025 + rnd.uniform(-.006, .006)), 1, (rnd.uniform(-.015, .015), rnd.uniform(-.015, .015), 0))
+
+    def chapa(x, y, z, a, h, col, ang=0, osc=None):
+        """panel de chapa acanalada (mira hacia -y si ang=0)"""
+        m = liso(col, .42, .15, barniz=.3)
+        n, paso = int(a / .018), a / int(a / .018)
+        v = [(-a / 2 + k * paso, .014 * math.sin(k * paso * 70), zz) for zz in (-h / 2, h / 2) for k in range(n + 1)]
+        f = [(k, k + 1, n + 2 + k, n + 1 + k) for k in range(n)]
+        me = bpy.data.meshes.new("ch")
+        me.from_pydata(v, [], f)
+        return pone(objeto("ch", me, (x, y, z), (0, 0, ang)), m, 0, True)
+    cols = ("e8402c", "f8c020", "1c80c8", "20a070", "f07820", "e85a90", "3060b8", "88c040", "f8e048", "d83868")
+    bco = liso("f8f4e8", .5)
+
+    def ventana(x, y, z, a, h, col, marco, ang):
+        pz = [caja(0, -.03, 0, a + .16, .08, h + .16, liso(marco, .5), .015), caja(0, -.055, 0, a, .06, h, liso("ffdc98", .3, emite=.55), .005)]
+        pz += [caja(0, -.09, 0, .035, .03, h, liso(marco, .5), 0), caja(0, -.09, 0, a, .03, .035, liso(marco, .5), 0)]
+        for s in (-1, 1):
+            po = [caja(0, 0, 0, a / 2, .035, h, liso(col, .5), .01)] + [caja(0, -.022, -h / 2 + (k + .5) * h / 9, a / 2 - .08, .015, h / 13, liso(col, .4), .003) for k in range(9)]
+            pz.append(grupo(po, (s * (a * .5 + a * .25 + .02), -.075, 0), 1, (0, 0, -s * .25)))
+        return grupo(pz, (x, y, z), 1, (0, 0, ang))
+
+    def puerta(x, y, col, marco, ang, h=2.1):
+        pz = [caja(0, -.03, h / 2 + .04, 1.02, .08, h + .12, liso(marco, .5), .015), caja(0, -.06, h / 2, .84, .06, h, liso(col, .45, barniz=.3), .01)]
+        for z in (.55, 1.45):
+            for d in (-.2, .2):
+                pz.append(caja(d, -.095, z, .3, .02, .72, liso(col, .35, barniz=.4), .015))
+        pz.append(bola(.32, -.12, 1.02, .032, liso("e8c050", .2, 1)))
+        return grupo(pz, (x, y, 0), 1, (0, 0, ang))
+    # frente: tres casas de dos pisos con balcón de madera
+    k = 0
+    for x, a in ((-1.95, 1.9), (0, 1.9), (1.95, 1.9)):
+        for z, h in ((1.4, 2.8), (4.2, 2.6)):
+            chapa(x, 4.0, z, a, h, cols[(k * 3 + int(z)) % 10])
+            k += 1
+        for d in (-.95, .95):
+            caja(x + d, 3.95, 2.75, .09, .1, 5.5, liso(cols[(k + int(d)) % 10], .5), .01)
+    puerta(0, 3.95, "2a6ab8", "f8e048", 0, 2.25)
+    ventana(-1.9, 3.95, 1.45, .62, 1.0, "e8402c", "ffffff", 0)
+    ventana(1.9, 3.95, 1.45, .62, 1.0, "20a070", "f8c020", 0)
+    for x, c, m in ((-1.9, "f07820", "f8f4e8"), (0, "20a070", "f8c020"), (1.9, "1c80c8", "f8f4e8")):
+        ventana(x, 3.95, 4.25, .6, 1.25, c, m, 0)
+    mad = madera("6a3a1c", "b87a44", "x", .6, .1)
+    caja(0, 3.55, 2.86, 5.9, .85, .08, mad, .01)
+    bar = liso("f8c020", .45)
+    for q in range(40):
+        caja(-2.9 + q * .149, 3.15, 3.22, .035, .035, .66, bar if q % 2 else liso("e8402c", .45), .006)
+    caja(0, 3.15, 3.57, 5.9, .07, .06, mad, .012)
+    for x in (-2.85, -.95, .95, 2.85):
+        caja(x, 3.16, 1.42, .1, .1, 2.84, liso("1c80c8", .5), .012)
+    caja(0, 3.7, 5.62, 6.2, 1.5, .06, liso("8a939a", .4, .6), .01, (.12, 0, 0))
+    # laterales de chapa, con escalera
+    for s in (-1, 1):
+        for q in range(4):
+            y0 = 3.0 - q * 1.9
+            for z, h in ((1.4, 2.8), (4.1, 2.4)):
+                chapa(s * 2.32, y0, z, 1.88, h, cols[(q * 2 + int(z) + (5 if s > 0 else 0)) % 10], s * -math.pi / 2)
+            caja(s * 2.3, y0 - .95, 2.6, .08, .09, 5.2, liso(cols[(q * 3 + 1) % 10], .5), .01)
+        caja(s * 2.28, 0, 2.8, .07, 9, .1, bco, .01)
+    ventana(-2.28, 1.1, 1.5, .6, 1.0, "f8c020", "ffffff", math.pi / 2)
+    puerta(-2.28, -1.0, "e8402c", "f8c020", math.pi / 2)
+    ventana(2.28, 1.3, 1.5, .6, 1.0, "3060b8", "ffffff", -math.pi / 2)
+    puerta(2.28, -.7, "20a070", "f8e048", -math.pi / 2)
+    ventana(-2.28, -.2, 4.1, .6, 1.0, "20a070", "ffffff", math.pi / 2)
+    ventana(2.28, .2, 4.1, .6, 1.0, "e85a90", "ffffff", -math.pi / 2)
+    # sogas con ropa y farolitos de papel
+    rop = [tela(c, None, 70) for c in ("ffffff", "f0705a", "50a8d8", "f8d868", "7ac090")]
+    for y, z in ((2.1, 3.9),):
+        p = [(-2.2 + 4.4 * q / 24, y, z - .22 * math.sin(math.pi * q / 24)) for q in range(25)]
+        caño(p, .006, liso("e8e0d0", .8))
+        for q in range(2, 23, 3):
+            x, _, zz = p[q]
+            if q % 2:
+                caja(x, y, zz - .2, .3, .012, .4, rop[q % 5], .004, (.05, 0, .06))
+                for d in (-1, 1):
+                    caja(x + d * .19, y, zz - .08, .13, .012, .15, rop[q % 5], .004, (.05, d * .5, 0))
+            else:
+                for d in (-.07, .07):
+                    caja(x + d, y, zz - .27, .11, .012, .54, rop[(q + 1) % 5], .004, (.04, d * .3, 0))
+    pap = [liso(c, .6, emite=.7) for c in ("ff5a3a", "ffc830", "40b8e0", "ff78a8", "78d060", "ff9430")]
+    neg = liso("3a2a1c", .7)
+    for n_, (y, z) in enumerate(((-1.2, 4.35), (.4, 4.75))):
+        p = [(-2.25 + 4.5 * q / 30, y, z - .5 * math.sin(math.pi * q / 30)) for q in range(31)]
+        caño(p, .007, neg)
+        for q in range(2, 30, 4):
+            x, _, zz = p[q]
+            m = pap[(q // 4 + n_ * 2) % 6]
+            perfil = [(.05 + .1 * math.sin(math.pi * u / 20) + .006 * (u % 2), -.36 + .3 * u / 20) for u in range(21)]
+            torno(perfil, m, (x, y, zz), n=24)
+            for dz in (-.37, -.05):
+                cil(x, y, zz + dz, .052, .025, neg, n=20)
+    # farol de calle, macetas, mesa, guitarra y bandoneón
+    cil(-1.72, .6, 1.4, .045, 2.8, liso("16181c", .35, .6), n=20)
+    torno([(.12, 0), (.12, .06), (.07, .14), (.055, .4), (.045, .42)], liso("16181c", .35, .6), (-1.72, .6, 0))
+    for d in (0,):
+        caja(-1.72, .6, 2.98, .2, .2, .3, liso("ffe0a0", .3, emite=3.5), .03)
+        torno([(.18, 0), (.03, .14), (0, .2)], liso("16181c", .35, .6), (-1.72, .6, 3.12), n=4)
+    punto((-1.72, .4, 2.95), 26, "ffd090", .1)
+    ver = [liso(c, .7) for c in ("3a7a34", "56a040", "2c6030")]
+    ma = hojas(200, .22, .09, ver, 5)
+    fl = [liso(c, .6) for c in ("f04a6a", "ffd040", "e858b0", "ffffff")]
+    for q, (x, y, s) in enumerate(((-2.0, 2.4, 1), (2.0, 2.6, 1.1), (1.98, .55, 1.0), (-.95, 3.3, .8), (.95, 3.3, .8), (-1.98, -.05, .9))):
+        torno([(.11, 0), (.15, .24), (.17, .24), (.17, .29), (.13, .29)], liso(("d86a3a", "2a80c0", "e8b820")[q % 3], .6), (x, y, 0), esc=s)
+        copia(ma, (x, y, .47 * s), s, (0, 0, q))
+        for w in range(12):
+            bola(x + rnd.uniform(-.2, .2) * s, y - rnd.uniform(0, .2) * s, (.45 + rnd.uniform(-.1, .22)) * s, .03, fl[(q + w % 2) % 4])
+    t = madera("5a3018", "a86a38", "x", .5, .3)
+    cil(1.55, -1.0, .72, .36, .045, t, n=48)
+    cil(1.55, -1.0, .36, .035, .7, liso("16181c", .35, .6), n=16)
+    cil(1.55, -1.0, .02, .22, .03, liso("16181c", .35, .6), n=32)
+    ban = [caja(-.17, 0, .13, .1, .26, .26, liso("180c0a", .2, barniz=1), .02), caja(.17, 0, .13, .1, .26, .26, liso("180c0a", .2, barniz=1), .02)]
+    ban += [caja(-.108 + q * .024, 0, .13, .012, .24 - .015 * (q % 2), .24 - .015 * (q % 2), liso("a81c24" if q % 2 else "f0e4d0", .5), .004) for q in range(10)]
+    ban += [bola(-.225, -.1 + .05 * (q % 5), .06 + .06 * (q // 5), .012, liso("fff8ec", .2)) for q in range(15)] + [bola(-.17 + .34 * (q % 2), -.132, .06 + .07 * (q // 2), .012, liso("fff8ec", .2)) for q in range(6)]
+    grupo(ban, (1.55, -1.0, .745), 1.15, (0, 0, .35))
+    guitarra((-1.42, -1.15, .54), "acustica", "d89040", 1.42, (math.radians(-11), 0, math.radians(20)))
+    nube3d(-8, 60, 27, 3.4, 4)
+    nube3d(9, 60, 33, 3.6, 6)
+    sol((44, 0, -28), 4.4, "fff0d4", .012)
+    area((0, -5.4, 4.5), (0, 0, 1.2), 190, 3, "fff0dc", None, False)
+    camara(-5.6, 1.42, 1.85, 71)
+
+
+def plaza():
+    """plaza mexicana al anochecer: papel picado, quiosco y farolitos"""
+    cielo_degrade([(0, "ffb878"), (.2, "f07a80"), (.5, "7a4a9a"), (1, "20205a")], 1.0)
+    rnd = random.Random(116)
+    pi = [caja(0, -90, 0, .5, .5, .06, revoque(a, b, 4, .3, .45), .012) for a, b in (("b08468", "cca488"), ("a0745a", "bc9478"), ("bc9074", "d8b094"))]
+    caja(0, 6, -.06, 30, 30, .05, liso("5a4030", 1), 0)
+    for j in range(-12, 34):
+        for i in range(-12, 13):
+            copia(rnd.choice(pi), (i * .515 + (j % 2) * .25, j * .515, -.025 + rnd.uniform(-.004, .004)))
+    # iglesia de dos torres
+    ig, ig2, oro = revoque("d89a5a", "f0ba78", 2, .15), revoque("f4e0c0", "fff4dc", 3, .1), liso("e8b040", .3, .9)
+    caja(0, 15, 3.0, 6.6, 3, 6.0, ig, .04)
+    caja(0, 13.4, 6.3, 3.0, .2, .8, ig, .04)
+    luz = liso("ffc870", .4, emite=3.2)
+    for s in (-1, 1):
+        caja(s * 2.75, 13.9, 3.6, 1.5, 1.6, 7.2, ig, .04)
+        caja(s * 2.75, 13.9, 7.25, 1.75, 1.8, .2, ig2, .03)
+        for z, a in ((8.1, 1.3), (9.6, 1.0)):
+            for dx in (-1, 1):
+                for dy in (-1, 1):
+                    caja(s * 2.75 + dx * a * .42, 13.9 + dy * a * .42, z, .2 * a, .2 * a, 1.45, ig2, .02)
+            caja(s * 2.75, 13.9, z + .76, a + .12, a + .12, .14, ig, .02)
+            bola(s * 2.75, 13.9, z - .05, .28 * a, oro)
+        bola(s * 2.75, 13.9, 10.45, .5, liso("2a7a90", .35, barniz=.4), (1, 1, 1.1))
+        caja(s * 2.75, 13.9, 11.25, .05, .05, .5, oro, 0)
+        caja(s * 2.75, 13.9, 11.3, .26, .05, .05, oro, 0)
+        caja(s * 2.75, 13.05, 4.6, .5, .1, 1.0, luz, .02)
+        for z in (1.6, 3.2):
+            caja(s * 1.6, 13.45, z, .3, .16, 1.3, ig2, .02)
+    caja(0, 13.42, 1.5, 1.5, .1, 3.0, madera("4a2414", "8a5030", "z"), .02)
+    cil(0, 13.4, 3.0, .75, .12, madera("4a2414", "8a5030", "z"), (math.pi / 2, 0, 0), 0)
+    aro(0, 13.36, 3.0, .85, .1, ig2, (math.pi / 2, 0, 0))
+    cil(0, 13.4, 4.9, .55, .1, luz, (math.pi / 2, 0, 0), 0)
+    aro(0, 13.35, 4.9, .6, .08, ig2, (math.pi / 2, 0, 0))
+    # quiosco
+    hi, kx, ky = liso("1c4a3c", .35, .5), 0, 6.4
+    n = 8
+    cil(kx, ky, .35, 1.75, .7, ig2, n=n)
+    cil(kx, ky, .72, 1.85, .08, ig, n=n)
+    for k in range(n):
+        q = 2 * math.pi * (k + .5) / n
+        x, y = kx + 1.6 * math.cos(q), ky + 1.6 * math.sin(q)
+        cil(x, y, 1.9, .05, 2.4, hi, n=16)
+        q2 = 2 * math.pi * (k + 1.5) / n
+        x2, y2 = kx + 1.6 * math.cos(q2), ky + 1.6 * math.sin(q2)
+        if k != 5:
+            for z in (1.05, 1.5):
+                caño([(x, y, z), (x2, y2, z)], .02, hi)
+            for w in range(1, 7):
+                u = w / 7
+                cil(x + (x2 - x) * u, y + (y2 - y) * u, 1.27, .011, .46, hi, n=8, bisel=0)
+        am = [(x + (x2 - x) * u, y + (y2 - y) * u, 3.1 - .28 * (1 - (2 * u - 1) ** 2) ** .5 + .0) for u in [w / 12 for w in range(13)]]
+        caño([(a, b, 3.1 - (3.1 - c) * -1 - .3) for a, b, c in am], .022, hi)
+    torno([(2.05, 0), (2.0, .08), (1.2, .55), (.35, .98), (.3, 1.2), (.0, 1.3)], liso("c84030", .4, barniz=.3), (kx, ky, 3.08), (0, 0, math.pi / 8), 8)
+    bola(kx, ky, 4.5, .1, oro)
+    punto((kx, ky - .3, 2.6), 120, "ffc070", .15)
+    bola(kx, ky, 2.75, .13, liso("ffe0a0", .3, emite=9))
+    # papel picado: cada banderín con dibujo calado
+    pap = [liso(c, .7, emite=.28) for c in ("f0307a", "f88a20", "20b0c0", "8a40c0", "f8d020", "38b050")]
+
+    def banderin(x, y, z, a, h, m, sem):
+        hu = []
+        for i in range(5):
+            for j in range(2):
+                if (i + j + sem) % 5 != 4:
+                    q = a * .07
+                    cx, cy = -a / 2 + a * (.14 + .18 * i), h * (.2 if j == 0 else .8)
+                    hu.append([(cx + q * math.cos(w * 1.571), cy + q * math.sin(w * 1.571)) for w in range(4)])
+        for w in range(8):
+            ang = w * math.pi / 4 + .39
+            r0, r1 = a * .09, a * .2
+            hu.append([(r0 * math.cos(ang), h * .5 + r0 * math.sin(ang)), (.8 * r1 * math.cos(ang - .24), h * .5 + .8 * r1 * math.sin(ang - .24)), (r1 * math.cos(ang), h * .5 + r1 * math.sin(ang)), (.8 * r1 * math.cos(ang + .24), h * .5 + .8 * r1 * math.sin(ang + .24))])
+        pts = [(-a / 2, h), (-a / 2, .03)] + [(-a / 2 + a * w / 12, 0 if w % 2 else .035) for w in range(1, 12)] + [(a / 2, .03), (a / 2, h)]
+        o = silueta(pts, .002, m, 0, hu)
+        o.location = (x, y, z - h)
+        o.rotation_euler = (o.rotation_euler[0] + rnd.uniform(-.12, .12), rnd.uniform(-.04, .04), rnd.uniform(-.1, .1))
+        return o
+    for f_, (y, z, cae) in enumerate(((-2.0, 4.15, .3), (-.6, 4.45, .36), (.9, 4.85, .4), (2.6, 5.4, .45))):
+        an = 2.3 + .55 * f_
+        p = [(-an + 2 * an * q / 40, y, z - cae * math.sin(math.pi * q / 40)) for q in range(41)]
+        caño(p, .005, liso("f8f0e0", .8))
+        m_ = int(2 * an / .5)
+        for q in range(m_):
+            u = (q + .5) / m_
+            banderin(-an + 2 * an * u, y, z - cae * math.sin(math.pi * u) - .01, .44, .36, pap[(q + f_ * 2) % 6], q)
+    bombitas((-3, 3.6, 5.0), (3, 3.6, 5.0), .5, 13, "ffd890", 5, 0)
+    # portales a los costados
+    for s in (-1, 1):
+        m = revoque(*(("e0603a", "f07a50") if s < 0 else ("2a8aa8", "40a4c0")), 2.4, .25)
+        x = s * 3.35
+        caja(x, 3.4, 4.0, 1.5, 9, 2.6, m, .02)
+        for k in range(5):
+            y = -.6 + k * 1.9
+            caja(s * 2.68, y, 1.35, .28, .28, 2.7, ig2, .03)
+            caja(s * 2.68, y, .12, .38, .38, .24, ig, .02)
+            caja(s * 2.68, y, 2.62, .38, .38, .12, ig, .02)
+            if k < 4:
+                pts = [(s * 2.68, y + .95 + .8 * math.cos(q), 2.0 + .75 * math.sin(q)) for q in [w * math.pi / 14 for w in range(15)]]
+                caño(pts, .1, m)
+                caja(s * 2.66, y + .95, 3.9, .1, .7, 1.2, ig2, .02)
+                caja(s * 2.6, y + .95, 3.9, .08, .52, 1.02, liso("ffcf80", .4, emite=1.6), .01)
+        caja(s * 3.9, 3.4, 1.4, .1, 9, 2.8, m, 0)
+        caja(s * 2.68, 3.4, 5.3, .5, 9.2, .14, ig2, .02)
+        punto((s * 3.1, 1.2, 2.4), 30, "ffb868", .1)
+        for q in range(26):
+            cil(s * 2.62, -.9 + q * .36, 5.42, .09, .5, revoque("a8482c", "c86a44", 6, .4), (0, s * 1.3, 0), n=12, bisel=0)
+    ver = [liso(c, .7) for c in ("3a7a34", "56a040", "2c6030")]
+    ma = hojas(200, .24, .09, ver, 5)
+    fl = [liso(c, .6) for c in ("ff7a10", "ffa820", "ff9018")]
+    for q, (x, y, s) in enumerate(((-1.78, .1, 1.15), (1.82, .3, 1.15), (-1.95, 2.2, 1), (1.95, 2.4, 1))):
+        torno([(.12, 0), (.17, .26), (.19, .26), (.19, .32), (.15, .32)], liso(("2a60b0", "e8a020")[q % 2], .4, barniz=.4), (x, y, 0), esc=s)
+        copia(ma, (x, y, .52 * s), s, (0, 0, q))
+        for w in range(34):
+            bola(x + rnd.gauss(0, .13) * s, y - rnd.uniform(-.1, .24) * s, (.56 + rnd.uniform(-.14, .2)) * s, .036, fl[w % 3])
+    guitarra((1.42, -1.25, .56), "acustica", "d88a3a", 1.42, (math.radians(-11), 0, math.radians(-18)))
+    # sombrero charro sobre un banquito
+    cil(-1.42, -1.2, .46, .24, .05, madera("5a3018", "a86a38", "x", .5, .3), n=40)
+    for k in range(4):
+        q = k * math.pi / 2 + .5
+        caño([(-1.42 + .15 * math.cos(q), -1.2 + .15 * math.sin(q), .44), (-1.42 + .22 * math.cos(q), -1.2 + .22 * math.sin(q), .02)], .02, madera("5a3018", "a86a38", "z", .5, .3))
+    so = tela("1c1830", "2a2444", 90)
+    torno([(.0, .3), (.045, .3), (.09, .26), (.115, .14), (.135, .05), (.2, .015), (.33, .0), (.42, .06), (.445, .115), (.43, .118), (.33, .03), (.2, .045), (.15, .06)][::-1], so, (-1.42, -1.2, .5))
+    aro(-1.42, -1.2, .615, .437, .012, oro)
+    aro(-1.42, -1.2, .56, .137, .014, oro)
+    for w in range(18):
+        q = w * math.pi / 9
+        bola(-1.42 + .31 * math.cos(q), -1.2 + .31 * math.sin(q), .525, .016, oro)
+    area((0, -5.6, 4.6), (0, 0, 1.2), 300, 3.6, "ffd8c0", None, False)
+    sol((66, 0, 200), 1.6, "ff9a70", .03)
+    camara(-5.6, 1.42, 1.85, 71)
+
+
+def radio():
+    """cabina de radio: cartel AL AIRE, micrófonos, consola y vinilos"""
+    caja(0, -2.5, -.05, 7, 8, .1, madera("5a4636", "a08468", "y", .35, .4), 0)
+    az, bor = "1c3a4e", madera("7a4420", "c8854a", "z", .4, .3)
+    # paneles acústicos en cuña
+    cu = [tela(a, b, 60) for a, b in (("2a7a90", "3490a8"), ("e06038", "f07a4c"), ("f0b440", "f8c85c"))]
+    caja(0, .18, 2.6, 6, .1, 5.4, liso("12242e", .8), 0)
+    for i in range(-3, 4):
+        for j in range(6):
+            x, z = i * .82, .42 + j * .86
+            if abs(x) < 1.5 and 1.3 < z < 3.3:
+                continue
+            m = cu[0] if (i * 2 + j) % 5 else cu[1 + (i + j) % 2]
+            for k in range(6):
+                d = -.41 + (k + .5) * .1367
+                if (i + j) % 2:
+                    caja(x + d, .1, z, .096, .096, .8, m, .004, (0, 0, math.pi / 4))
+                else:
+                    caja(x, .1, z + d, .8, .096, .096, m, .004, (math.pi / 4, 0, 0))
+    # ventana a la sala de control
+    caja(0, .08, 2.3, 2.95, .16, 1.75, bor, .03)
+    caja(0, .06, 2.3, 2.7, .16, 1.5, liso("0a1016", .1), 0)
+    caja(0, .5, 1.95, 2.7, .02, .8, liso("0e161e", .4), 0)
+    for k in range(7):
+        for j in range(4):
+            bola(-1.15 + k * .38, -.03, 1.72 + j * .1, .013, liso(("40ff80", "40ff80", "ffd040", "ff4040")[j], .3, emite=6 if (k * 3 + j * 5) % 7 < 5 - j else .2))
+    for k, (x, c) in enumerate(((-.85, "50c8ff"), (0, "ff9a40"), (.85, "50c8ff"))):
+        caja(x, -.03, 2.56, .7, .01, .46, liso("06121a", .2, emite=.2), .01)
+        for q in range(16):
+            h = .04 + .32 * abs(math.sin(q * 1.1 + k * 2) * math.cos(q * .4 + k))
+            caja(x - .3 + q * .04, -.04, 2.36 + h / 2, .026, .006, h, liso(c, .3, emite=4), 0)
+    # cartel
+    ro = liso("f01808", .3, emite=1.5)
+    caja(0, -.04, 3.72, 2.0, .26, .62, liso("1a1a1e", .35, .4), .04)
+    caja(0, -.18, 3.72, 1.84, .03, .48, ro, .02)
+    letrero("AL AIRE", 0, -.205, 3.715, .36, liso("fff4ea", .3, emite=5), .008, fuente="/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf")
+    punto((0, -.7, 3.7), 40, "ff5038", .2)
+    # mesa curva con consola
+    t = madera("6a3a1a", "b87840", "x", .35, .4)
+    pts = [(1.72 * math.cos(q), -.95 + .55 * math.sin(q)) for q in [math.pi + k * math.pi / 40 for k in range(41)]]
+    v = [(x, y, z) for z in (.93, 1.0) for x, y in [(-1.72, -.35), (1.72, -.35)] + pts[::-1]]
+    n = len(v) // 2
+    f = [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)]
+    me = bpy.data.meshes.new("me")
+    me.from_pydata(v, [], f)
+    pone(objeto("me", me, (0, 0, 0), (0, 0, 0)), t, .015)
+    for k in range(34):
+        q = math.pi + (k + .5) * math.pi / 34
+        caja(1.6 * math.cos(q), -.92 + .46 * math.sin(q), .47, .13, .05, .92, bor, .008, (0, 0, math.atan2(.46 * math.cos(q), -1.6 * math.sin(q))))
+    con = [caja(0, 0, .05, .95, .42, .08, liso("22262c", .35, .5), .02)]
+    for k in range(10):
+        con.append(caja(-.4 + k * .088, -.06, .095, .008, .24, .004, liso("0a0a0c", .5), 0))
+        con.append(caja(-.4 + k * .088, -.13 + .16 * abs(math.sin(k * 1.7)), .105, .036, .05, .022, liso("f0f0f0", .4), .004))
+        for j in range(2):
+            con.append(cil(-.4 + k * .088, .1 + j * .06, .1, .014, .025, liso(("ff6a3a", "40b8ff", "ffd040")[(k + j) % 3], .4), n=14))
+    grupo(con, (0, -.95, 1.0), 1, (.12, 0, 0))
+    # micrófonos con brazo y auriculares
+    neg, cro = liso("16181c", .35, .5), liso("d0d4d8", .18, 1)
+    for s in (-1, 1):
+        x = s * 1.05
+        cil(x + s * .35, -.6, 1.04, .05, .08, neg)
+        caño([(x + s * .35, -.6, 1.04), (x + s * .38, -.6, 1.62), (x + s * .02, -.95, 1.92), (x, -1.02, 1.72)], .016, neg)
+        mi = [cil(0, 0, 0, .062, .15, cro, n=32, bisel=.01), torno([(.062, 0), (.066, .03), (.055, .09), (.02, .125), (0, .13)], liso("8a9096", .5, .8), (0, 0, .075)), aro(0, 0, .07, .064, .007, neg), cil(0, 0, -.1, .045, .06, neg)]
+        for w in range(7):
+            mi.append(aro(0, 0, .085 + w * .016, .066 - .003 * w * w * .3, .0025, neg))
+        grupo(mi, (x, -1.03, 1.56), 1.25, (math.radians(155), 0, 0))
+        aro(x, -1.03, 1.56, .12, .006, neg, (0, math.pi / 2, .3))
+    au = [aro(0, 0, .0, .13, .012, neg, (math.pi / 2, 0, 0))]
+    for s in (-1, 1):
+        au.append(cil(s * .13, 0, -.04, .058, .05, liso("e0502c", .4), (0, math.pi / 2, 0), .012))
+        au.append(cil(s * .1, 0, -.04, .055, .03, neg, (0, math.pi / 2, 0), .012))
+    grupo(au, (-.75, -1.16, 1.07), 1.15, (-1.25, 0, .5))
+    for x, c in ((.78, "f8f4ec"),):
+        torno([(0, 0), (.045, 0), (.052, .1), (.046, .1), (.042, .012), (0, .012)], liso(c, .3, barniz=.6), (x, -1.2, 1.0))
+        aro(x + .06, -1.2, 1.05, .03, .009, liso(c, .3, barniz=.6), (math.pi / 2, 0, 0))
+    # laterales: estante con vinilos y tocadiscos
+    mad = madera("4a2812", "96602e", "x", .4, .3)
+    for s in (-1, 1):
+        caja(s * 2.5, -2, 2.6, .1, 8, 5.4, tela("1a4a5a", "226070", 60), 0)
+        for z in (.05, .62, 1.19):
+            caja(s * 2.1, -.75, z, .66, 1.35, .05, mad, .008)
+        for y in (-1.42, -.08):
+            caja(s * 2.1, y, .62, .66, .05, 1.2, mad, .008)
+        rnd = random.Random(int(5 + s))
+        y = -1.36
+        while y < -.16:
+            w = rnd.uniform(.012, .03)
+            for z in (.08, .65):
+                caja(s * 2.08, y, z + .22, .5, w, .44, liso(rnd.choice(("d84030", "f0b030", "3080a0", "f0e8d8", "50a060", "7a4a90", "20242c", "e87a90")), .5), .002)
+            y += w + .003
+    toc = [caja(0, 0, .06, .56, .44, .12, madera("5a3018", "a86a38", "x", .3, .5), .015), cil(-.05, 0, .14, .19, .03, cro, n=48), cil(-.05, 0, .16, .185, .008, liso("0a0a0c", .18, barniz=.8), n=60), cil(-.05, 0, .166, .06, .004, liso("ff7a30", .5), n=32),
+           caño([(.2, .14, .17), (.2, .14, .21), (.14, -.02, .2), (.06, -.08, .175)], .008, cro), cil(.2, .14, .15, .03, .05, cro)]
+    grupo(toc, (-2.02, -.8, 1.215), 1, (0, 0, .15))
+    ra = [caja(0, 0, .2, .52, .2, .4, liso("e8dcc0", .4, barniz=.4), .07), cil(-.11, -.1, .21, .12, .03, liso("8a5a34", .6), (math.pi / 2, 0, 0)), cil(.14, -.1, .27, .07, .03, liso("ffd070", .3, emite=2.5), (math.pi / 2, 0, 0)), cil(.14, -.1, .11, .035, .05, cro, (math.pi / 2, 0, 0))]
+    grupo(ra, (2.04, -.85, 1.215), 1, (0, 0, -.3))
+    guitarra((1.5, -1.9, .55), "acustica", "d89a50", 1.38, (math.radians(-9), 0, math.radians(-18)))
+    guitarra((-1.52, -1.95, .55), "electrica", "f0e4c8", 1.38, (math.radians(-9), 0, math.radians(18)))
+    maceta(-2.0, -2.8, .9, 3) if False else None
+    for x in (-1.3, 0, 1.3):
+        cil(x, -1.8, 4.86, .13, .1, neg)
+        foco((x, -1.8, 4.8), (x * .8, -1.0, 1.0), 330, 62, "ffe2bc", .7, .1)
+    caja(0, -2.5, 5.0, 6, 8, .1, liso("2c4656", .8), 0)
+    area((0, -5.6, 4.2), (0, 0, 1.6), 520, 3.2, "ffe9d2", None, False)
+    area((0, -2.6, 4.85), (0, -2.6, 0), 120, 2.6, "ffe2c0", None, False)
+    cielo("c8d8ff", .3)
+    camara(-5.6, 1.5, 1.8, 71)
+
+
+def egipto():
+    """sala de un templo egipcio con columnas pintadas y tesoro dorado"""
+    are = revoque("b48a54", "dcb478", 2.2, .5)
+    terreno(lambda x, y: .05 * ruido(x * .7, y * .7, 4, 3) + .22 * smooth((abs(x) - 1.5) * 1.1) * (.6 + .5 * ruido(x, y * .5, 2, 3)) - .02, -5, 5, -6, 3, 120, are)
+    pie, pie2 = revoque("a87c4c", "cc9f68", 2.6, .4), revoque("8a6238", "ac8250", 3, .4)
+    oro, azu, roj, ver, neg = liso("e8b030", .22, 1), liso("1c4aa8", .45), liso("b8301c", .5), liso("1c8a78", .5), liso("1a1410", .7)
+    for i in range(-3, 4):
+        for j in range(7):
+            caja(i * .92 + (j % 2) * .46, .3, .4 + j * .82, .9, .3, .8, pie, .02)
+    # portal con luz y disco alado
+    # por la puerta se ven las pirámides al atardecer
+    m, nt, b = nuevo("ocaso")
+    tc, sx = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sx.inputs[0])
+    r_ = rampa(nt, sx.outputs["Z"], [(0, "ffd890"), (.4, "ffb45c"), (.75, "e8745a"), (1, "9a4a7a")])
+    nt.links.new(r_.outputs["Color"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 1.35
+    b.inputs["Base Color"].default_value = rgb("000000")
+    caja(0, .14, 1.35, 1.3, .04, 2.7, m, 0)
+    cil(-.22, .115, 1.42, .17, .01, liso("fff0c0", .8, emite=3), (math.pi / 2, 0, 0), 0, n=48)
+    for k, (x, a, h, c1, c2) in enumerate(((.3, .62, .98, "c06a3c", "7a3a34"), (-.42, .46, .7, "b86440", "70343a"), (.02, .3, .46, "a85a42", "66303a"))):
+        for (x0, x1), c in (((x - a, x + a * .3), c1), ((x + a * .3, x + a), c2)):
+            me = bpy.data.meshes.new("pir")
+            me.from_pydata([(max(-.65, x0), 0, .3), (min(.65, x1), 0, .3), (x, 0, .3 + h)], [], [(0, 1, 2)])
+            pone(objeto("pir", me, (0, .108 - .004 * k, 0), (0, 0, 0)), liso(c, .9, emite=.6))
+    caja(0, .09, .2, 1.3, .02, .42, liso("d8904c", .9, emite=.5), 0)
+    punto((0, -.4, 1.4), 46, "ffb868", .4)
+    for s in (-1, 1):
+        caja(s * .86, .06, 1.5, .42, .34, 3.0, pie2, .02)
+        for k in range(9):
+            caja(s * .86, -.12, .25 + k * .31, .3, .02, .06, (azu, oro, roj)[k % 3], .003)
+    caja(0, .06, 3.05, 2.5, .36, .5, pie2, .02)
+    torno([(0, 0)], oro) if False else None
+    for k in range(17):
+        caja(-1.28 + k * .16, -.16, 3.42, .13, .16, .3, (azu, roj, oro, ver)[k % 4], .02, (-.35, 0, 0))
+    caja(0, -.1, 3.6, 2.9, .5, .1, oro, .02)
+    cil(0, -.16, 3.06, .19, .05, liso("f0701c", .35, barniz=.6), (math.pi / 2, 0, 0))
+    aro(0, -.18, 3.06, .2, .018, oro, (math.pi / 2, 0, 0))
+    for s in (-1, 1):
+        for f, (c, l) in enumerate(((azu, .92), (oro, .74), (ver, .56))):
+            for k in range(9):
+                u = (k + .5) / 9
+                caja(s * (.22 + l * u), -.15 - f * .012, 3.13 - f * .055 - .05 * u, l / 9 - .008, .02, .1, c, .004, (0, s * .12, 0))
+    # columnas con capitel de loto y bandas
+    for (x, y) in ((-1.98, -.75), (1.98, -.75), (-2.12, -2.55), (2.12, -2.55)):
+        r = .36
+        cil(x, y, .1, r * 1.25, .2, pie2, n=40)
+        cil(x, y, 1.75, r, 3.3, pie, n=48, r2=r * .9)
+        for k, z in enumerate((.35, .5, 1.25, 1.4, 2.35, 2.5, 3.1, 3.2)):
+            cil(x, y, z, r * 1.012, .07, (azu, oro, roj, ver)[k % 4], n=48, bisel=.004)
+        for k in range(12):
+            q = k * math.pi / 6
+            if math.sin(q) > .3:
+                continue
+            px, py = x + r * 1.0 * math.cos(q), y + r * 1.0 * math.sin(q)
+            for z, t in ((.88, k), (1.85, k + 1), (2.8, k + 2)):
+                g = t % 4
+                if g == 0:
+                    bola(px, py, z, .055, neg, (1, 1, .75))
+                    bola(px * 1.0, py - .012, z, .028, oro)
+                elif g == 1:
+                    caja(px, py, z, .02, .02, .22, neg, .003, (0, 0, q))
+                    caja(px, py, z + .07, .02, .1, .02, neg, .003, (0, 0, q))
+                elif g == 2:
+                    aro(px, py, z + .06, .04, .011, roj, (0, math.pi / 2, q))
+                    caja(px, py, z - .06, .02, .02, .15, roj, .003, (0, 0, q))
+                else:
+                    for w in range(3):
+                        caja(px, py, z - .06 + w * .06, .016, .13, .018, azu, .003, (0, 0, q))
+        torno([(r * .9, 0), (r * 1.0, .1), (r * 1.45, .5), (r * 1.72, .72), (r * 1.66, .76)], ver, (x, y, 3.4))
+        for k in range(16):
+            q = k * math.pi / 8
+            caño([(x + r * 1.0 * math.cos(q), y + r * math.sin(q), 3.5), (x + r * 1.42 * math.cos(q), y + r * 1.42 * math.sin(q), 3.87), (x + r * 1.74 * math.cos(q), y + r * 1.74 * math.sin(q), 4.13)], .022, (oro, roj)[k % 2])
+        caja(x, y, 4.3, .8, .8, .3, pie2, .02)
+    for y in (-.75, -2.55):
+        caja(0, y, 4.68, 5.6, .72, .46, pie, .02)
+        for k in range(26):
+            caja(-2.5 + k * .2, y - .37, 4.68, .1, .02, .22, (azu, oro, roj, ver)[k % 4], .004)
+        caja(0, y - .37, 4.86, 5.6, .03, .04, oro, 0)
+    # estatuas de gatos sobre pedestal
+    ng = liso("14141a", .18, .3, barniz=1)
+    for s in (-1, 1):
+        x, y = s * 1.28, -.55
+        caja(x, y, .2, .46, .5, .4, pie2, .02)
+        caja(x, y - .255, .2, .36, .01, .26, azu, .004)
+        pz = [bola(0, .05, .22, .16, ng, (.95, 1.2, 1.25)), bola(0, -.06, .4, .11, ng, (.95, .9, 1.7)), bola(0, -.12, .65, .1, ng, (.95, 1.05, .9)), bola(0, -.21, .625, .045, ng, (1, 1, .8))]
+        for d in (-1, 1):
+            pz += [cil(d * .06, -.17, .19, .035, .38, ng, n=16), bola(d * .06, -.21, .025, .045, ng, (1, 1.5, .6)), cil(d * .055, -.1, .765, .035, .1, ng, (0, d * .12, 0), 0, .004, 4), bola(d * .04, -.2, .67, .015, oro)]
+        pz += [aro(0, -.09, .54, .083, .014, oro, (.15, 0, 0)), aro(d * .06, -.1, .73, .02, .004, oro, (0, math.pi / 2, 0))]
+        grupo(pz, (x, y, .4), 1.25, (0, 0, -s * .3))
+    # cofre con trompetas, vasijas y guitarra
+    co = liso("b8862c", .3, .7)
+    cof = [caja(0, 0, .22, .8, .46, .42, co, .02), caja(0, .2, .56, .82, .04, .46, co, .02, (-.3, 0, 0))]
+    for k in range(7):
+        cof.append(caja(-.33 + k * .11, -.236, .22, .06, .012, .32, (azu, roj, ver)[k % 3], .004))
+    rnd = random.Random(118)
+    for _ in range(60):
+        cof.append(cil(rnd.uniform(-.34, .34), rnd.uniform(-.18, .16), .43 + rnd.uniform(0, .07), .04, .012, oro, (rnd.uniform(-.8, .8), rnd.uniform(-.8, .8), 0), .002, n=18))
+    grupo(cof, (-1.42, -1.55, .06), 1, (0, 0, .35))
+    pla = liso("e6e8ee", .16, 1)
+    for k, (m, a) in enumerate(((pla, .5), (oro, .78))):
+        torno([(.02, 0), (.016, .02), (.017, .6), (.03, .78), (.07, .92), (.11, .98), (.112, .985)], m, (-1.5 + k * .1, -1.62, .42), (math.radians(20), a - .95, 0))
+    for x, y, s, c, d in ((1.72, -1.5, 1.0, "3a7a8a", "54a0b0"), (1.95, -1.15, 1.25, "b06a34", "d08a4c")):
+        torno([(.06, 0), (.11, .04), (.19, .2), (.2, .34), (.13, .5), (.07, .58), (.08, .66), (.11, .68)], revoque(c, d, 7, .2), (x, y, .08), esc=s)
+        aro(x, y, .08 + .3 * s, .2 * s, .012, oro)
+    guitarra((1.34, -1.85, .6), "acustica", "d89a50", 1.36, (math.radians(-11), 0, math.radians(-18)))
+    for s in (-1, 1):
+        antorcha(s * 1.55, -1.02, 2.1, 1.25, 44)
+        antorcha(s * 1.6, -2.98, 2.3, 1.25, 26)
+    # haz de sol desde el techo
+    foco((-1.3, -1.2, 6.4), (.4, -1.0, 0), 1500, 20, "ffe0a0", .3, .05)
+    area((0, -5.7, 4.4), (0, 0, 1.5), 300, 3.4, "ffd8a8", None, False)
+    niebla(.022, "ffd8a0", ((0, -2.2, 2.6), (5.4, 6.0, 5.2)))
+    cielo("ffc080", .22)
+    camara(-5.7, 1.45, 1.8, 71)
+
+
+def tokio():
+    """callecita de Tokio de noche, con faroles rojos y neones en el asfalto mojado"""
+    cielo_degrade([(0, "5a3a78"), (.25, "2a1c50"), (1, "080a22")], .8)
+    rnd = random.Random(119)
+    m, nt, b = nuevo("mojado")
+    b.inputs["Base Color"].default_value = rgb("1c1e2a")
+    b.inputs["Coat Weight"].default_value = .8
+    t = textura(nt, "ShaderNodeTexNoise", 1.1, Detail=5, Roughness=.55)
+    r_ = rampa(nt, t.outputs["Fac"], [(0, "0a0a0a"), (.46, "101010"), (.58, "707070"), (1, "909090")])
+    nt.links.new(r_.outputs["Color"], b.inputs["Roughness"])
+    t2 = textura(nt, "ShaderNodeTexNoise", 60, Detail=3)
+    relieve(nt, b, t2.outputs["Fac"], .12, .004)
+    caja(0, 4, -.05, 12, 24, .1, m, 0)
+    cjk = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
+    neg = liso("14141a", .5, .3)
+    fach = [revoque(a, b_, 3, .2) for a, b_ in (("3a3444", "4c4458"), ("2c3a48", "3c4c5c"), ("4a3430", "5c4440"))]
+    mad = madera("3a1e10", "7a4626", "z", .5, .2)
+    lu = [liso(c, .4, emite=e) for c, e in (("ffc878", 1.5), ("ffe4b0", 1.3), ("a8d8ff", 1.1))]
+    for s in (-1, 1):
+        y = -3.2
+        for k in range(6):
+            a, h = 2.1 + .3 * (k % 2), 5.6 + 1.3 * ((k * 2 + (s > 0)) % 3)
+            x = s * 3.3
+            caja(x, y + a / 2, h / 2, 2.6, a - .04, h, fach[(k + (s > 0)) % 3], .015)
+            f_ = s * 2.0
+            # local iluminado con celosía y cortinita (noren)
+            caja(f_ + s * .02, y + a / 2, 1.12, .06, a * .82, 1.9, lu[(k + (s > 0)) % 2], 0)
+            for q in range(7):
+                caja(f_ - s * .03, y + a * (.12 + .127 * q), 1.12, .04, .04, 1.9, mad, .004)
+            for z in (.2, .75, 2.1):
+                caja(f_ - s * .03, y + a / 2, z, .05, a * .84, .05, mad, .004)
+            caja(f_ - s * .22, y + a / 2, 2.36, .5, a * .92, .07, mad, .01, (0, s * .22, 0))
+            tl = tela(("1c3a7a", "a02430", "2a5a48")[(k + (s > 0) * 2) % 3], None, 80)
+            for q in range(4):
+                caja(f_ - s * .16, y + a * (.3 + .135 * q), 1.92, .012, a * .125, .42, tl, .002, (0, rnd.uniform(-.06, .06), 0))
+            # ventanas altas
+            for z in (3.4, 4.6, 5.8):
+                if z < h - .5:
+                    for q in (.28, .72):
+                        caja(f_ - s * .0, y + a * q, z, .08, .62, .72, lu[rnd.randrange(3)] if rnd.random() < .7 else liso("20283a", .15), .01)
+                        caja(f_ - s * .05, y + a * q, z, .03, .04, .72, neg, 0)
+            y += a
+    # carteles verticales de neón
+    tx = (("音楽", "ff3a6a", -1, -1.1, 3.5), ("ギター", "30d8ff", 1, -.3, 3.65), ("ラーメン", "ffb020", -1, 1.4, 3.8), ("酒場", "ff5a2a", 1, 2.2, 3.7), ("カラオケ", "c060ff", -1, 3.9, 4.0), ("寿司", "50ff90", 1, 4.7, 4.1), ("楽器", "ffe040", 1, 7.0, 4.4))
+    for q, (w, c, s, y, z) in enumerate(tx):
+        n = len(w)
+        al = .42 * n + .16
+        x = s * 1.62
+        caja(x, y, z, .56, .14, al, liso("0e0e16", .3, .3), .03)
+        e = liso(c, .3, emite=5)
+        for dx in (-.26, .26):
+            caja(x + dx, y - .08, z, .018, .018, al - .04, e, 0)
+        for dz in (-1, 1):
+            caja(x, y - .08, z + dz * (al / 2 - .02), .52, .018, .018, e, 0)
+        for k, ch in enumerate(w):
+            letrero(ch, x, y - .085, z + al / 2 - .29 - k * .42, .36, liso(c if q % 2 else "fff4e8", .3, emite=6), .004, fuente=cjk)
+        punto((x - s * .3, y - .4, z), 26, c, .2)
+        for dz in (-.3, .3):
+            caja(s * 1.94, y, z + dz, .2, .03, .03, neg, 0)
+    # faroles rojos
+    roj, ne = liso("e82818", .5, emite=1.3), liso("120c0a", .5)
+    pf = [(.075 + .085 * math.sin(math.pi * u / 24) ** .8 + .005 * (u % 2), .4 * u / 24) for u in range(25)]
+    lan = torno(pf, roj, (0, -90, 0), n=32)
+    for s in (-1, 1):
+        for k in range(8):
+            y, z = -1.9 + k * 1.25, 2.42 + .02 * k
+            x = s * 1.42
+            copia(lan, (x, y, z))
+            for dz in (0, .4):
+                cil(x, y, z + dz, .08, .04, ne, n=20)
+            caño([(x, y, z + .42), (x, y, z + .62)], .006, ne)
+            letrero("音", x, y - .168, z + .2, .17, ne, .002, fuente=cjk)
+            if k < 5:
+                punto((x, y - .1, z - .15), 13, "ff6030", .12)
+        caño([(s * 1.42, -2.2, 3.05), (s * 1.42, 8, 3.2)], .01, ne)
+    for y, z in ((1.0, 4.9), (3.2, 5.4), (6, 5.9)):
+        for q in range(3):
+            caño([(-2 + 4 * w / 16, y + q * .1, z + q * .13 - .34 * math.sin(math.pi * w / 16)) for w in range(17)], .009, ne)
+    # torre al fondo
+    tor = liso("ff6a28", .4, emite=1.6)
+    for q in range(16):
+        u, u1 = q / 16, (q + 1) / 16
+        a0, a1 = 2.0 * (1 - u) ** 1.9 + .1, 2.0 * (1 - u1) ** 1.9 + .1
+        z0, z1 = 15 * u, 15 * u1
+        for s in (-1, 1):
+            caño([(s * a0, 32, z0), (s * a1, 32, z1)], .1, tor)
+            caño([(s * a0, 32, z0), (-s * a1, 32, z1)], .045, tor)
+        caño([(-a1, 32, z1), (a1, 32, z1)], .055, tor)
+    caja(0, 32, 8.1, 1.5, 1, .55, liso("fff0d8", .4, emite=2.4), .05)
+    cil(0, 32, 16.6, .07, 3.2, tor, n=10)
+    for x, h in ((-4.6, 11), (4.4, 12.5), (-8, 13), (8, 10.5), (-2.6, 7.6), (2.7, 8.4)):
+        caja(x, 36, h / 2, 2.1, 1, h, liso("171c38", .6), 0)
+        for _ in range(26):
+            caja(x + rnd.uniform(-.85, .85), 35.45, rnd.uniform(3, h - .4), .16, .02, .24, lu[rnd.randrange(3)], 0)
+    # paraguas transparente, bicicleta y guitarras
+    hi = liso("d8dce4", .2, 1)
+    bi = []
+    for x in (-.52, .52):
+        bi += [aro(x, 0, .34, .32, .022, liso("0c0c10", .6), (math.pi / 2, 0, 0)), aro(x, 0, .34, .295, .008, hi, (math.pi / 2, 0, 0))]
+        for q in range(12):
+            bi.append(caño([(x, 0, .34), (x + .29 * math.cos(q * .5236), 0, .34 + .29 * math.sin(q * .5236))], .003, hi))
+    az = liso("20b8c0", .25, .3, barniz=1)
+    for p0, p1 in (((-.52, .34), (-.2, .82)), ((-.2, .82), (-.08, .32)), ((-.52, .34), (-.08, .32)), ((-.08, .32), (.38, .78)), ((-.2, .76), (.38, .84)), ((.52, .34), (.36, .92))):
+        bi.append(caño([(p0[0], 0, p0[1]), (p1[0], 0, p1[1])], .02, az))
+    bi += [caja(-.21, 0, .9, .22, .12, .05, liso("4a2a18", .5), .025), caño([(.36, -.24, .98), (.35, 0, .95), (.36, .24, .98)], .013, hi), cil(-.08, -.03, .32, .08, .02, hi, (math.pi / 2, 0, 0))]
+    cj = madera("8a5a30", "c08a50", "x", .8, 0)
+    bi += [caja(.6, 0, .86, .34, .3, .22, cj, .02)]
+    grupo(bi, (-1.46, -.55, 0), 1, (0, 0, 1.15))
+    guitarra((1.38, -1.35, .55), "electrica", "f03a5a", 1.42, (math.radians(-10), 0, math.radians(-17)))
+    guitarra((1.72, -.75, .55), "acustica", "e0a860", 1.32, (math.radians(-9), 0, math.radians(-24)))
+    area((0, -5.6, 4.4), (0, 0, 1.0), 210, 3.4, "ffd0c0", None, False)
+    niebla(.007, "c090ff", ((0, 3, 3.4), (7, 18, 7)))
+    camara(-5.6, 1.42, 1.85, 71)
+
+
+def retro():
+    """living de los años 70: empapelado de círculos, combinado y lámpara de lava"""
+    piso_tablas(madera("5a3018", "b8743c", "y", .35, .4))
+    # empapelado geométrico
+    cre, nar, mar, mos = liso("f4e4c0", .8), liso("e8702a", .75), liso("8a3a1c", .8), liso("e8b030", .75)
+    caja(0, .16, 2.6, 6, .1, 5.4, cre, 0)
+    for i in range(-5, 6):
+        for j in range(9):
+            x, z = i * .62 + (j % 2) * .31, .55 + j * .56
+            for k, (rr, m) in enumerate(((.29, nar), (.22, mos), (.15, mar), (.08, cre))):
+                cil(x, .108 - k * .004, z, rr, .01, m, (math.pi / 2, 0, 0), 0, n=36)
+    for s in (-1, 1):
+        caja(s * 2.5, -2, 2.6, .1, 8, 5.4, liso("e07a34", .8), 0)
+        for y in range(9):
+            caja(s * 2.44, -5 + y * .62, 2.6, .02, .26, 5.4, liso("f0b448", .8), 0)
+    caja(0, -2, 5.0, 6, 8, .1, liso("f8ecd4", .9), 0)
+    zoc = madera("3a1c0c", "7a4422", "x", .4, .3)
+    caja(0, .08, .1, 5, .06, .2, zoc, .01)
+    # combinado de madera con tocadiscos
+    te = madera("5a2a10", "b8682c", "x", .3, .6)
+    cx, cy = 0, -.42
+    caja(cx, cy, .72, 2.5, .6, .74, te, .02)
+    caja(cx, cy - .29, .72, 2.4, .04, .64, liso("20120a", .6), .01)
+    for s in (-1, 1):
+        caja(s * .82, cy - .3, .72, .72, .04, .58, tela("c8a068", "a87c48", 160), .01)
+        for k in range(12):
+            caja(s * .82 - .33 + k * .06, cy - .325, .72, .02, .02, .58, te, .004)
+    caja(0, cy - .305, .72, .84, .04, .58, te, .01)
+    caja(0, cy - .33, .86, .64, .02, .2, liso("f8dca0", .3, emite=1.2), .01)
+    for k in range(18):
+        caja(-.29 + k * .034, cy - .343, .86, .003, .004, .06 if k % 3 else .12, liso("3a1c0c", .5), 0)
+    caja(.1, cy - .346, .86, .008, .004, .17, liso("e02818", .4), 0)
+    for k in range(4):
+        cil(-.24 + k * .16, cy - .34, .58, .045, .05, liso("e8dcc0", .3, barniz=.5), (math.pi / 2, 0, 0), .006, n=24)
+    for x in (-1.05, 1.05):
+        for y in (-.2, .2):
+            cil(x, cy + y, .17, .018, .36, te, (y * .4, x * .1, 0), r2=.032, n=16)
+    pl = liso("d8d8dc", .25, .9)
+    caja(-.5, cy, 1.13, .72, .48, .08, liso("2a1a10", .4, barniz=.4), .015)
+    cil(-.56, cy, 1.185, .2, .025, pl, n=48)
+    cil(-.56, cy, 1.2, .195, .008, liso("0a0a0c", .16, barniz=.9), n=60)
+    cil(-.56, cy, 1.206, .065, .004, liso("e8702a", .4), n=32)
+    caño([(-.22, cy + .15, 1.18), (-.22, cy + .15, 1.23), (-.28, cy - .02, 1.22), (-.42, cy - .08, 1.215)], .009, pl)
+    # lámparas de lava, tele y teléfono
+    for x, c, cb in ((.32, "ff5a1a", "ffb040"), (1.12, "e02a8a", "ff9ad0")):
+        cro = liso("d8d8dc", .15, 1)
+        torno([(.1, 0), (.055, .13), (.075, .17)], cro, (x, cy, 1.09))
+        torno([(.075, 0), (.095, .1), (.05, .42)], liso(cb, .3, emite=1.6), (x, cy, 1.26))
+        torno([(.053, 0), (.035, .1), (0, .1)], cro, (x, cy, 1.68))
+        for q, (dx, z, rr) in enumerate(((.02, .1, .045), (-.02, .22, .034), (.012, .31, .022), (0, .02, .05))):
+            bola(x + dx, cy - .075 + z * .08, 1.27 + z, rr, liso(c, .3, emite=3.2), (1, .5, 1.3))
+        punto((x, cy - .25, 1.5), 9, c, .1)
+    tv = [caja(0, 0, .22, .54, .36, .44, liso("f08030", .25, barniz=.9), .07), caja(-.06, -.17, .23, .36, .06, .32, liso("16181c", .3), .05), caja(-.06, -.2, .23, .31, .03, .27, liso("7ac8e8", .15, emite=.9, barniz=.6), .05)]
+    for z in (.31, .22):
+        tv.append(cil(.2, -.19, z, .03, .04, pl, (math.pi / 2, 0, 0), n=20))
+    for s in (-1, 1):
+        tv.append(caño([(0, .05, .43), (s * .22, .05, .78)], .006, pl))
+        tv.append(bola(s * .22, .05, .78, .014, pl))
+    grupo(tv, (.75, cy + .02, 1.09), 1, (0, 0, 0))
+    # sillón y puf, helecho colgante, lámpara de arco
+    tp, tp2 = tela("b83a1c", "d85a30", 60), tela("d8902c", "f0ac44", 60)
+    si = [caja(0, 0, .34, .78, .74, .24, tp, .1), caja(0, .32, .7, .78, .2, .66, tp, .1, (-.16, 0, 0)), caja(0, -.05, .5, .56, .6, .16, tp2, .07)]
+    for s in (-1, 1):
+        si.append(caja(s * .42, -.02, .46, .18, .74, .4, tp, .08))
+        for y in (-.28, .28):
+            si.append(cil(s * .33, y, .1, .016, .22, te, r2=.028, n=14))
+    grupo(si, (-1.85, -1.55, 0), 1.0, (0, 0, .75))
+    cil(1.62, -1.65, .2, .32, .38, tp2, n=48, bisel=.08)
+    for k in range(8):
+        q = k * math.pi / 4
+        caño([(1.62 + .325 * math.cos(q), -1.65 + .325 * math.sin(q), .05), (1.62 + .325 * math.cos(q), -1.65 + .325 * math.sin(q), .35)], .012, tp)
+    cro = liso("d8d8dc", .15, 1)
+    pa = [(2.15 - 1.75 * math.sin(q) * .85, -.75 - .15 * q, .1 + 3.35 * math.sin(min(q, 1.72)) ** .8 - (.35 * max(0, q - 1.3))) for q in [k * 1.9 / 24 for k in range(25)]]
+    caño(pa, .02, cro)
+    cil(2.15, -.75, .05, .2, .1, liso("f4f0e8", .2, barniz=.8), n=40)
+    lx, ly, lz = pa[-1]
+    torno([(.3, 0), (.28, .14), (.16, .25), (.03, .3)], liso("f0701c", .2, barniz=.9), (lx, ly, lz - .3))
+    bola(lx, ly, lz - .22, .09, liso("ffe8b8", .3, emite=9))
+    punto((lx, ly, lz - .42), 90, "ffd8a0", .15)
+    alf = [cil(0, -2.6, .012 + .003 * k, rr, .012, liso(c, .95), n=72, bisel=.003) for k, (rr, c) in enumerate(((1.35, "8a3a1c"), (1.08, "e8702a"), (.8, "f0b448"), (.5, "f4e4c0"), (.22, "e8702a")))]
+    ve = [liso(c, .55) for c in ("3a7a34", "56a040", "2c6030")]
+    for x, z in ((-1.72, 3.6), (1.72, 3.75)):
+        for q in range(3):
+            caño([(x + .13 * math.cos(q * 2.1), -.5 + .13 * math.sin(q * 2.1), z), (x, -.5, z + .8), (x, -.5, 5)], .008, liso("e8d8b0", .9))
+        torno([(.05, -.2), (.14, -.12), (.17, 0), (.15, 0)], liso("f4e4c0", .5), (x, -.5, z))
+        rnd = random.Random(int(z * 10))
+        for q in range(46):
+            an, l = q * 2.4, rnd.uniform(.35, .75)
+            pts = [(x + (.1 + l * .5 * u) * math.cos(an), -.5 + (.1 + l * .5 * u) * math.sin(an), z + .12 * math.sin(math.pi * min(1, u * 1.6)) - l * u * u) for u in [w / 6 for w in range(7)]]
+            caño(pts, .013, ve[q % 3])
+    guitarra((1.3, -2.0, .6), "acustica", "c87a34", 1.4, (math.radians(-11), 0, math.radians(-17)))
+    # tapas de discos en la pared
+    for x, z, a, b_ in ((-1.0, 2.75, "2a7a8a", "f4e4c0"), (0, 2.85, "e02a5a", "f0b448"), (1.0, 2.75, "3a2a5a", "f07a30")):
+        caja(x, .06, z, .72, .04, .72, zoc, .01)
+        caja(x, .035, z, .64, .02, .64, liso(a, .5), .004)
+        cil(x, .02, z, .2, .01, liso(b_, .5), (math.pi / 2, 0, 0), 0, n=40)
+        for k in range(8):
+            q = k * math.pi / 4
+            caja(x + .25 * math.cos(q), .02, z + .25 * math.sin(q), .08, .01, .03, liso(b_, .5), .002, (0, -q, 0))
+    area((0, -5.6, 4.4), (0, 0, 1.4), 330, 3.4, "ffe6c8", None, False)
+    cielo("ffe8d0", .35)
+    camara(-5.6, 1.45, 1.75, 71)
+
+
+def girasoles():
+    """campo de girasoles con molino al atardecer"""
+    cielo_degrade([(0, "ffe0a0"), (.14, "ffbe80"), (.38, "8ac0ee"), (1, "3a80d8")], 1.05)
+    rnd = random.Random(121)
+    ver = [liso(c, .65) for c in ("4a7a24", "5c9030", "3a641c")]
+    terreno(lambda x, y: 5 * max(0, .2 + .8 * ruido(x * .04, y * .04, 11, 3)) * smooth((y - 34) / 20) - .05, -80, 80, 9, 100, 150, por_altura([(0, "5a7a24"), (.5, "a8a030"), (1, "c8b040")], -1, 5, .5, .4))
+    tie = revoque("9a7448", "bc9464", 3, .5)
+    terreno(lambda x, y: .05 * ruido(x, y, 7, 3) + .06 * math.cos(x * 9) * smooth((abs(x) - .3) * 2) * .3, -9, 9, -6, 12, 120, tie)
+    # un girasol de verdad, y copias
+    ama = [liso(c, .55) for c in ("f8b810", "ffcc20", "f0a008")]
+    mar = [liso(c, .85) for c in ("3a2010", "5a3416", "241208")]
+    tal = liso("4a7a24", .7)
+
+    def flor(sem, h):
+        r2 = random.Random(sem)
+        v, f, mi = [], [], []
+
+        def petalo(rad, l, w, ang, inc, m):
+            c, s = math.cos(ang), math.sin(ang)
+            i = len(v)
+            for u, ww in ((0, .35), (.35, 1), (.7, .8), (1, 0)):
+                rr = rad + l * u
+                y = -inc * l * u + .1 * l * u * u
+                for d in ((-1, 1) if ww else (0,)):
+                    v.append((rr * c - d * w * ww / 2 * s, y, rr * s + d * w * ww / 2 * c))
+            f.extend([(i, i + 1, i + 3, i + 2), (i + 2, i + 3, i + 5, i + 4), (i + 4, i + 5, i + 6)])
+            mi.extend([m] * 3)
+        for k in range(24):
+            petalo(.125, .15 * r2.uniform(.88, 1.1), .06, k * .2618 + r2.uniform(-.05, .05), r2.uniform(-.1, .2), k % 3)
+        for k in range(20):
+            petalo(.115, .13 * r2.uniform(.88, 1.1), .055, k * .314 + .13, r2.uniform(.25, .5), (k + 1) % 3)
+        me = bpy.data.meshes.new("gi")
+        me.from_pydata(v, [], f)
+        for m_ in ama:
+            me.materials.append(m_)
+        o = objeto("gi", me, (0, 0, 0), (0, 0, 0))
+        for p, k in zip(me.polygons, mi):
+            p.material_index = k
+        pz = [o, cil(0, .0, 0, .135, .05, mar[0], (math.pi / 2, 0, 0), .02, n=32), cil(0, .045, 0, .12, .05, tal, (math.pi / 2, 0, 0), .02, n=20)]
+        for k in range(90):
+            q, rr = k * 2.39996, .128 * math.sqrt((k + .5) / 90)
+            pz.append(bola(rr * math.cos(q), -.028, rr * math.sin(q), .009, mar[1 if rr > .06 else 2]))
+        return pz
+    base = []
+    for sem, h in ((1, 1.5), (2, 1.65), (3, 1.35)):
+        pz = flor(sem, h)
+        for o in pz:
+            pass
+        juntar = [o for o in pz]
+        C.view_layer.update()
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in juntar:
+            for md in list(o.modifiers):
+                o.modifiers.remove(md)
+            o.select_set(True)
+        C.view_layer.objects.active = juntar[0]
+        bpy.ops.object.join()
+        cab = C.object
+        cab.location = (0, -90, 0)
+        # tallo con hojas en malla única
+        v, f = [], []
+        n = 7
+        for j in range(9):
+            u = j / 8
+            for k in range(n):
+                q = 2 * math.pi * k / n
+                v.append((.018 * math.cos(q) + .05 * math.sin(u * 2.2 + sem), .018 * math.sin(q) + .06 * u * u, h * u))
+        for j in range(8):
+            for k in range(n):
+                f.append((j * n + k, j * n + (k + 1) % n, (j + 1) * n + (k + 1) % n, (j + 1) * n + k))
+        r2 = random.Random(sem)
+        for k in range(9):
+            q, z, l = k * 2.3 + sem, h * (.18 + .075 * k), r2.uniform(.26, .4)
+            i = len(v)
+            c, s = math.cos(q), math.sin(q)
+            for u, w in ((0, .02), (.3, .13), (.65, .11), (1, .0)):
+                for d in (-1, 1):
+                    v.append((l * u * c - d * w * s, l * u * s + d * w * c, z + .12 * math.sin(u * 2.4) - .1 * u * u))
+            f += [(i, i + 1, i + 3, i + 2), (i + 2, i + 3, i + 5, i + 4), (i + 4, i + 5, i + 7, i + 6)]
+        me = bpy.data.meshes.new("ta")
+        me.from_pydata(v, [], f)
+        ta = objeto("ta", me, (0, -90, 0), (0, 0, 0))
+        pone(ta, ver[sem % 3], 0, True)
+        base.append((cab, ta, h, .05 * math.sin(2.2 + sem), .06))
+    n_ = 0
+    y = -2.9
+    while y < 30:
+        paso = .42 if y < 4 else (.55 if y < 12 else .8)
+        an = 1.0 + (y + 5.6) * .62
+        x = -an - .5
+        while x < an + .5:
+            cam = .92 + .02 * max(0, y)
+            px, py = x + rnd.uniform(-.13, .13), y + rnd.uniform(-.13, .13)
+            if abs(px - .25 * math.sin(y * .22)) > max(.5, cam - .04 * max(0, y)) and not (py < -1.45 and .5 < px < 1.75):
+                cab, ta, h, dx, dy = base[n_ % 3]
+                e = rnd.uniform(.82, 1.12) * (1 if y > -1.5 else .82)
+                gi = rnd.uniform(-.45, .45)
+                copia(ta, (px, py, 0), e, (0, 0, gi))
+                copia(cab, (px + e * (dx * math.cos(gi) - dy * math.sin(gi)), py + e * (dx * math.sin(gi) + dy * math.cos(gi)) - .05, h * e + .03), e * rnd.uniform(.9, 1.2), (rnd.uniform(-.1, .32), 0, gi))
+                n_ += 1
+            x += paso
+        y += paso
+    # molino
+    bco, te, mad = revoque("ece2cc", "fff8e8", 2, .15), madera("4a2614", "8a5030", "z", .6, .1), madera("4a2c18", "94623a", "z", .7, 0)
+    mx, my = -1.9, 21
+    torno([(1.7, 0), (1.55, 1), (1.05, 5.2), (1.0, 5.4)], bco, (mx, my, 0), n=48)
+    torno([(1.25, 0), (1.15, .3), (.7, 1.05), (.1, 1.45), (0, 1.47)], te, (mx, my, 5.3), n=32)
+    caja(mx + .1, my - 1.52, 1.1, .8, .2, 2.0, te, .03)
+    for z in (2.7, 4.2):
+        caja(mx + .05, my - 1.24 + (z - 2.7) * .13, z, .45, .14, .6, liso("ffd890", .4, emite=1.2), .02)
+    hx, hy, hz = mx, my - 1.55, 5.75
+    cil(hx, hy + .3, hz, .1, .8, mad, (math.pi / 2, 0, 0), n=20)
+    bola(hx, hy, hz, .2, te)
+    lo = tela("f8ecd0", None, 30)
+    for k in range(4):
+        q = .42 + k * math.pi / 2
+        c, s = math.cos(q), math.sin(q)
+        caja(hx + 1.7 * c, hy, hz + 1.7 * s, 3.4, .07, .1, mad, .01, (0, -q, 0))
+        for w in range(9):
+            r0 = .7 + w * .33
+            caja(hx + r0 * c - .33 * s, hy, hz + r0 * s + .33 * c, .035, .035, .66, mad, 0, (0, -q, 0))
+        for d in (.24, .45, .66):
+            caja(hx + 2.0 * c - d * s, hy, hz + 2.0 * s + d * c, 2.7, .03, .035, mad, 0, (0, -q, 0))
+        caja(hx + 2.0 * c - .33 * s, hy + .03, hz + 2.0 * s + .33 * c, 2.66, .012, .6, lo, 0, (0, -q, 0))
+    bola(9, 96, 12, 5, liso("fff0c0", .8, emite=4))
+    nube3d(-11, 74, 30, 4, 2, "fff0e0")
+    nube3d(8, 76, 36, 4.4, 5, "fff0e0")
+    # cerca, guitarra y mariposas
+    pal = madera("7a6a56", "c0aa8a", "x", .85, 0)
+    guitarra((1.12, -1.9, .5), "acustica", "d8904a", 1.36, (math.radians(-11), 0, math.radians(-16)))
+    cil(-1.12, -1.75, .3, .19, .6, liso("a8b4bc", .35, .8), r2=.22, n=40)
+    for z in (.1, .5):
+        aro(-1.12, -1.75, z, .2 + z * .04, .012, liso("a8b4bc", .35, .8))
+    for k in range(7):
+        cab, ta, h, dx, dy = base[k % 3]
+        q = k * .9
+        copia(cab, (-1.12 + .17 * math.cos(q), -1.78 + .12 * math.sin(q), .86 + .1 * (k % 3)), .92, (rnd.uniform(0, .5), 0, rnd.uniform(-.6, .6)))
+    ma = hojas(120, .26, .13, ver, 5)
+    copia(ma, (-1.12, -1.74, .72), 1)
+    for x, y, z, c in ((-.7, -.6, 1.9, "f06a30"), (.85, -.2, 2.2, "ffffff"), (.3, .6, 1.75, "60b0f0")):
+        for s in (-1, 1):
+            me = bpy.data.meshes.new("mar")
+            me.from_pydata([(0, 0, 0), (s * .09, .02, .08), (s * .11, .02, .02), (s * .05, .02, -.01), (s * .075, .02, -.06), (s * .02, .0, -.04)], [], [(0, 1, 2, 3), (0, 3, 4, 5)])
+            pone(objeto("mar", me, (x, y, z), (0, 0, s * .5)), liso(c, .6))
+    sol((64, 0, 164), 4.4, "ffd090", .02)
+    area((0, -5.4, 4.6), (0, 0, 1.1), 300, 3.6, "fff0dc", None, False)
+    camara(-5.5, 1.62, 1.85, 71)
+
+
 ESCENAS = {
     78: ("estacion_espacial", estacion, 0), 79: ("altiplano", altiplano, 0), 80: ("taller_cremona", taller, 0),
     81: ("iglesia_madera", iglesia, 0), 82: ("micro_noche", micro, 0), 83: ("vinilos", vinilos, 0), 84: ("globos", globos, 0),
@@ -3106,6 +4694,20 @@ ESCENAS = {
     98: ("calle_colonial", calle, 0), 99: ("cuarto_led", cuarto, 0), 100: ("puerto", puerto, 0), 101: ("cabana_nieve", nieve, 0),
     102: ("cafe", cafe, 0), 103: ("estadio", estadio, 0), 104: ("cine", cine, 0), 105: ("faro", faro, 0), 106: ("ruta", ruta, 0),
     107: ("biblioteca", biblioteca, 0),
+    108: ("iglesia_organo", organo, 0),
+    109: ("hangar", hangar, 0),
+    110: ("granja", granja, 0),
+    111: ("laboratorio", laboratorio, 0),
+    112: ("muralla", muralla, 0),
+    113: ("observatorio", observatorio, 0),
+    114: ("altillo", altillo, 0),
+    115: ("conventillo", conventillo, 0),
+    116: ("plaza_mexicana", plaza, 0),
+    117: ("radio", radio, 0),
+    118: ("templo_egipcio", egipto, 0),
+    119: ("tokio", tokio, 0),
+    120: ("living_70", retro, 0),
+    121: ("girasoles", girasoles, 0),
 }
 
 if __name__ == "__main__":
