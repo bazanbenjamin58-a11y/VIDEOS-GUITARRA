@@ -113,6 +113,9 @@ def gancho(ctx, t, img):
         size = 96 if len(txt) <= 12 else 80
         p = Pen(img, 1)
         tw, th = p.textsize(txt, "arialblack", size)
+        if tw > 890:  # línea muy larga: se achica sola para no tocar los bordes
+            size = int(size * 890 / tw)
+            tw, th = p.textsize(txt, "arialblack", size)
         w, h = tw + 70, size * 1.32
         ang = (-3, 2.5, -2)[i % 3] + 0.8 * math.sin(t * 2.2 + i)
         sc = (0.92 + 0.08 * k) * (1 + 0.02 * math.sin(t * 5 + i))

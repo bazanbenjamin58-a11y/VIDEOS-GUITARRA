@@ -82,6 +82,18 @@ def gemini_pcm(text, voice, cache_dir):
                                        "-i", "-", "-ar", "24000", "-f", "s16le", "-"], input=data,
                                       capture_output=True, check=True).stdout
         spp = len(data) / 48000 / n_pal
+        if spp > 0.50 and ESTILO and os.environ.get("RECORTA_PY"):
+            # toma el doble de larga: casi siempre es que leyó la instrucción en voz alta antes del guion
+            larga = path + ".larga"
+            open(larga, "wb").write(data)
+            r2 = subprocess.run([os.environ["RECORTA_PY"], os.path.join(os.path.dirname(os.path.abspath(__file__)), "recorta_voz.py"),
+                                 larga, larga + "2", text[len(ESTILO):]], capture_output=True, text=True)
+            print("   " + (r2.stdout.strip() or r2.stderr.strip()[-160:]), flush=True)
+            if r2.returncode == 0:
+                data = open(larga + "2", "rb").read()
+                spp = len(data) / 48000 / n_pal
+                os.remove(larga + "2")
+            os.remove(larga)
         if not 0.22 <= spp <= 0.50:
             print(f"   toma descartada de {m}: {len(data) / 48000:.1f}s para {n_pal} palabras", flush=True)
             tomas.append((abs(spp - 0.35), data, m))

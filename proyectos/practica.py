@@ -97,3 +97,93 @@ def mastil(tp, w, puntos, tinta, primero=1, trastes=5, y0=105, dy=36, x0=45):
         tp.circle(x, y, 19, fill=col, outline=WHITE, w=3)
         if l:
             tp.text(x, y, l, "arialblack", 21, WHITE)
+
+
+# ---------- piezas sueltas para los dibujos (desde el #166) ----------
+def tit(tp, w, s, col, y=46, m=46):
+    """título de la tarjeta: se achica solo para entrar"""
+    tp.text(w / 2, y, s, "arialblack", min(m, (w - 46) / (0.7 * len(s))), col)
+
+
+def nota(tp, x, y, s, col):
+    """corchea; x, y = cabeza"""
+    tp.circle(x, y, 13 * s, fill=col)
+    tp.line([(x + 11 * s, y), (x + 11 * s, y - 52 * s), (x + 30 * s, y - 36 * s)], max(3, 6 * s), col)
+
+
+def notas(tp, t, x0, x1, y0, y1, n, col, s=0.8):
+    """notas que suben y se van"""
+    for j in range(n):
+        u = (t * 0.45 + j / n) % 1
+        k = s * min(1, u * 5, (1 - u) * 5)
+        if k > 0.1:
+            nota(tp, x0 + (x1 - x0) * ((j * 0.62) % 1) + 14 * math.sin(u * 7 + j), y0 + (y1 - y0) * u, k, col)
+
+
+def vibra(tp, x0, x1, y, a, t, g, col, v=42):
+    """cuerda acostada que vibra con amplitud a"""
+    tp.line([(x0 + (x1 - x0) * j / 40, y + a * math.sin(math.pi * j / 40) * math.sin(j * 0.7 + t * v)) for j in range(41)], g, col)
+
+
+def onda(tp, x0, x1, y, a, t, col, g=6, freq=0.06, corte=0):
+    pts = []
+    for x in range(int(x0), int(x1) + 1, 4):
+        s = math.sin((x - x0) * freq - t * 9)
+        if corte:
+            s = max(-corte, min(corte, s)) / corte
+        pts.append((x, y + a * s))
+    tp.line(pts, g, col)
+
+
+def corazon(tp, x, y, r, col):
+    tp.poly([(x + r * 0.0625 * 16 * math.sin(a) ** 3,
+              y - r * 0.0625 * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)))
+             for a in [i * math.pi / 24 for i in range(48)]], fill=col)
+
+
+def pua(tp, x, y, s, col, borde=None, ang=0):
+    pts = [(0, 34), (-15, 12), (-28, -14), (-24, -27), (0, -32), (24, -27), (28, -14), (15, 12)]
+    q = math.radians(ang)
+    tp.poly([(x + s * (a * math.cos(q) - b * math.sin(q)), y + s * (a * math.sin(q) + b * math.cos(q))) for a, b in pts],
+            fill=col, outline=borde, w=4)
+
+
+def rollo(tp, x0, y0, x1, y1, lineas, col=(60, 40, 20), size=34):
+    """pergamino con texto"""
+    papel, sombra = (244, 226, 184), (205, 175, 120)
+    tp.rect(x0, y0, x1, y1, fill=papel)
+    for y in (y0, y1):
+        tp.rect(x0 - 16, y - 15, x1 + 16, y + 15, fill=sombra, outline=(120, 85, 45), w=4, r=14)
+    dy = (y1 - y0 - 40) / max(1, len(lineas))
+    for i, s in enumerate(lineas):
+        tp.text((x0 + x1) / 2, y0 + 20 + dy * (i + 0.5), s, "arialblack", min(size, (x1 - x0 - 24) / (0.7 * len(s))), col)
+
+
+def trompeta(tp, x, y, s, col, borde, ang=0):
+    q = math.radians(ang)
+
+    def p(a, b):
+        return (x + s * (a * math.cos(q) - b * math.sin(q)), y + s * (a * math.sin(q) + b * math.cos(q)))
+    tp.line([p(-110, 0), p(70, 0)], 18 * s, borde)
+    tp.poly([p(40, -8), p(95, -20), p(125, -46), p(125, 46), p(95, 20), p(40, 8)], fill=col, outline=borde, w=5)
+    tp.line([p(-108, 0), p(60, 0)], 9 * s, col)
+    tp.circle(*p(-114, 0), 12 * s, fill=col, outline=borde, w=4)
+
+
+def rayos(tp, x, y, r0, r1, n, col, t, g=6):
+    for j in range(n):
+        q = 2 * math.pi * j / n + t * 0.6
+        tp.line([(x + r0 * math.cos(q), y + r0 * math.sin(q)), (x + r1 * math.cos(q), y + r1 * math.sin(q))], g, col)
+
+
+def carita(tp, x, y, r, col, feliz=1.0, borde=(30, 30, 40)):
+    """feliz de -1 a 1"""
+    tp.circle(x, y, r, fill=col, outline=borde, w=5)
+    for s in (-1, 1):
+        tp.circle(x + s * r * 0.36, y - r * 0.2, r * 0.11, fill=borde)
+    tp.line([(x + r * 0.5 * k / 6, y + r * 0.38 + feliz * r * 0.26 * (1 - (k / 6) ** 2) - feliz * r * 0.08) for k in range(-6, 7)], r * 0.1, borde)
+
+
+def lerp3(a, b, k):
+    k = max(0, min(1, k))
+    return tuple(int(x + (y - x) * k) for x, y in zip(a, b))
