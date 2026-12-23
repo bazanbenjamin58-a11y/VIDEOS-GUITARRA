@@ -886,11 +886,21 @@ def render(cual):
     ctx.mouth = lambda t: float(ctx.env[min(nfr - 1, max(0, int(t * FPS)))])
 
     def wt(sub, k=0, end=False, exact=False):
-        n = _norm(sub)
-        hits = [w for w in words if (n == _norm(w["w"]) if exact else n in _norm(w["w"]))]
+        partes = [_norm(p) for p in sub.split() if _norm(p)]  # también acepta frases ("Los otros")
+        n, m = partes[0], len(partes)
+
+        def va(i):
+            w = [_norm(x["w"]) for x in words[i:i + m]]
+            if exact or len(w) < m:
+                return w == partes
+            if m == 1:
+                return n in w[0]
+            return w[0].endswith(n) and w[1:-1] == partes[1:-1] and w[-1].startswith(partes[-1])
+        hits = [i for i in range(len(words)) if va(i)]
         if not hits:
             raise KeyError(sub)
-        return hits[min(k, len(hits) - 1)]["t1" if end else "t0"]
+        i = hits[min(k, len(hits) - 1)]
+        return words[i + m - 1]["t1"] if end else words[i]["t0"]
 
     ctx.wt = wt
     json.dump(dict(words=words, dur=dur, rate=rate), open(base + ".json", "w"), ensure_ascii=False, indent=1)
