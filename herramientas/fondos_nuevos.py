@@ -777,6 +777,196 @@ def aula():
     return vineta(im, .25)
 
 
+def chimenea():
+    im = grad([(0, (120, 52, 48)), (1200, (86, 34, 38))])
+    d = ImageDraw.Draw(im)
+    for x in range(0, W, 90):
+        d.rectangle((x, 0, x + 40, 1210), fill=(110, 46, 44))
+    d.rectangle((0, 1180, W, 1290), fill=(64, 34, 28))
+    d.rectangle((250, 640, 830, 1290), fill=(168, 150, 136))
+    for f in range(9):
+        for c in range(-1, 6):
+            x = 250 + c * 116 + (f % 2) * 58
+            if x + 40 > 830 or x + 80 < 250:
+                continue
+            d.rounded_rectangle((max(250, x + 4), 700 + f * 66, min(830, x + 112), 700 + f * 66 + 58), 8, fill=((150, 84, 64), (166, 98, 74), (138, 74, 58))[(f + c) % 3])
+    d.rounded_rectangle((350, 900, 730, 1290), 60, fill=(26, 16, 18))
+    d.rectangle((205, 620, 875, 690), fill=(96, 54, 34))
+    d.rectangle((205, 620, 875, 636), fill=(130, 78, 48))
+    im = brillo(im, [(540, 1200, 210, (200, 90, 24))], 90, .9)
+    d = ImageDraw.Draw(im)
+    for y in (1235, 1262):
+        d.line((420, y, 660, y - 14), fill=(82, 48, 32), width=28)
+    for esc, c in ((1, (240, 92, 30)), (.7, (255, 160, 40)), (.4, (255, 236, 130))):
+        d.polygon([(540 + x * esc, 1240 - y * esc) for x, y in ((-120, 0), (-95, 110), (-50, 70), (-20, 250), (30, 130), (70, 190), (95, 80), (120, 0))], fill=c)
+    d.rectangle((370, 270, 710, 560), fill=(188, 140, 70))
+    d.rectangle((394, 294, 686, 536), fill=(120, 170, 190))
+    d.polygon([(394, 536), (500, 380), (570, 470), (620, 410), (686, 536)], fill=(70, 110, 96))
+    for x in (260, 800):
+        d.rectangle((x - 9, 540, x + 9, 620), fill=(240, 232, 214))
+        d.ellipse((x - 9, 506, x + 9, 544), fill=(255, 200, 80))
+    im = brillo(im, [(260, 520, 40, (190, 120, 40)), (800, 520, 40, (190, 120, 40))], 40, .9)
+    d = ImageDraw.Draw(im)
+    suelo(d, 1290, (122, 74, 48), (56, 32, 30))
+    d.ellipse((120, 1370, 960, 1640), fill=(150, 44, 50))
+    d.ellipse((160, 1390, 920, 1620), outline=(236, 190, 110), width=10)
+    return vineta(im, .4)
+
+
+def salon_baile():
+    im = grad([(0, (44, 26, 34)), (1250, (112, 62, 44))])
+    d = ImageDraw.Draw(im)
+    for x in range(0, W, 72):
+        d.line((x, 0, x, 1250), fill=(66, 36, 34), width=5)
+    for y in (170, 420):
+        d.rectangle((0, y, W, y + 34), fill=(52, 28, 28))
+    for x in (110, 970):
+        d.rectangle((x - 100, 560, x + 100, 820), fill=(60, 34, 30))
+        d.rectangle((x - 82, 578, x + 82, 802), fill=(26, 34, 74))
+        d.line((x, 578, x, 802), fill=(60, 34, 30), width=10)
+        d.line((x - 82, 690, x + 82, 690), fill=(60, 34, 30), width=10)
+    d.rounded_rectangle((300, 520, 780, 690), 20, fill=(150, 40, 40), outline=(255, 214, 120), width=10)
+    for k in range(13):
+        d.ellipse((318 + k * 36, 500, 336 + k * 36, 518), fill=(255, 226, 140))
+        d.ellipse((318 + k * 36, 696, 336 + k * 36, 714), fill=(255, 226, 140))
+    for x, r in ((420, 46), (540, 46), (660, 46)):
+        d.ellipse((x - 20, 610, x + 8, 634), fill=(255, 236, 190))
+        d.line((x + 6, 622, x + 6, 556), fill=(255, 236, 190), width=7)
+        d.line((x + 6, 556, x + 28, 574), fill=(255, 236, 190), width=7)
+    d.rectangle((0, 1200, W, 1290), fill=(70, 38, 34))
+    suelo(d, 1290, (164, 102, 62), (76, 42, 38))
+    for k in range(-12, 13):
+        d.line((540 + k * 70, 1290, 540 + k * 200, H), fill=(120, 70, 48), width=4)
+    im = guirnalda(im, -20, 230, 560, 260, 110, 9)
+    im = guirnalda(im, 540, 260, 1100, 220, 110, 9)
+    return vineta(im, .45)
+
+
+def galilea():
+    rnd = random.Random(74)
+    im = grad([(0, (54, 60, 130)), (420, (150, 96, 160)), (760, (250, 160, 120)), (930, (255, 220, 150))])
+    im = brillo(im, [(700, 900, 130, (255, 210, 140))], 70, .8)
+    d = ImageDraw.Draw(im)
+    d.ellipse((610, 780, 790, 960), fill=(255, 246, 206))
+    loma(d, 900, 70, .006, .6, (130, 88, 140))
+    loma(d, 950, 40, .009, 2.4, (92, 66, 122))
+    for y in range(970, H):
+        f = (y - 970) / (H - 970)
+        d.line((0, y, W, y), fill=(int(200 - 170 * f ** .5), int(140 - 80 * f ** .5), int(150 - 20 * f)))
+    for _ in range(170):
+        y = rnd.randint(985, H)
+        a = 20 + (y - 970) * .14
+        x = rnd.gauss(700, 90 + (y - 970) * .25)
+        d.line((x - a, y, x + a, y), fill=rnd.choice([(255, 214, 150), (244, 172, 134), (130, 100, 170)]), width=3 + (y - 970) // 180)
+    m = (62, 34, 40)
+    d.polygon([(130, 1110), (520, 1110), (460, 1200), (190, 1200)], fill=(104, 58, 44))
+    d.polygon([(130, 1110), (520, 1110), (512, 1130), (140, 1130)], fill=(150, 90, 58))
+    d.rectangle((312, 720, 326, 1112), fill=m)
+    d.polygon([(330, 740), (330, 1070), (530, 1070)], fill=(250, 232, 204))
+    d.polygon([(306, 780), (306, 1070), (180, 1070)], fill=(232, 200, 176))
+    # muelle
+    for x in (90, 990):
+        d.rectangle((x - 26, 1230, x + 26, 1400), fill=(84, 50, 44))
+    suelo(d, 1330, (170, 108, 76), (96, 56, 56))
+    for k in range(9):
+        y = 1330 + k * k * 9
+        d.line((0, y, W, y), fill=(92, 54, 48), width=5 + k)
+    for x, y in ((210, 470), (290, 430), (850, 560)):
+        d.arc((x - 40, y, x, y + 26), 180, 360, fill=m, width=6)
+        d.arc((x, y, x + 40, y + 26), 180, 360, fill=m, width=6)
+    return vineta(im, .3)
+
+
+def fabrica():
+    im = grad([(0, (50, 62, 74)), (1250, (96, 104, 106))])
+    d = ImageDraw.Draw(im)
+    for f in range(20):
+        for c in range(-1, 10):
+            x = c * 124 + (f % 2) * 62
+            d.rectangle((x + 3, f * 62 + 3, x + 121, f * 62 + 59), fill=((84, 74, 74), (92, 80, 76), (76, 70, 74))[(f * 2 + c) % 3])
+    for x in (60, 400, 740):
+        d.rectangle((x, 270, x + 280, 640), fill=(40, 46, 54))
+        for i in range(4):
+            for j in range(4):
+                d.rectangle((x + 12 + i * 66, 282 + j * 90, x + 66 + i * 66, 360 + j * 90), fill=((244, 206, 130), (226, 176, 106), (252, 226, 160))[(i + j + x) % 3])
+    d.rectangle((0, 170, W, 206), fill=(188, 96, 44))
+    d.rectangle((0, 206, W, 216), fill=(120, 60, 34))
+    for x, r in ((150, 100), (930, 120), (800, 66)):
+        for k in range(12):
+            a = math.radians(k * 30)
+            d.line((x, 930, x + (r + 22) * math.cos(a), 930 + (r + 22) * math.sin(a)), fill=(58, 64, 72), width=26)
+        d.ellipse((x - r, 930 - r, x + r, 930 + r), fill=(58, 64, 72))
+        d.ellipse((x - r * .55, 930 - r * .55, x + r * .55, 930 + r * .55), fill=(210, 140, 56))
+        d.ellipse((x - 16, 914, x + 16, 946), fill=(40, 44, 52))
+    d.rectangle((0, 1090, W, 1130), fill=(46, 50, 58))
+    for x in range(0, W, 90):
+        d.ellipse((x, 1120, x + 74, 1194), fill=(74, 80, 90))
+        d.ellipse((x + 25, 1145, x + 49, 1169), fill=(40, 44, 52))
+    d.rectangle((0, 1190, W, 1290), fill=(56, 58, 66))
+    for x in range(-60, W, 80):
+        d.polygon([(x, 1290), (x + 40, 1290), (x + 80, 1250), (x + 40, 1250)], fill=(244, 194, 50))
+    suelo(d, 1290, (112, 108, 106), (52, 52, 60))
+    im = rayos(im, (900, 200), [104, 116, 128], 1500, 90, (255, 214, 140), 50, .22)
+    return vineta(im, .4)
+
+
+def ciudad_amanecer():
+    rnd = random.Random(76)
+    im = grad([(0, (30, 130, 150)), (520, (120, 200, 180)), (900, (255, 214, 120)), (1120, (255, 160, 80))])
+    im = brillo(im, [(540, 860, 170, (255, 230, 150))], 80, .7)
+    d = ImageDraw.Draw(im)
+    d.ellipse((400, 720, 680, 1000), fill=(255, 246, 200))
+    for col, base, lo, hi in (((214, 130, 92), 1180, 160, 400), ((150, 76, 86), 1240, 90, 270)):
+        x = -30
+        while x < W:
+            w, h = rnd.randint(70, 140), rnd.randint(lo, hi)
+            d.rectangle((x, base - h, x + w, 1300), fill=col)
+            for wx in range(int(x) + 14, int(x + w) - 16, 30):
+                for wy in range(base - h + 18, base - 10, 40):
+                    if rnd.random() < .5:
+                        d.rectangle((wx, wy, wx + 14, wy + 20), fill=(255, 226, 150))
+            x += w + rnd.randint(2, 20)
+    palmera(d, 90, 1330, 24, (24, 92, 76))
+    palmera(d, 985, 1330, 28, (20, 80, 70))
+    suelo(d, 1290, (236, 150, 82), (150, 70, 62))
+    pal = [(0, 135, 81), (255, 255, 255), (0, 135, 81), (252, 196, 60)]
+    for k in range(-7, 8):
+        x0, x1 = 540 + k * 90, 540 + (k + 1) * 90
+        d.polygon([(x0, 1330), (x1, 1330), (540 + (k + 1) * 104, 1400), (540 + k * 104, 1400)], fill=pal[k % 4])
+    for (x0, y0, x1, y1) in ((-10, 250, 1090, 200),):
+        pts = [(x0 + (x1 - x0) * k / 16, y0 + (y1 - y0) * k / 16 + 70 * math.sin(math.pi * k / 16)) for k in range(17)]
+        d.line(pts, fill=(60, 80, 80), width=4)
+        for k, (px, py) in enumerate(pts):
+            d.polygon([(px - 24, py), (px + 24, py), (px, py + 52)], fill=pal[k % 4])
+    return vineta(im, .25)
+
+
+def cochera():
+    im = grad([(0, (206, 214, 214)), (1250, (168, 180, 184))])
+    d = ImageDraw.Draw(im)
+    for y in range(150, 1210, 190):
+        for x in range(170, 910, 185):
+            d.rounded_rectangle((x + 8, y + 8, x + 177, y + 178), 12, fill=(232, 236, 232), outline=(150, 162, 168), width=6)
+    d.rectangle((0, 0, 160, 1250), fill=(120, 80, 60))
+    d.rectangle((920, 0, W, 1250), fill=(120, 80, 60))
+    for x in (40, 1000):
+        for k, c in enumerate(((220, 50, 50), (50, 60, 70), (240, 190, 50), (50, 120, 190))):
+            y = 330 + k * 170
+            d.rectangle((x - 9, y, x + 9, y + 90), fill=(200, 204, 210))
+            d.rounded_rectangle((x - 17, y + 70, x + 17, y + 140), 8, fill=c)
+    d.rectangle((0, 1050, 330, 1080), fill=(92, 58, 40))
+    for x, c in ((60, (210, 40, 44)), (130, (250, 250, 250)), (200, (30, 30, 36)), (270, (250, 200, 50))):
+        d.rounded_rectangle((x - 24, 950, x + 24, 1050), 8, fill=c, outline=(90, 90, 96), width=4)
+        d.rectangle((x - 10, 926, x + 10, 952), fill=(90, 90, 96))
+    d.rectangle((20, 1080, 44, 1300), fill=(92, 58, 40))
+    d.rectangle((290, 1080, 314, 1300), fill=(92, 58, 40))
+    ampli(d, 770, 1040, 260, 250)
+    suelo(d, 1290, (150, 148, 150), (92, 90, 100))
+    d.ellipse((330, 1420, 640, 1490), fill=(112, 110, 118))
+    im = rayos(im, (540, -60), [70, 90, 110], 1500, 130, (255, 240, 190), 60, .2)
+    return vineta(im, .35)
+
+
 def limpio(f):
     return lambda: f().filter(ImageFilter.GaussianBlur(0.8))
 
@@ -803,6 +993,12 @@ FONDOS = {
     69: ("pampa", limpio(pampa)),
     70: ("calle_colores", limpio(calle_colores)),
     71: ("aula", limpio(aula)),
+    72: ("chimenea", limpio(chimenea)),
+    73: ("salon_baile", limpio(salon_baile)),
+    74: ("galilea", limpio(galilea)),
+    75: ("fabrica", limpio(fabrica)),
+    76: ("ciudad_amanecer", limpio(ciudad_amanecer)),
+    77: ("cochera", limpio(cochera)),
 }
 
 if __name__ == "__main__":

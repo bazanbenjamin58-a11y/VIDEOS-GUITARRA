@@ -65,7 +65,10 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
   "luces", "notas" u "hojas"; `lado="der"` pone al personaje a la derecha (espejado).
 - Fondos 58-71 dibujados: terraza, fogón, playa, lago, estudio, synthwave, pared de amplis, dentro de la guitarra,
   diapasón, plaza, explosión, pampa, calle de colores, aula. En cada tanda, que cada video abra con un fondo distinto,
-  alternar lado y transición, y sumar escenas nuevas.
+  alternar lado y transición, y sumar escenas nuevas. Fondos 72-77 (2026-12-23): chimenea, salón de baile, lago con muelle, fábrica,
+  ciudad africana al amanecer, cochera.
+- `practica.spec` sirve también para historias (#144-#150). Las palabras clave buscan por comienzo: para "iglesia" cuando
+  antes dice "iglesias", usar `('iglesia', 0, 'exact')`.
 
 ## "Tocalo en guitarra": canciones cristianas en el mástil (desde el #122, aprobado por el usuario 2026-12-22)
 - Mástil en primer plano, sin personaje ni voz: la nota se ilumina cuando suena, tablatura o rasgueo abajo. Se intercalan con
@@ -82,6 +85,9 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Derechos: melodía completa solo de himnos en dominio público (autor muerto hace más de 70 años). De las canciones actuales,
   solo la progresión de acordes (verificada en dos fuentes), sin melodía, letra ni grabación.
 - Variar `cuerpo` (color de la guitarra), `luces` y `estilo` en cada uno.
+- **Formato pausado (2026-12-22):** al usuario tampoco le gustó la versión de acordes con voz (#130, "no me gusta para nada") y no quiere
+  agregar la canción él en Instagram ("tiene que ser autónomo"). No hacer más. En la cola quedan solo 122 y 123.
+- Lo cristiano actual (Hillsong, Way Maker, Barak, Miel San Marcos) entra como historia o dato contado por el personaje (#149, #150).
 
 ## Reglas
 - Personaje: "vos", basado en el usuario (pelo corto oscuro, remera negra con cuello blanco y rayas,
@@ -112,7 +118,7 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Manejo del perfil y criterios de publicación: ver `ESTRATEGIA.md`.
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#137** en adelante (#49-#136 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
+- Los próximos van del **#151** en adelante (#49-#150 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia
