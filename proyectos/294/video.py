@@ -19,8 +19,9 @@ def dibujo(tp, w, h, t, ki):
     b = 2.5 * abs(math.sin(t * 9))
     for i in range(12):
         x = (i * 44 - t * 150) % 528 - 30
-        tp.line([(x, 326), (x + 20, 326)], 9, (150, 104, 60))
-    tp.line([(16, 316), (464, 316)], 6, TINTA)
+        if 26 <= x <= 434:
+            tp.line([(x, 326), (x + 20, 326)], 9, (150, 104, 60))
+    tp.line([(26, 316), (454, 316)], 6, TINTA)
     for k, c in enumerate(((60, 110, 150), (196, 130, 50))):
         x = 30 + k * 116
         tp.rect(x, 214 + b, x + 102, 288 + b, fill=c, outline=TINTA, w=5, r=4)
@@ -41,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
         tp.line([(dx - r * 0.7 * math.cos(q), 294 - r * 0.7 * math.sin(q)), (dx + r * 0.7 * math.cos(q), 294 + r * 0.7 * math.sin(q))], 4, TINTA)
     for j in range(5):
         u = (t * 0.4 + j / 5) % 1
-        P.nota(tp, 398 - 300 * u, 166 - 66 * math.sin(u * 2.2) + 8 * math.sin(t * 4 + j), 0.6 + 0.5 * u, P.lerp3(AC, CARD, max(0, u - 0.55) * 2))
+        P.nota(tp, 398 - 300 * u, 164 - 30 * math.sin(u * 2.2) + 6 * math.sin(t * 4 + j), 0.55 + 0.35 * u, P.lerp3(AC, CARD, max(0, u - 0.55) * 2))
 
 
 SPEC = P.spec(

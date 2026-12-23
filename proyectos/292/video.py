@@ -19,7 +19,7 @@ def dibujo(tp, w, h, t, ki):
     tp.rect(24, 196, 456, 322, fill=(86, 52, 34))
     for i in range(7):
         tp.line([(52 + i * 64, 196), (52 + i * 64, 322)], 5, (206, 210, 220))
-    x = 240 + 128 * math.sin(t * 1.3)
+    x = 236 + 108 * math.sin(t * 1.3)
     for i in range(6):
         y = 212 + i * 19
         tp.line([(24, y), (x, y)], 3, (236, 220, 180))

@@ -23,7 +23,7 @@ def dibujo(tp, w, h, t, ki):
         for i in range(5):
             tp.circle(180 + i * 30, 120, 8, fill=WHITE)
         x = 380 - 150 * u
-        P.monigote(tp, 214, 354, 1.2, (150, 60, 160), pelo=(30, 22, 20), brazos=(100, 100), boca=0.8 * u)
+        P.monigote(tp, 214, 354, 1.2, (150, 60, 160), pelo=(30, 22, 20), brazos=(16, 104), boca=0.8 * u)
         guitar(tp, x + 40, 268, 0.34, 24, "electrica")
     k = 1 - 0.78 * u
     x1 = 162 + 156 * k

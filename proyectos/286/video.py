@@ -31,7 +31,7 @@ def dibujo(tp, w, h, t, ki):
     for k in range(5):
         tp.line([(xb - 11, 214 + k * 13), (xb + 11, 208 + k * 13)], 3, (112, 120, 136))
     tp.poly([(xb - 26, 162), (xb - 26, 144), (xb - 13, 134), (xb + 13, 134), (xb + 26, 144), (xb + 26, 162)], fill=(196, 202, 214), outline=TINTA, w=4)
-    P.notas(tp, t, 60, 420, 140, 78, 4, AC, 0.7)
+    P.notas(tp, t, 60, 420, 146, 106, 4, AC, 0.6)
     for j in range(3):
         y = 320 + j * 16
         tp.line([(34 + i * 12, y + 5 * math.sin(i * 0.8 + t * 3 + j)) for i in range(35)], 6, P.lerp3(AC, CARD, 0.2 + 0.22 * j))

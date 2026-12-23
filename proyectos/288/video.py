@@ -18,7 +18,7 @@ def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "TUBO DE LABIAL", AC)
     u = P.ida_vuelta(t, 0.7, 0.9)
     sube = 62 * (1 - u)
-    tp.poly([(88, 232 - sube), (88, 196 - sube), (120, 176 - sube), (136, 184 - sube), (136, 232)], fill=(226, 40, 84), outline=WHITE, w=3)
+    tp.poly([(88, 232), (88, 196 - sube), (120, 176 - sube), (136, 184 - sube), (136, 232)], fill=(226, 40, 84), outline=WHITE, w=3)
     tp.rect(82, 214, 142, 262, fill=(232, 236, 244), outline=(120, 126, 142), w=4)
     tp.rect(72, 258, 152, 344, fill=(176, 184, 200), outline=(120, 126, 142), w=4, r=6)
     tp.rect(82, 264, 94, 338, fill=WHITE, r=4)

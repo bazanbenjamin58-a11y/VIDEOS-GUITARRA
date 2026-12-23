@@ -28,11 +28,11 @@ def dibujo(tp, w, h, t, ki):
     tp.circle(cx, cy, 8, fill=TINTA)
     tp.poly([(86, 344), (108, 262), (148, 262), (170, 344)], fill=(120, 80, 48), outline=TINTA, w=5)
     tp.circle(cx, cy, 8, fill=TINTA)
-    guitar(tp, 352, 246, 0.44, 12, "crema")
+    guitar(tp, 352, 266, 0.36, 12, "crema")
     pts = [(cx + 10, cy - 70)]
     for i in range(1, 17):
         k = i / 16
-        pts.append((138 + 236 * k, 144 - 34 * math.sin(math.pi * k) + 5 * math.sin(k * 14 - t * 8)))
+        pts.append((138 + 236 * k, 144 + 24 * k - 34 * math.sin(math.pi * k) + 5 * math.sin(k * 14 - t * 8)))
     tp.line(pts, 4, (120, 126, 142))
     P.notas(tp, t, 196, 270, 330, 200, 3, AC, 0.7)
 

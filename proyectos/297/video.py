@@ -17,18 +17,18 @@ CFG = dict(num=297, nombre='Un tema en una sola cuerda', voz="Charon", rate="+0%
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "MISIRLOU", AC)
     x, y = 4 * math.sin(t * 43), 3 * math.sin(t * 57)
-    tp.rect(140 + x, 96 + y, 340 + x, 300 + y, fill=(70, 62, 58), outline=TINTA, w=6, r=12)
-    tp.rect(152 + x, 108 + y, 328 + x, 288 + y, fill=(206, 190, 150), r=6)
+    tp.rect(140 + x, 110 + y, 340 + x, 302 + y, fill=(70, 62, 58), outline=TINTA, w=6, r=12)
+    tp.rect(152 + x, 122 + y, 328 + x, 290 + y, fill=(206, 190, 150), r=6)
     k = 1 + 0.09 * math.sin(t * 34)
     for dx in (196, 284):
-        for dy in (154, 242):
+        for dy in (164, 246):
             tp.circle(dx + x, dy + y, 38 * k, fill=(54, 50, 54), outline=TINTA, w=5)
             tp.circle(dx + x, dy + y, 24 * k, outline=(110, 104, 108), w=4)
             tp.circle(dx + x, dy + y, 11 * k, fill=(150, 144, 150))
     for j in range(6):
         u = (t * 0.6 + j / 6) % 1
         s = 1 if j % 2 else -1
-        tp.circle(240 + s * (74 + 40 * u), 104 - 44 * u + 10 * math.sin(j + t * 3), 8 + 15 * u, fill=P.lerp3((120, 120, 128), CARD, u))
+        tp.circle(240 + s * (84 + 44 * u), 110 - 22 * u + 4 * math.sin(j + t * 3), 7 + 9 * u, fill=P.lerp3((120, 120, 128), CARD, u))
     P.vibra(tp, 24, 132, 200, 26, t, 6, (226, 70, 50), 60)
     P.vibra(tp, 348, 456, 200, 26, t + 1, 6, (226, 70, 50), 60)
     for j, c in enumerate(((104, 188, 240), (56, 140, 220), (28, 96, 186))):
