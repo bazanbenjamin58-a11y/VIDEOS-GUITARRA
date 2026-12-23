@@ -1,0 +1,165 @@
+# Temas ya hechos: revisar ANTES de elegir temas nuevos
+
+Pedido del usuario (2026-12-23): no repetir temas, tampoco los de la serie vieja (la de antes de la visual actual).
+Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá.
+
+## Serie vieja (carpeta "Vídeos listos" de Drive; no están en `listos/`)
+
+- 6 La guitarra que nadie quería
+- 7 Original o trucha
+- 8 Rotas a propósito
+- 9 La guitarra más cara de la historia
+- 10 La estafa del Marketplace
+- 11 Antes de pagar
+- 14 El zurdo que tocaba al revés (Jimi Hendrix)
+- 15 La guitarra armada con partes baratas (Eddie Van Halen, Frankenstrat)
+- 22 Así no vendas tu guitarra
+- 24 La guitarra cara suena mejor
+- 26 Por qué la eléctrica no suena sola
+- 27 Por qué la Stratocaster tiene esa forma
+- 28 Por qué la criolla tiene cuerdas de nylon
+- 29 Por qué me duelen los dedos
+- 30 Qué pasa si empezás a tocar hoy
+- 36 Los dos puntitos del traste 12
+- 37 Por qué los trastes se van achicando
+- 38 El fierro escondido en el mástil (el alma del mástil)
+- 39 Por qué tu guitarra odia el auto
+- 40 La demanda que hizo famosas a unas copias
+- 41 Por qué la guitarra tiene 6 cuerdas
+- 42 Cuánto vale tu guitarra vieja
+- 43 Cómo regatear sin quedar mal
+- 44 La guitarra hecha con una chimenea (Brian May, Red Special)
+- 45 La guitarra que salvó de un incendio (B.B. King, Lucille)
+- 46 Los dedos de plástico (Tony Iommi)
+- 47 La guitarra con un agujero (Willie Nelson, Trigger)
+- 101 Cómo funciona el pago diario
+- 102 Tres cosas antes de comprar con pago diario
+- 103 Pagás un servicio, no solo un producto
+
+## Serie actual (`listos/`)
+
+- 01 Afiná siempre subiendo
+- 02 La primera cuerda es la más finita
+- 03 4 acordes, cientos de canciones
+- 04 Practicar lento te hace más rápido
+- 05 Cuerdas de acero en la criolla
+- 12 El tronco que cambió la música
+- 13 Trémolo y vibrato al revés
+- 16 La nota con la que afina el mundo
+- 17 El mástil torcido en 10 segundos
+- 18 Las 5 cosas que nadie revisa
+- 19 ¿Nueva o usada?
+- 20 La estafa de la seña
+- 21 Las púas con manchas de tortuga
+- 23 Las guitarras viejas suenan mejor
+- 25 Las cuerdas viejas
+- 31 Cómo elegir tu primera guitarra
+- 32 El acorde que todos odian
+- 33 Por qué se desafina tu guitarra
+- 34 15 minutos o 2 horas
+- 35 Zurdo, mirá esto antes de comprar
+- 48 ¿Usar capo es trampa?
+- 49 Las uñas del guitarrista clásico
+- 50 Hendrix tocaba al revés
+- 51 La guitarra sartén
+- 52 Top 3 para que las cuerdas duren más
+- 53 David y el arpa
+- 54 Seis millones por una acústica
+- 55 Solos con dos dedos
+- 56 Tu primer mes de guitarra
+- 57 Blackie, armada con tres guitarras
+- 58 Riffs famosos con 5 cuerdas
+- 59 Toca con una moneda
+- 60 La canción prohibida
+- 61 3 señales de que estás mejorando
+- 62 Jericó, muros derribados con música
+- 63 Cantaron en la cárcel
+- 64 Salmo significa tocar cuerdas
+- 65 El primer músico de la Biblia
+- 66 Noche de paz con guitarra
+- 67 ¿Los ángeles cantaron?
+- 68 El rey que bailó en la calle
+- 69 Cuerdas nuevas que se desafinan
+- 70 Jingle Bells en el espacio
+- 71 El villancico que frenó una guerra
+- 72 Feliz Navidad la escribió un guitarrista
+- 73 El single más vendido es navideño
+- 74 Villancico viene de villano
+- 75 La banda adelante del ejército
+- 76 El profeta que pidió un músico
+- 77 La banda de 4000 músicos
+- 78 Miriam y los panderos
+- 79 Jesús cantó antes de la cruz
+- 80 Last Christmas no fue número uno
+- 81 Mariah tardó 25 años
+- 82 Carol of the Bells habla de un pájaro
+- 83 El tamborilero no está en la Biblia
+- 84 El Mesías en 24 días
+- 85 La voz de Mi burrito sabanero
+- 86 La Biblia te pide que toques bien
+- 87 Salomón compuso 1005 canciones
+- 88 120 trompetas como una sola
+- 89 La orquesta de Babilonia
+- 90 Las perillas de tono de tu Strato
+- 91 El doble punto del traste 12
+- 92 Humbucker significa mata-zumbidos
+- 93 El sonido no sale del agujero
+- 94 Las cuerdas eran de tripa
+- 95 El plug de tu cable tiene 150 años
+- 96 Rudolph nació en un folleto
+- 97 Número uno 65 años después
+- 98 El último salmo es una banda
+- 99 Colgaron las arpas en los árboles
+- 100 El alma de tu eléctrica
+- 101 Los trastes se achican
+- 102 Nylon en una eléctrica
+- 103 La guitarra de 12 cuerdas
+- 104 Se escribe una octava más aguda
+- 105 Do Re Mi salió de un himno
+- 106 La guitarra no tenía seis cuerdas
+- 107 Tu criolla tiene la forma de Torres
+- 108 288 músicos en 24 turnos
+- 109 Selah, la palabra misteriosa
+- 110 De Do a La menor con un dedo
+- 111 Mi mayor y La menor son la misma forma
+- 112 El reto de un minuto
+- 113 Por qué tu acorde suena apagado
+- 114 Estás apretando de más
+- 115 Leé una tablatura en 15 segundos
+- 116 Cómo leer cualquier acorde
+- 117 El ritmo que sirve para todo
+- 118 Cómo agarrar la púa
+- 119 Afiná sin afinador
+- 120 Con dos dedos ya tocás rock
+- 121 Improvisá con cinco notas
+- 122 Sublime Gracia en guitarra
+- 123 Noche de Paz en guitarra
+- 124 Cuando los santos marchen en guitarra
+- 125 Jubilosos te adoramos en guitarra rock
+- 126 Santo Santo Santo en guitarra
+- 127 Oh qué amigo nos es Cristo en guitarra
+- 128 Way Maker en guitarra con 4 acordes
+- 129 Tu nombre levantaré con 3 acordes
+- 130 Océanos en guitarra con 4 acordes
+- 131 Renuévame en guitarra con 4 acordes
+- 132 No me soltarás en guitarra
+- 133 Espíritu Santo ven en guitarra
+- 134 No hay lugar más alto en guitarra
+- 135 Supe que me amabas en guitarra
+- 136 Mi universo en guitarra con 4 acordes
+- 137 De Sol a Re con un dedo quieto
+- 138 Dos notas con un golpe de púa
+- 139 Por qué el rock suena pesado
+- 140 Hacé llorar a tu guitarra
+- 141 Todo el blues en 12 compases
+- 142 Un minuto de araña
+- 143 La nota que suena sin apretar
+- 144 La guitarra que salió de una chimenea
+- 145 Entró al fuego por su guitarra
+- 146 Le dijeron que no tocaba más
+- 147 Su guitarra tiene un agujero
+- 148 La Frankenstein de 130 dólares
+- 149 Way Maker nació en Nigeria
+- 150 Océanos, 61 semanas en el uno
+
+Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

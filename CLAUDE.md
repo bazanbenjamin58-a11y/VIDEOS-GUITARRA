@@ -6,6 +6,8 @@ respuestas cortas. Consultá solo si falta un dato que solo él tiene.
 
 ## Cómo se hace un video
 
+0. **Antes de elegir un tema, leé `TEMAS_HECHOS.md`** y descartá todo tema o persona que ya esté, también de la serie
+   vieja (pedido del usuario 2026-12-23). Al terminar, sumá el tema a esa lista.
 1. Instalá dependencias si faltan: `pip install -r requisitos.txt`.
 2. Copiá un video parecido como base (por ejemplo `proyectos/48/video.py` o `proyectos/13/video.py`) a
    `proyectos/NN/video.py` y cambiá `CFG` (num, nombre, texto) y `SPEC`.
