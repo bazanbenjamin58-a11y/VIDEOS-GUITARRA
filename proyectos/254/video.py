@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     254, "violeta", "pop", ['CANTAR EL', 'FELIZ CUMPLEAÑOS', 'COSTABA PLATA'], 'Durante', 'plata', '¡A PAGAR!',
-    fondos=[(None, 84), ('pelicula', 104), ('juez', 107)],
+    fondos=[(None, 128), ('pelicula', 104), ('juez', 107)],
     poses=[(None, 'señala'), ('plata', 'susto'), ('Durante', 'explica'), ('Juntaba', 'susto'), ('libre', 'festeja'), ('sacaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Durante', 'Juntaba', 'EN UNA PELÍCULA,', 'HABÍA QUE PAGAR'), ('Juntaba', 'juez', '2 MILLONES', 'POR AÑO'), ('juez', 'sacaste', 'DESDE 2016', 'ES DE TODOS')],

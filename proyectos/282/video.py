@@ -39,10 +39,10 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     282, "lima", "pop", ['WONDERWALL CON', 'DOS DEDOS', 'QUIETOS'], 'Deja', 'mueven', '¡CLAVADOS!',
-    fondos=[(None, 86), ('Los otros', 102), ('Oasis', 103)],
+    fondos=[(None, 86), ('Los otros', 102), ('Oasis', 123)],
     poses=[(None, 'señala'), ('mueven', 'susto'), ('Deja', 'explica'), ('Los otros', 'explica'), ('Oasis', 'festeja'), ('sale', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('Deja', 'Los otros', 'ANULAR Y MEÑIQUE:', 'NO SE LEVANTAN'), ('Los otros', 'Oasis', 'SOLO SE MUEVEN', 'ÍNDICE Y MAYOR'), ('Oasis', 'sale', 'CON CAPO EN EL 2', 'SUENA IGUAL')],
+    tarjetas=[('Deja', 'Los otros', 'ANULAR Y MEÑIQUE:', 'NO SE LEVANTAN'), ('Los otros', 'Ya suena', 'SOLO SE MUEVEN', 'ÍNDICE Y MAYOR'), ('Ya suena', 'sale', 'CON CAPO EN EL 2', 'SUENA IGUAL')],
     preg=('sale', '¿Te', 'sale?'),
     lado='der', transicion='barrido', ambiente='notas')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

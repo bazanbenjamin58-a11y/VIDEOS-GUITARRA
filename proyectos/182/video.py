@@ -40,7 +40,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     182, "verde", "pop", ['SU NOMBRE', 'SIGNIFICA', 'PULGA SALTARINA'], 'decir', 'pulga', '¡UNA PULGA!',
-    fondos=[(None, 92), ('decir', 84), ('teoria', 100)],
+    fondos=[(None, 92), ('decir', 133), ('teoria', 131)],
     poses=[(None, 'señala'), ('pulga', 'susto'), ('decir', 'explica'), ('portugueses', 'explica'), ('saltando', 'festeja'), (('guitarra', 0, 'exact'), 'señala')],
     dibujo=dibujo,
     tarjetas=[('decir', 'portugueses', 'UKELELE', 'EN HAWAIANO'), ('portugueses', 'teoria', 'LLEGÓ EN BARCO', 'EN 1879'), ('teoria', ('guitarra', 0, 'exact'), 'DEDOS QUE SALTAN', 'COMO PULGAS')],

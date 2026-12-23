@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     235, "lacre", "folk", ['ESTE NÚMERO UNO', 'TIENE MÁS DE', '2000 AÑOS'], 'Turn', 'dos mil', '¡DE LA BIBLIA!',
-    fondos=[(None, 117), ('Eclesiastes', 107), ('Pete', 93)],
+    fondos=[(None, 117), ('Eclesiastes', 85), ('Pete', 93)],
     poses=[(None, 'señala'), ('dos mil', 'susto'), ('Turn', 'explica'), ('Eclesiastes', 'explica'), ('llego', 'festeja'), ('escuchaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Turn', 'Pete', 'ECLESIASTÉS 3:', 'TODO TIENE SU TIEMPO'), ('Pete', 'llego', 'PETE SEEGER', 'LE PUSO MÚSICA'), ('llego', 'escuchaste', 'THE BYRDS, 1965:', 'NÚMERO UNO')],

@@ -167,4 +167,4 @@ if __name__ == "__main__":
     if malos and not prueba:
         os.makedirs(REPO + "/trabajo/lotes", exist_ok=True)
         a.astype("<i2").tofile(f"{REPO}/trabajo/lotes/lote_{'_'.join(nums)}.pcm")   # queda para revisarla a mano
-    sys.exit(malos)
+    sys.exit(9 if malos else 0)

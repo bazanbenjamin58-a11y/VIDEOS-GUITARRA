@@ -40,10 +40,10 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     264, "naranja", "folk", ['ESTA FLAUTA', 'TIENE', '35.000 AÑOS'], 'encontraron', 'mil años', '¡35.000 AÑOS!',
-    fondos=[(None, 122), ('hueso', 85), ('rueda', 105)],
+    fondos=[(None, 122), ('hueso', 85), ('rueda', 130)],
     poses=[(None, 'señala'), ('mil años', 'susto'), ('encontraron', 'explica'), ('hueso', 'explica'), ('rueda', 'festeja'), ('habran', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('encontraron', 'cinco', 'UNA CUEVA', 'DE ALEMANIA'), ('cinco', 'rueda', 'HUESO DE BUITRE', 'Y CINCO AGUJEROS'), ('rueda', 'habran', 'ANTES DE LA RUEDA', 'Y LA ESCRITURA')],
+    tarjetas=[('encontraron', 'cinco agujeros', 'UNA CUEVA', 'DE ALEMANIA'), ('cinco agujeros', 'rueda', 'HUESO DE BUITRE', 'Y CINCO AGUJEROS'), ('rueda', 'habran', 'ANTES DE LA RUEDA', 'Y LA ESCRITURA')],
     preg=('habran', '¿Qué habrán', 'tocado?'),
     lado='izq', transicion='fundido', ambiente='hojas')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

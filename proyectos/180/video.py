@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     180, "pizarra", "folk", ['EL GENIO DEL VIOLÍN', 'TOCABA EN SECRETO', 'LA GUITARRA'], 'Niccolo', 'secreto', '¡GUITARRISTA!',
-    fondos=[(None, 95), ('Niccolo', 80), ('Berlioz', 107)],
+    fondos=[(None, 132), ('Niccolo', 80), ('Berlioz', 107)],
     poses=[(None, 'señala'), ('secreto', 'susto'), ('Niccolo', 'explica'), ('cien', 'festeja'), ('Berlioz', 'explica'), ('Sabias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Niccolo', 'compuso', 'LA TOCABA', 'EN PRIVADO'), ('compuso', 'Berlioz', 'MÁS DE 100 PIEZAS', 'PARA GUITARRA'), ('Berlioz', 'Sabias', 'UNA QUEDÓ FIRMADA', 'POR LOS DOS')],

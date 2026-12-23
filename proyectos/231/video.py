@@ -46,10 +46,10 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     231, "verde", "pop", ['ESTA CANCIÓN', 'EMPIEZA CON', 'DOS ERRORES'], 'Good', 'errores', '¡DOS ERRORES!',
-    fondos=[(None, 87), ('despedidas', 93), ('humana', 102)],
+    fondos=[(None, 87), ('despedidas', 97), ('humana', 102)],
     poses=[(None, 'señala'), ('errores', 'susto'), ('Good', 'explica'), ('disco', 'festeja'), ('despedidas', 'explica'), ('subirias', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('Good', 'dejaron', 'GREEN DAY', 'SE EQUIVOCA Y SIGUE'), ('dejaron', 'humana', 'LO DEJARON', 'EN EL DISCO'), ('humana', 'subirias', 'EL ERROR LA HACE', 'MÁS HUMANA')],
+    tarjetas=[('Good', 'dejaron', 'GREEN DAY', 'SE EQUIVOCA Y SIGUE'), ('dejaron', 'A veces', 'LO DEJARON', 'EN EL DISCO'), ('A veces', 'subirias', 'EL ERROR LA HACE', 'MÁS HUMANA')],
     preg=('subirias', '¿Subirías una', 'toma con error?'),
     lado='der', transicion='barrido', ambiente='luces', sfx='buzz')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     199, "azul", "pop", ['EL TRUCO QUE', 'ESTÁ EN MILES', 'DE CANCIONES'], 'Hace', 'dedo', '¡ENTRA Y SALE!',
-    fondos=[(None, 92), ('Hace', 93), ('suspendido', 102)],
+    fondos=[(None, 92), ('Hace', 93), ('suspendido', 127)],
     poses=[(None, 'señala'), ('dedo', 'festeja'), ('Hace', 'explica'), ('levanta', 'explica'), ('baila', 'festeja'), ('suena', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Hace', 'Sacalo', 'RE MAYOR Y EL', 'MEÑIQUE AL 3'), ('Sacalo', 'baila', 'LEVANTÁ EL DEDO', 'DEL TRASTE 2'), ('baila', 'suena', 'RE SUSPENDIDO:', 'RESUS4 Y RESUS2')],

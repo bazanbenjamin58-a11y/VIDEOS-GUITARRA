@@ -11,7 +11,7 @@ OSCURO, COLOR, CARD, TINTA, AC, _ = P.PALETAS["oro"]
 
 CFG = dict(num=281, nombre='La canción que nadie puede aprender', voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2, sub=P.sub("oro", 56),
-           texto='¡Hay una canción que casi nadie puede aprender! Está en el Apocalipsis, en el capítulo catorce. Se escucha como un trueno, y como muchos arpistas tocando a la vez. Es un canto nuevo, y dice que solo lo podían aprender ciento cuarenta y cuatro mil. ¿Cuál es la canción que más te costó a vos?')
+           texto='¡Hay una canción que casi nadie puede aprender! Está en Apocalipsis catorce. Se escucha como un trueno, y como muchos arpistas a la vez. Es un canto nuevo, y dice que solo lo podían aprender ciento cuarenta y cuatro mil. ¿Cuál es la canción que más te costó a vos?')
 
 
 def dibujo(tp, w, h, t, ki):
@@ -39,10 +39,10 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     281, "oro", "epica", ['LA CANCIÓN QUE', 'NADIE PUEDE', 'APRENDER'], 'Apocalipsis', 'aprender', '¡IMPOSIBLE!',
-    fondos=[(None, 108), ('trueno', 105), ('nuevo', 95)],
+    fondos=[(None, 108), ('trueno', 133), ('nuevo', 95)],
     poses=[(None, 'señala'), ('aprender', 'susto'), ('Apocalipsis', 'explica'), ('trueno', 'susto'), ('nuevo', 'festeja'), ('Cual es', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('Apocalipsis', 'nuevo', 'APOCALIPSIS 14:', 'COMO UN TRUENO'), ('nuevo', 'mil', 'UN CANTO', 'NUEVO'), ('mil', 'Cual es', 'SOLO', '144.000')],
+    tarjetas=[('Apocalipsis', 'nuevo', 'APOCALIPSIS 14:', 'COMO UN TRUENO'), ('nuevo', 'solo lo', 'UN CANTO', 'NUEVO'), ('solo lo', 'Cual es', 'SOLO LO PODÍAN', 'APRENDER 144.000')],
     preg=('Cual es', '¿Qué canción te', 'costó más?'),
     lado='izq', transicion='circulo', ambiente='luces')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

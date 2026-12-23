@@ -39,7 +39,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     257, "azul", "pop", ['TRASTES DE', 'LEGO EN UNA', 'GUITARRA'], 'turco', 'Lego', '¡DE LEGO!',
-    fondos=[(None, 99), ('hijo', 96), ('premio', 91)],
+    fondos=[(None, 99), ('hijo', 96), ('premio', 128)],
     poses=[(None, 'señala'), ('Lego', 'festeja'), ('turco', 'explica'), ('hijo', 'explica'), ('premio', 'festeja'), ('armarias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('turco', 'hijo', 'BUSCABA NOTAS', 'ENTRE LAS NOTAS'), ('hijo', 'premio', 'SU HIJO DE 10 AÑOS', 'TUVO LA IDEA'), ('premio', 'armarias', 'PREMIO GUTHMAN', '2021')],

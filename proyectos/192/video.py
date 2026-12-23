@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     192, "azul", "folk", ['GANARON Y', 'LO PRIMERO FUE', 'CANTAR'], 'Debora', 'cantar', '¡A CANTAR!',
-    fondos=[(None, 106), ('Debora', 94), ('Jueces', 95)],
+    fondos=[(None, 124), ('Debora', 123), ('Jueces', 95)],
     poses=[(None, 'señala'), ('cantar', 'festeja'), ('Debora', 'explica'), ('Jueces', 'festeja'), ('antiguo', 'susto'), ('ganas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Debora', 'victoria', 'DÉBORA: JUEZA', 'Y PROFETISA'), ('victoria', 'estudiosos', 'JUECES 5: LA', 'CANCIÓN ENTERA'), ('estudiosos', 'ganas', 'DE LO MÁS ANTIGUO', 'DE LA BIBLIA')],

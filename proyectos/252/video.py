@@ -56,10 +56,10 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     252, "rojo", "epica", ['NO ESCUCHABA', 'LOS APLAUSOS', 'Y LO GIRARON'], 'estreno', 'aplausos', '¡SORDO!',
-    fondos=[(None, 91), ('cantante', 95), ('Ya tocaste', 103)],
+    fondos=[(None, 91), ('cantante', 90), ('Ya tocaste', 103)],
     poses=[(None, 'señala'), ('aplausos', 'susto'), ('estreno', 'explica'), ('cantante', 'explica'), ('vio', 'festeja'), ('Ya tocaste', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('estreno', 'cantante', 'BEETHOVEN DIRIGIÓ', 'SIN ESCUCHAR'), ('cantante', 'vio', 'UNA CANTANTE', 'LO DIO VUELTA'), ('vio', 'Ya tocaste', 'VIENA, 1824:', 'LA SALA DE PIE')],
+    tarjetas=[('estreno', 'cantante', 'BEETHOVEN DIRIGIÓ', 'SIN ESCUCHAR'), ('cantante', 'No los', 'UNA CANTANTE', 'LO DIO VUELTA'), ('No los', 'Ya tocaste', 'VIENA, 1824:', 'LA SALA DE PIE')],
     preg=('Ya tocaste', '¿Ya tocaste', 'para público?'),
     lado='der', transicion='circulo', ambiente='luces')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

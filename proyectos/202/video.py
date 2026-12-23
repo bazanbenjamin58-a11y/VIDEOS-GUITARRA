@@ -34,7 +34,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     202, "cian", "rock", ['¿SIEMPRE PARA', 'ABAJO? HACÉS EL', 'DOBLE DE TRABAJO'], 'Proba', 'doble', '¡EL DOBLE!',
-    fondos=[(None, 96), ('Proba', 87), ('Empeza', 82)],
+    fondos=[(None, 96), ('Proba', 128), ('Empeza', 82)],
     poses=[(None, 'señala'), ('doble', 'susto'), ('Proba', 'explica'), ('chiquitos', 'explica'), ('Empeza', 'festeja'), ('velocidad', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Proba', 'chiquitos', 'ABAJO, ARRIBA,', 'ABAJO, ARRIBA'), ('chiquitos', 'Empeza', 'MOVIMIENTO CHICO', 'DESDE LA MUÑECA'), ('Empeza', 'velocidad', 'UNA CUERDA, CUATRO', 'GOLPES POR NOTA')],

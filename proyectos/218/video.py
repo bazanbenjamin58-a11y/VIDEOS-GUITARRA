@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     218, "lacre", "vals", ['LE QUISIERON', 'PROHIBIR HACER', 'GUITARRAS'], 'Alemania', 'prohibir', '¡PROHIBIDO!',
-    fondos=[(None, 80), ('agarro', 100), ('leyenda', 88)],
+    fondos=[(None, 132), ('agarro', 131), ('leyenda', 88)],
     poses=[(None, 'señala'), ('prohibir', 'susto'), ('Alemania', 'explica'), ('carpinteros', 'explica'), ('agarro', 'festeja'), ('leyenda', 'festeja'), ('hubieras', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Alemania', 'carpinteros', 'SOLO PODÍAN LOS', 'VIOLINEROS'), ('carpinteros', 'leyenda', '1833: SE FUE', 'A NUEVA YORK'), ('leyenda', 'hubieras', 'C. F. MARTIN', 'SIGUE HASTA HOY')],

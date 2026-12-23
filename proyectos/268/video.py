@@ -34,7 +34,7 @@ SPEC = P.spec(
     fondos=[(None, 99), ('sordera', 111), ('falta', 86)],
     poses=[(None, 'señala'), ('oido', 'susto'), ('sordera', 'explica'), ('desafina', 'festeja'), ('falta', 'explica'), ('Probas', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('sordera', 'desafina', 'SOLO 1 O 2', 'DE CADA 100'), ('desafina', 'falta', 'SI NOTÁS QUE DESAFINA,', 'TU OÍDO ANDA'), ('falta', 'Probas', 'CANTÁ UNA NOTA', 'Y BUSCALA')],
+    tarjetas=[('sordera', 'desafina', 'SOLO 1 O 2', 'DE CADA 100'), ('desafina', 'falta', 'SI TE DAS CUENTA,', 'TU OÍDO ANDA'), ('falta', 'Probas', 'CANTÁ UNA NOTA', 'Y BUSCALA')],
     preg=('Probas', '¿Probás', 'ahora?'),
     lado='izq', transicion='barrido', ambiente='notas')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

@@ -50,7 +50,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     244, "lima", "pop", ['ESTA GUITARRA', 'ERA', 'BASURA'], 'Cateura', 'basura', '¡ERA BASURA!',
-    fondos=[(None, 98), ('arma', 80), ('Metallica', 103)],
+    fondos=[(None, 115), ('arma', 80), ('Metallica', 103)],
     poses=[(None, 'señala'), ('basura', 'susto'), ('Cateura', 'explica'), ('arma', 'explica'), ('Metallica', 'festeja'), ('harias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Cateura', 'arma', 'CATEURA,', 'PARAGUAY'), ('arma', 'Metallica', 'LATAS, CAÑOS', 'Y TAPITAS'), ('Metallica', 'harias', 'TOCARON CON', 'METALLICA')],

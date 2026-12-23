@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     253, "cian", "lofi", ['ESTE CONCIERTO', 'TERMINA EN EL', 'AÑO 2640'], 'iglesia', 'cuarenta', '¡AÑO 2640!',
-    fondos=[(None, 108), ('acorde', 113), ('octubre', 107)],
+    fondos=[(None, 108), ('acorde', 113), ('octubre', 132)],
     poses=[(None, 'señala'), ('cuarenta', 'susto'), ('iglesia', 'explica'), ('acorde', 'explica'), ('octubre', 'festeja'), ('Irias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('iglesia', 'acorde', 'JOHN CAGE:', 'LO MÁS LENTO POSIBLE'), ('acorde', 'octubre', 'UN ACORDE', 'DURA AÑOS'), ('octubre', 'Irias', 'PRÓXIMO CAMBIO:', 'OCTUBRE DE 2027')],

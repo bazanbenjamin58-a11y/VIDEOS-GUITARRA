@@ -29,7 +29,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     275, "azul", "lofi", ['ESTE SALMO ES', 'UN', 'ABECEDARIO'], 'diecinueve', 'abecedario', '¡UN ABECEDARIO!',
-    fondos=[(None, 107), ('hebreo', 93), ('Muchos', 99)],
+    fondos=[(None, 107), ('hebreo', 95), ('Muchos', 99)],
     poses=[(None, 'señala'), ('abecedario', 'susto'), ('diecinueve', 'explica'), ('hebreo', 'explica'), ('veintidos', 'festeja'), ('Muchos', 'explica'), ('Vos como', 'señala')],
     dibujo=dibujo,
     tarjetas=[('diecinueve', 'siguientes', 'SALMO 119:', '176 VERSÍCULOS'), ('siguientes', 'Muchos', '22 LETRAS POR 8:', '176'), ('Muchos', 'Vos como', 'UN TRUCO PARA', 'LA MEMORIA')],

@@ -31,7 +31,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     184, "violeta", "pop", ['¿SE TE PEGÓ', 'UNA CANCIÓN?', 'HACÉ ESTO'], 'probaron', 'chicle', '¡CHICLE!',
-    fondos=[(None, 82), ('probaron', 107), ('tercio', 83)],
+    fondos=[(None, 82), ('probaron', 111), ('tercio', 83)],
     poses=[(None, 'señala'), ('chicle', 'festeja'), ('probaron', 'explica'), ('musculos', 'explica'), ('tercio', 'festeja'), ('Cual', 'señala')],
     dibujo=dibujo,
     tarjetas=[('probaron', 'masticar', 'LO PROBARON EN', 'UNA UNIVERSIDAD'), ('masticar', ('cancion', 1), 'TU CABEZA NO PUEDE', 'SEGUIR CANTANDO'), (('cancion', 1), 'Cual', 'SONÓ UN TERCIO', 'MENOS')],

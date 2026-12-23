@@ -38,7 +38,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     245, "turquesa", "vals", ['SE AFINA', 'CANTANDO', 'UNA FRUTA'], 'cuatro venezolano', 'fruta', '¡UNA FRUTA!',
-    fondos=[(None, 98), ('cuerdas', 92), ('Venezuela,', 102)],
+    fondos=[(None, 98), ('cuerdas', 92), ('Venezuela,', 133)],
     poses=[(None, 'señala'), ('fruta', 'susto'), ('cuatro venezolano', 'explica'), ('cam', 'festeja'), ('banana', 'explica'), ('frase', 'señala')],
     dibujo=dibujo,
     tarjetas=[('cuatro venezolano', 'Son La', 'CUATRO CUERDAS:', 'CUATRO SÍLABAS'), ('Son La', 'En Venezuela', 'LA - RE', 'FA# - SI'), ('En Venezuela', 'frase', 'CAMBUR PINTÓN:', 'BANANA CASI MADURA')],

@@ -43,7 +43,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     271, "lacre", "epica", ['GANÓ UNA', 'BATALLA CON', 'TROMPETAS'], 'Gedeon', 'trompetas', '¡CON TROMPETAS!',
-    fondos=[(None, 124), ('rompieron', 112), ('Jueces', 107)],
+    fondos=[(None, 124), ('rompieron', 112), ('Jueces', 94)],
     poses=[(None, 'señala'), ('trompetas', 'susto'), ('Gedeon', 'explica'), ('rompieron', 'festeja'), ('enemigo', 'susto'), ('Jueces', 'explica'), ('conocias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Gedeon', 'rodearon', '300 HOMBRES CONTRA', 'UN EJÉRCITO'), ('rodearon', 'enemigo', 'TROMPETAS, CÁNTAROS', 'Y ANTORCHAS'), ('enemigo', 'conocias', 'JUECES 7:', 'SALIERON CORRIENDO')],

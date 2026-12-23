@@ -32,7 +32,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     186, "pizarra", "folk", ['DIOS LE PIDIÓ', 'A MOISÉS', 'UNA CANCIÓN'], 'Deuteronomio', 'cancion', '¡UNA CANCIÓN!',
-    fondos=[(None, 94), ('Deuteronomio', 79), ('cantas', 93)],
+    fondos=[(None, 94), ('Deuteronomio', 123), ('cantas', 93)],
     poses=[(None, 'señala'), ('cancion', 'festeja'), ('Deuteronomio', 'explica'), ('olvidaran', 'explica'), ('cantas', 'festeja'), ('ensenaron', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Deuteronomio', 'olvidaran', 'DEUTERONOMIO 31', 'VERSÍCULO 19'), ('olvidaran', 'cantas', 'PARA QUE NADIE', 'SE OLVIDARA'), ('cantas', 'ensenaron', 'LO QUE CANTÁS', 'NO SE BORRA')],

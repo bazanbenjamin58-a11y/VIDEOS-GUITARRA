@@ -49,7 +49,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     251, "oro", "vals", ['LOS MÚSICOS SE', 'VAN EN MEDIO DE', 'LA SINFONÍA'], 'principe', 'yendose', '¡SE VAN!',
-    fondos=[(None, 95), ('Haydn', 91), ('indirecta', 100)],
+    fondos=[(None, 132), ('Haydn', 91), ('indirecta', 100)],
     poses=[(None, 'señala'), ('yendose', 'susto'), ('principe', 'explica'), ('Haydn', 'explica'), ('Quedaron', 'susto'), ('indirecta', 'festeja'), ('jefe', 'señala')],
     dibujo=dibujo,
     tarjetas=[('principe', 'Entonces', 'NO LOS DEJABAN', 'VOLVER A CASA'), ('Entonces', 'Quedaron', 'APAGAN LA VELA', 'Y SE VAN'), ('Quedaron', 'harias', 'QUEDAN DOS VIOLINES', 'Y SILENCIO')],

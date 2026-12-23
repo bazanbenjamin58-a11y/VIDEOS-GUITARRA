@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     217, "violeta", "pop", ['EL LOGO DE TU', 'YAMAHA', 'TIENE UN SECRETO'], 'diapasones', 'flechas', '¡NO SON FLECHAS!',
-    fondos=[(None, 119), ('Representan', 87), ('fundador', 108)],
+    fondos=[(None, 119), ('Representan', 87), ('fundador', 126)],
     poses=[(None, 'señala'), ('flechas', 'susto'), ('diapasones', 'explica'), ('Representan', 'festeja'), ('fundador', 'explica'), ('habias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('diapasones', 'Representan', 'SON TRES', 'DIAPASONES'), ('Representan', 'fundador', 'MELODÍA, ARMONÍA', 'Y RITMO'), ('fundador', 'habias', 'EMPEZÓ ARREGLANDO', 'UN ÓRGANO')],

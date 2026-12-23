@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     278, "turquesa", "folk", ['LE CANTARON', 'A UN POZO', 'Y SALIÓ AGUA'], 'pueblo', 'pozo', '¡SUBE, POZO!',
-    fondos=[(None, 123), ('cavaban', 94), ('trabajo', 121)],
+    fondos=[(None, 123), ('cavaban', 94), ('trabajo', 110)],
     poses=[(None, 'señala'), ('pozo', 'susto'), ('pueblo', 'explica'), ('cavaban', 'festeja'), ('trabajo', 'explica'), ('Que tema', 'señala')],
     dibujo=dibujo,
     tarjetas=[('pueblo', 'cavaban', 'EN MEDIO', 'DEL DESIERTO'), ('cavaban', 'trabajo', 'CAVABAN', 'Y CANTABAN'), ('trabajo', 'Que tema', 'NÚMEROS 21:17', '¡SUBE, OH POZO!')],

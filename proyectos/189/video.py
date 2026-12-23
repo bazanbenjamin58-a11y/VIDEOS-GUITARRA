@@ -30,7 +30,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     189, "verde", "folk", ['EL ESTRIBILLO QUE', 'SUENA 26 VECES', 'EN LA BIBLIA'], 'Salmo', 'veintiseis', '¡26 VECES!',
-    fondos=[(None, 95), ('Salmo', 81), ('recital', 103)],
+    fondos=[(None, 95), ('Salmo', 108), ('recital', 103)],
     poses=[(None, 'señala'), ('veintiseis', 'susto'), ('Salmo', 'explica'), ('respondia', 'festeja'), ('recital', 'festeja'), (('que', 1, 'exact'), 'señala')],
     dibujo=dibujo,
     tarjetas=[('Salmo', 'cree', 'SALMO 136: TODOS', 'TERMINAN IGUAL'), ('cree', 'recital', 'UNO CANTABA', 'TODOS RESPONDÍAN'), ('recital', 'cantas', 'IGUAL QUE EN', 'UN RECITAL')],

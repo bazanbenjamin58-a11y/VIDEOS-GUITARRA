@@ -31,7 +31,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     267, "azul", "vals", ['SE OLVIDA DE TODO', 'MENOS DE LAS', 'CANCIONES'], 'Alzheimer', 'entera', '¡LA CANCIÓN QUEDA!',
-    fondos=[(None, 90), ('investigadores', 111), ('Por eso', 80)],
+    fondos=[(None, 90), ('investigadores', 111), ('Por eso', 85)],
     poses=[(None, 'señala'), ('entera', 'festeja'), ('Alzheimer', 'explica'), ('investigadores', 'explica'), ('trae', 'festeja'), ('Que tema', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Alzheimer', 'investigadores', 'LA MÚSICA ES DE LO', 'ÚLTIMO QUE SE BORRA'), ('investigadores', 'Por eso', 'UN ESTUDIO', 'DE 2015'), ('Por eso', 'Que tema', 'UNA CANCIÓN TRAE', 'DE VUELTA A ALGUIEN')],

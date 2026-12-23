@@ -33,7 +33,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     234, "naranja", "vals", ['HALLELUJAH', 'TE DICTA SUS', 'ACORDES'], 'Escuchala', 'acordes', '¡ESCUCHÁ LA LETRA!',
-    fondos=[(None, 108), ('suenan', 101), ('Leonard', 89)],
+    fondos=[(None, 108), ('suenan', 132), ('Leonard', 89)],
     poses=[(None, 'señala'), ('acordes', 'festeja'), ('Escuchala', 'explica'), ('suenan', 'explica'), ('Leonard', 'festeja'), ('animas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Escuchala', 'suenan', 'CUARTA, QUINTA,', 'MENOR Y MAYOR'), ('suenan', 'Leonard', 'FA - SOL - LAm - FA', 'EN TONO DE DO'), ('Leonard', 'animas', 'UNA CLASE ADENTRO', 'DE LA CANCIÓN')],

@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     270, "rojo", "folk", ['ELVIS LE PIDIÓ', 'SU CANCIÓN Y', 'DIJO QUE NO'], 'Parton', 'Elvis', '¡NO!',
-    fondos=[(None, 92), ('manager', 82), ('Whitney', 91)],
+    fondos=[(None, 130), ('manager', 82), ('Whitney', 91)],
     poses=[(None, 'señala'), ('Elvis', 'susto'), ('Parton', 'explica'), ('manager', 'explica'), ('lloro', 'susto'), ('Whitney', 'festeja'), ('hubieras', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Parton', 'manager', 'DOLLY PARTON', 'LA HABÍA ESCRITO'), ('manager', 'Whitney', 'PEDÍAN LA MITAD', 'DE LOS DERECHOS'), ('Whitney', 'hubieras', 'WHITNEY HOUSTON', 'LA HIZO ETERNA')],

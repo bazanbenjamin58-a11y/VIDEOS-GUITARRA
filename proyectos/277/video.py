@@ -41,8 +41,8 @@ def dibujo(tp, w, h, t, ki):
 
 
 SPEC = P.spec(
-    277, "naranja", "milonga", ['UNA MADERA QUE', 'NO SE VIO', 'NUNCA MÁS'], 'Ofir', 'nunca', '¡NUNCA MÁS!',
-    fondos=[(None, 80), ('barco', 100), ('templo', 81)],
+    277, "naranja", "milonga", ['UNA MADERA QUE', 'NO SE VIO', 'NUNCA MÁS'], 'barco', 'nunca', '¡NUNCA MÁS!',
+    fondos=[(None, 80), ('barco', 131), ('templo', 95)],
     poses=[(None, 'señala'), ('nunca', 'susto'), ('Ofir', 'explica'), ('arpas y', 'festeja'), ('avisa', 'susto'), ('sabes', 'señala')],
     dibujo=dibujo,
     tarjetas=[('barco', 'arpas y', 'LLEGÓ EN BARCO', 'DESDE OFIR'), ('arpas y', 'avisa', 'ARPAS Y LIRAS PARA', 'LOS CANTORES'), ('avisa', 'sabes', '1 REYES 10:12:', 'NO HUBO MÁS')],

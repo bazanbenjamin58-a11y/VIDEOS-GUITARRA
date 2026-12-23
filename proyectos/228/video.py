@@ -48,7 +48,7 @@ SPEC = P.spec(
     fondos=[(None, 92), ('estudio', 87), ('llamo', 120)],
     poses=[(None, 'señala'), ('telefono', 'susto'), ('estudio', 'explica'), ('llamo', 'explica'), ('saco', 'festeja'), ('grabas', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('estudio', 'llamo', 'SE OLVIDÓ', 'SU PROPIO SOLO'), ('llamo', 'saco', 'LE PUSIERON EL', 'CASETE POR EL TUBO'), ('saco', 'grabas', 'GRABÁ SIEMPRE', 'TUS IDEAS')],
+    tarjetas=[('estudio', 'llamo', 'SE OLVIDÓ', 'SU PROPIO SOLO'), ('llamo', 'Asi lo', 'LE PUSIERON EL', 'CASETE POR EL TUBO'), ('Asi lo', 'grabas', 'GRABÁ SIEMPRE', 'TUS IDEAS')],
     preg=('grabas', '¿Vos grabás', 'tus ideas?'),
     lado='izq', transicion='circulo', ambiente='hojas')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

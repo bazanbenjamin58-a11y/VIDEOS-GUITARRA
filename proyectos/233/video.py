@@ -41,7 +41,7 @@ SPEC = P.spec(
     fondos=[(None, 111), ('Beatles', 87), ('piano', 90)],
     poses=[(None, 'señala'), ('matematico', 'susto'), ('golpe', 'explica'), ('Jason', 'explica'), ('piano', 'festeja'), ('reconoces', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('golpe', 'Jason', "A HARD DAY'S NIGHT", 'ARRANCA CON UN GOLPE'), ('Jason', 'piano', 'MIDIÓ CADA', 'FRECUENCIA'), ('piano', 'reconoces', 'NO ERAN SOLO GUITARRAS:', 'HAY UN PIANO')],
+    tarjetas=[('golpe', 'Jason', "A HARD DAY'S NIGHT", 'ARRANCA CON UN GOLPE'), ('Jason', 'encontro', 'MIDIÓ CADA', 'FRECUENCIA'), ('encontro', 'reconoces', 'NO SOLO GUITARRAS:', 'HAY UN PIANO')],
     preg=('reconoces', '¿Lo reconocés', 'cuando suena?'),
     lado='der', transicion='persiana', ambiente='luces')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

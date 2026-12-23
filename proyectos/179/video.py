@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     179, "cian", "lofi", ['UN SOLO DE GUITARRA', 'VIAJA POR', 'EL ESPACIO'], 'sondas', 'espacio', '¡AHORA MISMO!',
-    fondos=[(None, 78), ('sondas', 89), ('Johnny', 83)],
+    fondos=[(None, 78), ('sondas', 125), ('Johnny', 83)],
     poses=[(None, 'señala'), ('espacio', 'susto'), ('sondas', 'explica'), ('Johnny', 'festeja'), ('encuentra', 'explica'), ('mandarias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('sondas', 'Johnny', 'UN DISCO DE ORO', 'DE LA TIERRA'), ('Johnny', 'encuentra', 'EL ÚNICO TEMA', 'DE ROCK'), ('encuentra', 'mandarias', 'VIAJA DESDE', '1977')],

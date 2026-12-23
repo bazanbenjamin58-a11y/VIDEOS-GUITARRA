@@ -31,7 +31,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     200, "verde", "lofi", ['SACÁ UN DEDO', 'Y SUENA', 'MÁS LINDO'], 'Hace', 'lindo', '¡UN DEDO MENOS!',
-    fondos=[(None, 101), ('Hace', 102), ('parecido', 89)],
+    fondos=[(None, 101), ('Hace', 126), ('parecido', 89)],
     poses=[(None, 'señala'), ('lindo', 'festeja'), ('Hace', 'explica'), ('abierto', 'festeja'), ('parecido', 'explica'), ('Cual', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Hace', 'abierto', 'LA MENOR SIN', 'EL ANULAR'), ('abierto', 'parecido', 'ES LA MENOR 7:', 'MÁS ABIERTO'), ('parecido', 'Cual', 'DO SIN EL ÍNDICE:', 'DO MAYOR 7')],

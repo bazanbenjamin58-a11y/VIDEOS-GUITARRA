@@ -11,7 +11,7 @@ OSCURO, COLOR, CARD, TINTA, AC, _ = P.PALETAS["cian"]
 
 CFG = dict(num=283, nombre='El dibujo que te dice qué acordes van', voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2, sub=P.sub("cian", 54),
-           texto='¡Este dibujo te dice qué acordes van juntos! Se llama círculo de quintas. Elegí uno, por ejemplo Do. Los que tiene al lado, Fa y Sol, son sus mejores amigos: con esos tres ya armás una canción. ¿Te queda alto para cantar? Corré los tres un lugar, y listo. ¿En qué tono cantás vos?')
+           texto='¡Este dibujo te dice qué acordes van juntos! Se llama círculo de quintas. Elegí uno, por ejemplo Do. Sus vecinos, Fa y Sol, son sus mejores amigos: con esos tres ya armás una canción. ¿Te queda alto para cantar? Corré los tres un lugar, y listo. ¿En qué tono cantás vos?')
 
 
 def dibujo(tp, w, h, t, ki):
@@ -40,7 +40,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     283, "cian", "lofi", ['ESTE DIBUJO DICE', 'QUÉ ACORDES', 'VAN JUNTOS'], 'llama', 'juntos', '¡AHÍ ESTÁ!',
-    fondos=[(None, 99), ('Elegi', 120), ('Corre', 87)],
+    fondos=[(None, 99), ('Elegi', 120), ('Corre', 128)],
     poses=[(None, 'señala'), ('juntos', 'festeja'), ('llama', 'explica'), ('amigos', 'festeja'), ('Te queda', 'explica'), ('En que', 'señala')],
     dibujo=dibujo,
     tarjetas=[('llama', 'amigos', 'CÍRCULO', 'DE QUINTAS'), ('amigos', 'Te queda', 'LOS TRES VECINOS', 'ARMAN UNA CANCIÓN'), ('Te queda', 'En que', 'CORRÉ LOS TRES', 'UN LUGAR')],

@@ -38,7 +38,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     210, "rojo", "rock", ['LA LLAVECITA', 'QUE CAMBIA', 'TODO'], 'mastil', 'Cambia', '¡TODO!',
-    fondos=[(None, 86), ('mastil', 87), ('puente', 103)],
+    fondos=[(None, 86), ('mastil', 87), ('puente', 126)],
     poses=[(None, 'señala'), ('Cambia', 'festeja'), ('mastil', 'explica'), ('puente', 'festeja'), ('vibra', 'explica'), ('dejas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('mastil', 'puente', 'LADO DEL MÁSTIL:', 'REDONDA Y OSCURA'), ('puente', 'vibra', 'LADO DEL PUENTE:', 'BRILLANTE Y FILOSA'), ('vibra', 'dejas', 'LA CUERDA VIBRA', 'DISTINTO')],

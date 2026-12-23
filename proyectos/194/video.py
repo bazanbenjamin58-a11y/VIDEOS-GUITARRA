@@ -38,7 +38,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     194, "rojo", "lofi", ['AL CANTAR JUNTOS', 'LOS CORAZONES SE', 'SINCRONIZAN'], 'Suecia', 'corazones', '¡A LA VEZ!',
-    fondos=[(None, 81), ('Suecia', 101), ('juntos', 93)],
+    fondos=[(None, 108), ('Suecia', 101), ('juntos', 93)],
     poses=[(None, 'señala'), ('corazones', 'festeja'), ('Suecia', 'explica'), ('respiran', 'explica'), ('juntos', 'festeja'), ('grupo', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Suecia', 'respiran', 'LO MIDIERON', 'EN UN CORO'), ('respiran', 'juntos', 'RESPIRAN EN EL', 'MISMO LUGAR'), ('juntos', 'grupo', 'EL PULSO SUBE Y', 'BAJA A LA VEZ')],

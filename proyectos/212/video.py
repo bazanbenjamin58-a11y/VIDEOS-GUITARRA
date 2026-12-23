@@ -40,7 +40,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     212, "cian", "rock", ['¿DÓNDE ESTÁ', 'LA CABEZA DE', 'ESTA GUITARRA?'], 'Ned', 'tiene', '¡SIN CABEZA!',
-    fondos=[(None, 86), ('Ned', 78), ('Pesa', 103)],
+    fondos=[(None, 86), ('Ned', 78), ('Pesa', 119)],
     poses=[(None, 'señala'), ('tiene', 'susto'), ('Ned', 'explica'), ('bajo', 'explica'), ('Pesa', 'festeja'), ('tocarias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Ned', 'Primero', 'LAS CLAVIJAS', 'EN LA OTRA PUNTA'), ('Primero', 'Pesa', 'PRIMERO UN BAJO,', 'DESPUÉS LA GUITARRA'), ('Pesa', 'tocarias', 'MÁS LIVIANA', 'Y MÁS CORTA')],

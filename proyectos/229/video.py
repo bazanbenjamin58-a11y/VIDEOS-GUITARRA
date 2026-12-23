@@ -40,7 +40,7 @@ SPEC = P.spec(
     fondos=[(None, 103), ('mandaron', 106), ('exploto', 89)],
     poses=[(None, 'señala'), ('hueco', 'susto'), ('festival', 'explica'), ('mandaron', 'explica'), ('exploto', 'festeja'), ('sabes', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('festival', 'mandaron', 'STEVIE WONDER', 'NO PUDO TOCAR'), ('mandaron', 'exploto', 'TRACY CHAPMAN,', 'SOLA Y SU GUITARRA'), ('exploto', 'sabes', 'FAST CAR', 'EXPLOTÓ EN EL MUNDO')],
+    tarjetas=[('festival', 'mandaron', 'STEVIE WONDER', 'NO PUDO TOCAR'), ('mandaron', 'Canto', 'TRACY CHAPMAN,', 'SOLA Y SU GUITARRA'), ('Canto', 'sabes', 'FAST CAR', 'EXPLOTÓ EN EL MUNDO')],
     preg=('sabes', '¿La sabés', 'tocar?'),
     lado='der', transicion='fundido', ambiente='luces')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

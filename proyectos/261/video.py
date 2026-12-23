@@ -46,7 +46,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     261, "rojo", "pop", ['INVENTÓ EL', 'KARAOKE Y NO', 'LO PATENTÓ'], 'Daisuke', 'patento', '¡NO LO PATENTÓ!',
-    fondos=[(None, 119), ('bares', 102), ('planeta', 103)],
+    fondos=[(None, 119), ('bares', 102), ('planeta', 128)],
     poses=[(None, 'señala'), ('patento', 'susto'), ('Daisuke', 'explica'), ('grabada', 'explica'), ('vacia', 'festeja'), ('planeta', 'festeja'), ('cantas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Daisuke', 'quiere', 'UN DÍA NO PUDO IR', 'Y DEJÓ LA CINTA'), ('quiere', 'planeta', 'KARAOKE: ORQUESTA', 'VACÍA'), ('planeta', 'cantas', 'LO COPIÓ', 'TODO EL PLANETA')],

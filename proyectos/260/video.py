@@ -50,7 +50,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     260, "violeta", "epica", ['UN AGUJERO', 'NEGRO TOCA UN', 'SI BEMOL'], 'Perseo', 'bemol', '¡SI BEMOL!',
-    fondos=[(None, 113), ('NASA', 78), ('oido', 111)],
+    fondos=[(None, 113), ('NASA', 78), ('oido', 125)],
     poses=[(None, 'señala'), ('bemol', 'susto'), ('Perseo', 'explica'), ('NASA', 'explica'), ('octavas', 'festeja'), ('Cual es', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Perseo', 'grave', 'CÚMULO DE PERSEO:', 'ONDAS EN EL GAS'), ('grave', 'Ningun', '57 OCTAVAS', 'MÁS GRAVE'), ('Ningun', 'Cual es', 'NADIE LO PUEDE', 'ESCUCHAR')],

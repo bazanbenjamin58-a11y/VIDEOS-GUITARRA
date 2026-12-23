@@ -18,13 +18,13 @@ def dibujo(tp, w, h, t, ki):
     k = P.ida_vuelta(t, 1.1, 0.25)
     bien = k >= 0.5
     P.tit(tp, w, "¡A TOCAR CLARO!" if bien else "¿QUÉ DIJO?", AC if bien else (130, 110, 110), m=40)
-    P.trompeta(tp, 112, 158, 0.82, (240, 186, 70), TINTA, -6 + 3 * math.sin(t * 9))
-    x0 = 196
+    P.trompeta(tp, 134, 158, 0.80, (240, 186, 70), TINTA, -6 + 3 * math.sin(t * 9))
+    x0 = 218
     if bien:
         P.onda(tp, x0, 446, 150, 26, t, AC, 8, 0.05)
     else:
         rnd = random.Random(int(t * 7))
-        tp.line([(x0 + i * 7, 150 + rnd.uniform(-34, 34)) for i in range(36)], 6, (150, 130, 130))
+        tp.line([(x0 + i * 7, 150 + rnd.uniform(-34, 34)) for i in range(33)], 6, (150, 130, 130))
     for i, x in enumerate((96, 240, 384)):
         b = 9 * abs(math.sin(t * 6)) if bien else 0
         g = 0 if bien else 5 * math.sin(t * 2 + i * 2)
@@ -35,10 +35,10 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     279, "rojo", "rock", ['LA BIBLIA TIENE UN', 'CONSEJO PARA', 'GUITARRISTAS'], 'Pablo', 'guitarristas', '¡TOCÁ CLARO!',
-    fondos=[(None, 107), ('batalla', 124), ('claro', 87)],
+    fondos=[(None, 129), ('batalla', 124), ('claro', 87)],
     poses=[(None, 'señala'), ('guitarristas', 'susto'), ('Pablo', 'explica'), ('batalla', 'susto'), ('distinguen', 'explica'), ('Toca claro', 'festeja'), ('Se entiende tu', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('Pablo', 'dice lo', 'SI LA TROMPETA', 'NO SE ENTIENDE…'), ('dice lo', 'Toca claro', '…NADIE SABE', 'QUÉ ESTÁS TOCANDO'), ('Toca claro', 'Se entiende tu', '1 CORINTIOS', '14:7-8')],
+    tarjetas=[('Pablo', 'dice lo', 'SI LA TROMPETA', 'NO SE ENTIENDE…'), ('dice lo', 'nadie sabe', 'LO MISMO CON LA', 'FLAUTA Y EL ARPA'), ('nadie sabe', 'Se entiende tu', '1 CORINTIOS', '14:7-8')],
     preg=('Se entiende tu', '¿Se entiende', 'tu rasgueo?'),
     lado='izq', transicion='fundido', ambiente='luces')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

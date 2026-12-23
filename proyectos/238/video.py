@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     238, "turquesa", "epica", ['ESCRITA EN UN DÍA', 'Y CANTADA EN', 'TODO EL MUNDO'], 'La Bendicion', 'mundo', '¡TODO EL MUNDO!',
-    fondos=[(None, 81), ('Numeros', 107), ('encerrados', 99)],
+    fondos=[(None, 81), ('Numeros', 123), ('encerrados', 99)],
     poses=[(None, 'señala'), ('mundo', 'festeja'), ('La Bendicion', 'explica'), ('Numeros', 'explica'), ('coros', 'festeja'), ('cantaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('La Bendicion', 'Semanas', 'LA LETRA SALE DE', 'NÚMEROS 6'), ('Semanas', 'coros', 'TODOS', 'ENCERRADOS'), ('coros', 'cantaste', 'MÁS DE 100', 'COROS VIRTUALES')],

@@ -34,7 +34,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     187, "azul", "rock", ['LA BIBLIA TIENE', 'UN CÓDIGO DE', 'TROMPETAS'], 'Numeros', 'codigo', '¡UN CÓDIGO!',
-    fondos=[(None, 94), ('Numeros', 95), ('alarma', 106)],
+    fondos=[(None, 94), ('Numeros', 95), ('alarma', 124)],
     poses=[(None, 'señala'), ('codigo', 'susto'), ('Numeros', 'explica'), ('jefes', 'explica'), ('alarma', 'festeja'), ('sabias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Numeros', 'jefes', 'SI SUENAN LAS DOS,', 'VIENEN TODOS'), ('jefes', 'alarma', 'SI SUENA UNA,', 'VIENEN LOS JEFES'), ('alarma', 'sabias', 'TOQUE DE ALARMA:', '¡EN MARCHA!')],

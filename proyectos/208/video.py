@@ -35,7 +35,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     208, "verde", "lofi", ['SACÁ UN TEMA', 'DE OÍDO EN', '3 PASOS'], 'Uno', 'tres', '¡TRES PASOS!',
-    fondos=[(None, 83), ('Dos', 99), ('encaja', 87)],
+    fondos=[(None, 83), ('Dos', 99), ('encaja', 117)],
     poses=[(None, 'señala'), ('tres', 'festeja'), ('Uno', 'explica'), ('Dos', 'explica'), ('encaja', 'festeja'), ('queres', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Uno', 'Dos', '1. CANTÁ LA NOTA', 'DEL BAJO'), ('Dos', ('Tres', 1), '2. BUSCALA EN', 'LA SEXTA CUERDA'), (('Tres', 1), 'queres', '3. PROBÁ MAYOR', 'Y MENOR')],

@@ -48,7 +48,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     242, "azul", "bossa", ['DE VIVIR EN LA', 'CALLE, A ESTRELLA', 'EN PARÍS'], 'Oscar', 'calle', '¡EN PARÍS!',
-    fondos=[(None, 98), ('Brasil', 100), ('Josephine', 91)],
+    fondos=[(None, 98), ('Brasil', 133), ('Josephine', 91)],
     poses=[(None, 'señala'), ('Paris', 'susto'), ('Oscar', 'explica'), ('monedas', 'explica'), ('Josephine', 'festeja'), ('excusa', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Oscar', 'monedas', 'OSCAR ALEMÁN,', 'DEL CHACO'), ('monedas', 'Josephine', 'JUNTÓ MONEDAS', 'Y APRENDIÓ SOLO'), ('Josephine', 'excusa', 'GUITARRISTA DE', 'JOSEPHINE BAKER')],

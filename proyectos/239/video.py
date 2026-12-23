@@ -36,7 +36,7 @@ SPEC = P.spec(
     fondos=[(None, 116), ('Consuelo', 90), ('imaginarlo', 91)],
     poses=[(None, 'señala'), ('solo beso', 'susto'), ('Consuelo', 'explica'), ('salio', 'festeja'), ('A veces', 'explica'), ('favorito', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('Consuelo', 'salio', 'CONSUELO VELÁZQUEZ,', 'MÉXICO'), ('salio', 'A veces', 'UN BOLERO QUE', 'DIO LA VUELTA AL MUNDO'), ('A veces', 'Cual es', 'ALCANZA CON', 'IMAGINARLO')],
+    tarjetas=[('Consuelo', 'salio', 'CONSUELO VELÁZQUEZ,', 'MÉXICO'), ('salio', 'A veces', 'UN BOLERO QUE', 'CANTÓ EL MUNDO'), ('A veces', 'Cual es', 'ALCANZA CON', 'IMAGINARLO')],
     preg=('Cual es', '¿Tu bolero', 'favorito?'),
     lado='der', transicion='circulo', ambiente='notas')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

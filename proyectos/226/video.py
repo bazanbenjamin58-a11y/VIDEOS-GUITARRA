@@ -43,7 +43,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     226, "lima", "epica", ['TOCABA CON OZZY', 'Y SEGUÍA', 'TOMANDO CLASES'], 'gira', 'clases', '¡CLASES!',
-    fondos=[(None, 82), ('buscaba', 102), ('estrella', 103)],
+    fondos=[(None, 82), ('buscaba', 115), ('estrella', 103)],
     poses=[(None, 'señala'), ('clases', 'susto'), ('gira', 'explica'), ('buscaba', 'explica'), ('estrella', 'festeja'), ('cuanto', 'señala')],
     dibujo=dibujo,
     tarjetas=[('gira', 'buscaba', 'RANDY RHOADS', 'EN PLENA GIRA'), ('buscaba', 'estrella', 'BUSCABA PROFE', 'EN CADA CIUDAD'), ('estrella', 'cuanto', 'YA ERA FAMOSO', 'Y QUERÍA MÁS')],

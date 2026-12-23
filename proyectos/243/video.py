@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     243, "verde", "milonga", ['TOCABA BACH', 'CON PLUMAS', 'DE CACIQUE'], 'Agustin', 'plumas', '¡CON PLUMAS!',
-    fondos=[(None, 91), ('Dalo', 107), ('recorrio', 79)],
+    fondos=[(None, 91), ('Dalo', 133), ('recorrio', 79)],
     poses=[(None, 'señala'), ('plumas', 'susto'), ('Agustin', 'explica'), ('Dalo', 'festeja'), ('recorrio', 'explica'), ('Como queda', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Agustin', 'Dalo', 'AGUSTÍN BARRIOS', 'MANGORÉ'), ('Dalo', 'recorrio', 'NITSUGA:', 'AGUSTÍN AL REVÉS'), ('recorrio', 'Como queda', 'UN GRANDE DE LA', 'GUITARRA CLÁSICA')],

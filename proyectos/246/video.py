@@ -43,10 +43,10 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     246, "pizarra", "milonga", ['UN NO DE SU PAPÁ', 'LE SALVÓ LA VIDA', 'A PIAZZOLLA'], 'Tenia', 'salvo', '¡NO!',
-    fondos=[(None, 115), ('York', 89), ('avion', 97)],
+    fondos=[(None, 115), ('York', 89), ('avion', 109)],
     poses=[(None, 'señala'), ('salvo', 'susto'), ('Tenia', 'explica'), ('Gardel', 'festeja'), ('papa dijo', 'explica'), ('avion', 'susto'), ('Conocias', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('Tenia', 'papa dijo', '14 AÑOS', 'Y YA TOCABA CON GARDEL'), ('papa dijo', 'Poco', 'EL PAPÁ DIJO:', 'TODAVÍA NO'), ('Poco', 'Conocias', '24 DE JUNIO', 'DE 1935')],
+    tarjetas=[('Tenia', 'papa dijo', '14 AÑOS', 'Y TOCÓ CON GARDEL'), ('papa dijo', 'Poco', 'EL PAPÁ DIJO:', 'TODAVÍA NO'), ('Poco', 'Conocias', '24 DE JUNIO', 'DE 1935')],
     preg=('Conocias', '¿Conocías', 'esta historia?'),
     lado='izq', transicion='fundido', ambiente='notas', sfx='boom')
 setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})

@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     204, "azul", "pop", ['CONVERTÍ TU', 'GUITARRA EN', 'UNA BATERÍA'], 'rasguear', 'bateria', '¡PUM - CHAC!',
-    fondos=[(None, 102), ('rasguear', 98), ('percusion', 91)],
+    fondos=[(None, 102), ('rasguear', 128), ('percusion', 122)],
     poses=[(None, 'señala'), ('bateria', 'festeja'), ('rasguear', 'explica'), ('redoblante', 'festeja'), ('Ponelo', 'explica'), ('escapa', 'señala')],
     dibujo=dibujo,
     tarjetas=[('rasguear', 'golpe', 'DEJÁ CAER', 'LA PALMA'), ('golpe', 'Ponelo', 'SUENA SECO, COMO', 'UN REDOBLANTE'), ('Ponelo', 'escapa', 'EN EL 2', 'Y EN EL 4')],

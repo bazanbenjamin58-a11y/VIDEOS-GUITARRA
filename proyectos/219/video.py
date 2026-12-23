@@ -38,7 +38,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     219, "rojo", "rock", ['IBANEZ: JAPONESA', 'CON APELLIDO', 'ESPAÑOL'], 'Salvador', 'espanol', '¡ESPAÑOL!',
-    fondos=[(None, 98), ('importarlas', 119), ('fabrico', 86)],
+    fondos=[(None, 98), ('importarlas', 126), ('fabrico', 119)],
     poses=[(None, 'señala'), ('espanol', 'susto'), ('Salvador', 'explica'), ('importarlas', 'explica'), ('fabrico', 'festeja'), ('sabias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Salvador', 'importarlas', 'SALVADOR IBÁÑEZ', 'LUTHIER DE VALENCIA'), ('importarlas', 'viaje', 'JAPÓN LAS IMPORTÓ', 'Y COPIÓ EL NOMBRE'), ('viaje', 'sabias', 'EN EL VIAJE', 'PERDIÓ LA EÑE')],

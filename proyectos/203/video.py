@@ -40,7 +40,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     203, "verde", "folk", ['¿TE CANSÁS', 'AL RASGUEAR?', 'ES POR ESTO'], 'movimiento', 'brazo', '¡EL BRAZO!',
-    fondos=[(None, 93), ('movimiento', 92), ('reloj', 98)],
+    fondos=[(None, 93), ('movimiento', 133), ('reloj', 97)],
     poses=[(None, 'señala'), ('brazo', 'susto'), ('movimiento', 'explica'), ('frene', 'explica'), ('reloj', 'festeja'), ('vos', 'señala')],
     dibujo=dibujo,
     tarjetas=[('movimiento', 'frene', 'SALE DE LA MUÑECA,', 'NO DEL BRAZO'), ('frene', 'reloj', 'NO LA FRENES', 'NUNCA'), ('reloj', 'vos', 'EL VAIVÉN ES', 'TU RELOJ')],

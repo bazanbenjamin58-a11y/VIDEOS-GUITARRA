@@ -32,7 +32,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     190, "pizarra", "lofi", ['EL CAPÍTULO', 'MÁS CORTO ES', 'UNA CANCIÓN'], 'Salmo', 'cancion', '¡DOS VERSÍCULOS!',
-    fondos=[(None, 107), ('Salmo', 81), ('largo', 105)],
+    fondos=[(None, 107), ('Salmo', 84), ('largo', 105)],
     poses=[(None, 'señala'), ('cancion', 'festeja'), ('Salmo', 'explica'), ('largo', 'susto'), ('cantar', 'festeja'), ('preferis', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Salmo', 'cerquita', 'SALMO 117', '2 VERSÍCULOS'), ('cerquita', ('dos', 1), 'SALMO 119', '176 VERSÍCULOS'), (('dos', 1), 'preferis', 'LOS DOS SON', 'PARA CANTAR')],

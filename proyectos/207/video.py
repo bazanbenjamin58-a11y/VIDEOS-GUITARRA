@@ -38,7 +38,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     207, "pizarra", "blues", ['¿TU GUITARRA', 'ZUMBA?', 'ESCUCHÁ DÓNDE'], 'aire', 'lugar', '¡TRES PISTAS!',
-    fondos=[(None, 88), ('aire', 80), ('Anotalo', 96)],
+    fondos=[(None, 88), ('aire', 121), ('Anotalo', 96)],
     poses=[(None, 'señala'), ('lugar', 'susto'), ('aire', 'explica'), ('primeros', 'explica'), ('Anotalo', 'festeja'), ('tuya', 'señala')],
     dibujo=dibujo,
     tarjetas=[('aire', 'primeros', 'AL AIRE:', 'LA CEJUELA'), ('primeros', 'levantado', 'PRIMEROS TRASTES:', 'EL MÁSTIL'), ('levantado', 'tuya', 'EN UNO SOLO:', 'ESE TRASTE')],

@@ -38,7 +38,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     274, "lacre", "vals", ['AL PAPÁ LO TRAGÓ', 'LA TIERRA Y ELLOS', 'CANTARON'], 'Core', 'trago', '¡LA TIERRA!',
-    fondos=[(None, 94), ('musicos', 81), ('ciervo', 85)],
+    fondos=[(None, 94), ('musicos', 95), ('ciervo', 133)],
     poses=[(None, 'señala'), ('trago', 'susto'), ('Core', 'explica'), ('aclara', 'explica'), ('musicos', 'festeja'), ('ciervo', 'explica'), ('Lo cantaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Core', 'descendientes', 'NÚMEROS 26:11:', 'SUS HIJOS VIVIERON'), ('descendientes', 'ciervo', '11 SALMOS LLEVAN', 'SU NOMBRE'), ('ciervo', 'Lo cantaste', 'SALMO 42: COMO', 'EL CIERVO')],

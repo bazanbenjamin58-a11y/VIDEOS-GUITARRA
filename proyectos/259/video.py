@@ -60,7 +60,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     259, "naranja", "reggae", ['A LOS PERROS', 'LES GUSTA', 'EL REGGAE'], 'Glasgow', 'reggae', '¡REGGAE!',
-    fondos=[(None, 92), ('Glasgow', 111), ('Probalo', 101)],
+    fondos=[(None, 92), ('Glasgow', 111), ('Probalo', 120)],
     poses=[(None, 'señala'), ('reggae', 'festeja'), ('Glasgow', 'explica'), ('corazon', 'explica'), ('relajaban', 'festeja'), ('Probalo', 'explica'), ('Que hace', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Glasgow', 'relajaban', 'LES MIDIERON', 'EL CORAZÓN'), ('relajaban', 'Probalo', 'REGGAE Y', 'ROCK SUAVE'), ('Probalo', 'Que hace', 'TOCALE LENTO', 'Y SUAVE')],

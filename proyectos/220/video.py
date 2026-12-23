@@ -46,7 +46,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     220, "oro", "rock", ['EL CREADOR DEL', 'MARSHALL ERA', 'BATERISTA'], 'Jim', 'baterista', '¡BATERISTA!',
-    fondos=[(None, 86), ('abrio', 96), ('sonido', 103)],
+    fondos=[(None, 86), ('abrio', 83), ('sonido', 103)],
     poses=[(None, 'señala'), ('baterista', 'susto'), ('Jim', 'explica'), ('guitarristas', 'explica'), ('sonido', 'festeja'), ('tocaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Jim', 'guitarristas', 'DABA CLASES DE', 'BATERÍA'), ('guitarristas', 'sonido', 'LE PEDÍAN', 'MÁS VOLUMEN'), ('sonido', 'tocaste', 'ASÍ NACIÓ', 'EL MARSHALL')],

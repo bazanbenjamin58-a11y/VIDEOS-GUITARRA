@@ -40,12 +40,12 @@ def dibujo(tp, w, h, t, ki):
     tp.line(pts, 4, (120, 96, 160))
     tp.line(pts[:max(2, int(u * 40) + 1)], 8, (255, 224, 120))
     tp.circle(250 + 196 * u, 290 - 170 * e, 12, fill=(255, 224, 120), outline=WHITE, w=3)
-    tp.text(xs - 6, 320, "LA MEJOR PARTE", "arialblack", 18, WHITE)
+    tp.text(xs - 26, 320, "LA MEJOR PARTE", "arialblack", 18, WHITE)
 
 
 SPEC = P.spec(
     266, "violeta", "lofi", ['¿PIEL DE GALLINA', 'CON UN TEMA? ES', 'TU CEREBRO'], 'McGill', 'cerebro', '¡ES TU CEREBRO!',
-    fondos=[(None, 99), ('McGill', 111), ('antes', 103)],
+    fondos=[(None, 99), ('McGill', 111), ('antes', 127)],
     poses=[(None, 'señala'), ('cerebro', 'susto'), ('McGill', 'explica'), ('comida', 'festeja'), ('antes', 'explica'), ('Con que', 'señala')],
     dibujo=dibujo,
     tarjetas=[('McGill', 'comida', 'TU CEREBRO', 'LIBERA DOPAMINA'), ('comida', 'antes', 'IGUAL QUE CON', 'UNA COMIDA RICA'), ('antes', 'Con que', 'EMPIEZA ANTES DE', 'LA MEJOR PARTE')],

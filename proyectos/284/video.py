@@ -47,7 +47,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     284, "violeta", "rock", ['UN DEDO EN EL', 'MÁSTIL Y SONÁS', 'A ROCKSTAR'], 'llama', 'rockstar', '¡TAPPING!',
-    fondos=[(None, 103), ('Pisa', 96), ('Lento', 88)],
+    fondos=[(None, 103), ('Pisa', 96), ('Lento', 132)],
     poses=[(None, 'señala'), ('rockstar', 'festeja'), ('llama', 'explica'), ('Pisa', 'explica'), ('Tres notas', 'festeja'), ('Lento', 'explica'), ('probaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('llama', 'Tres notas', '5 CON EL ÍNDICE,', '12 CON LA DERECHA'), ('Tres notas', 'Lento', '12 - 5 - 8', 'Y A REPETIR'), ('Lento', 'probaste', 'PRIMERO LENTO,', 'DESPUÉS VOLÁ')],

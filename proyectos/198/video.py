@@ -26,7 +26,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     198, "violeta", "blues", ['DE ALEGRE', 'A TRISTE CON', 'UN DEDO'], 'Toca', 'triste', '¡UNA NOTA!',
-    fondos=[(None, 85), ('Toca', 90), ('tercera', 105)],
+    fondos=[(None, 85), ('Toca', 90), ('tercera', 126)],
     poses=[(None, 'señala'), ('triste', 'susto'), ('Toca', 'explica'), ('menor', 'festeja'), ('tercera', 'explica'), ('Team', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Toca', 'tercera', 'LA MAYOR: BAJÁ', 'EL DE LA 2ª CUERDA'), ('tercera', 'pasa', 'SE LLAMA TERCERA:', 'DECIDE EL ÁNIMO'), ('pasa', 'Team', 'MI MAYOR: LEVANTÁ', 'EL ÍNDICE')],

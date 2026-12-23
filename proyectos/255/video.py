@@ -58,7 +58,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     255, "lima", "rock", ['HAY UN MUNDIAL', 'DE GUITARRA', 'SIN GUITARRA'], 'Finlandia', 'sin guitarra', '¡EN EL AIRE!',
-    fondos=[(None, 103), ('Finlandia', 101), ('premio', 88)],
+    fondos=[(None, 103), ('Finlandia', 101), ('premio', 128)],
     poses=[(None, 'señala'), ('sin guitarra', 'susto'), ('Finlandia', 'explica'), ('jurado', 'explica'), ('premio', 'festeja'), ('anotas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Finlandia', 'premio', 'FINLANDIA,', 'DESDE 1996'), ('premio', 'Dicen', 'EL PREMIO: UNA', 'GUITARRA DE VERDAD'), ('Dicen', 'anotas', 'EL LEMA', 'ES LA PAZ')],

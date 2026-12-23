@@ -31,7 +31,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     201, "rojo", "pop", ['MEJORÁ RÁPIDO', 'CON ESTOS', '30 SEGUNDOS'], 'celular', 'Grabate', '¡GRABATE!',
-    fondos=[(None, 99), ('celular', 87), ('mes', 102)],
+    fondos=[(None, 99), ('celular', 87), ('mes', 131)],
     poses=[(None, 'señala'), ('Grabate', 'festeja'), ('celular', 'explica'), ('errores', 'susto'), ('creer', 'festeja'), ('animas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('celular', 'miras', 'TOCANDO NO OÍS', 'TUS ERRORES'), ('miras', 'Guardalo', 'EN EL VIDEO', 'LOS VES TODOS'), ('Guardalo', 'animas', 'REPETILO EN', 'UN MES')],

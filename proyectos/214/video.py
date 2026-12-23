@@ -44,7 +44,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     214, "azul", "epica", ['TU GUITARRA SE', 'LLAMA COMO UN', 'BARCO DE GUERRA'], 'Esa', 'guerra', '¡DE GUERRA!',
-    fondos=[(None, 100), ('Martin', 80), ('Su caja', 88)],
+    fondos=[(None, 131), ('Martin', 80), ('Su caja', 88)],
     poses=[(None, 'señala'), ('guerra', 'susto'), ('Esa', 'explica'), ('Martin', 'explica'), ('fuerte', 'festeja'), ('tuya', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Esa', 'Martin', 'ESA FORMA ES LA', 'DREADNOUGHT'), ('Martin', 'Su caja', 'MARTIN, 1916:', 'NOMBRE DE ACORAZADO'), ('Su caja', 'tuya', 'CAJA MÁS GRANDE,', 'MÁS VOLUMEN')],

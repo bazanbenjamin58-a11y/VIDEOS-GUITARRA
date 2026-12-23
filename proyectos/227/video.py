@@ -33,8 +33,8 @@ def dibujo(tp, w, h, t, ki):
 
 
 SPEC = P.spec(
-    227, "pizarra", "rock", ['UN SOLO PROFE', 'LES ENSEÑÓ A', 'TODOS ESTOS'], 'profe era', 'todos', '¡UN SOLO PROFE!',
-    fondos=[(None, 96), ('profe era', 87), ('famoso', 103)],
+    227, "pizarra", "rock", ['UN SOLO PROFE', 'LES ENSEÑÓ A', 'TODOS ESTOS'], 'Steve', 'todos', '¡UN SOLO PROFE!',
+    fondos=[(None, 96), ('profe era', 87), ('famoso', 128)],
     poses=[(None, 'señala'), ('todos', 'susto'), ('Steve', 'explica'), ('profe era', 'festeja'), ('famoso', 'explica'), ('aprendes', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Steve', 'profe era', 'VAI, HAMMETT', 'Y SKOLNICK'), ('profe era', 'famoso', 'EL PROFE ERA', 'JOE SATRIANI'), ('famoso', 'aprendes', 'UN BUEN PROFE', 'TE AHORRA AÑOS')],

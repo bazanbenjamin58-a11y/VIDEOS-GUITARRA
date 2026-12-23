@@ -33,7 +33,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     197, "cian", "rock", ['AFLOJÁ UNA', 'CUERDA Y HACÉ', 'ESTO'], 'Baja', 'dedo', '¡UN DEDO!',
-    fondos=[(None, 99), ('Baja', 88), ('riff', 86)],
+    fondos=[(None, 99), ('Baja', 88), ('riff', 130)],
     poses=[(None, 'señala'), ('dedo', 'festeja'), ('Baja', 'explica'), ('acosta', 'explica'), ('riff', 'festeja'), ('probaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Baja', 'acosta', 'LA 6ª BAJA', 'DE MI A RE'), ('acosta', 'Movelo', 'UN DEDO SOBRE', 'LAS TRES GRAVES'), ('Movelo', 'probaste', 'MOVELO', 'Y ES UN RIFF')],

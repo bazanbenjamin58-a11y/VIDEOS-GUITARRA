@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     205, "violeta", "pop", ['DO RE MI CON', 'UNA SOLA', 'CUERDA'], 'Arranca', 'sola', '¡UNA SOLA!',
-    fondos=[(None, 92), ('Arranca', 107), ('escala', 84)],
+    fondos=[(None, 126), ('Arranca', 132), ('escala', 84)],
     poses=[(None, 'señala'), ('sola', 'festeja'), ('Arranca', 'explica'), ('trece', 'festeja'), ('Casi', 'explica'), ('melodia', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Arranca', 'escala', 'SEGUNDA CUERDA:', '1-3-5-6-8-10-12-13'), ('escala', 'solo', 'LA ESCALA', 'COMPLETA'), (('solo', 0, 'exact'), 'melodia', 'SALTÁS DOS, Y DOS', 'VECES SOLO UNO')],

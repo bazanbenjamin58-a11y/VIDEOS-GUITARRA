@@ -40,7 +40,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     273, "pizarra", "folk", ['EL MÚSICO QUE', 'CASI TIRA', 'TODO'], 'director', 'Asaf', '¡CASI ABANDONA!',
-    fondos=[(None, 107), ('tira', 89), ('salmo setenta', 93)],
+    fondos=[(None, 107), ('tira', 89), ('salmo setenta', 81)],
     poses=[(None, 'señala'), ('Asaf', 'susto'), ('director', 'explica'), ('tira', 'susto'), ('cancion', 'festeja'), ('setenta', 'explica'), ('escribis', 'señala')],
     dibujo=dibujo,
     tarjetas=[('director', 'tira', 'ASAF: CÍMBALOS', 'Y DIRECCIÓN'), ('tira', 'cancion', 'A LOS MALOS', 'LES IBA BIEN'), ('cancion', 'escribis', 'SALMO 73: LO', 'CONVIRTIÓ EN CANCIÓN')],
