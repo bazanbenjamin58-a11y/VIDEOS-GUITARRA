@@ -12,7 +12,7 @@ import math
 import numpy as np
 from PIL import Image
 from palitos import *
-import comun
+import comun, rapido
 from comun import PINK, GREEN, RED, YEL, WHITE, NAVY, T
 
 SERIE = "CURIOSIDADES DE GUITARRA"
@@ -169,7 +169,7 @@ def error(ctx, t, img):
 
 
 def draw_subs(ctx, t, img, subs):
-    if ctx.SPEC.get("acabado"):
+    if ctx.SPEC.get("acabado") and not getattr(ctx, "rapido", False):
         img.paste(acabado(img, t))
     if t < ctx.dur - LOOP + 0.05:
         subs.draw(img, t)
@@ -239,8 +239,13 @@ def modulo(SPEC, TT, tt=None, extra=None):
         ctx.poses.append((tl, "saluda"))
         ctx.caras.append((tl, 1e9, "feliz"))
         ctx.toca = [(a, min(b, tl), k) for a, b, k in ctx.toca]
+        ctx.rapido = rapido.ACTIVO and SPEC.get("acabado") and SPEC.get("vivo")
+        if ctx.rapido:
+            rapido.preparar(ctx)
 
     def _frame(ctx, t):
+        if ctx.rapido:
+            return rapido.cuadro(ctx, t, camera(ctx, t), k_resto(ctx, t)), None
         img, p, J = base(ctx, t)
         draw_cards(ctx, t, img)
         return img, camera(ctx, t)

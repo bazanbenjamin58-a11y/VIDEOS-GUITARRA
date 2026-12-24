@@ -947,22 +947,25 @@ def render(cual):
         wf.writeframes(pcm.tobytes())
 
     final = os.path.join(SALIDA, f"{num:02d} {cfg['nombre']}.mp4")
+    parcial = os.path.join(TMP, f"{num:02d}_parcial.mp4")  # recién al terminar pasa a la carpeta de listos
     cmd = [FF, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "16M", "-bufsize", "32M",
+           "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", cfg.get("preset", os.environ.get("X264", "fast")), "-crf", os.environ.get("CRF", "17"), "-maxrate", "16M", "-bufsize", "32M",
            "-profile:v", "high", "-level", "4.2", "-g", "30", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
            "-color_trc", "bt709", "-colorspace", "bt709",
            "-threads", "4", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ac", "2", "-ar", "44100", "-c:a", "aac",
            "-b:a", "192k",
-           "-shortest", "-movflags", "+faststart", final]
-    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    only = os.environ.get("SOLO")  # SOLO="1.5,4.2" -> guarda pngs de prueba y no codifica
+           "-shortest", "-movflags", "+faststart", parcial]
+    only = os.environ.get("SOLO")  # SOLO="1.5,4.2" -> guarda pngs de prueba y no codifica (ni toca el video terminado)
     tests = [float(x) for x in only.split(",")] if only else None
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE) if tests is None else None
     frames = range(nfr) if tests is None else [int(x * FPS) for x in tests]
     for i in frames:
         t = i / FPS
         img2, cam = mod.frame(ctx, t)
         z, cx, cy = cam if cam else (1.0, W / 2, H / 2)
-        if abs(z - 1) < 1e-4 and abs(cx - W / 2) < 1e-3 and abs(cy - H / 2) < 1e-3:
+        if img2.size == (W, H):  # ya viene en el tamaño final, con la cámara puesta
+            img = img2
+        elif abs(z - 1) < 1e-4 and abs(cx - W / 2) < 1e-3 and abs(cy - H / 2) < 1e-3:
             img = img2.reduce(SS)
         else:
             hw, hh = W / 2 / z, H / 2 / z
@@ -983,13 +986,14 @@ def render(cual):
             img.save(os.path.join(TMP, f"test_{num:02d}_{t:.2f}.png"))
             continue
         pr.stdin.write(img.convert("RGB").tobytes())
-    pr.stdin.close()
-    pr.wait()
     if tests is not None:
-        os.remove(final) if os.path.exists(final) else None
         print("pruebas guardadas")
-    else:
-        print("OK", final)
+        return
+    pr.stdin.close()
+    if pr.wait():
+        raise SystemExit("ffmpeg falló")
+    os.replace(parcial, final)
+    print("OK", final)
 
 
 if __name__ == "__main__":

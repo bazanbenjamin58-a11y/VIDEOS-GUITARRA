@@ -230,6 +230,11 @@ def card_tile(img, cx, cy, w, h, ang, sc, draw_fn, shadow_col=NAVY):
     tp.rect(10, 14, w + 10, h + 14, fill=shadow_col + (255,), r=34)
     fondo_tarjeta(tp, w, h)
     draw_fn(tp, w, h)
+    if isinstance(img, tuple):  # cuadro rápido (rapido.py): se pega ya ubicada por la cámara
+        import rapido
+        im, (z, vx, vy), kr = img
+        rapido.pega(im, tile, (cx - vx) * z, (cy - vy) * z, sc * z, ang, kr)
+        return
     if TEMA.get("acabado"):
         tile = volumen(tile)
     if sc != 1:

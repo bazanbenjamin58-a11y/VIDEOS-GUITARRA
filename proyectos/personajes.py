@@ -89,7 +89,9 @@ def _ln(p, pts, w, col, ow):
     p.line(pts, w, col)
 
 
-def _eyes_mouth(p, hx, hy, hr, facing, mouth, blink, expr, ow):
+def _eyes_mouth(p, hx, hy, hr, facing, mouth, blink, expr, ow, skin=None):
+    # en un lienzo con transparencia, un color translúcido haría un agujero: se mezcla con la piel
+    rubor = (255, 140, 150, 120) if p.img.mode == "RGB" or skin is None else mix(skin, (255, 140, 150), 0.47)
     dx = 0.30 * hr * facing
     er = 0.13 * hr
     eyes = [(hx + dx - 0.36 * hr * 0.6, hy - 0.05 * hr), (hx + dx + 0.36 * hr * 0.8, hy - 0.05 * hr)]
@@ -101,7 +103,7 @@ def _eyes_mouth(p, hx, hy, hr, facing, mouth, blink, expr, ow):
         else:
             p.ellipse(ex - er * 0.75, ey - er * 1.25, ex + er * 0.75, ey + er * 1.25, fill=NAVY)
             p.circle(ex + er * 0.25, ey - er * 0.5, er * 0.3, fill=(255, 255, 255))
-        p.ellipse(ex - er * 1.3, ey + er * 1.8, ex + er * 1.3, ey + er * 2.7, fill=(255, 140, 150, 120))
+        p.ellipse(ex - er * 1.3, ey + er * 1.8, ex + er * 1.3, ey + er * 2.7, fill=rubor)
     if expr == "preocupa":
         for i, (ex, ey) in enumerate(eyes):
             sg = -1 if i == 0 else 1
@@ -214,7 +216,7 @@ def personaje(p, kind, x, hip, s, ps, facing=1, mouth=0.0, blink=0.0, expr="neut
                 (hx + hr * 0.8, hy - hr * 0.8), (hx + hr * 1.05, hy - hr * 0.25), (hx + hr * 0.5, hy - hr * 0.55),
                 (hx - hr * 0.2, hy - hr * 0.5), (hx - hr * 0.6, hy - hr * 0.1)], fill=C["hair"], outline=NAVY, w=ow)
         p.circle(hx - facing * hr * 0.75, hy - hr * 0.75, hr * 0.18, fill=(255, 80, 110), outline=NAVY, w=ow * 0.7)
-    _eyes_mouth(p, hx, hy, hr, facing, mouth, blink, expr, ow)
+    _eyes_mouth(p, hx, hy, hr, facing, mouth, blink, expr, ow, C["skin"])
     if kind == "luthier":   # barba, anteojos, gorro
         dx = 0.3 * hr * facing
         p.poly([(hx - hr * 0.55, hy + hr * 0.3), (hx - hr * 0.1, hy + hr * 0.42), (hx + hr * 0.55, hy + hr * 0.3), (hx + hr * 0.98, hy + hr * 0.3),

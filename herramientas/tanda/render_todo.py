@@ -1,4 +1,4 @@
-# renderiza cada video cuando ya tiene la voz y sus fondos en alta; 2 a la vez mientras corre Blender y 3 después
+# renderiza cada video aprobado cuando ya tiene la voz y sus fondos en alta; 2 a la vez mientras corre Blender y 3 después
 import os,re,glob,subprocess,time,sys,hashlib
 from PIL import Image
 S=os.environ['SC']; R='/home/user/videos-guitarra'; os.chdir(R)
@@ -11,7 +11,7 @@ def fondos(n):
     f=[int(x) for x in re.findall(r', (\d+)\)',re.search(r'fondos=\[(.*?)\],\n',open(f'proyectos/{n}/video.py').read()).group(1))]
     return all(Image.open(glob.glob(f'fondos/fondo_{x}_*.jpg')[0]).size==(1080,1920) for x in f)
 def okis(): return {int(x) for x in open(S+'/t16/ok.txt').read().split()}
-pend=[n for n in range(166,392) if not glob.glob(f"listos/{n} *.mp4")]; act={}
+pend=[n for n in range(166,392) if not os.path.exists(f"{S}/t16/niv{n}")]; act={}
 while pend or act:
     for n,p in list(act.items()):
         if p.poll() is not None: del act[n]

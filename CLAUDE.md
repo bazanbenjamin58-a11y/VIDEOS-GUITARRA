@@ -41,8 +41,10 @@ Está en `proyectos/formato36.py`, y `F.modulo(SPEC, TT, ...)` arma todo:
   lo saca.
 - `SPEC["acabado"] = True` (desde el #53, aprobado por el usuario): volumen en personaje y tarjetas, fondo
   apenas desenfocado, viñeta y grano fino (los subtítulos y la barra quedan sin grano).
-- Exportación en alta calidad para que el acabado sobreviva a la compresión de Instagram: H.264 CRF 15,
-  preset slow, hasta 16 Mbps, audio AAC estéreo 44,1 kHz (en `palitos.py`).
+- Exportación en alta calidad para que el acabado sobreviva a la compresión de Instagram: H.264 CRF 17,
+  preset fast, hasta 16 Mbps, audio AAC estéreo 44,1 kHz (en `palitos.py`; se cambia con `X264` y `CRF`).
+- `proyectos/rapido.py` (desde el 2026-12-24): arma cada cuadro con OpenCV (`pip install opencv-python-headless`). Mismo aspecto, y el video
+  sale en menos de 2 minutos en vez de 10. Sin OpenCV, o con `LENTO=1`, usa el camino viejo.
 - Secciones: #50 "Mito o verdad" (rock, neón), #51 "Historia en 20 segundos" (blues, cuaderno), #52 "Top 3"
   (lo-fi, pizarrón).
 
