@@ -48,7 +48,7 @@ def dibujo(tp, w, h, t, ki):
             tp.text(x, (y + 360) / 2, "%dº" % (i + 1), "arialblack", 34 * e, WHITE)
             gallo(x, y, e, n == i, c, C1)
         if n < 3:
-            tp.text((322, 346, 366)[n], (112, 150, 200)[n], "¡KIKIRIKÍ!", "arialblack", (28, 24, 21)[n], (206, 60, 40))
+            tp.text((322, 346, 374)[n], (112, 150, 156)[n], "¡KIKIRIKÍ!", "arialblack", (28, 24, 20)[n], (206, 60, 40))
     elif k == 1:
         tp.rect(28, 82, 452, 360, fill=(180, 220, 240))
         tp.rect(28, 326, 452, 360, fill=(150, 190, 90))
