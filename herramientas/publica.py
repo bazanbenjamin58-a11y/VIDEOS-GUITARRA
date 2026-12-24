@@ -25,16 +25,20 @@ def graba(crudo, C, archivo=COLA):
     os.replace(archivo + '.n', archivo)
 
 
-def para_facebook(caption, aviso='Animación y voz hechas con IA.'):
-    """La página no tiene la etiqueta de IA de Instagram: se dice en el texto. Y se invita a seguir la página."""
+def para_facebook(caption, aviso='Animación y voz hechas con IA.', invita='Seguí Mundo Guitarra y'):
+    """Facebook y TikTok no tienen por esta vía la etiqueta de IA de Instagram: se dice en el texto. Y se invita a seguir esa cuenta."""
     lineas = [l for l in caption.split('\n') if not l.startswith('Música y efectos:') and not l.startswith('Música:')]
     tags = [l for l in lineas if l.startswith('#')]
     cuerpo = '\n'.join(l for l in lineas if not l.startswith('#'))
-    cuerpo = re.sub(r'Seguí @mundoguitarrab y', 'Seguí Mundo Guitarra y', cuerpo)
-    if 'Seguí Mundo Guitarra' not in cuerpo:
-        cuerpo = cuerpo.rstrip() + '\n\nSeguí Mundo Guitarra y aprendé algo nuevo de guitarra todos los días 🎸'
+    cuerpo = cuerpo.replace('Seguí @mundoguitarrab y', invita)
+    if invita not in cuerpo:
+        cuerpo = cuerpo.rstrip() + f'\n\n{invita} aprendé algo nuevo de guitarra todos los días 🎸'
     cuerpo = re.sub(r'\n{3,}', '\n\n', cuerpo).strip()
     return cuerpo + f'\n\n{aviso}\n\n' + ' '.join(tags)
+
+
+def para_tiktok(caption):
+    return para_facebook(caption, invita='Seguinos y')
 
 
 def fijas(ahora):
