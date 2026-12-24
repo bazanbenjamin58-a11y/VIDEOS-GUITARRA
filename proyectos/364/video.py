@@ -46,7 +46,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     364, "cian", "epica", ['TOCARON TAN', 'FUERTE QUE', 'TEMBLÓ TODO'], 'Fue el', 'partia', '¡TIEMBLA!',
-    fondos=[(None, 112), ('Sono', 95), ('El ruido', 129)],
+    fondos=[(None, 164), ('Sono', 153), ('El ruido', 112)],
     poses=[(None, 'señala'), ('partia', 'susto'), ('Fue el', 'explica'), ('Sono', 'festeja'), ('El ruido', 'explica'), ('Tu recital', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Fue el', 'Sono', 'SALOMÓN,', 'EL NUEVO REY'), ('Sono', 'El ruido', 'TROMPETA Y', 'MUCHAS FLAUTAS'), ('El ruido', 'Tu recital', 'ARRUINÓ LA', 'OTRA FIESTA')],

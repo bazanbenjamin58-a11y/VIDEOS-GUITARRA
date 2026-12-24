@@ -44,7 +44,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     362, "turquesa", "folk", ['JESÚS CITÓ UNA', 'CANCIONCITA DE', 'CHICOS'], 'Decia', 'plaza', '¡EN LA PLAZA!',
-    fondos=[(None, 137), ('La uso', 129), ('Ni la', 130)],
+    fondos=[(None, 137), ('La uso', 164), ('Ni la', 159)],
     poses=[(None, 'señala'), ('plaza', 'susto'), ('Decia', 'explica'), ('La uso', 'explica'), ('Ni la', 'festeja'), ('A quien', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Decia', 'les cantamos', 'TOCAMOS FLAUTA', 'Y NO BAILARON'), ('les cantamos', 'La uso', 'ALGO TRISTE,', 'Y NO LLORARON'), ('La uso', 'A quien', 'NADA LES', 'VIENE BIEN')],

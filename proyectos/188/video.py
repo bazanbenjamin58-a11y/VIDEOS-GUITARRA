@@ -30,7 +30,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     188, "violeta", "lofi", ['EN LA BIBLIA', 'DIOS TAMBIÉN', 'CANTA'], 'Sofonias', 'canta', '¡CANTA!',
-    fondos=[(None, 105), ('Sofonias', 112), ('reves', 85)],
+    fondos=[(None, 105), ('Sofonias', 164), ('reves', 85)],
     poses=[(None, 'señala'), ('canta', 'susto'), ('Sofonias', 'explica'), ('alegra', 'festeja'), ('reves', 'explica'), ('leido', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Sofonias', 'pensamos', 'SOFONÍAS 3:17', 'SE ALEGRA POR VOS'), ('pensamos', 'reves', 'SIEMPRE LE', 'CANTAMOS NOSOTROS'), ('reves', 'leido', 'ACÁ ES AL REVÉS:', 'CANTA ÉL')],

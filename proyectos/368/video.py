@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     368, "lacre", "vals", ['ESTA CANCIÓN', 'VOLVIÓ MIL AÑOS', 'DESPUÉS'], 'Ana', 'despues', '¡MIL AÑOS!',
-    fondos=[(None, 118), ('Cuando nacio', 138), ('Siglos', 94)],
+    fondos=[(None, 164), ('Cuando nacio', 138), ('Siglos', 94)],
     poses=[(None, 'señala'), ('despues', 'susto'), ('Ana', 'explica'), ('Cuando nacio', 'festeja'), ('Siglos', 'explica'), ('Que cancion', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Ana', 'Cuando nacio', 'ANA NO PODÍA', 'TENER HIJOS'), ('Cuando nacio', 'Siglos', '1 SAMUEL 2:', 'CANTÓ POR SU HIJO'), ('Siglos', 'Que cancion', 'LUCAS 1: MARÍA,', 'CASI LO MISMO')],

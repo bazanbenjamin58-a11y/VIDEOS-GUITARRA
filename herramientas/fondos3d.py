@@ -452,6 +452,44 @@ def ladrillos(x0, x1, y, z0, z1, colores, junta="b0a090", a=.24, h=.075, semilla
         z, f = z + h, f + 1
 
 
+def cercania(n):
+    """mapa de cercanía (1/distancia en metros) para que rapido.py mueva el fondo en 3D: SALIDA/prof/prof_NN.png"""
+    s = C.scene
+    for o in s.objects:  # la niebla es solo volumen: tapa todo si se la pinta
+        ms = [q.material for q in getattr(o, "material_slots", []) if q.material and q.material.use_nodes]
+        if ms and not any(x.inputs["Surface"].is_linked for m in ms for x in m.node_tree.nodes if x.type == "OUTPUT_MATERIAL"):
+            o.hide_render = True
+    m = bpy.data.materials.new("prof")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    cd, dv, em = nt.nodes.new("ShaderNodeCameraData"), nt.nodes.new("ShaderNodeMath"), nt.nodes.new("ShaderNodeEmission")
+    dv.operation, dv.inputs[0].default_value = "DIVIDE", 1
+    nt.links.new(cd.outputs["View Z Depth"], dv.inputs[1])
+    nt.links.new(dv.outputs[0], em.inputs["Color"])
+    nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    C.view_layer.material_override = m
+    w = bpy.data.worlds.new("negro")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0
+    s.world = w
+    s.render.engine = "CYCLES"
+    s.cycles.samples, s.cycles.use_denoising, s.cycles.use_adaptive_sampling, s.cycles.max_bounces = 1, False, False, 0
+    s.cycles.filter_width = .05
+    s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 1080, 1920, 200
+    s.view_settings.view_transform, s.view_settings.look, s.view_settings.exposure = "Raw", "None", 0
+    s.render.image_settings.file_format, s.render.image_settings.color_mode, s.render.image_settings.color_depth = "PNG", "BW", "16"
+    os.makedirs(f"{SALIDA}/prof", exist_ok=True)
+    s.render.filepath = f"{SALIDA}/prof/_{n}.png"
+    bpy.ops.render.render(write_still=True)
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(s.render.filepath), np.float32) / 65535
+    a = a.reshape(1920, 2, 1080, 2).max((1, 3))  # de cada 4 puntos queda el más cercano: los cables finos salen enteros
+    Image.fromarray((np.clip(a / .8, 0, 1) * 255 + .5).astype(np.uint8)).save(f"{SALIDA}/prof/prof_{n:02d}.png", optimize=True)
+    os.remove(s.render.filepath)
+
+
 def camara(y=-5.5, z=1.32, mira=1.32, fov=70, foco_en=5.2, apertura=0, x=0, mx=0):
     bpy.ops.object.camera_add(location=(x, y, z))
     o = C.object
@@ -8751,7 +8789,20 @@ def metronomo(loc, esc=1, rot=(0, 0, 0), ang=.35, mad=None):
     return grupo(o, loc, esc, rot)
 
 
-def engranaje(x, y, z, r, mat, dientes=18, g=.14, rayos=5, giro=0, eje=None):
+def engranaje(x, y, z, r, n, mat, giro=0, g=.05):
+    p = []
+    for k in range(n):
+        for u, rr in ((-.28, r), (-.17, r * 1.13), (.17, r * 1.13), (.28, r)):
+            a = giro + 2 * math.pi * (k + u) / n
+            p.append((rr * math.cos(a), rr * math.sin(a), 1))
+    hu = [[((r * .8 if q in (0, 1, 2, 3, 4) else r * .3) * math.cos(giro + w * math.pi / 2.5 + a), (r * .8 if q in (0, 1, 2, 3, 4) else r * .3) * math.sin(giro + w * math.pi / 2.5 + a)) for q, a in ((0, .14), (1, .39), (2, .63), (3, .87), (4, 1.11), (5, .95), (6, .63), (7, .3))] for w in range(5)]
+    o = silueta(p, g, mat, .006, hu)
+    o.location = (x, y, z)
+    c = cil(x, y - g / 2 - .01, z, r * .13, .05, liso("8a5a28", .3, 1), (math.pi / 2, 0, 0), .006, n=28)
+    return o
+
+
+def rueda_dentada(x, y, z, r, mat, dientes=18, g=.14, rayos=5, giro=0, eje=None):
     """engranaje con rayos, mirando a cámara"""
     pz = []
     pts, n = [], dientes
@@ -11055,9 +11106,9 @@ def fabrica():
             caja(x, y - .12, z, .24, .02, .022, liso("c8281c", .35, barniz=.5), .003, (0, q * math.pi / 3, 0))
     # engranajes grandes
     br, hr = liso("c08a3c", .3, 1), liso("4a5058", .35, .95)
-    engranaje(-1.95, 4.35, 1.95, .82, hr, 22, .18, 6, .1, br)
-    engranaje(-.98, 4.5, 2.62, .42, br, 12, .16, 4, .16, hr)
-    engranaje(-2.5, 4.3, 3.1, .5, br, 14, .16, 5, .3, hr)
+    rueda_dentada(-1.95, 4.35, 1.95, .82, hr, 22, .18, 6, .1, br)
+    rueda_dentada(-.98, 4.5, 2.62, .42, br, 12, .16, 4, .16, hr)
+    rueda_dentada(-2.5, 4.3, 3.1, .5, br, 14, .16, 5, .3, hr)
     # prensa a la derecha
     ver = liso("2c6a5c", .4, .15, barniz=.4)
     P = (1.78, 3.0)
@@ -11067,7 +11118,7 @@ def fabrica():
     pz += [bola(d, -.52, 2.75 + e, .03, ac) for d in (-.52, .52) for e in (-.25, .25)]
     pz += [caja(0, -.525, 2.75, .7, .02, .24, liso("e8e0cc", .5), .008), letrero("PRENSA 7", 0, -.55, 2.75, .13, neg, .004)]
     grupo(pz, (P[0], P[1], 0), 1, (0, 0, .22))
-    engranaje(P[0] + .5, P[1] - .55, 3.75, .55, hr, 26, .12, 5, .2, br)
+    rueda_dentada(P[0] + .5, P[1] - .55, 3.75, .55, hr, 26, .12, 5, .2, br)
     # cinta con planchas de chapa
     rod = liso("8a929a", .3, .95)
     caja(-1.55, 1.7, .56, .95, 4.4, .06, neg, .01)
@@ -11465,5 +11516,8 @@ if __name__ == "__main__":
         t = time.time()
         limpiar()
         hacer()
-        render(f"fondo_{n:02d}_{nombre}", exp)
+        if os.environ.get("PROF") != "solo":
+            render(f"fondo_{n:02d}_{nombre}", exp)
+        if os.environ.get("PROF") or CHICO >= 1:
+            cercania(n)
         print(f"LISTO {n} {nombre} {time.time() - t:.0f}s", flush=True)

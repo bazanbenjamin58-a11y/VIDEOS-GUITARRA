@@ -23,7 +23,7 @@ v(190,"El capítulo más corto es una canción","pizarra","lofi",
 v(191,"La oración que pedía cuerdas","rojo","folk",
  "Este profeta terminó su oración… ¡con una nota para los músicos! Se llama Habacuc. Dice que aunque no haya higos, ni uvas, ni ovejas, igual se va a alegrar. Y la última línea pide que la toquen… ¡con instrumentos de cuerda! ¿Qué canción te levanta en un mal día?",
  ["TERMINÓ SU ORACIÓN","CON UNA NOTA","PARA LOS MÚSICOS"],"Habacuc","nota","¡PARA MÚSICOS!",
- [(None,112),("Habacuc",110),("instrumentos",80)],[(None,"señala"),("nota","susto"),("Habacuc","explica"),("alegrar","festeja"),("cuerda","festeja"),("levanta","señala")],
+ [(None,112),("Habacuc",159),("instrumentos",80)],[(None,"señala"),("nota","susto"),("Habacuc","explica"),("alegrar","festeja"),("cuerda","festeja"),("levanta","señala")],
  [("Habacuc","igual","SIN HIGOS, SIN UVAS,","SIN OVEJAS"),("igual","ultima","IGUAL SE IBA","A ALEGRAR"),("ultima","levanta","HABACUC 3:19","CON CUERDAS")],
  ("levanta","¿Qué canción","te levanta?"),"der","fundido","hojas","""
     P.tit(tp, w, "HABACUC 3:19", AC)
@@ -50,7 +50,7 @@ v(191,"La oración que pedía cuerdas","rojo","folk",
 v(192,"La jueza que cantó la victoria","azul","folk",
  "Ganaron la batalla… ¡y lo primero que hicieron fue cantar! Débora era jueza y profetisa en Israel. Después de la victoria cantó junto a Barac, y quedó todo escrito en Jueces cinco. Para muchos estudiosos, es de lo más antiguo de la Biblia. ¿Vos qué cantás cuando ganás?",
  ["GANARON Y","LO PRIMERO FUE","CANTAR"],"Debora","cantar","¡A CANTAR!",
- [(None,124),("Debora",123),("Jueces",95)],[(None,"señala"),("cantar","festeja"),("Debora","explica"),("Jueces","festeja"),("antiguo","susto"),("ganas","señala")],
+ [(None,124),("Debora",123),("Jueces",164)],[(None,"señala"),("cantar","festeja"),("Debora","explica"),("Jueces","festeja"),("antiguo","susto"),("ganas","señala")],
  [("Debora","victoria","DÉBORA: JUEZA","Y PROFETISA"),("victoria","estudiosos","JUECES 5: LA","CANCIÓN ENTERA"),("estudiosos","ganas","DE LO MÁS ANTIGUO","DE LA BIBLIA")],
  ("ganas","¿Qué cantás","cuando ganás?"),"izq","barrido","luces","""
     P.rayos(tp, 240, 225, 60, 136, 18, (255, 226, 150), t * 0.5, 14)
@@ -158,7 +158,7 @@ v(195,"La grabó manejando","verde","pop",
 v(196,"Cómo suena así de pesado","rojo","rock",
  "¿Cómo hacen para que suene así de pesado? ¡Apoyando la mano! Se llama palm mute. Apoyá el costado de la palma bien pegado al puente, y tocá las cuerdas graves. Si no suena la nota, estás muy adelante. Si suena abierta, muy atrás. ¿Te sale parejo?",
  ["¿CÓMO SUENA","ASÍ DE","PESADO?"],"llama","mano","¡LA MANO!",
- [(None,96),("llama",132),("abierta",86)],[(None,"señala"),("mano","festeja"),("llama","explica"),("puente","explica"),("adelante","susto"),("parejo","señala")],
+ [(None,96),("llama",158),("abierta",86)],[(None,"señala"),("mano","festeja"),("llama","explica"),("puente","explica"),("adelante","susto"),("parejo","señala")],
  [("llama","graves","APOYÁ LA PALMA","PEGADA AL PUENTE"),("graves","abierta","¿NO SUENA LA NOTA?","MUY ADELANTE"),("abierta","parejo","¿SUENA ABIERTA?","MUY ATRÁS")],
  ("parejo","¿Te sale","parejo?"),"izq","persiana","luces","""
     P.tit(tp, w, "PALM MUTE", AC)
@@ -540,7 +540,7 @@ v(210,"La llavecita que cambia todo","rojo","rock",
 v(211,"El plástico de la guitarra flamenca","rojo","folk",
  "¿Por qué la guitarra flamenca lleva un plástico en la tapa? ¡Porque también se golpea! Se llama golpeador. En el flamenco, los dedos marcan el ritmo sobre la madera. Sin esa lámina, las uñas la gastarían. Muchas veces es transparente, y casi no se ve. ¿Vos golpeás la tuya?",
  ["¿POR QUÉ LLEVA","UN PLÁSTICO","EN LA TAPA?"],"llama","golpea","¡SE GOLPEA!",
- [(None,98),("llama",93),("lamina",80)],[(None,"señala"),("golpea","festeja"),("llama","explica"),("ritmo","festeja"),("lamina","explica"),("golpeas","señala")],
+ [(None,156),("llama",93),("lamina",80)],[(None,"señala"),("golpea","festeja"),("llama","explica"),("ritmo","festeja"),("lamina","explica"),("golpeas","señala")],
  [("llama","lamina","SE LLAMA","GOLPEADOR"),("lamina","transparente","CUIDA LA MADERA","DE LAS UÑAS"),("transparente","golpeas","SUELE SER","TRANSPARENTE")],
  ("golpeas","¿Vos golpeás","la tuya?"),"der","fundido","luces","""
     P.tit(tp, w, "EL GOLPEADOR", AC)

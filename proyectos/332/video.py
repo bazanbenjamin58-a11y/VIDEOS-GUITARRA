@@ -36,7 +36,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     332, "naranja", "pop", ['ASEREJÉ ES', 'UN RAP MAL', 'ESCUCHADO'], 'En la cancion', 'rap', '¡ES UN RAP!',
-    fondos=[(None, 92), ('un clasico', 83), ('Y lo canta', 128)],
+    fondos=[(None, 156), ('un clasico', 83), ('Y lo canta', 128)],
     poses=[(None, 'señala'), ('rap', 'susto'), ('En la cancion', 'explica'), ('un clasico', 'explica'), ('Y lo canta', 'festeja'), ('Que cancion', 'señala')],
     dibujo=dibujo,
     tarjetas=[('En la cancion', 'un clasico', 'DIEGO PIDE SU', 'TEMA PREFERIDO'), ('un clasico', 'Y lo canta', "RAPPER'S DELIGHT,", '1979'), ('Y lo canta', 'Que cancion', 'I SAID A HIP HOP =', 'ASEREJÉ')],

@@ -44,7 +44,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     378, "turquesa", "vals", ['¿POR QUÉ LAS', 'PARTITURAS', 'DICEN PIMA?'], 'Pulgar', 'pima', '¿PIMA?',
-    fondos=[(None, 107), ('El pulgar', 80), ('Repeti', 101)],
+    fondos=[(None, 107), ('El pulgar', 80), ('Repeti', 156)],
     poses=[(None, 'señala'), ('pima', 'susto'), ('Pulgar', 'explica'), ('El pulgar', 'explica'), ('Repeti', 'festeja'), ('Te obedece', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Pulgar', 'El pulgar', 'PULGAR, ÍNDICE,', 'MEDIO, ANULAR'), ('El pulgar', 'Repeti', 'CADA DEDO CON', 'SU CUERDA'), ('Repeti', 'Te obedece', 'PIMA, PIMA, PIMA:', 'TU PRIMER ARPEGIO')],

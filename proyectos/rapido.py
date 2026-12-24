@@ -69,9 +69,103 @@ def pega(img, tile, cx, cy, q, ang=0.0, alfa=1.0, f=1.0):
 
 
 # ---------------------------------------------------------------- fondo
+FOCAL = 1346.0  # distancia focal de los fondos 3D (71 grados de alto), en pixeles de 1080x1920
+
+
+class Capas:
+    """separa un fondo 3D en dos capas con su mapa de distancias (fondos/prof): lo de adelante de cada borde y lo de atrás, con
+    el pedacito tapado ya rellenado. Así, cuando la cámara se mueve, asoma lo de atrás y las líneas rectas siguen rectas"""
+    BANDA, RELLENO = 84, 34     # pixeles a cada lado de un borde
+
+    def __init__(self, f, im, pies):
+        disco = lambda q: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (q, q))
+        d = cv2.imread(f, cv2.IMREAD_GRAYSCALE)
+        lineas = np.zeros_like(d)
+        for i in range(12):  # sin motas, copos ni chispas: solo lo que mide 17 pixeles en alguna dirección
+            k = np.zeros((17, 17), np.uint8)
+            c, s_ = math.cos(math.pi * i / 12) * 8, math.sin(math.pi * i / 12) * 8
+            cv2.line(k, (round(8 - c), round(8 - s_)), (round(8 + c), round(8 + s_)), 1)
+            lineas = cv2.max(lineas, cv2.morphologyEx(d, cv2.MORPH_OPEN, k))
+        for _ in range(12):
+            lineas = cv2.min(cv2.dilate(lineas, disco(3)), d)                  # lo pegado a un objeto (lamparitas, clavijas) vuelve entero
+        d = cv2.max(lineas, cv2.morphologyEx(lineas, cv2.MORPH_CLOSE, disco(31)))  # las cuerdas de un arpa se mueven con el arpa
+        d = cv2.dilate(d, disco(5))                                            # cada cosa lleva un borde finito de lo que tiene atrás
+        d = np.minimum(d.astype(np.float32) * (0.8 / 255), 0.42)
+        d = cv2.GaussianBlur(d, (0, 0), 0.8)
+        pie = pies(d)
+        sube, baja = cv2.dilate(d, disco(7)) - d, d - cv2.erode(d, disco(7))
+        lejos, junto = (sube > 0.02) & (sube >= baja), (baja > 0.02) & (baja > sube)   # las dos orillas de cada borde
+        self.hay = bool(lejos.any() and junto.any())
+        if self.hay:
+            de, _, _ = self.cerca(lejos)
+            dj, _, _ = self.cerca(junto)
+            cerca = cv2.medianBlur(((de <= self.BANDA) & (dj < de)).astype(np.uint8), 5) > 0
+            self.hay = bool(cerca.any())
+        if self.hay:
+            # donde se cruzan tres cosas (banderín, techo, cielo) el techo también va adelante: crece por la misma superficie
+            paso = (cv2.dilate(d, disco(3)) - cv2.erode(d, disco(3)) < 0.01).astype(np.uint8)
+            crece = cerca.astype(np.uint8)
+            for _ in range(45):
+                crece = cv2.max(crece, cv2.min(cv2.dilate(crece, disco(3)), paso))
+            crece = cv2.morphologyEx(crece, cv2.MORPH_CLOSE, disco(9)) > 0
+            self.alfa = np.where(crece & ~cerca, 255, np.clip((self.BANDA - de) / 16, 0, 1) * cerca * 255).astype(np.uint8)
+            cerca = cerca | crece
+            self.alfa = cv2.GaussianBlur(self.alfa, (0, 0), 0.7)
+            _, gx, gy = self.cerca(cerca)
+            self.df = self.chico(cv2.dilate(d, disco(9))[gy, gx] - pie)
+            tapa = cv2.dilate(cerca.astype(np.uint8), disco(5)) > 0
+            _, cx, cy = self.cerca(~tapa)
+            pone = tapa & (de <= self.RELLENO)
+            y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+            largo = np.maximum(np.hypot(cx - x, cy - y), 1)
+            for q in (0, 2, largo * 0.9):  # copia espejada de lo que sigue al borde; si ahí hay otra cosa, el punto libre más cercano
+                nx, ny = np.clip(cx + (cx - x) / largo * q, 0, W - 1), np.clip(cy + (cy - y) / largo * q, 0, H - 1)
+                libre = ~tapa[ny.astype(int), nx.astype(int)]
+                mx, my = (np.where(libre, nx, mx), np.where(libre, ny, my)) if np.ndim(q) or q else (nx, ny)
+            mx, my = np.where(pone, mx, x), np.where(pone, my, y)
+            e, g = im.shape[1] / W, im.shape[0] / H
+            tam = (im.shape[1], im.shape[0])
+            yy, xx = np.mgrid[0:tam[1], 0:tam[0]].astype(np.float32)
+            va = cv2.resize(pone.astype(np.uint8), tam, interpolation=cv2.INTER_NEAREST) > 0
+            mx = np.where(va, (cv2.resize(mx.astype(np.float32), tam, interpolation=cv2.INTER_NEAREST) + 0.5) * e, xx)
+            my = np.where(va, (cv2.resize(my.astype(np.float32), tam, interpolation=cv2.INTER_NEAREST) + 0.5) * g, yy)
+            llena = cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+            va = cv2.GaussianBlur(va.astype(np.uint8) * 255, (0, 0), 1.2)
+            no = cv2.bitwise_not(va)
+            suave = cv2.GaussianBlur(llena, (0, 0), 3)
+            self.atras = cv2.add(cv2.multiply(llena, cv2.merge((no, no, no)), scale=1 / 255), cv2.multiply(suave, cv2.merge((va, va, va)), scale=1 / 255))
+            tapa = cv2.dilate(cerca.astype(np.uint8), disco(9)) > 0
+            _, cx, cy = self.cerca(~tapa)
+            d = np.where(tapa & (de <= self.RELLENO), cv2.erode(d, disco(5))[cy, cx], d)
+        else:
+            self.atras = im
+        self.adelante, self.db = im, self.chico(d - pie)
+
+    def cerca(self, m):
+        """distancia y coordenadas del pixel de la máscara m más cercano a cada punto"""
+        de, lab = cv2.distanceTransformWithLabels((~m).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+        y, x = np.nonzero(m)
+        t = np.zeros((2, int(lab.max()) + 1), np.int32)
+        t[0, lab[y, x]], t[1, lab[y, x]] = x, y
+        return de, t[0][lab], t[1][lab]
+
+    @staticmethod
+    def chico(d):
+        return cv2.GaussianBlur(cv2.resize(d.astype(np.float32), (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 1.2)
+
+
 def preparar(ctx):
     ya = {}
     ctx.fnp = [(a, ya[id(im)] if id(im) in ya else ya.setdefault(id(im), np.asarray(im))) for a, im in ctx.fondos]
+    ctx.prof = {}
+    px, py = ctx.SPEC.get("pos_x", 250), comun.GROUND + 6
+    px = W - px if ctx.SPEC.get("espejo") else px
+    for (_, im), (_, n) in zip(ctx.fnp, ctx.SPEC["fondos"]):
+        f = comun.FONDOS + f"prof/prof_{n:02d}.png"
+        if id(im) not in ctx.prof and os.path.exists(f) and not os.environ.get("PLANO"):
+            # el piso bajo los pies queda quieto; adelante y atrás se mueven en sentidos opuestos
+            ctx.prof[id(im)] = Capas(f, im, lambda d: float(np.median(d[py - 8:py + 8, px - 80:px + 80])))
+    ctx.qx, ctx.qy = (np.arange(W // 2, dtype=np.float32) * 2 + 1), (np.arange(H // 2, dtype=np.float32) * 2 + 1)
     ctx.fondos = [(a, None) for a, _ in ctx.fondos]
     # sombra en el piso: una sola vez
     x = ctx.SPEC.get("pos_x", 250)
@@ -95,7 +189,38 @@ def vista(ctx, cam):
     return z, clamp(cx, hw, W - hw) - hw, clamp(cy, hh, H - hh) - hh
 
 
+def encuadre3d(ctx, p, t, v):
+    """el fondo visto por una cámara que se mueve de verdad: cada punto se corre según su distancia. Da una vuelta por video"""
+    z, vx, vy = v
+    a = 2 * math.pi * t / ctx.dur
+    tx, ty, dz = 0.085 * math.sin(a), 0.028 * math.sin(2 * a), 0.12 * math.cos(a)
+    m = 1 / 1.055
+    # posición de cada pixel de salida dentro del fondo, sin mover (a mitad de tamaño)
+    x = np.broadcast_to(W / 2 + (vx + ctx.qx / z - W / 2) * m, (H // 2, W // 2)).astype(np.float32)
+    y = np.broadcast_to((H / 2 + (vy + ctx.qy / z - H / 2) * m)[:, None], (H // 2, W // 2)).astype(np.float32)
+    ax, ay = FOCAL * tx + (x - W / 2) * dz, FOCAL * ty + (y - H / 2) * dz
+    e, g = p.adelante.shape[1] / W, p.adelante.shape[0] / H
+
+    def corre(d):
+        px, py = x, y
+        for _ in range(3):
+            k = cv2.remap(d, px / 2 - 0.5, py / 2 - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            px, py = x - k * ax, y - k * ay
+        return cv2.resize(px, (W, H), interpolation=cv2.INTER_LINEAR), cv2.resize(py, (W, H), interpolation=cv2.INTER_LINEAR)
+    px, py = corre(p.db)
+    img = cv2.remap(p.atras, px * e - 0.5, py * g - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    if p.hay:
+        px, py = corre(p.df)
+        al = cv2.remap(p.alfa, px - 0.5, py - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        fg = cv2.remap(p.adelante, px * e - 0.5, py * g - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+        no = cv2.bitwise_not(al)
+        img = cv2.add(cv2.multiply(img, cv2.merge((no, no, no)), scale=1 / 255), cv2.multiply(fg, cv2.merge((al, al, al)), scale=1 / 255))
+    return img
+
+
 def encuadre(ctx, im, t, v):
+    if id(im) in ctx.prof:
+        return encuadre3d(ctx, ctx.prof[id(im)], t, v)
     z, vx, vy = v
     a = 2 * math.pi * t / ctx.dur
     x = (im.shape[1] - W * SS) * (0.5 + 0.48 * math.sin(a))

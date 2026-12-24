@@ -59,7 +59,7 @@ v(347,"La canción para el mejor amigo","lacre","folk",
 v(348,"El rey que se sumó a una banda","naranja","folk",
  "¡El primer rey de Israel se cruzó con una banda, y terminó en el medio! Samuel se lo había avisado a Saúl: vas a ver profetas bajando del cerro, con arpa, pandero, flauta y salterio. Y pasó tal cual. Ese mismo día, dice la Biblia, Dios le cambió el corazón. ¿Vos te sumarías?",
  ["EL PRIMER REY","SE SUMÓ A UNA","BANDA"],"Samuel","banda","¡CON LA BANDA!",
- [(None,93),("Y paso",112),("Ese mismo",124)],[(None,"señala"),("banda","susto"),("Samuel","explica"),("Y paso","explica"),("Ese mismo","festeja"),("Vos","señala")],
+ [(None,159),("Y paso",112),("Ese mismo",124)],[(None,"señala"),("banda","susto"),("Samuel","explica"),("Y paso","explica"),("Ese mismo","festeja"),("Vos","señala")],
  [("Samuel","Y paso","ARPA, PANDERO,","FLAUTA Y SALTERIO"),("Y paso","Ese mismo","SAÚL SE METIÓ","EN EL MEDIO"),("Ese mismo","Vos","DIOS LE CAMBIÓ","EL CORAZÓN")],
  ("Vos","¿Vos te","sumarías?"),"izq","barrido","hojas","""
     P.tit(tp, w, "BAJANDO DEL CERRO", AC)
@@ -132,7 +132,7 @@ v(349,"La canción con final sorpresa","verde","folk",
 v(350,"La primera canción vuelve al final","oro","epica",
  "¡La primera canción de la Biblia vuelve a sonar en el último libro! En Éxodo quince, Moisés canta a la orilla del mar. Y en Apocalipsis quince cantan el cántico de Moisés, con arpas, ¡y al lado de otro mar! Mismo capítulo, misma canción. ¿Qué tema vas a cantar toda la vida?",
  ["LA MISMA CANCIÓN","AL PRINCIPIO Y","AL FINAL"],"En Exodo","ultimo","¡OTRA VEZ!",
- [(None,107),("En Exodo",105),("Y en",132)],[(None,"señala"),("ultimo","susto"),("En Exodo","explica"),("Y en","explica"),("Mismo","festeja"),("Que tema","señala")],
+ [(None,107),("En Exodo",163),("Y en",132)],[(None,"señala"),("ultimo","susto"),("En Exodo","explica"),("Y en","explica"),("Mismo","festeja"),("Que tema","señala")],
  [("En Exodo","Y en","ÉXODO 15: A LA","ORILLA DEL MAR"),("Y en","Mismo","APOCALIPSIS 15:","OTRO MAR, Y ARPAS"),("Mismo","Que tema","MISMO CAPÍTULO,","MISMA CANCIÓN")],
  ("Que tema","¿Qué tema vas a","cantar siempre?"),"izq","circulo","luces","""
     P.tit(tp, w, "CAPÍTULO 15", AC)
@@ -159,7 +159,7 @@ v(350,"La primera canción vuelve al final","oro","epica",
 v(351,"La banda de las veinticuatro arpas","violeta","epica",
  "¡En el Apocalipsis hay una banda con veinticuatro arpas! Juan ve a veinticuatro ancianos alrededor de un trono. Cada uno tiene un arpa, y una copa de oro llena de incienso. ¿Y qué es ese incienso? La Biblia lo dice: ¡son las oraciones de la gente! ¿Sabías que tu oración llega con música?",
  ["UNA BANDA CON","VEINTICUATRO","ARPAS"],"Juan","arpas","¡24 ARPAS!",
- [(None,95),("Cada uno",129),("La Biblia",94)],[(None,"señala"),("arpas","susto"),("Juan","explica"),("Cada uno","explica"),("son las","festeja"),("Sabias","señala")],
+ [(None,153),("Cada uno",129),("La Biblia",94)],[(None,"señala"),("arpas","susto"),("Juan","explica"),("Cada uno","explica"),("son las","festeja"),("Sabias","señala")],
  [("Juan","Cada uno","24 ANCIANOS","Y UN TRONO"),("Cada uno","La Biblia","UN ARPA Y UNA","COPA DE ORO"),("La Biblia","Sabias","EL INCIENSO SON","LAS ORACIONES")],
  ("Sabias","¿Sabías que","llega con música?"),"der","fundido","luces","""
     P.tit(tp, w, "APOCALIPSIS 5:8", AC, m=42)
@@ -190,7 +190,7 @@ v(351,"La banda de las veinticuatro arpas","violeta","epica",
 v(352,"El salmo que escribió un pastor de verdad","verde","folk",
  "¡El salmo más famoso lo escribió alguien que cuidaba ovejas de verdad! Antes de ser rey, David era pastor. Enfrentó a un león, y a un oso, para salvar a su rebaño. Por eso, cuando canta el Señor es mi pastor, sabe lo que dice. ¿Qué parte del salmo veintitrés te sabés?",
  ["EL SALMO MÁS","FAMOSO ES DE","UN PASTOR"],"Antes","verdad","¡DE VERDAD!",
- [(None,138),("Enfrento",133),("Por eso",112)],[(None,"señala"),("verdad","susto"),("Antes","explica"),("Enfrento","susto"),("Por eso","festeja"),("Que parte","señala")],
+ [(None,138),("Enfrento",133),("Por eso",164)],[(None,"señala"),("verdad","susto"),("Antes","explica"),("Enfrento","susto"),("Por eso","festeja"),("Que parte","señala")],
  [("Antes","Enfrento","DAVID CUIDABA","OVEJAS"),("Enfrento","Por eso","ENFRENTÓ A UN","LEÓN Y A UN OSO"),("Por eso","Que parte","EL SEÑOR ES","MI PASTOR")],
  ("Que parte","¿Qué parte del","salmo te sabés?"),"izq","barrido","hojas","""
     P.tit(tp, w, "SALMO 23", AC)
@@ -273,7 +273,7 @@ v(353,"Los salmos traían título de melodía","rojo","folk",
 v(354,"El salmo que es una canción de casamiento","lacre","vals",
  "¡Hay un salmo que es una canción de casamiento! Es el cuarenta y cinco, y el título dice: Canción de amores. Se escribió para la boda de un rey. Arranca así: mi lengua es pluma de escritor veloz. ¡Al autor le salían las palabras a borbotones! ¿Qué tema sonó en tu casamiento?",
  ["UN SALMO QUE ES","CANCIÓN DE","CASAMIENTO"],"Es el","casamiento","¡DE BODA!",
- [(None,95),("Se escribio",129),("Al autor",107)],[(None,"señala"),("casamiento","susto"),("Es el","explica"),("Se escribio","explica"),("Al autor","festeja"),("Que tema","señala")],
+ [(None,95),("Se escribio",164),("Al autor",107)],[(None,"señala"),("casamiento","susto"),("Es el","explica"),("Se escribio","explica"),("Al autor","festeja"),("Que tema","señala")],
  [("Es el","Se escribio","SALMO 45:","CANCIÓN DE AMORES"),("Se escribio","Al autor","PARA LA BODA","DE UN REY"),("Al autor","Que tema","PLUMA DE","ESCRITOR VELOZ")],
  ("Que tema","¿Qué tema sonó","en tu casamiento?"),"izq","circulo","luces","""
     P.tit(tp, w, "CANCIÓN DE AMORES", AC)
@@ -309,7 +309,7 @@ v(354,"El salmo que es una canción de casamiento","lacre","vals",
 v(355,"El salmo que no es de David","pizarra","folk",
  "¡Este salmo es de Moisés, no de David! Es el noventa, y muchos lo consideran el más antiguo de todos. Moisés vio pasar una generación entera por el desierto. Por eso escribió: enseñanos a contar nuestros días, para ganar sabiduría. ¡Contar los días, no las horas! ¿Vos qué hiciste hoy que valga?",
  ["ESTE SALMO NO","ES DE DAVID:","ES DE MOISÉS"],"Es el","Moises","¡DE MOISÉS!",
- [(None,94),("Moises vio",123),("Por eso",113)],[(None,"señala"),("Moises","susto"),("Es el","explica"),("Moises vio","explica"),("Contar los","festeja"),("Vos","señala")],
+ [(None,94),("Moises vio",163),("Por eso",113)],[(None,"señala"),("Moises","susto"),("Es el","explica"),("Moises vio","explica"),("Contar los","festeja"),("Vos","señala")],
  [("Es el","Moises vio","SALMO 90: EL","MÁS ANTIGUO"),("Moises vio","Por eso","CUARENTA AÑOS","EN EL DESIERTO"),("Por eso","Vos","ENSEÑANOS A CONTAR","NUESTROS DÍAS")],
  ("Vos","¿Qué hiciste hoy","que valga?"),"der","fundido","notas","""
     P.tit(tp, w, "SALMO 90", AC)
@@ -341,7 +341,7 @@ v(355,"El salmo que no es de David","pizarra","folk",
 v(356,"La playlist de los peregrinos","naranja","folk",
  "¡La Biblia tiene una playlist para viajar! Son quince salmos seguidos, del ciento veinte al ciento treinta y cuatro. Se cree que la gente los cantaba caminando a Jerusalén, para las fiestas. Son cortitos, y fáciles de aprender. ¡Ideales para la ruta! ¿Qué canción no puede faltar en tus viajes?",
  ["LA BIBLIA TIENE","UNA PLAYLIST","DE VIAJE"],"Son quince","viajar","¡DE VIAJE!",
- [(None,106),("Se cree",112),("Ideales",82)],[(None,"señala"),("viajar","susto"),("Son quince","explica"),("Se cree","explica"),("Ideales","festeja"),("Que cancion","señala")],
+ [(None,106),("Se cree",164),("Ideales",82)],[(None,"señala"),("viajar","susto"),("Son quince","explica"),("Se cree","explica"),("Ideales","festeja"),("Que cancion","señala")],
  [("Son quince","Se cree","DEL SALMO 120","AL 134"),("Se cree","Ideales","CAMINANDO A","JERUSALÉN"),("Ideales","Que cancion","CORTITOS Y","FÁCILES")],
  ("Que cancion","¿Qué canción no","puede faltar?"),"izq","barrido","hojas","""
     P.tit(tp, w, "CANTOS PARA SUBIR", AC)
@@ -370,7 +370,7 @@ v(356,"La playlist de los peregrinos","naranja","folk",
 v(357,"El que despertaba al sol con el arpa","azul","folk",
  "¡A David no lo despertaba el sol: él despertaba al sol! En el salmo cincuenta y siete está escondido en una cueva, porque el rey Saúl lo quiere matar. Y en vez de quejarse, dice: despierten, arpa y lira, ¡haré despertar al nuevo día! ¿A qué hora tocás mejor vos?",
  ["DAVID NO USABA","DESPERTADOR:","USABA EL ARPA"],"En el salmo","sol","¡ARRIBA, SOL!",
- [(None,122),("Y en",105),("hare",106)],[(None,"señala"),("sol","susto"),("En el salmo","explica"),("Y en","explica"),("hare","festeja"),("A que","señala")],
+ [(None,122),("Y en",159),("hare",106)],[(None,"señala"),("sol","susto"),("En el salmo","explica"),("Y en","explica"),("hare","festeja"),("A que","señala")],
  [("En el salmo","Y en","ESCONDIDO EN","UNA CUEVA"),("Y en","hare","DESPIERTEN,","ARPA Y LIRA"),("hare","A que","SALMO 57:","DESPIERTO AL DÍA")],
  ("A que","¿A qué hora","tocás mejor?"),"der","circulo","luces","""
     u = P.ida_vuelta(t, 0.8, 1.2)

@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     216, "verde", "folk", ['ESTA GUITARRA', 'SALIÓ DE UN', 'PALLET'], 'Bob', 'pallet', '¡UN PALLET!',
-    fondos=[(None, 80), ('Bob', 109), ('sonaba', 87)],
+    fondos=[(None, 80), ('Bob', 158), ('sonaba', 87)],
     poses=[(None, 'señala'), ('pallet', 'susto'), ('Bob', 'explica'), ('Agarro', 'explica'), ('sonaba', 'festeja'), ('comprarias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Bob', 'Agarro', 'NO TODO ES LA', 'MADERA CARA'), ('Agarro', 'sonaba', 'ROBLE DE PALLET', 'Y TABLA DE OBRA'), ('sonaba', 'comprarias', '1995', 'Y SONABA BIEN')],

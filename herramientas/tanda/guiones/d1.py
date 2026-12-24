@@ -281,7 +281,7 @@ v(246,"El no que salvó a Piazzolla","pizarra","milonga",
 v(247,"Asturias se escribió para piano","lacre","vals",
  "¡Este clásico de la guitarra se escribió para piano! Isaac Albéniz compuso Asturias pensando en el piano, pero imitando una guitarra. Después la pasaron a las seis cuerdas, y ahí se volvió famosa. ¡Y ni siquiera se llamaba así: el nombre se lo puso el editor! ¿La escuchaste en piano?",
  ["ESTE CLÁSICO DE","GUITARRA ERA","PARA PIANO"],"Isaac","para piano","¡PARA PIANO!",
- [(None,90),("pasaron",80),("nombre",98)],[(None,"señala"),("para piano","susto"),("Isaac","explica"),("pasaron","festeja"),("nombre","explica"),("escuchaste","señala")],
+ [(None,90),("pasaron",80),("nombre",156)],[(None,"señala"),("para piano","susto"),("Isaac","explica"),("pasaron","festeja"),("nombre","explica"),("escuchaste","señala")],
  [("Isaac","pasaron","ALBÉNIZ, 1892:","IMITABA UNA GUITARRA"),("pasaron","siquiera","EN LAS SEIS CUERDAS","SE HIZO FAMOSA"),("siquiera","escuchaste","EL NOMBRE LO","PUSO EL EDITOR")],
  ("escuchaste","¿La escuchaste","en piano?"),"der","circulo","notas","""
     P.tit(tp, w, "DEL PIANO A LA GUITARRA", TINTA)
@@ -315,7 +315,7 @@ v(247,"Asturias se escribió para piano","lacre","vals",
 v(248,"La melodía que nadie sabe quién escribió","violeta","vals",
  "¡Todos la tocamos, y nadie sabe quién la escribió! Por eso se llama Romance Anónimo. Varios dijeron que era suya, y nunca se pudo probar. Es ideal para empezar: la melodía va en la primera cuerda, y la segunda y la tercera suenan al aire. ¿Vos ya la sacaste?",
  ["TODOS LA TOCAN","Y NADIE SABE","DE QUIÉN ES"],"Por eso","nadie","¡ANÓNIMO!",
- [(None,102),("Varios",132),("primera",101)],[(None,"señala"),("nadie","susto"),("Por eso","explica"),("Varios","explica"),("ideal","festeja"),("sacaste","señala")],
+ [(None,102),("Varios",157),("primera",101)],[(None,"señala"),("nadie","susto"),("Por eso","explica"),("Varios","explica"),("ideal","festeja"),("sacaste","señala")],
  [("Por eso","ideal","ROMANCE","ANÓNIMO"),("ideal","segunda","LA MELODÍA VA","EN LA PRIMERA"),("segunda","sacaste","SEGUNDA Y TERCERA","AL AIRE")],
  ("sacaste","¿Vos ya","la sacaste?"),"izq","persiana","notas","""
     P.tit(tp, w, "AUTOR: ¿?", COLOR)

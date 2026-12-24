@@ -43,7 +43,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     361, "violeta", "rock", ['EL ESTRIBILLO', 'QUE PUSO CELOSO', 'AL REY'], 'Volvian', 'David', '¡UPA!',
-    fondos=[(None, 112), ('Al rey', 95), ('Desde', 132)],
+    fondos=[(None, 164), ('Al rey', 95), ('Desde', 132)],
     poses=[(None, 'señala'), ('David', 'susto'), ('Volvian', 'explica'), ('Al rey', 'susto'), ('Desde', 'explica'), ('Con quien', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Volvian', 'Al rey', 'SAÚL SUS MILES,', 'DAVID DIEZ MILES'), ('Al rey', 'Desde', 'AL REY NO LE', 'GUSTÓ EL RANKING'), ('Desde', 'Con quien', '1 SAMUEL 18:', 'CELOS DESDE ESE DÍA')],

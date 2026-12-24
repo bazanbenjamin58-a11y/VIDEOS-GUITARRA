@@ -36,7 +36,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     288, "violeta", "rock", ['SUS MICRÓFONOS', 'VAN EN TUBOS DE', 'LÁPIZ LABIAL'], 'cincuenta', 'labial', '¡LABIALES!',
-    fondos=[(None, 120), ('Uso', 80), ('Sonaban', 83)],
+    fondos=[(None, 120), ('Uso', 158), ('Sonaban', 83)],
     poses=[(None, 'señala'), ('labial', 'susto'), ('cincuenta', 'explica'), ('Uso', 'explica'), ('Sonaban', 'festeja'), ('animas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('cincuenta', 'Uso', 'GUITARRAS BARATAS', 'PARA TODOS'), ('Uso', 'Sonaban', 'MADERA PRENSADA', 'Y TUBOS CROMADOS'), ('Sonaban', 'animas', 'DANELECTRO:', 'SONIDO BRILLANTE')],

@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     350, "oro", "epica", ['LA MISMA CANCIÓN', 'AL PRINCIPIO Y', 'AL FINAL'], 'En Exodo', 'ultimo', '¡OTRA VEZ!',
-    fondos=[(None, 107), ('En Exodo', 105), ('Y en', 132)],
+    fondos=[(None, 107), ('En Exodo', 163), ('Y en', 132)],
     poses=[(None, 'señala'), ('ultimo', 'susto'), ('En Exodo', 'explica'), ('Y en', 'explica'), ('Mismo', 'festeja'), ('Que tema', 'señala')],
     dibujo=dibujo,
     tarjetas=[('En Exodo', 'Y en', 'ÉXODO 15: A LA', 'ORILLA DEL MAR'), ('Y en', 'Mismo', 'APOCALIPSIS 15:', 'OTRO MAR, Y ARPAS'), ('Mismo', 'Que tema', 'MISMO CAPÍTULO,', 'MISMA CANCIÓN')],

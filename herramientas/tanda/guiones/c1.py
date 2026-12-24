@@ -70,7 +70,7 @@ v(215,"La guitarra del fabricante de helicópteros","naranja","rock",
 v(216,"La guitarra hecha con un pallet","verde","folk",
  "¡Esta guitarra salió de un pallet! Bob Taylor quería demostrar que no todo es la madera cara. Agarró un pallet viejo, de roble, y una tabla común de obra. Los trabajó como si fueran un tesoro, y armó una acústica de verdad. ¡Y sonaba bien! ¿Vos la comprarías?",
  ["ESTA GUITARRA","SALIÓ DE UN","PALLET"],"Bob","pallet","¡UN PALLET!",
- [(None,80),("Bob",109),("sonaba",87)],[(None,"señala"),("pallet","susto"),("Bob","explica"),("Agarro","explica"),("sonaba","festeja"),("comprarias","señala")],
+ [(None,80),("Bob",158),("sonaba",87)],[(None,"señala"),("pallet","susto"),("Bob","explica"),("Agarro","explica"),("sonaba","festeja"),("comprarias","señala")],
  [("Bob","Agarro","NO TODO ES LA","MADERA CARA"),("Agarro","sonaba","ROBLE DE PALLET","Y TABLA DE OBRA"),("sonaba","comprarias","1995","Y SONABA BIEN")],
  ("comprarias","¿Vos la","comprarías?"),"izq","persiana","hojas","""
     k = P.ida_vuelta(t, 1.0, 0.45)

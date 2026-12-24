@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     385, "cian", "blues", ['UNA SOLA NOTA', 'Y TODO SUENA', 'A BLUES'], 'Toca', 'blues', '¡BLUES!',
-    fondos=[(None, 102), ('Ahora', 88), ('No te quedes', 82)],
+    fondos=[(None, 161), ('Ahora', 88), ('No te quedes', 82)],
     poses=[(None, 'señala'), ('blues', 'susto'), ('Toca', 'explica'), ('Ahora', 'explica'), ('Esa es', 'festeja'), ('La escuchaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Toca', 'Ahora', 'PENTATÓNICA', 'DE LA MENOR'), ('Ahora', 'No te quedes', '5ª CUERDA:', '5, 6 Y 7'), ('No te quedes', 'La escuchaste', 'PASALA RÁPIDO,', 'QUEMA')],

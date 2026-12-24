@@ -37,7 +37,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     191, "rojo", "folk", ['TERMINÓ SU ORACIÓN', 'CON UNA NOTA', 'PARA LOS MÚSICOS'], 'Habacuc', 'nota', '¡PARA MÚSICOS!',
-    fondos=[(None, 112), ('Habacuc', 110), ('instrumentos', 80)],
+    fondos=[(None, 112), ('Habacuc', 159), ('instrumentos', 80)],
     poses=[(None, 'señala'), ('nota', 'susto'), ('Habacuc', 'explica'), ('alegrar', 'festeja'), ('cuerda', 'festeja'), ('levanta', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Habacuc', 'igual', 'SIN HIGOS, SIN UVAS,', 'SIN OVEJAS'), ('igual', 'ultima', 'IGUAL SE IBA', 'A ALEGRAR'), ('ultima', 'levanta', 'HABACUC 3:19', 'CON CUERDAS')],

@@ -46,7 +46,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     374, "cian", "lofi", ['DOS NOTAS QUE', 'SUENAN A', 'TERROR'], 'Toca', 'terror', '¡AAAH!',
-    fondos=[(None, 132), ('Se llama', 104), ('Ahora', 133)],
+    fondos=[(None, 132), ('Se llama', 104), ('Ahora', 157)],
     poses=[(None, 'señala'), ('terror', 'susto'), ('Toca', 'explica'), ('Se llama', 'explica'), ('se va', 'festeja'), ('Con que', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Toca', 'Se llama', '5ª AL AIRE +', '4ª EN EL TRASTE 1'), ('Se llama', 'Ahora', 'EL TRITONO:', 'PURA TENSIÓN'), ('Ahora', 'Con que', 'TRASTE 2:', 'VUELVE LA CALMA')],

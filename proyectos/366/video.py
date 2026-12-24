@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     366, "verde", "folk", ['LE REGALARON', '15 AÑOS Y', 'ELIGIÓ TOCAR'], 'El rey', 'quince', '¡15 MÁS!',
-    fondos=[(None, 132), ('Lloro', 101), ('Escribio', 95)],
+    fondos=[(None, 132), ('Lloro', 101), ('Escribio', 153)],
     poses=[(None, 'señala'), ('quince', 'susto'), ('El rey', 'explica'), ('Lloro', 'susto'), ('Escribio', 'festeja'), ('Que harias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('El rey', 'Lloro', 'EZEQUÍAS SE', 'ESTABA MURIENDO'), ('Lloro', 'Escribio', 'DIOS LE DIO', '15 AÑOS MÁS'), ('Escribio', 'Que harias', 'ISAÍAS 38: CANTAR', 'CON CUERDAS')],

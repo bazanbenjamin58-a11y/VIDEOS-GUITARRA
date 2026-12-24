@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     363, "naranja", "folk", ['EL HIJO PRÓDIGO', 'TIENE MÚSICA:', '¿LA ESCUCHASTE?'], 'Cuando', 'musica', '¡HAY FIESTA!',
-    fondos=[(None, 110), ('El mayor', 139), ('Y el papa', 130)],
+    fondos=[(None, 110), ('El mayor', 139), ('Y el papa', 162)],
     poses=[(None, 'señala'), ('musica', 'susto'), ('Cuando', 'explica'), ('El mayor', 'explica'), ('Y el papa', 'festeja'), ('Vos', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Cuando', 'El mayor', 'VOLVIÓ EL', 'HIJO MENOR'), ('El mayor', 'Y el papa', 'ESCUCHA LA MÚSICA', 'Y NO ENTRA'), ('Y el papa', 'Vos', 'EL PAPÁ LO SALE', 'A BUSCAR')],

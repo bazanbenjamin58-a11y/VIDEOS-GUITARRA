@@ -44,7 +44,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     247, "lacre", "vals", ['ESTE CLÁSICO DE', 'GUITARRA ERA', 'PARA PIANO'], 'Isaac', 'para piano', '¡PARA PIANO!',
-    fondos=[(None, 90), ('pasaron', 80), ('nombre', 98)],
+    fondos=[(None, 90), ('pasaron', 80), ('nombre', 156)],
     poses=[(None, 'señala'), ('para piano', 'susto'), ('Isaac', 'explica'), ('pasaron', 'festeja'), ('nombre', 'explica'), ('escuchaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Isaac', 'pasaron', 'ALBÉNIZ, 1892:', 'IMITABA UNA GUITARRA'), ('pasaron', 'siquiera', 'EN LAS SEIS CUERDAS', 'SE HIZO FAMOSA'), ('siquiera', 'escuchaste', 'EL NOMBRE LO', 'PUSO EL EDITOR')],

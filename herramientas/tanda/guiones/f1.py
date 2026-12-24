@@ -1,7 +1,7 @@
 v(286,"La guitarra que se toca acostada","turquesa","bossa",
  "¡Esta guitarra se toca acostada, y sin apretar las cuerdas! Cuentan que un chico hawaiano, Joseph Kekuku, levantó un tornillo del piso, lo deslizó por las cuerdas, y sonó como un llanto. Después lo cambió por una barra de acero, ¡y así nació la steel guitar! ¿La escuchaste alguna vez?",
  ["SE TOCA ACOSTADA","Y SIN APRETAR","LAS CUERDAS"],"Cuentan","apretar","¡ACOSTADA!",
- [(None,92),("tornillo",133),("barra",130)],[(None,"señala"),("apretar","susto"),("Cuentan","explica"),("tornillo","explica"),("nacio","festeja"),("escuchaste","señala")],
+ [(None,92),("tornillo",133),("barra",161)],[(None,"señala"),("apretar","susto"),("Cuentan","explica"),("tornillo","explica"),("nacio","festeja"),("escuchaste","señala")],
  [("Cuentan","tornillo","HAWÁI,","FINES DE 1800"),("tornillo","Despues","UN TORNILLO","SOBRE LAS CUERDAS"),("Despues","escuchaste","NACIÓ LA","STEEL GUITAR")],
  ("escuchaste","¿La escuchaste","alguna vez?"),"izq","circulo","hojas","""
     P.tit(tp, w, "STEEL GUITAR", AC, m=40)
@@ -30,7 +30,7 @@ v(286,"La guitarra que se toca acostada","turquesa","bossa",
 v(287,"La guitarra con un plato de metal","naranja","blues",
  "¿Por qué esta guitarra tiene un plato de metal? ¡Para gritar más fuerte! Adentro lleva un cono de aluminio que trabaja como un parlante, pero sin enchufe. La hicieron los hermanos Dopyera, y la llamaron Dobro: por Dopyera Brothers, y porque en eslovaco significa bueno. ¿La habías visto?",
  ["ESTA GUITARRA","TIENE UN PLATO","DE METAL"],"Adentro","fuerte","¡MÁS FUERTE!",
- [(None,110),("Adentro",80),("llamaron",88)],[(None,"señala"),("fuerte","susto"),("Adentro","explica"),("hermanos","explica"),("porque","festeja"),("habias","señala")],
+ [(None,161),("Adentro",158),("llamaron",88)],[(None,"señala"),("fuerte","susto"),("Adentro","explica"),("hermanos","explica"),("porque","festeja"),("habias","señala")],
  [("Adentro","hermanos","UN CONO DE ALUMINIO","COMO PARLANTE"),("hermanos","porque","DOBRO =","DOPYERA BROTHERS"),("porque","habias","EN ESLOVACO","QUIERE DECIR BUENO")],
  ("habias","¿La habías","visto?"),"der","barrido","luces","""
     P.tit(tp, w, "DOBRO", AC)
@@ -62,7 +62,7 @@ v(287,"La guitarra con un plato de metal","naranja","blues",
 v(288,"Micrófonos en tubos de labial","violeta","rock",
  "¡Los micrófonos de esta guitarra van adentro de tubos de lápiz labial! En los años cincuenta, Nathan Daniel quería hacer guitarras baratas. Usó madera prensada y tubos de labiales, que ya venían cromados. Sonaban brillantes y distintas, ¡y ese modelo se sigue fabricando! ¿Te animás a tocar una?",
  ["SUS MICRÓFONOS","VAN EN TUBOS DE","LÁPIZ LABIAL"],"cincuenta","labial","¡LABIALES!",
- [(None,120),("Uso",80),("Sonaban",83)],[(None,"señala"),("labial","susto"),("cincuenta","explica"),("Uso","explica"),("Sonaban","festeja"),("animas","señala")],
+ [(None,120),("Uso",158),("Sonaban",83)],[(None,"señala"),("labial","susto"),("cincuenta","explica"),("Uso","explica"),("Sonaban","festeja"),("animas","señala")],
  [("cincuenta","Uso","GUITARRAS BARATAS","PARA TODOS"),("Uso","Sonaban","MADERA PRENSADA","Y TUBOS CROMADOS"),("Sonaban","animas","DANELECTRO:","SONIDO BRILLANTE")],
  ("animas","¿Te animás","a tocar una?"),"izq","persiana","luces","""
     P.tit(tp, w, "TUBO DE LABIAL", AC)
@@ -111,7 +111,7 @@ v(289,"La marca que lleva un apodo","azul","pop",
 v(290,"Squier no nació haciendo guitarras","rojo","rock",
  "¡Squier no nació haciendo guitarras: hacía cuerdas! Victor Squier las fabricaba desde mil ochocientos noventa. Fender se las compraba, y un día compró la fábrica entera. En el ochenta y dos les puso ese nombre a sus guitarras más accesibles, ¡y medio mundo arrancó con una! ¿Vos tuviste una?",
  ["SQUIER NO NACIÓ","HACIENDO","GUITARRAS"],"Victor","cuerdas","¡CUERDAS!",
- [(None,96),("Victor",80),("ochenta",120)],[(None,"señala"),("cuerdas","susto"),("Victor","explica"),("Fender","explica"),("ochenta","festeja"),("Vos","señala")],
+ [(None,96),("Victor",158),("ochenta",120)],[(None,"señala"),("cuerdas","susto"),("Victor","explica"),("Fender","explica"),("ochenta","festeja"),("Vos","señala")],
  [("Victor","Fender","1890: CUERDAS","DE VIOLÍN Y BANJO"),("Fender","ochenta","FENDER COMPRÓ","TODA LA FÁBRICA"),("ochenta","Vos","1982: LLEGAN","LAS GUITARRAS")],
  ("Vos","¿Vos tuviste","una?"),"izq","barrido","notas","""
     P.tit(tp, w, "1890: CUERDAS", AC, m=38)
@@ -172,7 +172,7 @@ v(291,"El luthier de los camarines","oro","rock",
 v(292,"El slide que era un frasco","lima","blues",
  "¡El slide más famoso del rock era un frasco de remedios! Duane Allman estaba lastimado en su casa, y su hermano Gregg le llevó un disco y unas pastillas para el resfrío. Vació el frasquito, se lo puso en el dedo, ¡y aprendió a tocar así! ¿Con qué probaste vos?",
  ["EL SLIDE MÁS","FAMOSO ERA","UN FRASCO"],"Duane","frasco","¡UN FRASCO!",
- [(None,106),("Duane",99),("aprendio",103)],[(None,"señala"),("frasco","susto"),("Duane","explica"),("Vacio","explica"),("aprendio","festeja"),("Con que","señala")],
+ [(None,161),("Duane",99),("aprendio",103)],[(None,"señala"),("frasco","susto"),("Duane","explica"),("Vacio","explica"),("aprendio","festeja"),("Con que","señala")],
  [("Duane","Vacio","REGALO DE","SU HERMANO GREGG"),("Vacio","aprendio","EL FRASCO VACÍO","EN EL DEDO"),("aprendio","Con que","ALLMAN BROTHERS:","PURO SLIDE")],
  ("Con que","¿Con qué","probaste vos?"),"izq","circulo","notas","""
     P.tit(tp, w, "FRASCO = SLIDE", AC)

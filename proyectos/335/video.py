@@ -54,7 +54,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     335, "lacre", "folk", ['EL BANJO NO LO', 'INVENTARON LOS', 'VAQUEROS'], 'Lo crearon', 'vaqueros', '¡NO, NO!',
-    fondos=[(None, 130), ('Uno de sus', 93), ('Con los siglos', 110)],
+    fondos=[(None, 130), ('Uno de sus', 160), ('Con los siglos', 110)],
     poses=[(None, 'señala'), ('vaqueros', 'susto'), ('Lo crearon', 'explica'), ('Uno de sus', 'explica'), ('Y su raiz', 'festeja'), ('Lo sabias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Lo crearon', 'Uno de sus', 'LO CREARON', 'AFRICANOS EN AMÉRICA'), ('Uno de sus', 'Con los siglos', 'EL AKONTING:', 'CALABAZA Y CUERO'), ('Con los siglos', 'Lo sabias', 'SU RAÍZ', 'ES AFRICANA')],

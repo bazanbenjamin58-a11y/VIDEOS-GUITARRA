@@ -38,7 +38,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     280, "verde", "bossa", ['LES ENCANTABA', 'Y NO LE HACÍAN', 'NI CASO'], 'Ezequiel', 'ni caso', '¡NI CASO!',
-    fondos=[(None, 112), ('cantante', 91), ('Te paso', 99)],
+    fondos=[(None, 150), ('cantante', 91), ('Te paso', 99)],
     poses=[(None, 'señala'), ('ni caso', 'susto'), ('Ezequiel', 'explica'), ('cantante', 'festeja'), ('Oian', 'explica'), ('Te paso', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Ezequiel', 'linda', 'EZEQUIEL 33:32:', 'COMO UN CANTANTE'), ('linda', 'Oian', 'LINDA VOZ,', 'Y TOCA BIEN'), ('Oian', 'Te paso', 'OÍAN, PERO NO', 'CAMBIABAN NADA')],

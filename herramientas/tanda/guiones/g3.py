@@ -1,7 +1,7 @@
 v(358,"El rey que volvió a prender la música","azul","epica",
  "¡Un rey de veinticinco años reabrió el templo, y volvió a prender la música! Se llamaba Ezequías. Su papá había cerrado las puertas, y las lámparas estaban apagadas. En el primer mes, él abrió todo, y puso músicos con címbalos, arpas y liras. ¡Y cantaron todos juntos! ¿Qué volverías a prender vos?",
  ["CERRARON LAS","PUERTAS Y ÉL","PRENDIÓ TODO"],"Se llamaba","musica","¡A PRENDER!",
- [(None,95),("Su papa",112),("En el primer",129)],[(None,"señala"),("musica","susto"),("Se llamaba","explica"),("Su papa","susto"),("Y cantaron","festeja"),("Que volverias","señala")],
+ [(None,153),("Su papa",112),("En el primer",95)],[(None,"señala"),("musica","susto"),("Se llamaba","explica"),("Su papa","susto"),("Y cantaron","festeja"),("Que volverias","señala")],
  [("Se llamaba","Su papa","EZEQUÍAS:","REY A LOS 25"),("Su papa","En el primer","PUERTAS CERRADAS,","LÁMPARAS APAGADAS"),("En el primer","Que volverias","CÍMBALOS, ARPAS","Y LIRAS")],
  ("Que volverias","¿Qué volverías","a prender?"),"izq","fundido","luces","""
     u = P.ida_vuelta(t, 0.7, 1.4)
@@ -40,7 +40,7 @@ v(358,"El rey que volvió a prender la música","azul","epica",
 v(359,"La ropa que sonaba al caminar","oro","vals",
  "¡En la Biblia hay una ropa que suena! El manto del sumo sacerdote llevaba campanitas de oro en todo el borde. Iban intercaladas: una campanita, una granada de colores, una campanita, una granada. Cuando entraba al lugar santo, ¡se lo escuchaba caminar! ¿Qué sonido te avisa que llegó alguien que querés?",
  ["UNA ROPA QUE","SUENA CUANDO","CAMINÁS"],"El manto","suena","¡TILÍN!",
- [(None,95),("Iban",118),("Cuando",129)],[(None,"señala"),("suena","susto"),("El manto","explica"),("Iban","explica"),("se lo","festeja"),("Que sonido","señala")],
+ [(None,95),("Iban",118),("Cuando",153)],[(None,"señala"),("suena","susto"),("El manto","explica"),("Iban","explica"),("se lo","festeja"),("Que sonido","señala")],
  [("El manto","Iban","CAMPANITAS","DE ORO"),("Iban","Cuando","CAMPANA, GRANADA,","CAMPANA, GRANADA"),("Cuando","Que sonido","CADA PASO","SONABA")],
  ("Que sonido","¿Qué sonido te","avisa que llegó?"),"der","circulo","notas","""
     P.tit(tp, w, "ÉXODO 28:33", AC)
@@ -119,7 +119,7 @@ v(360,"El buen oído de Moisés","rojo","folk",
 v(361,"La canción que puso celoso a un rey","violeta","rock",
  "¡Una canción pegadiza casi le cuesta la vida a David! Volvían de la batalla, y las mujeres salieron a cantar con panderos: Saúl mató a sus miles, y David a sus diez miles. Al rey no le gustó nada el ranking. Desde ese día, lo miró con celos. ¿Con quién te comparan a vos?",
  ["EL ESTRIBILLO","QUE PUSO CELOSO","AL REY"],"Volvian","David","¡UPA!",
- [(None,112),("Al rey",95),("Desde",132)],[(None,"señala"),("David","susto"),("Volvian","explica"),("Al rey","susto"),("Desde","explica"),("Con quien","señala")],
+ [(None,164),("Al rey",95),("Desde",132)],[(None,"señala"),("David","susto"),("Volvian","explica"),("Al rey","susto"),("Desde","explica"),("Con quien","señala")],
  [("Volvian","Al rey","SAÚL SUS MILES,","DAVID DIEZ MILES"),("Al rey","Desde","AL REY NO LE","GUSTÓ EL RANKING"),("Desde","Con quien","1 SAMUEL 18:","CELOS DESDE ESE DÍA")],
  ("Con quien","¿Con quién","te comparan?"),"der","barrido","luces","""
     P.tit(tp, w, "EL RANKING", AC)
@@ -152,7 +152,7 @@ v(361,"La canción que puso celoso a un rey","violeta","rock",
 v(362,"El jueguito que citó Jesús","turquesa","folk",
  "¡Jesús citó una cancioncita que cantaban los chicos en la plaza! Decía así: les tocamos la flauta, y no bailaron; les cantamos algo triste, y no lloraron. La usó para hablar de la gente a la que nada le viene bien. ¡Ni la fiesta, ni el lamento! ¿A quién le mandarías este video?",
  ["JESÚS CITÓ UNA","CANCIONCITA DE","CHICOS"],"Decia","plaza","¡EN LA PLAZA!",
- [(None,137),("La uso",129),("Ni la",130)],[(None,"señala"),("plaza","susto"),("Decia","explica"),("La uso","explica"),("Ni la","festeja"),("A quien","señala")],
+ [(None,137),("La uso",164),("Ni la",159)],[(None,"señala"),("plaza","susto"),("Decia","explica"),("La uso","explica"),("Ni la","festeja"),("A quien","señala")],
  [("Decia","les cantamos","TOCAMOS FLAUTA","Y NO BAILARON"),("les cantamos","La uso","ALGO TRISTE,","Y NO LLORARON"),("La uso","A quien","NADA LES","VIENE BIEN")],
  ("A quien","¿A quién se lo","mandarías?"),"izq","circulo","hojas","""
     k = int(t * 0.55) % 2
@@ -186,7 +186,7 @@ v(362,"El jueguito que citó Jesús","turquesa","folk",
 v(363,"El que escuchó la fiesta desde afuera","naranja","folk",
  "¡La parábola del hijo pródigo tiene música! Cuando el menor vuelve a casa, el papá arma una fiesta. El mayor viene del campo, y antes de ver nada, escucha la música y los bailes. Se enoja, y no quiere entrar. ¡Y el papá sale a buscarlo también a él! ¿Vos entrarías a la fiesta?",
  ["EL HIJO PRÓDIGO","TIENE MÚSICA:","¿LA ESCUCHASTE?"],"Cuando","musica","¡HAY FIESTA!",
- [(None,110),("El mayor",139),("Y el papa",130)],[(None,"señala"),("musica","susto"),("Cuando","explica"),("El mayor","explica"),("Y el papa","festeja"),("Vos","señala")],
+ [(None,110),("El mayor",139),("Y el papa",162)],[(None,"señala"),("musica","susto"),("Cuando","explica"),("El mayor","explica"),("Y el papa","festeja"),("Vos","señala")],
  [("Cuando","El mayor","VOLVIÓ EL","HIJO MENOR"),("El mayor","Y el papa","ESCUCHA LA MÚSICA","Y NO ENTRA"),("Y el papa","Vos","EL PAPÁ LO SALE","A BUSCAR")],
  ("Vos","¿Vos entrarías","a la fiesta?"),"der","fundido","luces","""
     P.tit(tp, w, "LUCAS 15:25", AC)
@@ -217,7 +217,7 @@ v(363,"El que escuchó la fiesta desde afuera","naranja","folk",
 v(364,"La música que hacía temblar la tierra","cian","epica",
  "¡Tocaron tan fuerte que parecía que la tierra se partía! Fue el día que hicieron rey a Salomón. Sonó la trompeta, y la gente salió atrás de él, tocando flautas. El ruido llegó hasta otra fiesta: la del hermano que quería el trono. ¡Y se fueron todos corriendo! ¿Tu recital más ruidoso?",
  ["TOCARON TAN","FUERTE QUE","TEMBLÓ TODO"],"Fue el","partia","¡TIEMBLA!",
- [(None,112),("Sono",95),("El ruido",129)],[(None,"señala"),("partia","susto"),("Fue el","explica"),("Sono","festeja"),("El ruido","explica"),("Tu recital","señala")],
+ [(None,164),("Sono",153),("El ruido",112)],[(None,"señala"),("partia","susto"),("Fue el","explica"),("Sono","festeja"),("El ruido","explica"),("Tu recital","señala")],
  [("Fue el","Sono","SALOMÓN,","EL NUEVO REY"),("Sono","El ruido","TROMPETA Y","MUCHAS FLAUTAS"),("El ruido","Tu recital","ARRUINÓ LA","OTRA FIESTA")],
  ("Tu recital","¿Tu recital más","ruidoso?"),"izq","barrido","luces","""
     P.tit(tp, w, "1 REYES 1:40", AC)
@@ -253,7 +253,7 @@ v(364,"La música que hacía temblar la tierra","cian","epica",
 v(365,"Reían y lloraban con la misma canción","pizarra","vals",
  "¡En el mismo recital, la mitad lloraba y la mitad festejaba! Pusieron los cimientos del templo nuevo, y los músicos empezaron a cantar. Los más viejos, que habían visto el primer templo, lloraban fuerte. Los demás gritaban de alegría. ¡Y nadie distinguía un ruido del otro! ¿Qué canción te hace llorar y sonreír?",
  ["UNOS LLORABAN Y","OTROS REÍAN","CANTANDO"],"Pusieron","festejaba","¡A LA VEZ!",
- [(None,95),("Los mas",118),("Los demas",112)],[(None,"señala"),("festejaba","susto"),("Pusieron","explica"),("Los mas","explica"),("Los demas","festeja"),("Que cancion","señala")],
+ [(None,153),("Los mas",150),("Los demas",112)],[(None,"señala"),("festejaba","susto"),("Pusieron","explica"),("Los mas","explica"),("Los demas","festeja"),("Que cancion","señala")],
  [("Pusieron","Los mas","EL TEMPLO NUEVO,","EN ESDRAS 3"),("Los mas","Los demas","VIERON EL PRIMERO","Y LLORABAN"),("Los demas","Que cancion","LLANTO Y RISA,","TODO JUNTO")],
  ("Que cancion","¿Cuál te hace","llorar y sonreír?"),"der","persiana","notas","""
     P.tit(tp, w, "ESDRAS 3:13", AC)
@@ -281,7 +281,7 @@ v(365,"Reían y lloraban con la misma canción","pizarra","vals",
 v(366,"Le dieron quince años y prometió tocar","verde","folk",
  "¡Le quedaban días de vida, y le regalaron quince años! El rey Ezequías se estaba muriendo. Lloró, oró, y Dios le dio quince años más. ¿Y qué hizo? Escribió una canción, y prometió tocarla con cuerdas todos los días de su vida. ¿Qué harías con quince años extra?",
  ["LE REGALARON","15 AÑOS Y","ELIGIÓ TOCAR"],"El rey","quince","¡15 MÁS!",
- [(None,132),("Lloro",101),("Escribio",95)],[(None,"señala"),("quince","susto"),("El rey","explica"),("Lloro","susto"),("Escribio","festeja"),("Que harias","señala")],
+ [(None,132),("Lloro",101),("Escribio",153)],[(None,"señala"),("quince","susto"),("El rey","explica"),("Lloro","susto"),("Escribio","festeja"),("Que harias","señala")],
  [("El rey","Lloro","EZEQUÍAS SE","ESTABA MURIENDO"),("Lloro","Escribio","DIOS LE DIO","15 AÑOS MÁS"),("Escribio","Que harias","ISAÍAS 38: CANTAR","CON CUERDAS")],
  ("Que harias","¿Qué harías con","15 años extra?"),"izq","circulo","luces","""
     P.tit(tp, w, "¡TIEMPO EXTRA!", AC)
@@ -345,7 +345,7 @@ v(367,"El salmo que salió de adentro de un pez","azul","lofi",
 v(368,"La canción de una mamá que volvió mil años después","lacre","vals",
  "¡Una canción de la Biblia volvió mil años después! Ana no podía tener hijos. Lloró tanto orando, que creyeron que estaba borracha. Cuando nació Samuel, cantó: Dios levanta del polvo al pobre. Siglos más tarde, María cantó casi lo mismo, esperando a Jesús. ¿Qué canción te pasó tu mamá a vos?",
  ["ESTA CANCIÓN","VOLVIÓ MIL AÑOS","DESPUÉS"],"Ana","despues","¡MIL AÑOS!",
- [(None,118),("Cuando nacio",138),("Siglos",94)],[(None,"señala"),("despues","susto"),("Ana","explica"),("Cuando nacio","festeja"),("Siglos","explica"),("Que cancion","señala")],
+ [(None,164),("Cuando nacio",138),("Siglos",94)],[(None,"señala"),("despues","susto"),("Ana","explica"),("Cuando nacio","festeja"),("Siglos","explica"),("Que cancion","señala")],
  [("Ana","Cuando nacio","ANA NO PODÍA","TENER HIJOS"),("Cuando nacio","Siglos","1 SAMUEL 2:","CANTÓ POR SU HIJO"),("Siglos","Que cancion","LUCAS 1: MARÍA,","CASI LO MISMO")],
  ("Que cancion","¿Qué canción te","pasó tu mamá?"),"izq","fundido","luces","""
     P.tit(tp, w, "DE ANA A MARÍA", AC)

@@ -50,7 +50,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     348, "naranja", "folk", ['EL PRIMER REY', 'SE SUMÓ A UNA', 'BANDA'], 'Samuel', 'banda', '¡CON LA BANDA!',
-    fondos=[(None, 93), ('Y paso', 112), ('Ese mismo', 124)],
+    fondos=[(None, 159), ('Y paso', 112), ('Ese mismo', 124)],
     poses=[(None, 'señala'), ('banda', 'susto'), ('Samuel', 'explica'), ('Y paso', 'explica'), ('Ese mismo', 'festeja'), ('Vos', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Samuel', 'Y paso', 'ARPA, PANDERO,', 'FLAUTA Y SALTERIO'), ('Y paso', 'Ese mismo', 'SAÚL SE METIÓ', 'EN EL MEDIO'), ('Ese mismo', 'Vos', 'DIOS LE CAMBIÓ', 'EL CORAZÓN')],

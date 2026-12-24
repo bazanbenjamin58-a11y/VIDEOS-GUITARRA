@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     287, "naranja", "blues", ['ESTA GUITARRA', 'TIENE UN PLATO', 'DE METAL'], 'Adentro', 'fuerte', '¡MÁS FUERTE!',
-    fondos=[(None, 110), ('Adentro', 80), ('llamaron', 88)],
+    fondos=[(None, 161), ('Adentro', 158), ('llamaron', 88)],
     poses=[(None, 'señala'), ('fuerte', 'susto'), ('Adentro', 'explica'), ('hermanos', 'explica'), ('porque', 'festeja'), ('habias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Adentro', 'hermanos', 'UN CONO DE ALUMINIO', 'COMO PARLANTE'), ('hermanos', 'porque', 'DOBRO =', 'DOPYERA BROTHERS'), ('porque', 'habias', 'EN ESLOVACO', 'QUIERE DECIR BUENO')],

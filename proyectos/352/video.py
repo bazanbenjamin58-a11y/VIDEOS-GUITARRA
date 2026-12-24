@@ -53,7 +53,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     352, "verde", "folk", ['EL SALMO MÁS', 'FAMOSO ES DE', 'UN PASTOR'], 'Antes', 'verdad', '¡DE VERDAD!',
-    fondos=[(None, 138), ('Enfrento', 133), ('Por eso', 112)],
+    fondos=[(None, 138), ('Enfrento', 133), ('Por eso', 164)],
     poses=[(None, 'señala'), ('verdad', 'susto'), ('Antes', 'explica'), ('Enfrento', 'susto'), ('Por eso', 'festeja'), ('Que parte', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Antes', 'Enfrento', 'DAVID CUIDABA', 'OVEJAS'), ('Enfrento', 'Por eso', 'ENFRENTÓ A UN', 'LEÓN Y A UN OSO'), ('Por eso', 'Que parte', 'EL SEÑOR ES', 'MI PASTOR')],

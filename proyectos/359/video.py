@@ -57,7 +57,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     359, "oro", "vals", ['UNA ROPA QUE', 'SUENA CUANDO', 'CAMINÁS'], 'El manto', 'suena', '¡TILÍN!',
-    fondos=[(None, 95), ('Iban', 118), ('Cuando', 129)],
+    fondos=[(None, 95), ('Iban', 118), ('Cuando', 153)],
     poses=[(None, 'señala'), ('suena', 'susto'), ('El manto', 'explica'), ('Iban', 'explica'), ('se lo', 'festeja'), ('Que sonido', 'señala')],
     dibujo=dibujo,
     tarjetas=[('El manto', 'Iban', 'CAMPANITAS', 'DE ORO'), ('Iban', 'Cuando', 'CAMPANA, GRANADA,', 'CAMPANA, GRANADA'), ('Cuando', 'Que sonido', 'CADA PASO', 'SONABA')],

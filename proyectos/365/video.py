@@ -38,7 +38,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     365, "pizarra", "vals", ['UNOS LLORABAN Y', 'OTROS REÍAN', 'CANTANDO'], 'Pusieron', 'festejaba', '¡A LA VEZ!',
-    fondos=[(None, 95), ('Los mas', 118), ('Los demas', 112)],
+    fondos=[(None, 153), ('Los mas', 150), ('Los demas', 112)],
     poses=[(None, 'señala'), ('festejaba', 'susto'), ('Pusieron', 'explica'), ('Los mas', 'explica'), ('Los demas', 'festeja'), ('Que cancion', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Pusieron', 'Los mas', 'EL TEMPLO NUEVO,', 'EN ESDRAS 3'), ('Los mas', 'Los demas', 'VIERON EL PRIMERO', 'Y LLORABAN'), ('Los demas', 'Que cancion', 'LLANTO Y RISA,', 'TODO JUNTO')],

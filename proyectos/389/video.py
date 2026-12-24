@@ -44,7 +44,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     389, "lacre", "folk", ['SU NOMBRE', 'SIGNIFICA:', 'LA MADERA'], 'Viene', 'madera', '¡LA MADERA!',
-    fondos=[(None, 123), ('Llego', 112), ('Al es', 107)],
+    fondos=[(None, 123), ('Llego', 156), ('Al es', 107)],
     poses=[(None, 'señala'), ('madera', 'susto'), ('Viene', 'explica'), ('Llego', 'explica'), ('Al es', 'festeja'), ('Que nombre', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Viene', 'Llego', 'DEL ÁRABE:', 'AL + UD'), ('Llego', 'Al es', 'DE ESPAÑA A', 'TODA EUROPA'), ('Al es', 'Que nombre', 'AL = LA', 'UD = MADERA')],

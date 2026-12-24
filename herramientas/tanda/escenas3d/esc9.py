@@ -1,4 +1,4 @@
-def engranaje(x, y, z, r, mat, dientes=18, g=.14, rayos=5, giro=0, eje=None):
+def rueda_dentada(x, y, z, r, mat, dientes=18, g=.14, rayos=5, giro=0, eje=None):
     """engranaje con rayos, mirando a cámara"""
     pz = []
     pts, n = [], dientes
@@ -109,9 +109,9 @@ def fabrica():
             caja(x, y - .12, z, .24, .02, .022, liso("c8281c", .35, barniz=.5), .003, (0, q * math.pi / 3, 0))
     # engranajes grandes
     br, hr = liso("c08a3c", .3, 1), liso("4a5058", .35, .95)
-    engranaje(-1.95, 4.35, 1.95, .82, hr, 22, .18, 6, .1, br)
-    engranaje(-.98, 4.5, 2.62, .42, br, 12, .16, 4, .16, hr)
-    engranaje(-2.5, 4.3, 3.1, .5, br, 14, .16, 5, .3, hr)
+    rueda_dentada(-1.95, 4.35, 1.95, .82, hr, 22, .18, 6, .1, br)
+    rueda_dentada(-.98, 4.5, 2.62, .42, br, 12, .16, 4, .16, hr)
+    rueda_dentada(-2.5, 4.3, 3.1, .5, br, 14, .16, 5, .3, hr)
     # prensa a la derecha
     ver = liso("2c6a5c", .4, .15, barniz=.4)
     P = (1.78, 3.0)
@@ -121,7 +121,7 @@ def fabrica():
     pz += [bola(d, -.52, 2.75 + e, .03, ac) for d in (-.52, .52) for e in (-.25, .25)]
     pz += [caja(0, -.525, 2.75, .7, .02, .24, liso("e8e0cc", .5), .008), letrero("PRENSA 7", 0, -.55, 2.75, .13, neg, .004)]
     grupo(pz, (P[0], P[1], 0), 1, (0, 0, .22))
-    engranaje(P[0] + .5, P[1] - .55, 3.75, .55, hr, 26, .12, 5, .2, br)
+    rueda_dentada(P[0] + .5, P[1] - .55, 3.75, .55, hr, 26, .12, 5, .2, br)
     # cinta con planchas de chapa
     rod = liso("8a929a", .3, .95)
     caja(-1.55, 1.7, .56, .95, 4.4, .06, neg, .01)

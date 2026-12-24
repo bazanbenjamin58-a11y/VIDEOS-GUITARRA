@@ -1,7 +1,7 @@
 v(369,"Cuatro acordes y ya sonás flamenco","rojo","folk",
  "¡Con cuatro acordes ya sonás flamenco! La menor, Sol, Fa y Mi. Siempre para abajo, como bajando una escalera. Se llama cadencia andaluza, y está en miles de canciones. El secreto es quedarse en el Mi, como si faltara algo. ¡Esa tensión es puro flamenco! ¿La probás ahora?",
  ["CUATRO ACORDES","Y YA SONÁS","FLAMENCO"],"La menor","flamenco","¡OLÉ!",
- [(None,98),("Se llama",93),("El secreto",88)],[(None,"señala"),("flamenco","susto"),("La menor","explica"),("Se llama","explica"),("Esa tension","festeja"),("La probas","señala")],
+ [(None,156),("Se llama",93),("El secreto",88)],[(None,"señala"),("flamenco","susto"),("La menor","explica"),("Se llama","explica"),("Esa tension","festeja"),("La probas","señala")],
  [("La menor","Se llama","LAm · SOL","FA · MI"),("Se llama","El secreto","CADENCIA","ANDALUZA"),("El secreto","La probas","QUEDATE EN EL MI,","CON TENSIÓN")],
  ("La probas","¿La probás","ahora?"),"izq","barrido","luces","""
     P.tit(tp, w, "LA ESCALERA", AC, m=40)
@@ -173,7 +173,7 @@ v(373,"Un Do en cinco lugares","azul","rock",
 v(374,"Dos notas que dan miedo","cian","lofi",
  "¡Dos notas que suenan a película de terror! Tocá juntas la quinta cuerda al aire, y la cuarta en el primer traste. ¿Escuchás la tensión? Se llama tritono. Ahora corré ese dedo un solo traste: ¡se va el monstruo, y vuelve la calma! ¿Con qué película lo asociás vos?",
  ["DOS NOTAS QUE","SUENAN A","TERROR"],"Toca","terror","¡AAAH!",
- [(None,132),("Se llama",104),("Ahora",133)],[(None,"señala"),("terror","susto"),("Toca","explica"),("Se llama","explica"),("se va","festeja"),("Con que","señala")],
+ [(None,132),("Se llama",104),("Ahora",157)],[(None,"señala"),("terror","susto"),("Toca","explica"),("Se llama","explica"),("se va","festeja"),("Con que","señala")],
  [("Toca","Se llama","5ª AL AIRE +","4ª EN EL TRASTE 1"),("Se llama","Ahora","EL TRITONO:","PURA TENSIÓN"),("Ahora","Con que","TRASTE 2:","VUELVE LA CALMA")],
  ("Con que","¿Con qué película","lo asociás?"),"der","persiana","luces","""
     calma = int(t * 0.62) % 2
@@ -299,7 +299,7 @@ v(377,"La media para practicar de noche","azul","lofi",
 v(378,"Por qué dice PIMA","turquesa","vals",
  "¿Por qué las partituras de guitarra dicen pima? Pulgar, índice, medio, anular: ¡P, I, M, A! El pulgar se ocupa de las tres cuerdas graves. Los otros tres, cada uno con la suya: tercera, segunda y primera. Repetí pima, pima, pima, ¡y ya tenés tu primer arpegio! ¿Te obedece el anular?",
  ["¿POR QUÉ LAS","PARTITURAS","DICEN PIMA?"],"Pulgar","pima","¿PIMA?",
- [(None,107),("El pulgar",80),("Repeti",101)],[(None,"señala"),("pima","susto"),("Pulgar","explica"),("El pulgar","explica"),("Repeti","festeja"),("Te obedece","señala")],
+ [(None,107),("El pulgar",80),("Repeti",156)],[(None,"señala"),("pima","susto"),("Pulgar","explica"),("El pulgar","explica"),("Repeti","festeja"),("Te obedece","señala")],
  [("Pulgar","El pulgar","PULGAR, ÍNDICE,","MEDIO, ANULAR"),("El pulgar","Repeti","CADA DEDO CON","SU CUERDA"),("Repeti","Te obedece","PIMA, PIMA, PIMA:","TU PRIMER ARPEGIO")],
  ("Te obedece","¿Te obedece","el anular?"),"izq","barrido","notas","""
     P.tit(tp, w, "P · I · M · A", AC, m=44)

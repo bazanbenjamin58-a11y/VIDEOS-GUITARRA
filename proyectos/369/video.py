@@ -45,7 +45,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     369, "rojo", "folk", ['CUATRO ACORDES', 'Y YA SONÁS', 'FLAMENCO'], 'La menor', 'flamenco', '¡OLÉ!',
-    fondos=[(None, 98), ('Se llama', 93), ('El secreto', 88)],
+    fondos=[(None, 156), ('Se llama', 93), ('El secreto', 88)],
     poses=[(None, 'señala'), ('flamenco', 'susto'), ('La menor', 'explica'), ('Se llama', 'explica'), ('Esa tension', 'festeja'), ('La probas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('La menor', 'Se llama', 'LAm · SOL', 'FA · MI'), ('Se llama', 'El secreto', 'CADENCIA', 'ANDALUZA'), ('El secreto', 'La probas', 'QUEDATE EN EL MI,', 'CON TENSIÓN')],

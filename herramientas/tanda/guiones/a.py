@@ -533,7 +533,7 @@ v(187,"El código de las trompetas","azul","rock",
 v(188,"Dios también canta","violeta","lofi",
  "¿Sabías que en la Biblia Dios también canta? Está en Sofonías tres, diecisiete. Dice que se alegra por vos con cánticos. Siempre pensamos en cantarle nosotros a Él. Pero en ese versículo es al revés: ¡el que canta es Él! ¿Lo habías leído alguna vez?",
  ["EN LA BIBLIA","DIOS TAMBIÉN","CANTA"],"Sofonias","canta","¡CANTA!",
- [(None,105),("Sofonias",112),("reves",85)],[(None,"señala"),("canta","susto"),("Sofonias","explica"),("alegra","festeja"),("reves","explica"),("leido","señala")],
+ [(None,105),("Sofonias",164),("reves",85)],[(None,"señala"),("canta","susto"),("Sofonias","explica"),("alegra","festeja"),("reves","explica"),("leido","señala")],
  [("Sofonias","pensamos","SOFONÍAS 3:17","SE ALEGRA POR VOS"),("pensamos","reves","SIEMPRE LE","CANTAMOS NOSOTROS"),("reves","leido","ACÁ ES AL REVÉS:","CANTA ÉL")],
  ("leido","¿Lo habías","leído?"),"izq","circulo","luces","""
     P.tit(tp, w, "SOFONÍAS 3:17", AC)
@@ -553,7 +553,7 @@ v(188,"Dios también canta","violeta","lofi",
 v(189,"El estribillo que suena 26 veces","verde","folk",
  "¿El estribillo más repetido de la Biblia? ¡Suena veintiséis veces! Es el Salmo ciento treinta y seis. Todos los versículos terminan igual: porque para siempre es su misericordia. Se cree que uno cantaba, y el pueblo respondía. ¡Como en un recital de hoy! ¿Qué estribillo cantás siempre?",
  ["EL ESTRIBILLO QUE","SUENA 26 VECES","EN LA BIBLIA"],"Salmo","veintiseis","¡26 VECES!",
- [(None,95),("Salmo",108),("recital",103)],[(None,"señala"),("veintiseis","susto"),("Salmo","explica"),("respondia","festeja"),("recital","festeja"),(("que",1,"exact"),"señala")],
+ [(None,153),("Salmo",108),("recital",103)],[(None,"señala"),("veintiseis","susto"),("Salmo","explica"),("respondia","festeja"),("recital","festeja"),(("que",1,"exact"),"señala")],
  [("Salmo","cree","SALMO 136: TODOS","TERMINAN IGUAL"),("cree","recital","UNO CANTABA","TODOS RESPONDÍAN"),("recital","cantas","IGUAL QUE EN","UN RECITAL")],
  ("cantas","¿Qué estribillo","cantás siempre?"),"der","persiana","notas","""
     n = min(26, int((t % 6.5) * 5) + 1)

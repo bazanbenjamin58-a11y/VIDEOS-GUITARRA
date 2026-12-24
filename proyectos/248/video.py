@@ -36,7 +36,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     248, "violeta", "vals", ['TODOS LA TOCAN', 'Y NADIE SABE', 'DE QUIÉN ES'], 'Por eso', 'nadie', '¡ANÓNIMO!',
-    fondos=[(None, 102), ('Varios', 132), ('primera', 101)],
+    fondos=[(None, 102), ('Varios', 157), ('primera', 101)],
     poses=[(None, 'señala'), ('nadie', 'susto'), ('Por eso', 'explica'), ('Varios', 'explica'), ('ideal', 'festeja'), ('sacaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Por eso', 'ideal', 'ROMANCE', 'ANÓNIMO'), ('ideal', 'segunda', 'LA MELODÍA VA', 'EN LA PRIMERA'), ('segunda', 'sacaste', 'SEGUNDA Y TERCERA', 'AL AIRE')],

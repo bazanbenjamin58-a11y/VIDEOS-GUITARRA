@@ -292,7 +292,7 @@ v(271,"La batalla que se ganó con trompetas","lacre","epica",
 v(272,"El recital arriba de la muralla","naranja","epica",
  "¡Este recital fue arriba de una muralla! Cuando terminaron de reconstruir los muros de Jerusalén, Nehemías armó dos coros enormes, y los mandó a caminar por encima, uno para cada lado, con arpas y címbalos. Se juntaron en el templo, ¡y la alegría se oía desde lejos! ¿Dónde tocarías vos?",
  ["UN RECITAL","ARRIBA DE UNA","MURALLA"],"terminaron","muralla","¡ALLÁ ARRIBA!",
- [(None,112),("coros",95),("templo",81)],[(None,"señala"),("muralla","susto"),("terminaron","explica"),("coros","explica"),("templo","festeja"),("Donde","señala")],
+ [(None,112),("coros",164),("templo",153)],[(None,"señala"),("muralla","susto"),("terminaron","explica"),("coros","explica"),("templo","festeja"),("Donde","señala")],
  [("terminaron","coros","NEHEMÍAS TERMINÓ","LOS MUROS"),("coros","templo","DOS COROS, UNO","PARA CADA LADO"),("templo","Donde","NEHEMÍAS 12:43:","SE OÍA DESDE LEJOS")],
  ("Donde","¿Dónde","tocarías vos?"),"izq","circulo","hojas","""
     P.tit(tp, w, "NEHEMÍAS 12", AC)
@@ -323,7 +323,7 @@ v(272,"El recital arriba de la muralla","naranja","epica",
 v(273,"El director que casi tira todo","pizarra","folk",
  "¡Doce salmos llevan la firma de Asaf! Era el director de música del templo, y tocaba los címbalos. En uno cuenta que casi tira todo, porque veía que a los malos les iba bien. ¡Y lo hizo canción! Es el salmo setenta y tres. ¿Vos escribís lo que te pasa?",
  ["EL MÚSICO QUE","CASI TIRA","TODO"],"director","Asaf","¡CASI ABANDONA!",
- [(None,107),("tira",89),("salmo setenta",81)],[(None,"señala"),("Asaf","susto"),("director","explica"),("tira","susto"),("cancion","festeja"),("setenta","explica"),("escribis","señala")],
+ [(None,153),("tira",89),("salmo setenta",81)],[(None,"señala"),("Asaf","susto"),("director","explica"),("tira","susto"),("cancion","festeja"),("setenta","explica"),("escribis","señala")],
  [("director","tira","ASAF: CÍMBALOS","Y DIRECCIÓN"),("tira","cancion","A LOS MALOS","LES IBA BIEN"),("cancion","escribis","SALMO 73: LO","CONVIRTIÓ EN CANCIÓN")],
  ("escribis","¿Vos escribís","lo que te pasa?"),"der","persiana","notas","""
     P.tit(tp, w, "SALMOS 50 Y 73 AL 83", COLOR)

@@ -52,7 +52,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     357, "azul", "folk", ['DAVID NO USABA', 'DESPERTADOR:', 'USABA EL ARPA'], 'En el salmo', 'sol', '¡ARRIBA, SOL!',
-    fondos=[(None, 122), ('Y en', 105), ('hare', 106)],
+    fondos=[(None, 122), ('Y en', 159), ('hare', 106)],
     poses=[(None, 'señala'), ('sol', 'susto'), ('En el salmo', 'explica'), ('Y en', 'explica'), ('hare', 'festeja'), ('A que', 'señala')],
     dibujo=dibujo,
     tarjetas=[('En el salmo', 'Y en', 'ESCONDIDO EN', 'UNA CUEVA'), ('Y en', 'hare', 'DESPIERTEN,', 'ARPA Y LIRA'), ('hare', 'A que', 'SALMO 57:', 'DESPIERTO AL DÍA')],

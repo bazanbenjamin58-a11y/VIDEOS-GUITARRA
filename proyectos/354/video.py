@@ -46,7 +46,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     354, "lacre", "vals", ['UN SALMO QUE ES', 'CANCIÓN DE', 'CASAMIENTO'], 'Es el', 'casamiento', '¡DE BODA!',
-    fondos=[(None, 95), ('Se escribio', 129), ('Al autor', 107)],
+    fondos=[(None, 95), ('Se escribio', 164), ('Al autor', 107)],
     poses=[(None, 'señala'), ('casamiento', 'susto'), ('Es el', 'explica'), ('Se escribio', 'explica'), ('Al autor', 'festeja'), ('Que tema', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Es el', 'Se escribio', 'SALMO 45:', 'CANCIÓN DE AMORES'), ('Se escribio', 'Al autor', 'PARA LA BODA', 'DE UN REY'), ('Al autor', 'Que tema', 'PLUMA DE', 'ESCRITOR VELOZ')],

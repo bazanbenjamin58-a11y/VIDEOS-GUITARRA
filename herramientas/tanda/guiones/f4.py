@@ -354,7 +354,7 @@ v(331,"La guitarra que Dylan olvidó en un avión","rojo","folk",
 v(332,"Aserejé es un rap mal escuchado","naranja","pop",
  "¡El estribillo de Aserejé es un rap mal escuchado! En la canción, Diego pide su tema preferido: Rapper's Delight, un clásico de mil novecientos setenta y nueve. Y lo canta como le suena: I said a hip hop, the hippie… ¡aserejé, ja, dejé! ¿Qué canción cantás vos en inventado?",
  ["ASEREJÉ ES","UN RAP MAL","ESCUCHADO"],"En la cancion","rap","¡ES UN RAP!",
- [(None,92),("un clasico",83),("Y lo canta",128)],[(None,"señala"),("rap","susto"),("En la cancion","explica"),("un clasico","explica"),("Y lo canta","festeja"),("Que cancion","señala")],
+ [(None,156),("un clasico",83),("Y lo canta",128)],[(None,"señala"),("rap","susto"),("En la cancion","explica"),("un clasico","explica"),("Y lo canta","festeja"),("Que cancion","señala")],
  [("En la cancion","un clasico","DIEGO PIDE SU","TEMA PREFERIDO"),("un clasico","Y lo canta","RAPPER'S DELIGHT,","1979"),("Y lo canta","Que cancion","I SAID A HIP HOP =","ASEREJÉ")],
  ("Que cancion","¿Qué canción cantás","en inventado?"),"der","circulo","luces","""
     P.tit(tp, w, "LO QUE ENTENDIÓ DIEGO", AC)

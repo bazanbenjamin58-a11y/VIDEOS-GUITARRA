@@ -136,7 +136,7 @@ v(384,"Tu guitarra se puede rajar sola","turquesa","lofi",
 v(385,"La nota que convierte todo en blues","cian","blues",
  "¡Una sola nota convierte cualquier solo en blues! Tocá la pentatónica de La menor, en el traste cinco. En la quinta cuerda usás el cinco y el siete. Ahora metele el seis en el medio, de pasada. ¡Esa es la nota azul! No te quedes ahí: pasala rápido, como si quemara. ¿La escuchaste?",
  ["UNA SOLA NOTA","Y TODO SUENA","A BLUES"],"Toca","blues","¡BLUES!",
- [(None,102),("Ahora",88),("No te quedes",82)],[(None,"señala"),("blues","susto"),("Toca","explica"),("Ahora","explica"),("Esa es","festeja"),("La escuchaste","señala")],
+ [(None,161),("Ahora",88),("No te quedes",82)],[(None,"señala"),("blues","susto"),("Toca","explica"),("Ahora","explica"),("Esa es","festeja"),("La escuchaste","señala")],
  [("Toca","Ahora","PENTATÓNICA","DE LA MENOR"),("Ahora","No te quedes","5ª CUERDA:","5, 6 Y 7"),("No te quedes","La escuchaste","PASALA RÁPIDO,","QUEMA")],
  ("La escuchaste","¿La","escuchaste?"),"izq","barrido","luces","""
     P.tit(tp, w, "LA NOTA AZUL", (90, 170, 255))
@@ -272,7 +272,7 @@ v(388,"El sonido que salió por un micrófono caído","pizarra","rock",
 v(389,"El instrumento que se llama madera","lacre","folk",
  "¡El laúd se llama, literalmente, la madera! Viene del árabe: al ud. Dicen que es por la tapa, porque otros instrumentos la tenían de cuero. Llegó a España hace más de mil años, y de ahí a toda Europa. ¡Al es la, y ud es madera! ¿Qué nombre le pondrías a tu guitarra?",
  ["SU NOMBRE","SIGNIFICA:","LA MADERA"],"Viene","madera","¡LA MADERA!",
- [(None,123),("Llego",112),("Al es",107)],[(None,"señala"),("madera","susto"),("Viene","explica"),("Llego","explica"),("Al es","festeja"),("Que nombre","señala")],
+ [(None,123),("Llego",156),("Al es",107)],[(None,"señala"),("madera","susto"),("Viene","explica"),("Llego","explica"),("Al es","festeja"),("Que nombre","señala")],
  [("Viene","Llego","DEL ÁRABE:","AL + UD"),("Llego","Al es","DE ESPAÑA A","TODA EUROPA"),("Al es","Que nombre","AL = LA","UD = MADERA")],
  ("Que nombre","¿Qué nombre le","pondrías?"),"izq","fundido","hojas","""
     P.tit(tp, w, "AL + UD = LAÚD", AC, m=42)

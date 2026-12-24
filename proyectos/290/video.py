@@ -39,7 +39,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     290, "rojo", "rock", ['SQUIER NO NACIÓ', 'HACIENDO', 'GUITARRAS'], 'Victor', 'cuerdas', '¡CUERDAS!',
-    fondos=[(None, 96), ('Victor', 80), ('ochenta', 120)],
+    fondos=[(None, 96), ('Victor', 158), ('ochenta', 120)],
     poses=[(None, 'señala'), ('cuerdas', 'susto'), ('Victor', 'explica'), ('Fender', 'explica'), ('ochenta', 'festeja'), ('Vos', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Victor', 'Fender', '1890: CUERDAS', 'DE VIOLÍN Y BANJO'), ('Fender', 'ochenta', 'FENDER COMPRÓ', 'TODA LA FÁBRICA'), ('ochenta', 'Vos', '1982: LLEGAN', 'LAS GUITARRAS')],

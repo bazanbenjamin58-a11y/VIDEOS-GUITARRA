@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     272, "naranja", "epica", ['UN RECITAL', 'ARRIBA DE UNA', 'MURALLA'], 'terminaron', 'muralla', '¡ALLÁ ARRIBA!',
-    fondos=[(None, 112), ('coros', 95), ('templo', 81)],
+    fondos=[(None, 112), ('coros', 164), ('templo', 153)],
     poses=[(None, 'señala'), ('muralla', 'susto'), ('terminaron', 'explica'), ('coros', 'explica'), ('templo', 'festeja'), ('Donde', 'señala')],
     dibujo=dibujo,
     tarjetas=[('terminaron', 'coros', 'NEHEMÍAS TERMINÓ', 'LOS MUROS'), ('coros', 'templo', 'DOS COROS, UNO', 'PARA CADA LADO'), ('templo', 'Donde', 'NEHEMÍAS 12:43:', 'SE OÍA DESDE LEJOS')],

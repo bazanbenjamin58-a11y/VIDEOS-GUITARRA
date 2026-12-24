@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     351, "violeta", "epica", ['UNA BANDA CON', 'VEINTICUATRO', 'ARPAS'], 'Juan', 'arpas', '¡24 ARPAS!',
-    fondos=[(None, 95), ('Cada uno', 129), ('La Biblia', 94)],
+    fondos=[(None, 153), ('Cada uno', 129), ('La Biblia', 94)],
     poses=[(None, 'señala'), ('arpas', 'susto'), ('Juan', 'explica'), ('Cada uno', 'explica'), ('son las', 'festeja'), ('Sabias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Juan', 'Cada uno', '24 ANCIANOS', 'Y UN TRONO'), ('Cada uno', 'La Biblia', 'UN ARPA Y UNA', 'COPA DE ORO'), ('La Biblia', 'Sabias', 'EL INCIENSO SON', 'LAS ORACIONES')],

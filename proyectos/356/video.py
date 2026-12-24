@@ -39,7 +39,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     356, "naranja", "folk", ['LA BIBLIA TIENE', 'UNA PLAYLIST', 'DE VIAJE'], 'Son quince', 'viajar', '¡DE VIAJE!',
-    fondos=[(None, 106), ('Se cree', 112), ('Ideales', 82)],
+    fondos=[(None, 106), ('Se cree', 164), ('Ideales', 82)],
     poses=[(None, 'señala'), ('viajar', 'susto'), ('Son quince', 'explica'), ('Se cree', 'explica'), ('Ideales', 'festeja'), ('Que cancion', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Son quince', 'Se cree', 'DEL SALMO 120', 'AL 134'), ('Se cree', 'Ideales', 'CAMINANDO A', 'JERUSALÉN'), ('Ideales', 'Que cancion', 'CORTITOS Y', 'FÁCILES')],

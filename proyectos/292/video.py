@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     292, "lima", "blues", ['EL SLIDE MÁS', 'FAMOSO ERA', 'UN FRASCO'], 'Duane', 'frasco', '¡UN FRASCO!',
-    fondos=[(None, 106), ('Duane', 99), ('aprendio', 103)],
+    fondos=[(None, 161), ('Duane', 99), ('aprendio', 103)],
     poses=[(None, 'señala'), ('frasco', 'susto'), ('Duane', 'explica'), ('Vacio', 'explica'), ('aprendio', 'festeja'), ('Con que', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Duane', 'Vacio', 'REGALO DE', 'SU HERMANO GREGG'), ('Vacio', 'aprendio', 'EL FRASCO VACÍO', 'EN EL DEDO'), ('aprendio', 'Con que', 'ALLMAN BROTHERS:', 'PURO SLIDE')],

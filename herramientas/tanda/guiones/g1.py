@@ -32,7 +32,7 @@ v(334,"El cuatro que tiene diez cuerdas","turquesa","reggae",
 v(335,"El banjo no nació en el campo","lacre","folk",
  "¡El banjo no lo inventaron los vaqueros! Lo crearon africanos esclavizados en América, recordando los instrumentos de su tierra. Uno de sus parientes es el akonting: una calabaza con cuero, un palo y tres cuerdas. Con los siglos, llegó a todo el mundo. ¡Y su raíz es africana! ¿Lo sabías?",
  ["EL BANJO NO LO","INVENTARON LOS","VAQUEROS"],"Lo crearon","vaqueros","¡NO, NO!",
- [(None,130),("Uno de sus",93),("Con los siglos",110)],[(None,"señala"),("vaqueros","susto"),("Lo crearon","explica"),("Uno de sus","explica"),("Y su raiz","festeja"),("Lo sabias","señala")],
+ [(None,130),("Uno de sus",160),("Con los siglos",110)],[(None,"señala"),("vaqueros","susto"),("Lo crearon","explica"),("Uno de sus","explica"),("Y su raiz","festeja"),("Lo sabias","señala")],
  [("Lo crearon","Uno de sus","LO CREARON","AFRICANOS EN AMÉRICA"),("Uno de sus","Con los siglos","EL AKONTING:","CALABAZA Y CUERO"),("Con los siglos","Lo sabias","SU RAÍZ","ES AFRICANA")],
  ("Lo sabias","¿Lo","sabías?"),"der","persiana","hojas","""
     P.tit(tp, w, "PARIENTES", AC)

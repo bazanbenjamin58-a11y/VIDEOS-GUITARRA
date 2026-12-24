@@ -49,7 +49,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     358, "azul", "epica", ['CERRARON LAS', 'PUERTAS Y ÉL', 'PRENDIÓ TODO'], 'Se llamaba', 'musica', '¡A PRENDER!',
-    fondos=[(None, 95), ('Su papa', 112), ('En el primer', 129)],
+    fondos=[(None, 153), ('Su papa', 112), ('En el primer', 95)],
     poses=[(None, 'señala'), ('musica', 'susto'), ('Se llamaba', 'explica'), ('Su papa', 'susto'), ('Y cantaron', 'festeja'), ('Que volverias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Se llamaba', 'Su papa', 'EZEQUÍAS:', 'REY A LOS 25'), ('Su papa', 'En el primer', 'PUERTAS CERRADAS,', 'LÁMPARAS APAGADAS'), ('En el primer', 'Que volverias', 'CÍMBALOS, ARPAS', 'Y LIRAS')],

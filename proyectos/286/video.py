@@ -39,7 +39,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     286, "turquesa", "bossa", ['SE TOCA ACOSTADA', 'Y SIN APRETAR', 'LAS CUERDAS'], 'Cuentan', 'apretar', '¡ACOSTADA!',
-    fondos=[(None, 92), ('tornillo', 133), ('barra', 130)],
+    fondos=[(None, 92), ('tornillo', 133), ('barra', 161)],
     poses=[(None, 'señala'), ('apretar', 'susto'), ('Cuentan', 'explica'), ('tornillo', 'explica'), ('nacio', 'festeja'), ('escuchaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Cuentan', 'tornillo', 'HAWÁI,', 'FINES DE 1800'), ('tornillo', 'Despues', 'UN TORNILLO', 'SOBRE LAS CUERDAS'), ('Despues', 'escuchaste', 'NACIÓ LA', 'STEEL GUITAR')],

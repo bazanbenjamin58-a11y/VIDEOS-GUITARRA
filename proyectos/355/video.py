@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     355, "pizarra", "folk", ['ESTE SALMO NO', 'ES DE DAVID:', 'ES DE MOISÉS'], 'Es el', 'Moises', '¡DE MOISÉS!',
-    fondos=[(None, 94), ('Moises vio', 123), ('Por eso', 113)],
+    fondos=[(None, 94), ('Moises vio', 163), ('Por eso', 113)],
     poses=[(None, 'señala'), ('Moises', 'susto'), ('Es el', 'explica'), ('Moises vio', 'explica'), ('Contar los', 'festeja'), ('Vos', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Es el', 'Moises vio', 'SALMO 90: EL', 'MÁS ANTIGUO'), ('Moises vio', 'Por eso', 'CUARENTA AÑOS', 'EN EL DESIERTO'), ('Por eso', 'Vos', 'ENSEÑANOS A CONTAR', 'NUESTROS DÍAS')],

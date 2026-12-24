@@ -252,7 +252,7 @@ v(233,"El acorde que resolvió un matemático","cian","pop",
 v(234,"Hallelujah te dicta los acordes","naranja","vals",
  "¡La letra de Hallelujah te dicta los acordes! Escuchala bien: nombra la cuarta, la quinta, la menor que cae y la mayor que sube. Y justo ahí suenan Fa, Sol, La menor y Fa. Leonard Cohen escondió una clase de armonía adentro de la canción. ¿Te animás a tocarla?",
  ["HALLELUJAH","TE DICTA SUS","ACORDES"],"Escuchala","acordes","¡ESCUCHÁ LA LETRA!",
- [(None,108),("suenan",132),("Leonard",89)],[(None,"señala"),("acordes","festeja"),("Escuchala","explica"),("suenan","explica"),("Leonard","festeja"),("animas","señala")],
+ [(None,108),("suenan",157),("Leonard",89)],[(None,"señala"),("acordes","festeja"),("Escuchala","explica"),("suenan","explica"),("Leonard","festeja"),("animas","señala")],
  [("Escuchala","suenan","CUARTA, QUINTA,","MENOR Y MAYOR"),("suenan","Leonard","FA - SOL - LAm - FA","EN TONO DE DO"),("Leonard","animas","UNA CLASE ADENTRO","DE LA CANCIÓN")],
  ("animas","¿Te animás a","tocarla?"),"izq","fundido","luces","""
     P.tit(tp, w, "EN DO MAYOR", AC)
@@ -275,7 +275,7 @@ v(234,"Hallelujah te dicta los acordes","naranja","vals",
 v(235,"El número uno que sale de la Biblia","lacre","folk",
  "¡Este número uno lo escribieron hace más de dos mil años! La letra de Turn, Turn, Turn, de los Byrds, sale casi toda de Eclesiastés: tiempo de llorar, tiempo de reír, tiempo de paz. Pete Seeger le puso la música, y en mil novecientos sesenta y cinco llegó al uno. ¿La escuchaste?",
  ["ESTE NÚMERO UNO","TIENE MÁS DE","2000 AÑOS"],"Turn","dos mil","¡DE LA BIBLIA!",
- [(None,117),("Eclesiastes",85),("Pete",93)],[(None,"señala"),("dos mil","susto"),("Turn","explica"),("Eclesiastes","explica"),("llego","festeja"),("escuchaste","señala")],
+ [(None,117),("Eclesiastes",153),("Pete",93)],[(None,"señala"),("dos mil","susto"),("Turn","explica"),("Eclesiastes","explica"),("llego","festeja"),("escuchaste","señala")],
  [("Turn","Pete","ECLESIASTÉS 3:","TODO TIENE SU TIEMPO"),("Pete","llego","PETE SEEGER","LE PUSO MÚSICA"),("llego","escuchaste","THE BYRDS, 1965:","NÚMERO UNO")],
  ("escuchaste","¿La","escuchaste?"),"der","circulo","hojas","""
     P.tit(tp, w, "ECLESIASTÉS 3", AC)

@@ -39,7 +39,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     196, "rojo", "rock", ['¿CÓMO SUENA', 'ASÍ DE', 'PESADO?'], 'llama', 'mano', '¡LA MANO!',
-    fondos=[(None, 96), ('llama', 132), ('abierta', 86)],
+    fondos=[(None, 96), ('llama', 158), ('abierta', 86)],
     poses=[(None, 'señala'), ('mano', 'festeja'), ('llama', 'explica'), ('puente', 'explica'), ('adelante', 'susto'), ('parejo', 'señala')],
     dibujo=dibujo,
     tarjetas=[('llama', 'graves', 'APOYÁ LA PALMA', 'PEGADA AL PUENTE'), ('graves', 'abierta', '¿NO SUENA LA NOTA?', 'MUY ADELANTE'), ('abierta', 'parejo', '¿SUENA ABIERTA?', 'MUY ATRÁS')],

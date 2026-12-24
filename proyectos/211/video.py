@@ -39,7 +39,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     211, "rojo", "folk", ['¿POR QUÉ LLEVA', 'UN PLÁSTICO', 'EN LA TAPA?'], 'llama', 'golpea', '¡SE GOLPEA!',
-    fondos=[(None, 98), ('llama', 93), ('lamina', 80)],
+    fondos=[(None, 156), ('llama', 93), ('lamina', 80)],
     poses=[(None, 'señala'), ('golpea', 'festeja'), ('llama', 'explica'), ('ritmo', 'festeja'), ('lamina', 'explica'), ('golpeas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('llama', 'lamina', 'SE LLAMA', 'GOLPEADOR'), ('lamina', 'transparente', 'CUIDA LA MADERA', 'DE LAS UÑAS'), ('transparente', 'golpeas', 'SUELE SER', 'TRANSPARENTE')],

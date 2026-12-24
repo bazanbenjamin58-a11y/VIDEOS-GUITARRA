@@ -1,7 +1,7 @@
 v(274,"A su papá lo tragó la tierra","lacre","vals",
  "¡Al papá se lo tragó la tierra, y los hijos terminaron cantando! Coré se había rebelado contra Moisés. Pero la Biblia aclara que sus hijos no murieron. Sus descendientes fueron músicos del templo, y once salmos llevan su nombre. Uno dice: como el ciervo busca el agua. ¿Lo cantaste?",
  ["AL PAPÁ LO TRAGÓ","LA TIERRA Y ELLOS","CANTARON"],"Core","trago","¡LA TIERRA!",
- [(None,94),("musicos",95),("ciervo",133)],[(None,"señala"),("trago","susto"),("Core","explica"),("aclara","explica"),("musicos","festeja"),("ciervo","explica"),("Lo cantaste","señala")],
+ [(None,94),("musicos",153),("ciervo",133)],[(None,"señala"),("trago","susto"),("Core","explica"),("aclara","explica"),("musicos","festeja"),("ciervo","explica"),("Lo cantaste","señala")],
  [("Core","descendientes","NÚMEROS 26:11:","SUS HIJOS VIVIERON"),("descendientes","ciervo","11 SALMOS LLEVAN","SU NOMBRE"),("ciervo","Lo cantaste","SALMO 42: COMO","EL CIERVO")],
  ("Lo cantaste","¿Lo","cantaste?"),"izq","fundido","hojas","""
     P.tit(tp, w, "LOS HIJOS DE CORÉ", TINTA)
@@ -77,7 +77,7 @@ v(276,"El primer coro no fue de personas","violeta","epica",
 v(277,"La madera que no se vio nunca más","naranja","milonga",
  "¡Hicieron arpas con una madera que nunca más se vio! La trajeron en barco desde Ofir, para el templo de Jerusalén. Con ella hicieron barandas, arpas y liras para los cantores. Y la Biblia avisa que madera así no volvió a llegar jamás. ¿Vos sabés de qué madera es tu guitarra?",
  ["UNA MADERA QUE","NO SE VIO","NUNCA MÁS"],"barco","nunca","¡NUNCA MÁS!",
- [(None,80),("barco",131),("templo",95)],[(None,"señala"),("nunca","susto"),("Ofir","explica"),("arpas y","festeja"),("avisa","susto"),("sabes","señala")],
+ [(None,80),("barco",131),("templo",153)],[(None,"señala"),("nunca","susto"),("Ofir","explica"),("arpas y","festeja"),("avisa","susto"),("sabes","señala")],
  [("barco","arpas y","LLEGÓ EN BARCO","DESDE OFIR"),("arpas y","avisa","ARPAS Y LIRAS PARA","LOS CANTORES"),("avisa","sabes","1 REYES 10:12:","NO HUBO MÁS")],
  ("sabes","¿De qué madera","es tu guitarra?"),"der","barrido","hojas","""
     P.tit(tp, w, "1 REYES 10:12", AC)
@@ -166,7 +166,7 @@ v(279,"Un consejo de guitarra en la Biblia","rojo","rock",
 v(280,"Lo escuchaban como a un cantante","verde","bossa",
  "¡Les encantaba escucharlo, y no le hacían ni caso! Dios le dijo a Ezequiel que, para la gente, él era como un cantante de canciones de amor: linda voz, y toca bien. Oían sus palabras, pero no cambiaban nada. ¿Te pasó con alguna letra, que recién años después la entendiste?",
  ["LES ENCANTABA","Y NO LE HACÍAN","NI CASO"],"Ezequiel","ni caso","¡NI CASO!",
- [(None,112),("cantante",91),("Te paso",99)],[(None,"señala"),("ni caso","susto"),("Ezequiel","explica"),("cantante","festeja"),("Oian","explica"),("Te paso","señala")],
+ [(None,150),("cantante",91),("Te paso",99)],[(None,"señala"),("ni caso","susto"),("Ezequiel","explica"),("cantante","festeja"),("Oian","explica"),("Te paso","señala")],
  [("Ezequiel","linda","EZEQUIEL 33:32:","COMO UN CANTANTE"),("linda","Oian","LINDA VOZ,","Y TOCA BIEN"),("Oian","Te paso","OÍAN, PERO NO","CAMBIABAN NADA")],
  ("Te paso","¿Qué letra entendiste","años después?"),"der","persiana","notas","""
     P.tit(tp, w, "ENTRA Y SALE", AC)
@@ -194,7 +194,7 @@ v(280,"Lo escuchaban como a un cantante","verde","bossa",
 v(281,"La canción que nadie puede aprender","oro","epica",
  "¡Hay una canción que casi nadie puede aprender! Está en Apocalipsis catorce. Se escucha como un trueno, y como muchos arpistas a la vez. Es un canto nuevo, y dice que solo lo podían aprender ciento cuarenta y cuatro mil. ¿Cuál es la canción que más te costó a vos?",
  ["LA CANCIÓN QUE","NADIE PUEDE","APRENDER"],"Apocalipsis","aprender","¡IMPOSIBLE!",
- [(None,108),("trueno",133),("nuevo",95)],[(None,"señala"),("aprender","susto"),("Apocalipsis","explica"),("trueno","susto"),("nuevo","festeja"),("Cual es","señala")],
+ [(None,108),("trueno",163),("nuevo",95)],[(None,"señala"),("aprender","susto"),("Apocalipsis","explica"),("trueno","susto"),("nuevo","festeja"),("Cual es","señala")],
  [("Apocalipsis","nuevo","APOCALIPSIS 14:","COMO UN TRUENO"),("nuevo","solo lo","UN CANTO","NUEVO"),("solo lo","Cual es","SOLO LO PODÍAN","APRENDER 144.000")],
  ("Cual es","¿Qué canción te","costó más?"),"izq","circulo","luces","""
     P.tit(tp, w, "CANTO NUEVO", COLOR)
