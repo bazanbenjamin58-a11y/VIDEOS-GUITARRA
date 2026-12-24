@@ -1,30 +1,31 @@
 """Prepara cada publicación de Mundo Guitarra (Instagram + página de Facebook) y lleva la cuenta.
 
 python3 herramientas/publica.py                     muestra qué toca: parámetros listos para execute_action y el próximo
-python3 herramientas/publica.py marca instagram 117 marca publicado (red: instagram, facebook)
+python3 herramientas/publica.py marca instagram 117 marca publicado (red: instagram, facebook; clave: número de video, id de carrusel o historia_NN)
 No publica nada por sí sola: eso lo hace Claude con Windsor. Horas en hora de Argentina."""
 import datetime as D, json, os, re, sys
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 COLA = os.path.join(RAIZ, 'cola_publicacion.json')
+CARRUSELES, HISTORIAS = os.path.join(RAIZ, 'carruseles.json'), os.path.join(RAIZ, 'historias.json')  # los arma herramientas/carruseles/
 HORAS = ['09:47', '12:47', '15:47', '18:47', '20:47', '22:47']
 # Lo que mejor anduvo en Instagram y la página de Facebook todavía no tiene: uno extra por pasada hasta terminar.
 EXTRA_FB = '123 32 04 151 03 110 120 90 02 91 17 23 48 59 34 05 49 13 21 12'.split()
 
 
-def lee():
-    crudo = open(COLA).read()
+def lee(archivo=COLA):
+    crudo = open(archivo).read()
     return crudo, json.loads(crudo)
 
 
-def graba(crudo, C):
+def graba(crudo, C, archivo=COLA):
     sangria = len(re.search(r'\n( +)', crudo).group(1))
-    with open(COLA + '.n', 'w') as f:
+    with open(archivo + '.n', 'w') as f:
         f.write(json.dumps(C, ensure_ascii=False, indent=sangria) + ('\n' if crudo.endswith('\n') else ''))
-    os.replace(COLA + '.n', COLA)
+    os.replace(archivo + '.n', archivo)
 
 
-def para_facebook(caption):
+def para_facebook(caption, aviso='Animación y voz hechas con IA.'):
     """La página no tiene la etiqueta de IA de Instagram: se dice en el texto. Y se invita a seguir la página."""
     lineas = [l for l in caption.split('\n') if not l.startswith('Música y efectos:') and not l.startswith('Música:')]
     tags = [l for l in lineas if l.startswith('#')]
@@ -33,7 +34,30 @@ def para_facebook(caption):
     if 'Seguí Mundo Guitarra' not in cuerpo:
         cuerpo = cuerpo.rstrip() + '\n\nSeguí Mundo Guitarra y aprendé algo nuevo de guitarra todos los días 🎸'
     cuerpo = re.sub(r'\n{3,}', '\n\n', cuerpo).strip()
-    return cuerpo + '\n\nAnimación y voz hechas con IA.\n\n' + ' '.join(tags)
+    return cuerpo + f'\n\n{aviso}\n\n' + ' '.join(tags)
+
+
+def fijas(ahora):
+    """Carrusel (en la pasada de las 12:47 de su día, o después si quedó pendiente) e historia del día."""
+    hoy, j = ahora.strftime('%Y-%m-%d'), lambda o: json.dumps(o, ensure_ascii=False)
+    for c in lee(CARRUSELES)[1]:
+        if 'pendiente' in (c['instagram'], c['facebook']) and (c['dia'] < hoy or (c['dia'] == hoy and ahora.hour >= 12)):
+            print(f"\nCARRUSEL {c['id']}: {c['titulo']}")
+            if c['instagram'] == 'pendiente':
+                print('INSTAGRAM create_carousel_post (cuenta 17841427154665383):')
+                print(j({'items': c['items'], 'caption': c['caption'], 'is_ai_generated': True}))
+                print('Primer comentario en Instagram: ' + c['comentario'])
+            if c['facebook'] == 'pendiente':
+                print('FACEBOOK create_multi_photo_post (página 1477187898804599):')
+                print(j({'photos': [{'image_url': i['image_url']} for i in c['items']], 'message': para_facebook(c['caption'], 'Imágenes hechas con IA.')}))
+            print(f"Marcar: python3 herramientas/publica.py marca instagram|facebook {c['id']}")
+            break
+    for h in lee(HISTORIAS)[1]:
+        if h['dia'] == hoy and 'pendiente' in (h['instagram'], h['facebook']):
+            print(f"\nHISTORIA {h['id']}, acorde del día: {h['titulo']}")
+            if h['instagram'] == 'pendiente': print('INSTAGRAM create_story (cuenta 17841427154665383): ' + j({'image_url': h['image_url']}))
+            if h['facebook'] == 'pendiente': print('FACEBOOK create_photo_story (página 1477187898804599): ' + j({'image_url': h['image_url']}))
+            print(f"Marcar: python3 herramientas/publica.py marca instagram|facebook {h['id']}")
 
 
 def muestra():
@@ -58,6 +82,7 @@ def muestra():
         print(f"\nFACEBOOK EXTRA create_reel (página 1477187898804599), #{e['num']} {e['titulo']}:")
         print(json.dumps({'video_url': e['url'], 'description': para_facebook(e['caption'])}, ensure_ascii=False))
     ahora = D.datetime.now(D.timezone(D.timedelta(hours=-3)))
+    fijas(ahora)
     limite = (ahora + D.timedelta(minutes=30)).strftime('%H:%M')
     sigue = [h for h in HORAS if h > limite] if ahora.hour < 23 else []
     hora = f'a las {sigue[0]}' if sigue else f'mañana a las {HORAS[0]}'
@@ -69,10 +94,14 @@ if __name__ == '__main__':
     if len(sys.argv) == 4 and sys.argv[1] == 'marca':
         red, num = sys.argv[2], sys.argv[3]
         assert red in ('instagram', 'facebook'), red
-        crudo, C = lee()
-        hay = [v for v in C if v['num'] == num]
-        assert hay, f'no existe #{num}'
+        video = num.isdigit()
+        archivo = COLA if video else HISTORIAS if num.startswith('historia_') else CARRUSELES
+        crudo, C = lee(archivo)
+        hay = [v for v in C if v['num' if video else 'id'] == num]
+        assert hay, f'no existe {num}'
         hay[0][red] = 'publicado'
+        if not video:
+            graba(crudo, C, archivo); print(f'{num} publicado en {red}'); sys.exit()
         if red == 'instagram' and hay[0].get('facebook') != 'publicado': hay[0]['facebook'] = 'pendiente'
         graba(crudo, C); print(f'#{num} publicado en {red}')
     else: muestra()

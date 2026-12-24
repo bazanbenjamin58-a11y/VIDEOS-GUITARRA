@@ -1,6 +1,6 @@
 # Serie "Curiosidades de guitarra": videos animados verticales
 
-Shorts 9:16 (1080x1920) de 20-25 s, en español rioplatense, para Instagram y TikTok. El usuario los pide
+Shorts 9:16 (1080x1920) de 20-25 s, en español rioplatense, para Instagram y Facebook. El usuario los pide
 muchas veces desde el celular: **entregá el video terminado** (MP4 + .txt) sin pasos intermedios, con
 respuestas cortas. Consultá solo si falta un dato que solo él tiene.
 
@@ -157,6 +157,13 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Paletas: azul, verde, naranja, pizarra, cian, violeta, oro, lima, rojo, turquesa, lacre. Música: folk, pop, rock, blues, lofi, vals, milonga, reggae, epica, bossa.
 - Los MP4 desde el 186 no se guardan en GitHub (el repositorio ya pesa 4,6 GB): quedan en Higgsfield, con su link en `cola_publicacion.json`.
 - No repetir temas ni personas: mirar siempre `TEMAS_HECHOS.md` (pedido del usuario 2026-12-23).
+
+## Publicación (Instagram + página de Facebook, automática 6 veces por día)
+- `python3 herramientas/publica.py` muestra qué toca con los parámetros listos (video, extra de Facebook, carrusel, historia) y `... marca instagram|facebook CLAVE` lleva la cuenta.
+- El orden de la cola se cambia en `herramientas/tanda/orden.py` (vista previa sin argumentos, `aplicar` para guardar).
+- **Carruseles e historias**: `herramientas/carruseles/`. `personaje_png.py CARPETA` saca al personaje con fondo transparente (`PERSONAJES=CARPETA` para lo demás). Cada ficha es un archivo de `fichas/`
+  (día, texto, primer comentario y láminas con `alt`), con las piezas de `piezas.js`: `acorde`, `rasgueo`, `tab`, `junto`, `lab`, `pasos`, `tip`, `sello`. `node hace.js SALIDA id` la dibuja (1440x1800) y avisa si algo
+  se sale; `revisa.py` arma la hoja para mirarla. `historias.js SALIDA` hace los "Acorde del día". Se suben a Higgsfield y `arma_json.js` escribe `carruseles.json` e `historias.json` sin perder lo publicado.
 
 ## Numeración
 - Manejo del perfil y criterios de publicación: ver `ESTRATEGIA.md`.
