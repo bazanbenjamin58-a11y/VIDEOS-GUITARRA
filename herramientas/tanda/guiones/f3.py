@@ -411,10 +411,11 @@ v(321,"El genio que nadie reconoció","cian","vals",
     bx, by = x + 66 + ar * 0.3, 206 + ar
     tp.line([(bx - 20, by - 56), (bx + 14, by + 52)], 5, (240, 220, 180))
     tp.rect(312, 312, 416, 340, fill=(90, 54, 34), outline=(12, 14, 20), w=4, r=12)
-    n = int((t * 7) % 33)
+    n = int(32 * min(1, t / (TT["x"] + 0.3))) if TT else int((t * 7) % 33)
     tp.text(364, 292, "US$ %d" % n, "arialblack", 30, (120, 230, 130))
     u = (t * 1.1) % 1
-    tp.circle(364, 262 + 56 * u, 8, fill=(255, 210, 90))
+    if n < 32:
+        tp.circle(364, 262 + 56 * u, 8, fill=(255, 210, 90))
     P.notas(tp, t, 60, 170, 190, 96, 3, AC, 0.7)
 """,size=62,sfx="chime",tit="Un genio tocó en el subte… y casi nadie paró 🚇🎻",alts=("32 dólares para un violín de millones","El experimento de Joshua Bell"),
- desc="El 12 de enero de 2007, Joshua Bell tocó de incógnito unos 45 minutos en una estación de Washington, con un Stradivarius de US$ 3,5 millones. Pasaron más de mil personas, pararon muy pocas y juntó unos 32 dólares.",q="¿Vos te hubieras frenado?",tags="#violin #joshuabell #stradivarius #musica #curiosidadesdeguitarra")
+ desc="El 12 de enero de 2007, Joshua Bell tocó de incógnito unos 45 minutos en una estación de Washington, con un Stradivarius de US$ 3,5 millones. Pasaron más de mil personas, pararon muy pocas y juntó unos 32 dólares.",q="¿Vos te hubieras frenado?",tags="#violin #joshuabell #stradivarius #musica #curiosidadesdeguitarra",tt={'x': 'treinta y dos'})

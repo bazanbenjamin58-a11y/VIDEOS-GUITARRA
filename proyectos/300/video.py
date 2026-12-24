@@ -22,7 +22,8 @@ def dibujo(tp, w, h, t, ki):
             x = 82 + i * 67 + (14 if f else 0)
             y = 170 + f * 102
             guitar(tp, x, y + 4 * abs(s), 0.185, 14 * s + (4 if i % 2 else -4), ("electrica", "acustica", "crema")[(i + f) % 3])
-    n = min(7967, int(7967 * smooth((t % 5.0) / 3.2)))
+    k = min(0.8, 0.8 * t / TT["x"]) + 0.2 * smooth(max(0, min(1, (t - TT["x"]) / 1.8))) if TT else smooth((t % 5.0) / 3.2)
+    n = min(7967, int(7967 * k + 0.5))
     tx = "%d.%03d" % (n // 1000, n % 1000) if n > 999 else str(n)
     tp.rect(122, 312, 358, 362, fill=AC, outline=TINTA, w=4, r=14)
     tp.text(240, 337, tx, "arialblack", 38, WHITE)
@@ -36,4 +37,4 @@ SPEC = P.spec(
     tarjetas=[('Paso', 'Todos', 'BRESLAVIA, POLONIA', '1 DE MAYO DE 2023'), ('Todos', 'Esa vez', 'LA PLAZA ENTERA', 'TOCA HEY JOE'), ('Esa vez', 'Vos', '7.967 GUITARRAS', 'AL MISMO TIEMPO')],
     preg=('Vos', '¿Vos', 'irías?'),
     lado='izq', transicion='barrido', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'siete mil'})

@@ -15,11 +15,11 @@ CFG = dict(num=336, nombre='Cien metrónomos y ningún músico', voz="Charon", r
 
 
 def dibujo(tp, w, h, t, ki):
-    c = (t % 5.5) / 5.5
+    c = max(0, min(1, (t - TT["a"]) / max(0.6, TT["s"] - TT["a"]))) if TT else (t % 5.5) / 5.5
     N = 15
     orden = [(i * 7 + 3) % N for i in range(N)]
-    vivos = max(1, N - int(max(0, c - 0.12) / 0.8 * N))
-    P.tit(tp, w, "QUEDAN %d" % max(1, round(100 * (vivos / N) ** 1.4)), AC)
+    vivos = max(0 if TT else 1, N - int(max(0, c - 0.02) / 0.96 * N))
+    P.tit(tp, w, "SILENCIO…" if vivos == 0 else "SUENAN 100" if vivos == N else "QUEDAN %d" % max(1, round(100 * (vivos / N) ** 1.4)), AC)
     for i in range(N):
         x, y = 74 + (i % 5) * 83, 138 + (i // 5) * 90
         v = orden[i] < vivos
@@ -39,4 +39,4 @@ SPEC = P.spec(
     tarjetas=[('Es de', 'Les dan', 'GYÖRGY LIGETI,', 'HOLANDA, 1963'), ('Les dan', 'hasta', 'LOS SUELTAN', 'TODOS JUNTOS'), ('hasta', 'Es musica', 'GANA EL ÚLTIMO', 'QUE SE APAGA')],
     preg=('Es musica', '¿Es música,', 'o no?'),
     lado='izq', transicion='circulo', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'apagando', 's': 'silencio'})

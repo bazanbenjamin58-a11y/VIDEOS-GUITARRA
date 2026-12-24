@@ -75,12 +75,13 @@ v(300,"Casi ocho mil guitarras a la vez","rojo","rock",
             x = 82 + i * 67 + (14 if f else 0)
             y = 170 + f * 102
             guitar(tp, x, y + 4 * abs(s), 0.185, 14 * s + (4 if i % 2 else -4), ("electrica", "acustica", "crema")[(i + f) % 3])
-    n = min(7967, int(7967 * smooth((t % 5.0) / 3.2)))
+    k = min(0.8, 0.8 * t / TT["x"]) + 0.2 * smooth(max(0, min(1, (t - TT["x"]) / 1.8))) if TT else smooth((t % 5.0) / 3.2)
+    n = min(7967, int(7967 * k + 0.5))
     tx = "%d.%03d" % (n // 1000, n % 1000) if n > 999 else str(n)
     tp.rect(122, 312, 358, 362, fill=AC, outline=TINTA, w=4, r=14)
     tp.text(240, 337, tx, "arialblack", 38, WHITE)
 """,size=74,sfx="boom",tit="Casi 8 mil guitarras tocando a la vez 😱🎸",alts=("La plaza que toca Hey Joe","7.967 guitarristas, un solo tema"),
- desc="Cada 1 de mayo, la plaza de Breslavia (Polonia) se llena de guitarristas que tocan juntos Hey Joe, el clásico de Jimi Hendrix. En 2023 se juntaron 7.967.",q="¿Vos irías?",tags="#guitarra #heyjoe #jimihendrix #polonia #curiosidadesdeguitarra")
+ desc="Cada 1 de mayo, la plaza de Breslavia (Polonia) se llena de guitarristas que tocan juntos Hey Joe, el clásico de Jimi Hendrix. En 2023 se juntaron 7.967.",q="¿Vos irías?",tags="#guitarra #heyjoe #jimihendrix #polonia #curiosidadesdeguitarra",tt={'x': 'siete mil'})
 
 v(301,"El riff que sigue las piñas","naranja","epica",
  "¡Este riff copia los golpes de una pelea! Stallone quería un tema de Queen para Rocky tres, pero no consiguió el permiso. Entonces llamó a Survivor. Ellos miraron la película, y pusieron cada acorde justo con una piña. ¡Eye of the Tiger fue número uno! ¿Lo usás para entrenar?",

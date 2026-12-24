@@ -39,10 +39,11 @@ def dibujo(tp, w, h, t, ki):
     bx, by = x + 66 + ar * 0.3, 206 + ar
     tp.line([(bx - 20, by - 56), (bx + 14, by + 52)], 5, (240, 220, 180))
     tp.rect(312, 312, 416, 340, fill=(90, 54, 34), outline=(12, 14, 20), w=4, r=12)
-    n = int((t * 7) % 33)
+    n = int(32 * min(1, t / (TT["x"] + 0.3))) if TT else int((t * 7) % 33)
     tp.text(364, 292, "US$ %d" % n, "arialblack", 30, (120, 230, 130))
     u = (t * 1.1) % 1
-    tp.circle(364, 262 + 56 * u, 8, fill=(255, 210, 90))
+    if n < 32:
+        tp.circle(364, 262 + 56 * u, 8, fill=(255, 210, 90))
     P.notas(tp, t, 60, 170, 190, 96, 3, AC, 0.7)
 
 
@@ -54,4 +55,4 @@ SPEC = P.spec(
     tarjetas=[('Era Joshua', 'En cuarenta', 'JOSHUA BELL,', 'WASHINGTON, 2007'), ('En cuarenta', 'Junto', 'MÁS DE 1.000', 'PERSONAS APURADAS'), ('Junto', 'Vos', 'JUNTÓ APENAS', '32 DÓLARES')],
     preg=('Vos', '¿Vos te hubieras', 'frenado?'),
     lado='der', transicion='persiana', ambiente='notas', sfx='chime')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'treinta y dos'})
