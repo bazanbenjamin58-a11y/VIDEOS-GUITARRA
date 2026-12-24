@@ -651,5 +651,13 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 638 El piano hecho con un bombardero
 - 639 El baile contra la araña
 - 640 El león que se vendió por diez chelines
+- 641 El órgano que inventó un relojero
+- 642 Los pianos que caían del cielo
+- 643 El dúo con un ruiseñor
+- 644 El tenor que se fue en la mitad
+- 645 El fracaso que cambió la música
+- 646 La música que daba vergüenza
+- 647 La guitarra hecha con fósforos
+- 648 La guitarra que viaja con pasaporte
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
