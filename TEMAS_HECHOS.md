@@ -606,5 +606,18 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 593 El himno de la hinchada salió del teatro
 - 594 El Spotify de los barrios
 - 595 Lo repitió 26 veces por falta de letra
+- 596 El rey de siete años
+- 597 La playlist para viajar de la Biblia
+- 598 La madera más rara terminó en arpas
+- 599 Lo recuerdan por cantar
+- 600 El manto que sonaba al caminar
+- 601 El salmo para cuando no podés dormir
+- 602 La canción nueva, nueve veces
+- 603 La canción que perdió la letra
+- 604 El título más agrandado de la Biblia
+- 605 No ayudes a los trompetazos
+- 606 Mejor un reto que una canción
+- 607 El coro de una sola palabra
+- 608 Seis hijos, y todos en la banda
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
