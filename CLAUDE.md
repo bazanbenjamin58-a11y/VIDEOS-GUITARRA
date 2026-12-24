@@ -1,6 +1,6 @@
 # Serie "Curiosidades de guitarra": videos animados verticales
 
-Shorts 9:16 (1080x1920) de 20-25 s, en español rioplatense, para Instagram y Facebook. El usuario los pide
+Shorts 9:16 (1080x1920) de 20-25 s, en español rioplatense, para Instagram, Facebook y TikTok. El usuario los pide
 muchas veces desde el celular: **entregá el video terminado** (MP4 + .txt) sin pasos intermedios, con
 respuestas cortas. Consultá solo si falta un dato que solo él tiene.
 
@@ -158,8 +158,10 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Los MP4 desde el 186 no se guardan en GitHub (el repositorio ya pesa 4,6 GB): quedan en Higgsfield, con su link en `cola_publicacion.json`.
 - No repetir temas ni personas: mirar siempre `TEMAS_HECHOS.md` (pedido del usuario 2026-12-23).
 
-## Publicación (Instagram + página de Facebook, automática 6 veces por día)
-- `python3 herramientas/publica.py` muestra qué toca con los parámetros listos (video, extra de Facebook, carrusel, historia) y `... marca instagram|facebook CLAVE` lleva la cuenta.
+## Publicación (Instagram, página de Facebook y TikTok, automática 6 veces por día)
+- `python3 herramientas/publica.py` muestra qué toca (vista previa); `... sale` arranca la pasada con los parámetros listos y anota "enviando"; `... marca instagram 117 facebook 117 tiktok 117` anota lo confirmado.
+  Los dos últimos hacen commit y push solos.
+- `python3 herramientas/tiktok_audio.py` compara el audio de lo publicado en TikTok con el nuestro (pedido del usuario: una vez salió con un sonido ajeno pegado).
 - El orden de la cola se cambia en `herramientas/tanda/orden.py` (vista previa sin argumentos, `aplicar` para guardar).
 - **Carruseles e historias**: `herramientas/carruseles/`. `personaje_png.py CARPETA` saca al personaje con fondo transparente (`PERSONAJES=CARPETA` para lo demás). Cada ficha es un archivo de `fichas/`
   (día, texto, primer comentario y láminas con `alt`), con las piezas de `piezas.js`: `acorde`, `rasgueo`, `tab`, `junto`, `lab`, `pasos`, `tip`, `sello`. `node hace.js SALIDA id` la dibuja (1440x1800) y avisa si algo

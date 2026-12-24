@@ -1,4 +1,4 @@
-# Estrategia de Mundo Guitarra (Instagram @mundoguitarrab + página de Facebook)
+# Estrategia de Mundo Guitarra (Instagram @mundoguitarrab, página de Facebook y TikTok @mundo.guitarrab)
 El usuario delegó el manejo completo del perfil (2026-12-22) y el 2026-12-24 pidió más visibilidad, presencia y seguidores, "como el mejor profesional de marketing".
 Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 
@@ -21,7 +21,10 @@ Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 4. **Historia diaria "Acorde del día"** (`historias.json`): 22 listas, del 24-12 al 14-1. Mantiene activo el círculo del perfil.
 5. **Primer comentario propio** en cada publicación de Instagram: un dato extra o una pregunta. Y todos los comentarios se contestan.
 6. **Reels de prueba** (solo a no seguidores): Instagram los da a cuentas más grandes; revisar al llegar a 200 seguidores.
-7. **TikTok**: el usuario lo dejó de lado el 12-12 ("me interesa más Instagram"). No publicar ahí sin su ok.
+7. **TikTok** (ok del usuario el 24-12, cuidando el audio): los mismos videos que Instagram, más dos por día de los que mejor anduvieron (12:47 y 20:47). Se publica con Windsor, sin formulario ni música agregada.
+   El 11-12 el #48 (capo) había salido por el formulario de Higgsfield con un sonido de TikTok pegado ("Vacuum cleaner… sucking sound") en los primeros 7 s y nuestra voz 6 dB más baja: 394 vistas y 2,7 s de
+   permanencia. Sigue en el perfil y Windsor no puede borrarlo: si lo borra el usuario, volver a subirlo (en la cola está como `audio_mal`; pasarlo a `pendiente`). `herramientas/tiktok_audio.py` compara cada
+   publicación con nuestro archivo. Primera prueba limpia (24-12): el #32, 393 vistas, 22 me gusta y 10,2 s de permanencia en tres horas y media. La cuenta arrancó con 13 seguidores.
 
 8. **Perfil** (solo lo puede cambiar el usuario en la app; pedido el 24-12): Nombre "Mundo Guitarra: acordes y tips" (Instagram lo usa en las búsquedas) y tres fijados:
    DhFwkeVBFJB (el acorde que hace abandonar), DgY4TpNBGoR (día 1, semana 2, mes 1) y DhVSbcMDFfG (carrusel de los 8 acordes).
@@ -38,7 +41,7 @@ Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 7. Cada video publicado: notificación al celular del usuario con número y título (pedido del usuario 2026-12-24).
 
 ## Revisión semanal (sábados)
-Comparar por tema: vistas, retención, guardados, compartidos y seguidores, en las dos redes y separando reels de carruseles. Reordenar la cola con `orden.py`, reponer carruseles e historias
+Comparar por tema: vistas, retención, guardados, compartidos y seguidores, en las tres redes y separando reels de carruseles. Reordenar la cola con `orden.py`, reponer carruseles e historias
 y proponer los temas de la próxima tanda (los videos nuevos, solo con ok del usuario).
 
-Windsor: la prueba termina cerca del 10-1-2027. El plan gratis deja una sola red conectada; Instagram y Facebook juntas necesitan el Basic (US$23 por mes). Decide el usuario.
+Windsor: la prueba termina cerca del 10-1-2027. El plan gratis deja una sola red conectada; Instagram, Facebook y TikTok juntas entran en el Basic (US$23 por mes, 3 redes). Decide el usuario.
