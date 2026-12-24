@@ -26,7 +26,7 @@ def dibujo(tp, w, h, t, ki):
     for i in range(10):
         tp.line([(84, 114 + i * 20), (392, 114 + i * 20)], 1.4, (190, 160, 122))
     c = t % 6
-    k = min(1, c / 4.2)
+    k = min(1, 0.25 + 0.75 * t / TT["x"]) if TT else min(1, c / 4.2)
     def hilo(pts, a, b, col, g=6):
         q = min(1, max(0, (k - a) / (b - a)))
         n = max(2, int(len(pts) * q))
@@ -79,4 +79,4 @@ SPEC = P.spec(
     tarjetas=[('Violeta', 'canciones', 'VIOLETA PARRA Y', 'SUS ARPILLERAS'), ('canciones', 'primera', '«CANCIONES QUE', 'SE PINTAN»'), ('primera', 'Cantas', 'PARÍS, 1964:', 'LA PRIMERA')],
     preg=('Cantas', '¿Cantás y', 'también dibujás?'),
     lado='izq', transicion='fundido', ambiente='hojas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'primera'})

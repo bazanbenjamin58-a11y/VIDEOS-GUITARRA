@@ -19,6 +19,8 @@ def dibujo(tp, w, h, t, ki):
     B = (14, 12, 16)
     c = (t % 4.4) / 4.4
     p = min(1, c / 0.8)
+    if TT:
+        c, p = 0.5, 0.12 + 0.3 * t / TT["x"] if t < TT["x"] - 0.1 else min(1, 0.42 + (t - TT["x"] + 0.1) * 0.5) if t < TT["y"] else min(1, (t - TT["y"]) / 2.2)
     tp.rect(34, 80, 446, 300, fill=(20, 18, 34), outline=(120, 100, 60), w=5)
     N, X0, X1 = 26, 44, 436
     for i in range(N):
@@ -56,4 +58,4 @@ SPEC = P.spec(
     tarjetas=[('James', 'terminan', 'SE LLAMA DEEP NOTE:', 'EL SONIDO DE THX'), ('terminan', 'perdieron', '30 VOCES TERMINAN EN', 'UN ACORDE GIGANTE'), ('perdieron', 'escuchaste', 'SE PERDIÓ, Y NO LE', 'SALIÓ IGUAL')],
     preg=('escuchaste', '¿Lo escuchaste', 'en el cine?'),
     lado='der', transicion='fundido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'terminan', 'y': 'perdieron'})

@@ -31,12 +31,12 @@ v(382,"Cantar y tocar sin trabarte","verde","pop",
  [("Es normal","Despues","1. EL RITMO,","SIN PENSAR"),("Despues","Recien","2. TARAREÁ,","SIN LETRA"),("Recien","Que cancion","3. SUMÁ LAS","PALABRAS")],
  ("Que cancion","¿Qué canción","querés cantar?"),"der","circulo","hojas","""
     P.tit(tp, w, "DE A UNA CAPA", AC)
-    v = (t * 0.62) % 1.6
+    listo = not TT or t < TT["a"] - 0.25
     capas = (((160, 96, 60), "1  RITMO"), ((250, 176, 90), "2  TARAREO"), ((255, 226, 236), "3  LETRA"))
     tp.ellipse(76, 326, 404, 358, fill=(206, 214, 220), outline=TINTA, w=4)
     tp.rect(222, 344, 258, 358, fill=(206, 214, 220))
     for i, (c, s) in enumerate(capas):
-        u = max(0, min(1, (v - 0.3 * i) / 0.24))
+        u = 1 if listo else max(0, min(1, (t - TT["abc"[i]] + 0.1) / 0.35))
         if u <= 0:
             continue
         a = 138 - i * 20
@@ -47,7 +47,7 @@ v(382,"Cantar y tocar sin trabarte","verde","pop",
         for k in range(int(a * 2 // 24)):
             tp.circle(240 - a + 14 + k * 24, y - 55, 8, fill=(255, 250, 244))
         tp.text(240, y - 25, s, "arialblack", 28, TINTA if i else WHITE)
-    if v > 0.92:
+    if listo or t > TT["c"] + 0.3:
         y = 330 - 3 * 62 + 4
         for d in (-34, 0, 34):
             tp.rect(240 + d - 5, y - 30, 240 + d + 5, y, fill=((226, 60, 80), (70, 140, 220), (90, 180, 90))[(d + 34) // 34], outline=TINTA, w=2)
@@ -56,7 +56,7 @@ v(382,"Cantar y tocar sin trabarte","verde","pop",
         P.notas(tp, t, 60, 108, 240, 110, 2, AC, 0.8)
         P.notas(tp, t + 0.7, 380, 430, 240, 110, 2, AC, 0.8)
 """,size=70,sfx="magia",tit="¿Te trabás al cantar y tocar a la vez? 🎤🎸",alts=("De a una capa, como una torta","El orden que nadie te cuenta"),
- desc="Para cantar y tocar: primero el ritmo en automático, después tararear la melodía arriba y recién al final sumar la letra. Si algo se traba, volvé una capa atrás.",q="¿Qué canción querés cantar tocando?",tags="#guitarra #cantar #aprenderguitarra #trucosdeguitarra #curiosidadesdeguitarra")
+ desc="Para cantar y tocar: primero el ritmo en automático, después tararear la melodía arriba y recién al final sumar la letra. Si algo se traba, volvé una capa atrás.",q="¿Qué canción querés cantar tocando?",tags="#guitarra #cantar #aprenderguitarra #trucosdeguitarra #curiosidadesdeguitarra",tt={'a': 'Primero', 'b': 'Despues', 'c': 'Recien'})
 
 v(383,"El truco para que tu solo suene gordo","lacre","bossa",
  "¡Con dos dedos, tu melodía suena el doble de gorda! Elegí una nota en la quinta cuerda. La misma nota, más aguda, está dos cuerdas abajo, y dos trastes adelante. Tapá la del medio con el índice, y mové esa forma por todo el mástil. ¡Suena a jazz al instante! ¿Qué melodía probás?",
@@ -197,6 +197,8 @@ v(387,"El bajo perdido de McCartney","oro","rock",
  ("Que perdiste","¿Qué querés","recuperar vos?"),"izq","persiana","luces","""
     P.tit(tp, w, "¿DÓNDE ESTÁ?", AC)
     a = 1972 + int(min(1, (t % 4.4) / 3.0) * 51)
+    if TT:
+        a = 1961 if t < TT["r"] - 0.1 else 1972 + int(51 * max(0, min(1, (t - TT["r"] - 0.9) / max(0.5, TT["f"] - TT["r"] - 1.0))))
     listo = a >= 2023
     tp.poly([(24, 356), (24, 190), (240, 84), (456, 190), (456, 356)], fill=(74, 50, 34))
     for x0, x1 in ((24, 240), (456, 240)):
@@ -231,7 +233,7 @@ v(387,"El bajo perdido de McCartney","oro","rock",
     tp.rect(48, 292, 154, 336, fill=(24, 18, 12), outline=AC, w=4, r=8)
     tp.text(101, 314, str(a), "arialblack", 32, (120, 240, 140) if listo else AC)
 """,size=62,sfx="boom",tit="El bajo de McCartney estuvo perdido 51 años 🎸🔎",alts=("De Hamburgo a un altillo","La búsqueda del bajo más famoso"),
- desc="El Höfner 500/1 que Paul McCartney compró en Hamburgo en 1961 fue robado en 1972. En 2023 la campaña The Lost Bass Project ayudó a encontrarlo en un altillo del sur de Inglaterra, y volvió con su dueño.",q="¿Qué perdiste vos y querés recuperar?",tags="#beatles #paulmccartney #bajo #hofner #curiosidadesdeguitarra")
+ desc="El Höfner 500/1 que Paul McCartney compró en Hamburgo en 1961 fue robado en 1972. En 2023 la campaña The Lost Bass Project ayudó a encontrarlo en un altillo del sur de Inglaterra, y volvió con su dueño.",q="¿Qué perdiste vos y querés recuperar?",tags="#beatles #paulmccartney #bajo #hofner #curiosidadesdeguitarra",tt={'r': 'mil novecientos', 'f': 'y aparecio'})
 
 v(388,"El sonido que salió por un micrófono caído","pizarra","rock",
  "¡Uno de los sonidos de guitarra más buscados salió de unos micrófonos mal puestos! Dire Straits grababa Money for Nothing. El productor, Neil Dorfsman, no había terminado de acomodarlos, y uno apuntaba al piso. Iba a corregirlo, y le gritaron: ¡no toques nada! Después intentaron copiarlo, y nunca pudieron. ¿Qué error te salió genial?",

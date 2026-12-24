@@ -5,7 +5,7 @@ v(440,"El artista revelación de setenta y dos años","oro","bossa",
  [("Ibrahim","lustraba","IBRAHIM FERRER,","CANTANTE CUBANO"),("lustraba","mundo","LUSTRABA ZAPATOS","Y LO LLAMARON"),("mundo","Todavia","LATIN GRAMMY 2000:","ARTISTA NUEVO")],
  ("Todavia","¿Todavía creés","que es tarde?"),"izq","circulo","luces","""
     c = t % 5
-    a = c < 2.4
+    a = t < TT["x"] - 0.1 if TT else c < 2.4
     P.tit(tp, w, "ANTES" if a else "¡DESPUÉS!", AC)
     B, piel = (24, 18, 14), (112, 74, 50)
     if a:
@@ -57,7 +57,7 @@ v(440,"El artista revelación de setenta y dos años","oro","bossa",
             q = i * 0.9
             tp.circle(x + (30 + 56 * u) * math.cos(q), y - 20 + (30 + 56 * u) * math.sin(q) * 0.8, 4 * (1 - u) + 1, fill=(255, 236, 160))
 """,size=66,sfx="boom",tit="Artista nuevo… ¡a los 72 años! 🎤👏",alts=("Lustraba zapatos y terminó ganando un Grammy","Nunca es tarde: la historia de Ibrahim Ferrer"),
- desc="Ibrahim Ferrer cantaba boleros y son en Cuba, pero se había alejado de la música y lustraba zapatos cuando lo llamaron para grabar con Buena Vista Social Club. En el año 2000 ganó el Latin Grammy a mejor artista nuevo, a los 72.",q="¿Todavía creés que es tarde para empezar?",tags="#ibrahimferrer #buenavistasocialclub #cuba #motivacion #curiosidadesdeguitarra")
+ desc="Ibrahim Ferrer cantaba boleros y son en Cuba, pero se había alejado de la música y lustraba zapatos cuando lo llamaron para grabar con Buena Vista Social Club. En el año 2000 ganó el Latin Grammy a mejor artista nuevo, a los 72.",q="¿Todavía creés que es tarde para empezar?",tags="#ibrahimferrer #buenavistasocialclub #cuba #motivacion #curiosidadesdeguitarra",tt={'x': 'mundo'})
 
 v(441,"El merengue de las avispas de la Biblia","lima","reggae",
  "¡Este merengue cristiano está lleno de avispas, y salieron de la Biblia! En Éxodo, Dios promete mandar avispas delante de su pueblo, para espantar a los enemigos. Juan Luis Guerra la hizo canción en dos mil cuatro… ¡y ganó un Latin Grammy! ¿Ya la bailaste?",

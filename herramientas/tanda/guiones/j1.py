@@ -348,7 +348,7 @@ v(438,"Las canciones que se bordaban","turquesa","folk",
     for i in range(10):
         tp.line([(84, 114 + i * 20), (392, 114 + i * 20)], 1.4, (190, 160, 122))
     c = t % 6
-    k = min(1, c / 4.2)
+    k = min(1, 0.25 + 0.75 * t / TT["x"]) if TT else min(1, c / 4.2)
     def hilo(pts, a, b, col, g=6):
         q = min(1, max(0, (k - a) / (b - a)))
         n = max(2, int(len(pts) * q))
@@ -392,7 +392,7 @@ v(438,"Las canciones que se bordaban","turquesa","folk",
     tp.rect(150, 322, 330, 352, fill=(255, 252, 244), outline=B, w=4, r=5)
     tp.text(240, 337, "PARÍS, 1964", "arialblack", 20, B)
 """,size=66,sfx="magia",tit="De escribir Gracias a la vida… ¡a exponer en el Louvre! 🧵🎶",alts=("Las canciones que se bordaban","La cantora que conquistó París con hilo y aguja"),
- desc="En 1964, Violeta Parra expuso sus arpilleras, óleos y esculturas en el Museo de Artes Decorativas, en el Palacio del Louvre: fue la primera artista latinoamericana con una exposición individual ahí.",q="¿Además de cantar o tocar, dibujás?",tags="#violetaparra #graciasalavida #chile #folklore #curiosidadesdeguitarra")
+ desc="En 1964, Violeta Parra expuso sus arpilleras, óleos y esculturas en el Museo de Artes Decorativas, en el Palacio del Louvre: fue la primera artista latinoamericana con una exposición individual ahí.",q="¿Además de cantar o tocar, dibujás?",tags="#violetaparra #graciasalavida #chile #folklore #curiosidadesdeguitarra",tt={'x': 'primera'})
 
 v(439,"El que escribió rancheras silbando","verde","vals",
  "¡El autor de El Rey no tocaba ningún instrumento! José Alfredo Jiménez tampoco sabía de música: silbaba la melodía, y el arreglador Rubén Fuentes la pasaba a los mariachis. ¡Así nacieron las rancheras más cantadas de la historia! ¿Se te ocurren melodías? ¡Grabalas silbando! ¿Cuál es tu ranchera favorita?",

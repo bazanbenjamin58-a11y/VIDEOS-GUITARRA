@@ -68,7 +68,7 @@ v(263,"Trompetas mudas durante 3000 años","oro","epica",
 v(264,"La flauta hecha con un hueso de buitre","naranja","folk",
  "¡Esta flauta tiene más de treinta y cinco mil años! La encontraron en una cueva de Alemania, y está hecha con el hueso del ala de un buitre. Tiene cinco agujeros, como para tapar con los dedos. Antes de la rueda y de la escritura, ¡ya hacíamos música! ¿Qué habrán tocado?",
  ["ESTA FLAUTA","TIENE","35.000 AÑOS"],"encontraron","mil años","¡35.000 AÑOS!",
- [(None,122),("hueso",85),("rueda",130)],[(None,"señala"),("mil años","susto"),("encontraron","explica"),("hueso","explica"),("rueda","festeja"),("habran","señala")],
+ [(None,122),("hueso",85),("rueda",93)],[(None,"señala"),("mil años","susto"),("encontraron","explica"),("hueso","explica"),("rueda","festeja"),("habran","señala")],
  [("encontraron","cinco agujeros","UNA CUEVA","DE ALEMANIA"),("cinco agujeros","rueda","HUESO DE BUITRE","Y CINCO AGUJEROS"),("rueda","habran","ANTES DE LA RUEDA","Y LA ESCRITURA")],
  ("habran","¿Qué habrán","tocado?"),"izq","fundido","hojas","""
     P.tit(tp, w, "HUESO DE BUITRE", AC)

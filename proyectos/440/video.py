@@ -16,7 +16,7 @@ CFG = dict(num=440, nombre='El artista revelación de setenta y dos años', voz=
 
 def dibujo(tp, w, h, t, ki):
     c = t % 5
-    a = c < 2.4
+    a = t < TT["x"] - 0.1 if TT else c < 2.4
     P.tit(tp, w, "ANTES" if a else "¡DESPUÉS!", AC)
     B, piel = (24, 18, 14), (112, 74, 50)
     if a:
@@ -77,4 +77,4 @@ SPEC = P.spec(
     tarjetas=[('Ibrahim', 'lustraba', 'IBRAHIM FERRER,', 'CANTANTE CUBANO'), ('lustraba', 'mundo', 'LUSTRABA ZAPATOS', 'Y LO LLAMARON'), ('mundo', 'Todavia', 'LATIN GRAMMY 2000:', 'ARTISTA NUEVO')],
     preg=('Todavia', '¿Todavía creés', 'que es tarde?'),
     lado='izq', transicion='circulo', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'mundo'})

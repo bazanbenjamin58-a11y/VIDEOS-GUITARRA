@@ -554,5 +554,13 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 541 El Ave María que nació en una cueva
 - 542 Por qué el piano tiene 88 teclas
 - 543 El trombón gigante de cartón
+- 544 El rollo que cuenta las canciones de David
+- 545 Los capataces eran músicos
+- 546 El rey que tuvo sus propios cantantes
+- 547 Lo que significa hosanna
+- 548 Así desfilaba la banda de la Biblia
+- 549 El arpa del hombre que más sufrió
+- 550 Se mudaron con doscientos cantantes
+- 551 Cantarle al de al lado
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

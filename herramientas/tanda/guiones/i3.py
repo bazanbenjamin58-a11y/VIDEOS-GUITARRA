@@ -6,7 +6,7 @@ v(408,"La guitarra que le robó las efes al violín","lacre","blues",
  ("Preferis","¿Redondo","o efe?"),"izq","fundido","notas","""
     P.tit(tp, w, "LE ROBÓ LAS EFES", AC, m=40)
     B, mad = (58, 32, 16), (206, 128, 58)
-    u = P.ida_vuelta(t, 0.9, 0.7)
+    u = max(P.paso(t, TT, "v", "l", 0.7), P.paso(t, TT, "e", dur=0.7))
 
     def efe(x, y, s, d, col, ang=0):
         f = P.giro(x, y, s, ang)
@@ -48,7 +48,7 @@ v(408,"La guitarra que le robó las efes al violín","lacre","blues",
     if u > 0.9:
         P.notas(tp, t, 226, 300, 210, 110, 3, AC, 0.8)
 """,size=66,sfx="magia",tit="La guitarra que le robó las efes al violín 🎻🎸",alts=("Por qué hay guitarras con agujeros en forma de efe","Lloyd Loar y la Gibson L-5"),
- desc="En 1922, Lloyd Loar diseñó para Gibson la L-5, una guitarra de tapa curvada con dos agujeros en forma de efe, inspirada en la construcción del violín. Fue la base de las guitarras de jazz.",q="¿Preferís el agujero redondo o la efe?",tags="#archtop #gibson #jazzguitar #luthier #curiosidadesdeguitarra")
+ desc="En 1922, Lloyd Loar diseñó para Gibson la L-5, una guitarra de tapa curvada con dos agujeros en forma de efe, inspirada en la construcción del violín. Fue la base de las guitarras de jazz.",q="¿Preferís el agujero redondo o la efe?",tags="#archtop #gibson #jazzguitar #luthier #curiosidadesdeguitarra",tt={'v': 'violin', 'l': 'trabajaba', 'e': 'copio'})
 
 v(409,"El micrófono torcido a propósito","azul","pop",
  "¿Viste que el micrófono del puente está torcido? ¡No es un error! Del lado de las cuerdas gordas queda más lejos del puente, y suenan con más cuerpo. Del lado de las finitas queda más cerca, y suenan más brillantes. ¡Un solo micrófono, dos sonidos! ¿El tuyo está torcido?",

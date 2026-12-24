@@ -53,6 +53,8 @@ v(417,"El hit que fracasó dos veces","violeta","pop",
  [("primera","regrabaron","PRIMER INTENTO:","300 DISCOS"),("regrabaron","tercera","SEGUNDO INTENTO:","NADA"),("tercera","Vos","EL VIDEO DIBUJADO:","¡NÚMERO 1!")],
  ("Vos","¿Cuántas veces","lo intentás?"),"der","persiana","luces","""
     c = t % 4.8
+    if TT:
+        c = min(t % 2.4, 1.19) if t < TT["b"] - 0.1 else min(1.3 + t - TT["b"], 2.09) if t < TT["c"] - 0.1 else min(2.2 + t - TT["c"], 4.7)
     n = 0 if c < 1.2 else 1 if c < 2.1 else 2
     P.tit(tp, w, "INTENTO %d" % (n + 1), AC)
     B, gr = (30, 28, 40), (120, 120, 128)
@@ -94,7 +96,7 @@ v(417,"El hit que fracasó dos veces","violeta","pop",
             tp.circle(372, 140, 40 * q, fill=(255, 206, 70), outline=B, w=4)
             tp.text(372, 142, "N° 1", "arialblack", 27, B)
 """,size=66,sfx="boom",tit="Este hit fracasó DOS veces antes de explotar 📈🎶",alts=("300 discos y después, número 1","El video dibujado que cambió todo"),
- desc="La primera versión de Take On Me, de a-ha, vendió unos 300 discos en el Reino Unido. La regrabaron y tampoco. Con el video que mezclaba lápiz y actores llegó al número 1 en Estados Unidos en octubre de 1985.",q="¿Cuántas veces lo intentás antes de rendirte?",tags="#aha #takeonme #musicade los80 #guitarra #curiosidadesdeguitarra".replace("musicade los80","musicadelos80"))
+ desc="La primera versión de Take On Me, de a-ha, vendió unos 300 discos en el Reino Unido. La regrabaron y tampoco. Con el video que mezclaba lápiz y actores llegó al número 1 en Estados Unidos en octubre de 1985.",q="¿Cuántas veces lo intentás antes de rendirte?",tags="#aha #takeonme #musicade los80 #guitarra #curiosidadesdeguitarra".replace("musicade los80","musicadelos80"),tt={'b': 'regrabaron', 'c': 'tercera'})
 
 v(418,"La primera canción de una computadora","cian","lofi",
  "¿Cuál fue la primera canción que cantó una computadora? ¡Una de una bicicleta! Daisy Bell, en mil novecientos sesenta y uno, en los laboratorios Bell. Arthur Clarke la escuchó, y la puso en la película dos mil uno: la canta HAL cuando lo apagan. ¿Te da ternura o miedo?",
@@ -383,6 +385,8 @@ v(423,"El sonido de cine que salió al azar","oro","epica",
     B = (14, 12, 16)
     c = (t % 4.4) / 4.4
     p = min(1, c / 0.8)
+    if TT:
+        c, p = 0.5, 0.12 + 0.3 * t / TT["x"] if t < TT["x"] - 0.1 else min(1, 0.42 + (t - TT["x"] + 0.1) * 0.5) if t < TT["y"] else min(1, (t - TT["y"]) / 2.2)
     tp.rect(34, 80, 446, 300, fill=(20, 18, 34), outline=(120, 100, 60), w=5)
     N, X0, X1 = 26, 44, 436
     for i in range(N):
@@ -411,4 +415,4 @@ v(423,"El sonido de cine que salió al azar","oro","epica",
                 tp.circle(x + b, y - 34 * s, 12 * s, fill=(88, 70, 60) if f == 0 else (60, 48, 44))
                 tp.rect(x - 22 * s, y - 24 * s, x + 22 * s, min(364, y + 6), fill=(130, 34, 44) if f == 0 else (170, 44, 54), outline=B, w=3, r=8)
 """,size=66,sfx="boom",tit="El sonido más fuerte del cine salió al azar 🎬🔊",alts=("30 voces y un acorde gigante","El sonido que no se pudo repetir"),
- desc="Se llama Deep Note y lo programó James A. Moorer en 1982 para THX: 30 voces que arrancan con alturas al azar y se ordenan en un acorde enorme. Cuando tuvo que regenerarlo, el azar no le dio el mismo resultado.",q="¿Lo escuchaste en el cine?",tags="#thx #cine #deepnote #musica #curiosidadesdeguitarra")
+ desc="Se llama Deep Note y lo programó James A. Moorer en 1982 para THX: 30 voces que arrancan con alturas al azar y se ordenan en un acorde enorme. Cuando tuvo que regenerarlo, el azar no le dio el mismo resultado.",q="¿Lo escuchaste en el cine?",tags="#thx #cine #deepnote #musica #curiosidadesdeguitarra",tt={'x': 'terminan', 'y': 'perdieron'})

@@ -324,15 +324,19 @@ def zapatilla(tp, x, y, s, ang, col, borde):
 
 
 def figura(tp, x, y, s, ropa, pelo=(60, 38, 30), piel=(238, 194, 158), brazos=(18, 18), codos=(0, 0), boca=0.0, borde=(28, 28, 38),
-           falda="corta", largo=True, pant=None, manga=None, barba=None, sombrero=None, guita=None, paso_=0.0, gira=0.0, lentes=False, ojos=True):
+           falda="corta", largo=True, pant=None, manga=None, barba=None, sombrero=None, guita=None, paso_=0.0, gira=0.0, lentes=False, ojos=True,
+           faja=None, panio=None, corona=None):
     """persona de frente, más detallada que monigote; (x, y) = pies, s=1 son unos 205 px de alto.
     falda: "corta", "larga" (hasta el piso) o None (pantalón); brazos: 0 colgando, 90 al costado, 180 arriba; codos: suma al antebrazo.
-    guita: tipo de guitarra ("criolla", "acustica", "electrica"…) o None. Devuelve las dos manos."""
+    guita: tipo de guitarra ("criolla", "acustica", "electrica"…) o None. boca < 0: triste.
+    Para historias bíblicas: faja (cinturón de tela), panio (paño en la cabeza) y corona, cada uno con su color. Devuelve las dos manos."""
     G = lambda v, m=2: max(m, v * s)
     Q = lambda a, b: (x + a * s, y + b * s)
     manga = manga or ropa
     hx = gira * 5
-    if largo:
+    if panio:
+        tp.poly(suave([Q(-31 + hx, -122), Q(-40 + hx, -160), Q(-29 + hx, -200), Q(0 + hx, -212), Q(29 + hx, -200), Q(40 + hx, -160), Q(31 + hx, -122)]), fill=panio, outline=borde, w=G(4))
+    elif largo:
         tp.poly(suave([Q(-28 + hx, -124), Q(-37 + hx, -160), Q(-26 + hx, -198), Q(0 + hx, -209), Q(26 + hx, -198), Q(37 + hx, -160), Q(28 + hx, -124)]), fill=pelo, outline=borde, w=G(4))
     for d in (-1, 1):
         q = paso_ * d
@@ -352,6 +356,8 @@ def figura(tp, x, y, s, ropa, pelo=(60, 38, 30), piel=(238, 194, 158), brazos=(1
     else:
         cu = [(-30, -64), (-33, -122), (-15, -146), (15, -146), (33, -122), (30, -64)]
     tp.poly(suave([Q(*c) for c in cu]), fill=ropa, outline=borde, w=G(5))
+    if faja:
+        tp.poly([Q(-25, -102), Q(25, -102), Q(27, -88), Q(-27, -88)], fill=faja, outline=borde, w=G(3))
     hom = 21 if falda else 27
     manos = []
     if guita:
@@ -372,6 +378,13 @@ def figura(tp, x, y, s, ropa, pelo=(60, 38, 30), piel=(238, 194, 158), brazos=(1
     if barba:
         tp.poly(suave([Q(-26 + hx, -174), Q(-23 + hx, -150), Q(0 + hx, -138), Q(23 + hx, -150), Q(26 + hx, -174), Q(12 + hx, -164), Q(-12 + hx, -164)]), fill=barba, outline=borde, w=G(3))
     tp.poly(suave([Q(-29 + hx, -168), Q(-31 + hx, -190), Q(-14 + hx, -207), Q(14 + hx, -207), Q(31 + hx, -190), Q(29 + hx, -168), Q(17 + hx, -188), Q(-4 + hx, -193), Q(-19 + hx, -185)]), fill=pelo, outline=borde, w=G(3))
+    if panio:
+        tp.poly(suave([Q(-32 + hx, -164), Q(-35 + hx, -190), Q(-16 + hx, -212), Q(16 + hx, -212), Q(35 + hx, -190), Q(32 + hx, -164), Q(23 + hx, -186), Q(0 + hx, -192), Q(-23 + hx, -186)]), fill=panio, outline=borde, w=G(3))
+        tp.line([Q(-31 + hx, -189), Q(-15 + hx, -198), Q(15 + hx, -198), Q(31 + hx, -189)], G(5), faja or borde)
+    if corona:
+        tp.poly([Q(-27 + hx, -190), Q(-30 + hx, -224), Q(-15 + hx, -208), Q(0 + hx, -229), Q(15 + hx, -208), Q(30 + hx, -224), Q(27 + hx, -190)], fill=corona, outline=borde, w=G(3))
+        for d in (-1, 0, 1):
+            tp.circle(*Q(d * 15 + hx, -198), G(3.4), fill=(214, 60, 70))
     if sombrero:
         tp.poly(suave([Q(-19 + hx, -190), Q(-16 + hx, -219), Q(16 + hx, -219), Q(19 + hx, -190)]), fill=sombrero, outline=borde, w=G(3))
         tp.ellipse(*Q(-44 + hx, -199), *Q(44 + hx, -183), fill=sombrero, outline=borde, w=G(3))
@@ -386,6 +399,21 @@ def figura(tp, x, y, s, ropa, pelo=(60, 38, 30), piel=(238, 194, 158), brazos=(1
     if boca > 0.05:
         a, b = Q(m, -157)
         tp.ellipse(a - G(6), b - G(2 + 3 * boca), a + G(6), b + G(2 + 5 * boca), fill=(170, 44, 54), outline=borde, w=G(2))
+    elif boca < 0:
+        tp.arc(*Q(m, -151), G(8), 210, 330, G(3), borde if barba is None else (250, 236, 226))
     else:
         tp.arc(*Q(m, -163), G(8), 25, 155, G(3), borde if barba is None else (250, 236, 226))
     return manos
+
+
+def lira(tp, x, y, s, col, borde, ang=0, t=0.0, cuerdas=(250, 240, 214)):
+    """arpa chica de mano (el kinor de David); (x, y) = centro, s=1 son unos 100 px de alto; pasándole t vibran las cuerdas"""
+    f, G = giro(x, y, s, ang), lambda v: max(1.6, v * s)
+    for g, c in ((13, borde), (7, col)):
+        for d in (-1, 1):
+            tp.line([f(d * 14, 32), f(d * 31, 18), f(d * 38, -8), f(d * 35, -30), f(d * 28, -48)], G(g), c)
+        tp.line([f(-37, -47), f(37, -47)], G(g), c)
+    for i in range(6):
+        u = -19 + i * 7.6
+        tp.line([f(u, -44), f(u * 0.85 + (1.8 * math.sin(t * 40 + i) if t else 0), -6), f(u * 0.7, 30)], G(2), cuerdas)
+    tp.poly([f(-25, 22), f(25, 22), f(18, 45), f(-18, 45)], fill=col, outline=borde, w=G(4))

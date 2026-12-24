@@ -255,11 +255,13 @@ v(397,"Se vengó de la aerolínea con una canción","azul","folk",
     for j in range(3):
         tp.line([f(34 + 4 * j, -8 + 6 * j), g(6 + 5 * j, 12 + 9 * j)], 2, (226, 230, 238))
     n = min(1.0, ((t * 0.3) % 1.4))
+    if TT:
+        n = 1 if t < TT["d"] - 0.1 else max(0, min(1, (t - TT["s"]) / max(0.4, TT["m"] - TT["s"])))
     tp.rect(44, 310, 436, 322, fill=(214, 222, 236), r=6)
     tp.rect(44, 310, 52 + 384 * n, 322, fill=ROJO, r=6)
     tp.text(240, 345, "{:,} VISTAS".format(int(1000000 * n)).replace(",", "."), "arialblack", 29, TINTA)
 """,size=66,sfx="boom",tit="Le rompieron la guitarra y se vengó cantando ✈️🎸",alts=("La canción que le ganó a una aerolínea","1 millón de vistas en 4 días"),
- desc="En 2008 a Dave Carroll le rompieron su guitarra Taylor en un vuelo y le negaron el reclamo. En julio de 2009 subió la canción United Breaks Guitars: un millón de vistas en cuatro días.",q="¿Te pasó algo así?",tags="#guitarra #musicos #viajes #historiasdemusica #curiosidadesdeguitarra")
+ desc="En 2008 a Dave Carroll le rompieron su guitarra Taylor en un vuelo y le negaron el reclamo. En julio de 2009 subió la canción United Breaks Guitars: un millón de vistas en cuatro días.",q="¿Te pasó algo así?",tags="#guitarra #musicos #viajes #historiasdemusica #curiosidadesdeguitarra",tt={'d': 'Dave', 's': 'la subio', 'm': 'millon'})
 
 v(398,"Cincuenta años sin hacer un solo","oro","blues",
  "¡Cincuenta años en la misma banda, y casi nunca hizo un solo! Freddie Green tocaba la guitarra con Count Basie. Nada de lucirse: cuatro golpes por compás, parejos como un reloj. Por eso lo llamaban Míster Ritmo. ¿Vos sos más de ritmo o de solos?",
