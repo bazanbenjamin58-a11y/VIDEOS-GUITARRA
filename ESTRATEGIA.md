@@ -23,6 +23,9 @@ Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 6. **Reels de prueba** (solo a no seguidores): Instagram los da a cuentas más grandes; revisar al llegar a 200 seguidores.
 7. **TikTok**: el usuario lo dejó de lado el 12-12 ("me interesa más Instagram"). No publicar ahí sin su ok.
 
+8. **Perfil** (solo lo puede cambiar el usuario en la app; pedido el 24-12): Nombre "Mundo Guitarra: acordes y tips" (Instagram lo usa en las búsquedas) y tres fijados:
+   DhFwkeVBFJB (el acorde que hace abandonar), DgY4TpNBGoR (día 1, semana 2, mes 1) y DhVSbcMDFfG (carrusel de los 8 acordes).
+
 ## Reglas
 1. Temas: solo música, guitarras e historias bíblicas de música (1 por día como máximo). Sin repetir temas ni personas (`TEMAS_HECHOS.md`).
 2. Caption: gancho, dato, pregunta, invitación a seguir y 5 hashtags.
