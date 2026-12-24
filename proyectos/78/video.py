@@ -17,7 +17,7 @@ CFG = dict(num=78, nombre="Miriam y los panderos", voz="Charon", rate="+0%", est
 def pandero(tp, w, h, t, ki):
     for j in range(3):
         y = h - 60 - j * 26
-        pts = [(x, y + 10 * math.sin(x / 40 + t * 3 + j)) for x in range(0, int(w) + 20, 20)]
+        pts = [(x, y + 10 * math.sin(x / 40 + t * 3 + j)) for x in range(26, int(w) - 24, 14)]
         tp.line(pts, 8, (70, 120, 190))
     cx, cy = w / 2 + 12 * math.sin(t * 14), h / 2 - 30
     tp.circle(cx, cy, 120, fill=(235, 215, 170), outline=MADERA, w=16)
