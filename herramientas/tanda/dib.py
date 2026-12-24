@@ -14,7 +14,7 @@ for k,n in enumerate(nums):
     for txt,_ in m.SPEC['gancho']:
         w=Pen(Image.new('RGB',(9,9)),1).textsize(txt,'arialblack',96 if len(txt)<=12 else 80)[0]+70
         if w>980: an.append((n,txt,round(w)))
-    for j,t in enumerate((1.15,3.6)):
+    for j,t in enumerate([float(x) for x in os.environ.get('T','1.15,3.6').split(',')][:2]):
         im=Image.new('RGBA',((480+60)*2,(380+60)*2),(120,120,120,255)); tp=Pen(im,2,ox=30,oy=30)
         try:
             comun.fondo_tarjeta(tp,480,380); m.dibujo(tp,480,380,t,1.0)

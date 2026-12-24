@@ -402,5 +402,45 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 389 El instrumento que se llama madera
 - 390 Un cuarteto arriba de cuatro helicópteros
 - 391 El baño donde se afinó la bossa nova
+- 392 La radio nació cantando en Nochebuena
+- 393 El riff que nació medio dormido
+- 394 El micrófono hecho en un tocadiscos
+- 395 La guitarra millonaria olvidada en un tren
+- 396 La guitarra que Prince tiró al aire
+- 397 Se vengó de la aerolínea con una canción
+- 398 Cincuenta años sin hacer un solo
+- 399 El himno que se llama como un desodorante
+- 400 El globo de plomo que voló
+- 401 Un scratch de DJ sin DJ
+- 402 Veintitrés veces le dijeron que no
+- 403 La guitarra que no tenía curvas
+- 404 La palanca que inventó un mecánico de motos
+- 405 La traba que salvó a la palanca
+- 406 El pedal que vale más que tu guitarra
+- 407 La catedral escondida en tu ampli
+- 408 La guitarra que le robó las efes al violín
+- 409 El micrófono torcido a propósito
+- 410 Un millón de dólares por la barba
+- 411 La banda que se llama como su profe
+- 412 El bluesman que practicaba en un cementerio
+- 413 El apellido falso de los Ramones
+- 414 La guitarra escondida en Netflix
+- 415 La canción que puede salvar una vida
+- 416 La canción que suena sola en el desierto
+- 417 El hit que fracasó dos veces
+- 418 La primera canción de una computadora
+- 419 El concierto para 2.292 plantas
+- 420 La música que te hace gastar
+- 421 La ruta que toca música… desafinada
+- 422 El Walkman era para dos
+- 423 El sonido de cine que salió al azar
+- 424 La voz que nadie podía escuchar
+- 425 El órgano que toca una cueva
+- 426 El órgano que toca el mar
+- 427 El instrumento que hacen las termitas
+- 428 El instrumento que salió de un barril
+- 429 El gaitero condenado por su gaita
+- 430 Tocó la guitarra mientras lo operaban
+- 431 El pez que reconoce a Bach
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

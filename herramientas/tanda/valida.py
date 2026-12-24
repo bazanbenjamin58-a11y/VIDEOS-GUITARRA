@@ -7,7 +7,7 @@ import collections
 V=[]
 def v(num,nombre,pal,mus,texto,g,hasta,err,sello,fondos,poses,tarj,preg,*a,**k): V.append((num,texto,g,hasta,err,fondos,poses,tarj,preg,k,sello,a))
 import glob
-src='\n'.join(open(f).read() for f in sorted(glob.glob(os.environ['SC']+'/t21/[c-h][0-9].py')))
+src='\n'.join(open(f).read() for f in sorted(glob.glob(os.environ['SC']+'/t21/[c-m][0-9].py')))
 exec(src)
 uso=collections.Counter()
 for num,texto,g,hasta,err,fondos,poses,tarj,preg,k,sello,a in V:
