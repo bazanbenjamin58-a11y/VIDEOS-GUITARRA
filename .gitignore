@@ -4,3 +4,5 @@ trabajo/*
 trabajo/estilos_2d/*
 !trabajo/estilos_2d/gemini_*.pcm
 hoja*.jpg
+# desde el 186 los MP4 no van al repositorio (ya pesa 4,6 GB): quedan en Higgsfield, con su link en la cola
+listos/*.mp4
