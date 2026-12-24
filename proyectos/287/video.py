@@ -17,7 +17,7 @@ CFG = dict(num=287, nombre='La guitarra con un plato de metal', voz="Charon", ra
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "DOBRO", AC)
     g = 1 + 0.03 * math.sin(t * 9)
-    P.rayos(tp, 162, 246, 118, 127 + 4 * math.sin(t * 9), 22, COLOR, t, 7)
+    P.rayos(tp, 162, 238, 114, 122 + 4 * math.sin(t * 9), 22, COLOR, t, 7)
     tp.rect(300, 226, 470, 262, fill=(74, 44, 28), outline=TINTA, w=4)
     for i in range(6):
         tp.line([(318 + i * 26, 228), (318 + i * 26, 260)], 3, (226, 214, 180))

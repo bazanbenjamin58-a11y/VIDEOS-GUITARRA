@@ -271,3 +271,15 @@ def cartel(tp, x, y, w, h, s, fondo, col, ang=0, size=40, borde=None):
     f = giro(x, y, 1, ang)
     tp.poly([f(-w / 2, -h / 2), f(w / 2, -h / 2), f(w / 2, h / 2), f(-w / 2, h / 2)], fill=fondo, outline=borde, w=5)
     tp.text(x, y, s, "arialblack", min(size, (w - 16) / (0.7 * len(s))), col)
+
+
+def suave(pts, n=6):
+    """puntos de una silueta cerrada con curvas (Catmull-Rom) en vez de esquinas"""
+    m, out = len(pts), []
+    for i in range(m):
+        a, b, c, d = pts[i - 1], pts[i], pts[(i + 1) % m], pts[(i + 2) % m]
+        for k in range(n):
+            u = k / n
+            out.append(tuple(0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u
+                                    + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3) for j in (0, 1)))
+    return out
