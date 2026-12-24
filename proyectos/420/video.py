@@ -72,7 +72,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     420, "naranja", "bossa", ['ESTA MÚSICA TE', 'HACE GASTAR MÁS', 'EN EL SÚPER'], 'investigador', 'musica', '¡OJO!',
-    fondos=[(None, 128), ('lenta', 120), ('rapida', 134)],
+    fondos=[(None, 137), ('lenta', 102), ('rapida', 134)],
     poses=[(None, 'señala'), ('musica', 'susto'), ('investigador', 'explica'), ('lenta', 'explica'), ('rapida', 'festeja'), ('Que musica', 'señala')],
     dibujo=dibujo,
     tarjetas=[('investigador', 'lenta', 'UN EXPERIMENTO', 'DE 1982'), ('lenta', 'rapida', 'MÚSICA LENTA:', 'CAMINÁS Y COMPRÁS MÁS'), ('rapida', 'Que musica', 'MÚSICA RÁPIDA:', 'SALÍS ANTES')],

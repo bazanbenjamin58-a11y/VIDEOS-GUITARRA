@@ -205,7 +205,7 @@ v(419,"El concierto para 2.292 plantas","verde","vals",
 v(420,"La música que te hace gastar","naranja","bossa",
  "¡El supermercado te cambia la velocidad con la música! Un investigador, Ronald Milliman, lo probó en mil novecientos ochenta y dos: con música lenta, la gente caminaba más despacio… ¡y compraba más! Con música rápida, salía antes. La próxima vez, prestá atención. ¿Qué música suena en el tuyo?",
  ["ESTA MÚSICA TE","HACE GASTAR MÁS","EN EL SÚPER"],"investigador","musica","¡OJO!",
- [(None,128),("lenta",120),("rapida",134)],[(None,"señala"),("musica","susto"),("investigador","explica"),("lenta","explica"),("rapida","festeja"),("Que musica","señala")],
+ [(None,137),("lenta",102),("rapida",134)],[(None,"señala"),("musica","susto"),("investigador","explica"),("lenta","explica"),("rapida","festeja"),("Que musica","señala")],
  [("investigador","lenta","UN EXPERIMENTO","DE 1982"),("lenta","rapida","MÚSICA LENTA:","CAMINÁS Y COMPRÁS MÁS"),("rapida","Que musica","MÚSICA RÁPIDA:","SALÍS ANTES")],
  ("Que musica","¿Qué suena","en tu súper?"),"izq","barrido","notas","""
     c = t % 5.6

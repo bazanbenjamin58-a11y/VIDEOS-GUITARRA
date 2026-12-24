@@ -442,5 +442,45 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 429 El gaitero condenado por su gaita
 - 430 Tocó la guitarra mientras lo operaban
 - 431 El pez que reconoce a Bach
+- 432 Lamento boliviano no es de los Enanitos
+- 433 El profesor que escribió el himno del Mundial
+- 434 La canción de la bandera es de una ópera
+- 435 La marcha que se vendió por monedas
+- 436 El duelo de guitarras que creó un día
+- 437 La voz que no querían en el coro
+- 438 Las canciones que se bordaban
+- 439 El que escribió rancheras silbando
+- 440 El artista revelación de setenta y dos años
+- 441 El merengue de las avispas de la Biblia
+- 442 El recital mudo de la Antártida
+- 443 El grito del chamamé tiene nombre
+- 444 Los tambores que hablan entre sí
+- 445 La argentina que llevó la guitarra a Moscú
+- 446 La Macarena en realidad era Diana
+- 447 La cuerda que dirige una pelea
+- 448 El baterista de un solo brazo
+- 449 El que compone con la mirada
+- 450 El guitarrista que tocó con los pies para el Papa
+- 451 La percusionista que escucha con los pies
+- 452 El médico que hacía tapping en 1965
+- 453 El zumbido que quedó en el disco
+- 454 Las mujeres que hacían las Gibson
+- 455 La guitarra que nadie encontró
+- 456 El color de tu guitarra salió de un auto
+- 457 El repuesto que terminó de cenicero
+- 458 La canción que mantuvo una olla popular
+- 459 La orquesta de elefantes
+- 460 La partitura que pide cañones
+- 461 La canción hecha para relajarte
+- 462 El que leía la música con los dedos
+- 463 El primer ídolo que hizo desmayar gente
+- 464 El romano que descubrió que cantaban
+- 465 El cuerno que inventó la palabra jubileo
+- 466 El rey que no quiso música
+- 467 Los músicos que Jesús mandó afuera
+- 468 Cuándo NO hay que sacar la guitarra
+- 469 El platillo de la carta de Pablo
+- 470 Los árboles que aplauden en la Biblia
+- 471 La fiesta de despedida que no fue
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
