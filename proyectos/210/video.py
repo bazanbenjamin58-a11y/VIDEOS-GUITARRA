@@ -15,7 +15,7 @@ CFG = dict(num=210, nombre='La llavecita que cambia todo', voz="Charon", rate="+
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.1, 0.25)
+    k = P.paso(t, TT, "x", dur=0.3)
     P.tit(tp, w, "MÁSTIL" if k < 0.5 else "PUENTE", AC)
     tp.rect(35, 95, 445, 235, fill=(214, 70, 60), outline=TINTA, w=5, r=14)
     for i, x in enumerate((120, 240, 360)):
@@ -44,4 +44,4 @@ SPEC = P.spec(
     tarjetas=[('mastil', 'puente', 'LADO DEL MÁSTIL:', 'REDONDA Y OSCURA'), ('puente', 'vibra', 'LADO DEL PUENTE:', 'BRILLANTE Y FILOSA'), ('vibra', 'dejas', 'LA CUERDA VIBRA', 'DISTINTO')],
     preg=('dejas', '¿Dónde la dejás', 'siempre?'),
     lado='izq', transicion='circulo', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Hacia el puente'})

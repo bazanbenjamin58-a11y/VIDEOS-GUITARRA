@@ -179,7 +179,7 @@ v(339,"La novia que corrigió a Spinetta","violeta","vals",
     tp.poly([(cx - 5, cy + 22), (cx + 7, cy + 22), (cx + 1, cy + 10)], fill=(222, 170, 140))
     tp.ellipse(cx - 15, cy + 38, cx + 15, cy + 50, fill=(210, 80, 90))
     tp.rect(258, 104, 442, 336, fill=papel, outline=som, w=4, r=5)
-    k = P.ida_vuelta(t, 0.6, 1.2)
+    k = P.paso(t, TT, "x", dur=1.2)
     for i in range(6):
         y = 132 + i * 34
         tp.line([(276, y), (276 + (146 - (i * 37) % 50), y)], 7, (170, 160, 176))
@@ -191,7 +191,7 @@ v(339,"La novia que corrigió a Spinetta","violeta","vals",
     if k > 0.9:
         P.corazon(tp, 408, 310, 14 + 2 * math.sin(t * 6), (226, 50, 70))
 """,size=62,sfx="magia",tit="La novia le corrigió la letra a Spinetta 📝🎸",alts=("¿Catálogo de ropa interior?","La historia de Muchacha ojos de papel"),
- desc="Luis Alberto Spinetta tenía 19 años cuando grabó Muchacha (ojos de papel), dedicada a su novia Cristina Bustamante. Ella contó que una imagen de la letra le sonaba a catálogo de ropa interior, y lo ayudó con la versión final.",q="¿A quién le mostrás tus temas primero?",tags="#guitarra #spinetta #almendra #rocknacional #curiosidadesdeguitarra")
+ desc="Luis Alberto Spinetta tenía 19 años cuando grabó Muchacha (ojos de papel), dedicada a su novia Cristina Bustamante. Ella contó que una imagen de la letra le sonaba a catálogo de ropa interior, y lo ayudó con la versión final.",q="¿A quién le mostrás tus temas primero?",tags="#guitarra #spinetta #almendra #rocknacional #curiosidadesdeguitarra",tt={'x': 'la cambiaron'})
 
 v(340,"El videojuego que entró a la biblioteca","lima","pop",
  "¡La música de Mario Bros está guardada en la Biblioteca del Congreso de Estados Unidos! La compuso Koji Kondo, en mil novecientos ochenta y cinco, para una consola con apenas cinco canales de sonido. En dos mil veintitrés fue la primera música de un videojuego en entrar al registro. ¿La tarareaste recién?",

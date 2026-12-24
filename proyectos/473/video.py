@@ -16,7 +16,7 @@ CFG = dict(num=473, nombre='La receta de Santiago para cada ánimo', voz="Charon
 
 def dibujo(tp, w, h, t, ki):
     B = (30, 40, 50)
-    c = (t % 5) / 5
+    c = P.tramo(t, TT, "x", 2.1, 4.6) / 5
     f = smooth(min(1, max(0, (c - 0.42) / 0.1))) * (1 - smooth(min(1, max(0, (c - 0.92) / 0.08))))
     P.tit(tp, w, "1 POR DÍA", AC, m=40)
     x, y = 122, 176
@@ -67,4 +67,4 @@ SPEC = P.spec(
     tarjetas=[('Santiago', 'contento', '¿TRISTE? ORÁ.', 'SANTIAGO 5:13'), ('contento', 'lejos', '¿CONTENTO?', '¡CANTÁ!'), ('lejos', 'Hoy', 'PARA GENTE LEJOS', 'DE SU CASA')],
     preg=('Hoy', '¿Orar', 'o cantar?'),
     lado='izq', transicion='persiana', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Estas contento'})

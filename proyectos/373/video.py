@@ -19,7 +19,8 @@ def dibujo(tp, w, h, t, ki):
     x0, x1, y0, dy = 34, 446, 128, 23
     dx = (x1 - x0) / 13
     tp.rect(x0, y0 - 14, x1, y0 + 5 * dy + 14, fill=(105, 65, 40), r=6)
-    n = int(t * 1.1) % 5
+    d = t - TT["x"] if TT else t % 5
+    n = 0 if d < 0 else min(4, int(d / 0.5)) if d < 3 else int(d * 1.1) % 5
     formas = (("C", 0, 3, ((5, 3), (4, 2), (2, 1)), (230, 70, 60)), ("A", 3, 5, ((5, 3), (4, 5), (3, 5), (2, 5), (1, 3)), (245, 150, 40)), ("G", 5, 8, ((6, 8), (5, 7), (4, 5), (3, 5), (2, 5), (1, 8)), (60, 170, 90)), ("E", 8, 10, ((6, 8), (5, 10), (4, 10), (3, 9), (2, 8), (1, 8)), (40, 130, 220)), ("D", 10, 13, ((4, 10), (3, 12), (2, 13), (1, 12)), (150, 80, 200)))
     a, b, c = formas[n][1], formas[n][2], formas[n][4]
     tp.rect(x0 + max(0, a - 1) * dx + 2, y0 - 12, x0 + b * dx - 2, y0 + 5 * dy + 12, fill=P.lerp3((105, 65, 40), c, 0.55), r=5)
@@ -47,4 +48,4 @@ SPEC = P.spec(
     tarjetas=[('Son cinco', 'En ingles', 'DO, LA, SOL,', 'MI Y RE'), ('En ingles', 'Las corres', 'C-A-G-E-D:', 'ENJAULADO'), ('Las corres', 'Cual', 'SE ENGANCHAN', 'UNA CON OTRA')],
     preg=('Cual', '¿Cuál de las cinco', 'te cuesta más?'),
     lado='izq', transicion='fundido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Do'})

@@ -17,7 +17,7 @@ CFG = dict(num=424, nombre='La voz que nadie podía escuchar', voz="Charon", rat
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "EL DIBUJO DE UNA VOZ", AC, m=36)
     B = (58, 32, 16)
-    u = P.ida_vuelta(t, 1.4, 0.35)
+    u = P.paso(t, TT, "x", dur=0.4)
     q = lambda k: math.sin(k * 0.55) * math.sin(k * 0.083) * (0.5 + 0.5 * math.sin(k * 0.021))
     tp.poly([(54, 92), (54, 226), (152, 186), (152, 134)], fill=(214, 164, 84), outline=B, w=5)
     for i in range(1, 4):
@@ -63,4 +63,4 @@ SPEC = P.spec(
     tarjetas=[('En mil', 'Nadie', '1860: UNA CANCIÓN', 'DIBUJADA EN PAPEL'), ('Nadie', 'computadora', '148 AÑOS SIN QUE', 'NADIE LA OYERA'), ('computadora', 'Que voz', 'EN 2008, UNA PC', 'LA HIZO SONAR')],
     preg=('Que voz', '¿Qué voz', 'guardarías vos?'),
     lado='izq', transicion='fundido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Una computadora'})

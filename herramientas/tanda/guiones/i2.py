@@ -113,7 +113,7 @@ v(403,"La guitarra que no tenía curvas","naranja","blues",
  [("chico","cajas","LA ARMÓ DE CHICO","EN LA ESCUELA"),("cajas","Gretsch","COMO LAS GUITARRAS","DE CAJA DE CIGARROS"),("Gretsch","Vos","EN 1958 SE LA","FABRICÓ GRETSCH")],
  ("Vos","¿Tocarías","con una así?"),"der","fundido","notas","""
     P.tit(tp, w, "¿CURVAS? NO, GRACIAS", AC, m=36)
-    u = P.ida_vuelta(t, 0.9, 0.5)
+    u = P.paso(t, TT, "x", dur=0.6)
     B = (40, 22, 14)
     C = [(-96, 0), (-84, -56), (-38, -72), (6, -48), (42, -58), (76, -34), (84, 0), (76, 34), (42, 58), (6, 48), (-38, 72), (-84, 56)]
     R = [(-104, 0), (-104, -62), (-42, -62), (6, -62), (44, -62), (92, -62), (92, 0), (92, 62), (44, 62), (6, 62), (-42, 62), (-104, 62)]
@@ -140,7 +140,7 @@ v(403,"La guitarra que no tenía curvas","naranja","blues",
     tp.text(364, 312, "CIGARROS", "arialblack", 21, (150, 44, 30))
     tp.line([s(-54, 28), s(54, 28)], 4, (150, 44, 30))
 """,size=66,sfx="boom",tit="¿Quién dijo que tenía que tener curvas? 🟥🎸",alts=("La guitarra cuadrada de Bo Diddley","De una caja de cigarros al rock and roll"),
- desc="Bo Diddley armó su primera guitarra rectangular en la escuela, en Chicago, siguiendo la tradición de las guitarras hechas con cajas de cigarros. En 1958 Gretsch le fabricó la suya.",q="¿Vos tocarías con una así?",tags="#bodiddley #gretsch #rockandroll #guitarra #curiosidadesdeguitarra")
+ desc="Bo Diddley armó su primera guitarra rectangular en la escuela, en Chicago, siguiendo la tradición de las guitarras hechas con cajas de cigarros. En 1958 Gretsch le fabricó la suya.",q="¿Vos tocarías con una así?",tags="#bodiddley #gretsch #rockandroll #guitarra #curiosidadesdeguitarra",tt={'x': 'cuadrada'})
 
 v(404,"La palanca que inventó un mecánico de motos","turquesa","rock",
  "¡Esta palanca de guitarra la inventó un mecánico de motos! Paul Bigsby corría carreras y fabricaba sus propias piezas. Un día, Merle Travis le llevó un vibrato que desafinaba. En vez de arreglarlo, ¡hizo uno nuevo! Y adentro puso un resorte… ¡de moto! ¿Tu guitarra tiene palanca?",

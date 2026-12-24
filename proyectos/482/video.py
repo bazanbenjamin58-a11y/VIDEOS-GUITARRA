@@ -16,8 +16,8 @@ CFG = dict(num=482, nombre='Los que tocan con números', voz="Charon", rate="+0%
 
 def dibujo(tp, w, h, t, ki):
     tonos = (("SOL", ("Sol", "Do", "Re")), ("DO", ("Do", "Fa", "Sol")), ("LA", ("La", "Re", "Mi")))
-    k = int(t / 3) % 3
-    f = (t / 3) % 1
+    k = P.fase(t, TT, ("b", "c"), 3)
+    f = max(0, min(0.99, (t - (0, TT.get("b", 3), TT.get("c", 6))[k]) / 3))
     P.tit(tp, w, "TONO: " + tonos[k][0], AC, m=44)
     B = (20, 40, 32)
     cols = ((255, 214, 90), (130, 220, 255), (255, 150, 130))
@@ -58,4 +58,4 @@ SPEC = P.spec(
     tarjetas=[('truco', 'piden', '1 = EL ACORDE', 'PRINCIPAL'), ('piden', 'miles', 'OTRO TONO,', 'MISMO PAPEL'), ('miles', 'Lo probaste', '1 - 4 - 5: MILES', 'DE TEMAS')],
     preg=('Lo probaste', '¿Lo', 'probaste?'),
     lado='izq', transicion='fundido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'piden otro', 'c': 'Con uno'})

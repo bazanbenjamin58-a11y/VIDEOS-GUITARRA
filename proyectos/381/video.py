@@ -16,7 +16,7 @@ CFG = dict(num=381, nombre='Cuánto aguanta tu oído', voz="Charon", rate="+0%",
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "¿CUÁNTO AGUANTA?", AC, m=40)
-    n = int(t * 1.2) % 6
+    n = int(t * 1.2) % 6 if not TT else 5 if t < TT["b"] or t >= TT["d"] else 0 if t < TT["c"] else min(4, 1 + int(4 * (t - TT["c"]) / (TT["d"] - TT["c"])))
     f = (t * 1.2) % 1
     for i, (d, h, s) in enumerate(((85, 480, "8 HORAS"), (88, 240, "4 HORAS"), (91, 120, "2 HORAS"), (94, 60, "1 HORA"), (97, 30, "30 MIN"), (100, 15, "15 MIN"))):
         y = 92 + i * 44
@@ -42,4 +42,4 @@ SPEC = P.spec(
     tarjetas=[('A ochenta', 'Pero cada', '85 DECIBELES:', '8 HORAS'), ('Pero cada', 'A cien', '+3 DECIBELES:', 'LA MITAD'), ('A cien', 'Te quedaron', '100 DECIBELES:', '15 MINUTOS')],
     preg=('Te quedaron', '¿Te zumbaron', 'los oídos?'),
     lado='izq', transicion='barrido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'ochenta y cinco', 'c': 'cada tres', 'd': 'A cien'})

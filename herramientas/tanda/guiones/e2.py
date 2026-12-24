@@ -230,7 +230,7 @@ v(282,"Wonderwall con dos dedos quietos","lima","pop",
           ("SOL", ((6, 3, "2"), (5, 2, "1")), ((4, "O"), (3, "O"))),
           ("REsus4", ((3, 2, "1"),), ((6, "X"), (5, "X"), (4, "O"))),
           ("LA7sus4", ((4, 2, "1"), (3, 2, "2")), ((6, "X"), (5, "O"))))
-    i = int(t * 0.9) % 4
+    i = P.fase(t, TT, ("b", "c", "d"), 1.1) if not TT or t < TT["e"] else int((t - TT["e"]) * 1.2) % 4
     u = (t * 0.9) % 1
     n, mov, arr = ac[i]
     P.tit(tp, w, n, COLOR)
@@ -247,7 +247,7 @@ v(282,"Wonderwall con dos dedos quietos","lima","pop",
     for j in range(4):
         tp.circle(338 + j * 30, 150, 11 if j == i else 7, fill=COLOR if j == i else (90, 110, 90))
 """,size=64,tit="Wonderwall con dos dedos quietos 🎸🔥",alts=("El truco de los dos dedos clavados","Tocá Oasis hoy mismo"),
- desc="El secreto de Wonderwall: anular y meñique quedan fijos en el tercer traste de la segunda y la primera. Los acordes son Mim7, Sol, REsus4 y LA7sus4, con capo en el segundo traste para que suene como el disco.",q="¿Te sale?",tags="#guitarra #wonderwall #oasis #acordes #curiosidadesdeguitarra")
+ desc="El secreto de Wonderwall: anular y meñique quedan fijos en el tercer traste de la segunda y la primera. Los acordes son Mim7, Sol, REsus4 y LA7sus4, con capo en el segundo traste para que suene como el disco.",q="¿Te sale?",tags="#guitarra #wonderwall #oasis #acordes #curiosidadesdeguitarra",tt={'b': 'Sol', 'c': 'Re sus', 'd': 'La siete', 'e': 'Ya suena'})
 
 v(283,"El dibujo que te dice qué acordes van","cian","lofi",
  "¡Este dibujo te dice qué acordes van juntos! Se llama círculo de quintas. Elegí uno, por ejemplo Do. Sus vecinos, Fa y Sol, son sus mejores amigos: con esos tres ya armás una canción. ¿Te queda alto para cantar? Corré los tres un lugar, y listo. ¿En qué tono cantás vos?",

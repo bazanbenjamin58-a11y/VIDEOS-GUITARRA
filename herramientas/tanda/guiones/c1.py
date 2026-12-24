@@ -324,9 +324,12 @@ v(224,"Cincuenta años en un altillo","naranja","folk",
  [(None,114),("Lennon",87),("remataron",91)],[(None,"señala"),("altillo","susto"),("Era","explica"),("perdida","explica"),("remataron","festeja"),("Que hay","señala")],
  [("Era","perdida","LA DE 12 CUERDAS","DE JOHN LENNON"),("perdida","remataron","LA ENCONTRARON","POR UNA MUDANZA"),("remataron","Que hay","CASI 3 MILLONES","DE DÓLARES")],
  ("Que hay","¿Qué hay en","tu altillo?"),"izq","circulo","luces","""
-    k = P.ida_vuelta(t, 0.8, 0.8)
+    k = P.paso(t, TT, "x", dur=2.0)
     m = int(2857500 * k)
-    P.tit(tp, w, "US$ " + f"{m:,}".replace(",", "."), AC)
+    P.tit(tp, w, "US$ " + f"{m:,}".replace(",", ".") if k > 0 else "¿QUÉ HAY ADENTRO?", AC, m=44 if k > 0 else 38)
+    if k == 0:
+        for j in range(3):
+            tp.text(150 + 90 * j, 150 - 14 * math.sin(t * 3 + j * 1.3), "?", "arialblack", 54 + 8 * math.sin(t * 4 + j), P.lerp3(AC, WHITE, 0.25 * j))
     if k > 0.05:
         for j in range(9):
             a = math.radians(-170 + j * 20 + 4 * math.sin(t * 2))
@@ -349,7 +352,7 @@ v(224,"Cincuenta años en un altillo","naranja","folk",
         u = (t * 0.25 + i * 0.1) % 1
         tp.circle(40 + (i * 97) % 400, 340 - 240 * u, 3, fill=(200, 170, 130))
 """,size=60,tit="50 años en un altillo… y valía millones 😱🎸",alts=("La guitarra perdida de Lennon","La encontraron por una mudanza"),
- desc="La Framus de 12 cuerdas que John Lennon usó en los 60 apareció en un altillo después de medio siglo. En mayo de 2024 se remató en 2,85 millones de dólares.",q="¿Qué hay en tu altillo?",tags="#guitarra #johnlennon #beatles #guitarrafamosa #curiosidadesdeguitarra")
+ desc="La Framus de 12 cuerdas que John Lennon usó en los 60 apareció en un altillo después de medio siglo. En mayo de 2024 se remató en 2,85 millones de dólares.",q="¿Qué hay en tu altillo?",tags="#guitarra #johnlennon #beatles #guitarrafamosa #curiosidadesdeguitarra",tt={'x': 'la remataron'})
 
 v(225,"El tema que era aburrido","rojo","pop",
  "Este temazo… ¡al principio era aburrido! Mark Knopfler compuso Sultans of Swing en una guitarra de metal, y le parecía soso. Un día se compró una Strat, la enchufó… ¡y el tema cobró vida! A veces no falta talento: falta cambiar algo. ¿Te pasó con un tema tuyo?",

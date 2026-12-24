@@ -16,7 +16,7 @@ CFG = dict(num=207, nombre='Por qué zumba tu guitarra', voz="Charon", rate="+0%
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "BZZZZZ", AC)
-    k = int(t / 1.5) % 3
+    k = P.fase(t, TT, ("b", "c"), 1.5)
     x0, x1 = 40, 440
     tp.rect(x0, 215, x1, 290, fill=(105, 65, 40), r=6)
     tp.rect(x0 - 14, 192, x0 + 6, 290, fill=(245, 240, 225), r=4)
@@ -44,4 +44,4 @@ SPEC = P.spec(
     tarjetas=[('aire', 'primeros', 'AL AIRE:', 'LA CEJUELA'), ('primeros', 'levantado', 'PRIMEROS TRASTES:', 'EL MÁSTIL'), ('levantado', 'tuya', 'EN UNO SOLO:', 'ESE TRASTE')],
     preg=('tuya', '¿En cuál zumba', 'la tuya?'),
     lado='der', transicion='persiana', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'primeros trastes', 'c': 'en uno solo'})

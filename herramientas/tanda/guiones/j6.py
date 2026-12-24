@@ -83,7 +83,7 @@ v(473,"La receta de Santiago para cada ánimo","turquesa","pop",
  [("Santiago","contento","¿TRISTE? ORÁ.","SANTIAGO 5:13"),("contento","lejos","¿CONTENTO?","¡CANTÁ!"),("lejos","Hoy","PARA GENTE LEJOS","DE SU CASA")],
  ("Hoy","¿Orar","o cantar?"),"izq","persiana","notas","""
     B = (30, 40, 50)
-    c = (t % 5) / 5
+    c = P.tramo(t, TT, "x", 2.1, 4.6) / 5
     f = smooth(min(1, max(0, (c - 0.42) / 0.1))) * (1 - smooth(min(1, max(0, (c - 0.92) / 0.08))))
     P.tit(tp, w, "1 POR DÍA", AC, m=40)
     x, y = 122, 176
@@ -125,7 +125,7 @@ v(473,"La receta de Santiago para cada ánimo","turquesa","pop",
         tp.rect(z(-3, 0)[0] - 1, z(0, -11)[1], z(3, 0)[0], z(0, 11)[1], fill=WHITE)
         P.nota(tp, z(15, 7)[0], z(15, 7)[1], 0.34, B)
 """,size=66,sfx="magia",tit="La Biblia trae una receta para cada ánimo 📝🎶",alts=("¿Triste? Orá. ¿Contento? Cantá.","La receta más corta de Santiago"),
- desc="Santiago 5:13 dice: «¿Está alguno entre vosotros afligido? Haga oración. ¿Está alguno alegre? Cante alabanzas». La carta está dirigida a creyentes que vivían dispersos, lejos de su tierra.",q="¿Hoy a vos qué te toca, orar o cantar?",tags="#santiago5 #biblia #orar #cantar #curiosidadesdeguitarra")
+ desc="Santiago 5:13 dice: «¿Está alguno entre vosotros afligido? Haga oración. ¿Está alguno alegre? Cante alabanzas». La carta está dirigida a creyentes que vivían dispersos, lejos de su tierra.",q="¿Hoy a vos qué te toca, orar o cantar?",tags="#santiago5 #biblia #orar #cantar #curiosidadesdeguitarra",tt={'x': 'Estas contento'})
 
 v(474,"La ciudad que se quedó sin música","violeta","lofi",
  "¡En la Biblia, una ciudad se queda sin ninguna música! En Apocalipsis dieciocho cae Babilonia, que se creía intocable. Un ángel anuncia: nunca más se va a oír arpa, flauta ni trompeta en vos. ¡Así suena el final! ¿Aguantarías un día entero sin música?",

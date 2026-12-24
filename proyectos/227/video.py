@@ -16,7 +16,7 @@ CFG = dict(num=227, nombre='El profe de los mejores', voz="Charon", rate="+0%", 
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "SATRIANI", COLOR)
-    i = int(t * 1.1) % 3
+    i = P.fase(t, TT, ("b", "c"), 0.9)
     xs = (92, 240, 388)
     tp.line([(240, 76), (240, 100)], 6, TIZA)
     for j, (x, a, b) in enumerate(zip(xs, ("VAI", "HAMMETT", "SKOLNICK"), ("Solista", "Metallica", "Testament"))):
@@ -40,4 +40,4 @@ SPEC = P.spec(
     tarjetas=[('Steve', 'profe era', 'VAI, HAMMETT', 'Y SKOLNICK'), ('profe era', 'famoso', 'EL PROFE ERA', 'JOE SATRIANI'), ('famoso', 'aprendes', 'UN BUEN PROFE', 'TE AHORRA AÑOS')],
     preg=('aprendes', '¿Tenés profe o', 'aprendés solo?'),
     lado='der', transicion='barrido', ambiente='notas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'Kirk', 'c': 'Testament'})

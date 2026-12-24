@@ -38,7 +38,7 @@ v(227,"El profe de los mejores","pizarra","rock",
  [("Steve","profe era","VAI, HAMMETT","Y SKOLNICK"),("profe era","famoso","EL PROFE ERA","JOE SATRIANI"),("famoso","aprendes","UN BUEN PROFE","TE AHORRA AÑOS")],
  ("aprendes","¿Tenés profe o","aprendés solo?"),"der","barrido","notas","""
     P.tit(tp, w, "SATRIANI", COLOR)
-    i = int(t * 1.1) % 3
+    i = P.fase(t, TT, ("b", "c"), 0.9)
     xs = (92, 240, 388)
     tp.line([(240, 76), (240, 100)], 6, TIZA)
     for j, (x, a, b) in enumerate(zip(xs, ("VAI", "HAMMETT", "SKOLNICK"), ("Solista", "Metallica", "Testament"))):
@@ -53,7 +53,7 @@ v(227,"El profe de los mejores","pizarra","rock",
         if on:
             P.notas(tp, t, x - 50, x + 50, 240, 150, 2, COLOR, 0.7)
 """,size=58,tit="Un solo profe les enseñó a todos estos 🤯🎸",alts=("Los alumnos de Joe Satriani","El profe de Vai y Hammett"),
- desc="Antes de ser famoso, Joe Satriani daba clases. Entre sus alumnos estuvieron Steve Vai, Kirk Hammett (Metallica), Alex Skolnick (Testament) y Larry LaLonde (Primus).",q="¿Vos tenés profe, o aprendés solo?",tags="#guitarra #joesatriani #stevevai #kirkhammett #curiosidadesdeguitarra")
+ desc="Antes de ser famoso, Joe Satriani daba clases. Entre sus alumnos estuvieron Steve Vai, Kirk Hammett (Metallica), Alex Skolnick (Testament) y Larry LaLonde (Primus).",q="¿Vos tenés profe, o aprendés solo?",tags="#guitarra #joesatriani #stevevai #kirkhammett #curiosidadesdeguitarra",tt={'b': 'Kirk', 'c': 'Testament'})
 
 v(228,"El solo que se salvó por teléfono","turquesa","reggae",
  "¡El solo de Hotel California se salvó por teléfono! En el estudio, Don Felder no se acordaba de lo que había grabado en su casa. Entonces llamó a la señora que limpiaba, y ella le puso el casete por el tubo. ¡Así lo sacó! ¿Vos grabás tus ideas?",
@@ -256,7 +256,7 @@ v(234,"Hallelujah te dicta los acordes","naranja","vals",
  [("Escuchala","suenan","CUARTA, QUINTA,","MENOR Y MAYOR"),("suenan","Leonard","FA - SOL - LAm - FA","EN TONO DE DO"),("Leonard","animas","UNA CLASE ADENTRO","DE LA CANCIÓN")],
  ("animas","¿Te animás a","tocarla?"),"izq","fundido","luces","""
     P.tit(tp, w, "EN DO MAYOR", AC)
-    i = int(t * 0.95) % 4
+    i = P.fase(t, TT, ("b", "c", "d"), 1.05) if not TT or t < TT["e"] else int((t - TT["e"]) * 1.6) % 4
     u = (t * 0.95) % 1
     for j, (a, b, c) in enumerate((("4ª", "FA", (240, 170, 50)), ("5ª", "SOL", (60, 160, 90)), ("MENOR", "LAm", (90, 110, 200)), ("MAYOR", "FA", (226, 80, 60)))):
         x = 74 + j * 111
@@ -270,7 +270,7 @@ v(234,"Hallelujah te dicta los acordes","naranja","vals",
             P.notas(tp, t, x - 30, x + 30, 330, 270, 2, c, 0.8)
     P.vibra(tp, 40, 440, 336, 7 * math.exp(-u * 2.4), t, 5, TINTA)
 """,size=60,tit="Hallelujah te dicta los acordes 🤯🎶",alts=("La clase escondida en Hallelujah","Fa, Sol, La menor, Fa: está en la letra"),
- desc="Leonard Cohen describe la armonía en la propia letra de Hallelujah: cuando nombra la cuarta, la quinta, la menor y la mayor, suenan justo esos acordes. En tono de Do: Fa, Sol, La menor y Fa.",q="¿Te animás a tocarla?",tags="#guitarra #hallelujah #leonardcohen #acordes #curiosidadesdeguitarra")
+ desc="Leonard Cohen describe la armonía en la propia letra de Hallelujah: cuando nombra la cuarta, la quinta, la menor y la mayor, suenan justo esos acordes. En tono de Do: Fa, Sol, La menor y Fa.",q="¿Te animás a tocarla?",tags="#guitarra #hallelujah #leonardcohen #acordes #curiosidadesdeguitarra",tt={'b': 'la quinta', 'c': 'la menor', 'd': 'la mayor', 'e': 'suenan'})
 
 v(235,"El número uno que sale de la Biblia","lacre","folk",
  "¡Este número uno lo escribieron hace más de dos mil años! La letra de Turn, Turn, Turn, de los Byrds, sale casi toda de Eclesiastés: tiempo de llorar, tiempo de reír, tiempo de paz. Pete Seeger le puso la música, y en mil novecientos sesenta y cinco llegó al uno. ¿La escuchaste?",

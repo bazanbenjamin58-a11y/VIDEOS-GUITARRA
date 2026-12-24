@@ -4,7 +4,7 @@ v(358,"El rey que volvió a prender la música","azul","epica",
  [(None,153),("Su papa",112),("En el primer",95)],[(None,"señala"),("musica","susto"),("Se llamaba","explica"),("Su papa","susto"),("Y cantaron","festeja"),("Que volverias","señala")],
  [("Se llamaba","Su papa","EZEQUÍAS:","REY A LOS 25"),("Su papa","En el primer","PUERTAS CERRADAS,","LÁMPARAS APAGADAS"),("En el primer","Que volverias","CÍMBALOS, ARPAS","Y LIRAS")],
  ("Que volverias","¿Qué volverías","a prender?"),"izq","fundido","luces","""
-    u = P.ida_vuelta(t, 0.7, 1.4)
+    u = P.paso(t, TT, "x", dur=0.9)
     P.tit(tp, w, "¡ABIERTO!" if u > 0.6 else "CERRADO", (210, 140, 20) if u > 0.6 else (110, 120, 140))
     piedra = P.lerp3((120, 128, 146), (240, 218, 170), u)
     osc = P.lerp3((80, 86, 104), (206, 176, 120), u)
@@ -35,7 +35,7 @@ v(358,"El rey que volvió a prender la música","azul","epica",
             tp.poly(P.suave([(x, 230 - h), (x + 11, 222), (x, 232), (x - 11, 222)]), fill=(255, 150, 40))
             tp.poly(P.suave([(x, 230 - h * 0.6), (x + 6, 226), (x, 232), (x - 6, 226)]), fill=(255, 226, 110))
 """,size=72,sfx="boom",tit="Encontró todo apagado… y prendió la música 🔥🎶",alts=("El rey de 25 años que abrió las puertas","Ezequías volvió a prender todo"),
- desc="En 2 Crónicas 28 y 29, Acaz había cerrado las puertas del templo. Su hijo Ezequías, rey a los 25 años, las abrió en el primer mes y organizó a los músicos con címbalos, arpas y liras.",q="¿Qué volverías a prender vos?",tags="#biblia #ezequias #adoracion #musica #curiosidadesdeguitarra")
+ desc="En 2 Crónicas 28 y 29, Acaz había cerrado las puertas del templo. Su hijo Ezequías, rey a los 25 años, las abrió en el primer mes y organizó a los músicos con címbalos, arpas y liras.",q="¿Qué volverías a prender vos?",tags="#biblia #ezequias #adoracion #musica #curiosidadesdeguitarra",tt={'x': 'el abrio'})
 
 v(359,"La ropa que sonaba al caminar","oro","vals",
  "¡En la Biblia hay una ropa que suena! El manto del sumo sacerdote llevaba campanitas de oro en todo el borde. Iban intercaladas: una campanita, una granada de colores, una campanita, una granada. Cuando entraba al lugar santo, ¡se lo escuchaba caminar! ¿Qué sonido te avisa que llegó alguien que querés?",
@@ -99,7 +99,7 @@ v(360,"El buen oído de Moisés","rojo","folk",
         tp.poly([(x - 34, 352), (x, 296), (x + 34, 352)], fill=((240, 214, 160), (226, 190, 130))[i], outline=TINTA, w=4)
         tp.poly([(x - 9, 352), (x, 326), (x + 9, 352)], fill=TINTA)
     P.notas(tp, t, 316, 430, 286, 210, 4, AC, 0.7)
-    k = int(t * 0.8) % 2
+    k = P.fase(t, TT, ("x",), 1.3)
     if k == 0:
         tp.rect(214, 92, 366, 160, fill=WHITE, outline=TINTA, w=4, r=18)
         tp.poly([(226, 156), (250, 156), (208, 182)], fill=WHITE)
@@ -114,7 +114,7 @@ v(360,"El buen oído de Moisés","rojo","folk",
         for j in range(3):
             P.nota(tp, 188 + j * 40, 144 + 4 * math.sin(t * 6 + j), 0.68, AC)
 """,size=74,sfx="boom",tit="Josué confundió un canto con una guerra 👂🎶",alts=("El oído de Moisés no fallaba","No era una batalla: estaban cantando"),
- desc="En Éxodo 32:17-18, Josué escucha el clamor del pueblo y piensa que hay pelea en el campamento. Moisés le contesta que no son gritos de fuertes ni de débiles, sino voces que cantan.",q="¿Alguna vez escuchaste cualquier cosa?",tags="#biblia #moises #josue #oidomusical #curiosidadesdeguitarra")
+ desc="En Éxodo 32:17-18, Josué escucha el clamor del pueblo y piensa que hay pelea en el campamento. Moisés le contesta que no son gritos de fuertes ni de débiles, sino voces que cantan.",q="¿Alguna vez escuchaste cualquier cosa?",tags="#biblia #moises #josue #oidomusical #curiosidadesdeguitarra",tt={'x': 'gente cantando'})
 
 v(361,"La canción que puso celoso a un rey","violeta","rock",
  "¡Una canción pegadiza casi le cuesta la vida a David! Volvían de la batalla, y las mujeres salieron a cantar con panderos: Saúl mató a sus miles, y David a sus diez miles. Al rey no le gustó nada el ranking. Desde ese día, lo miró con celos. ¿Con quién te comparan a vos?",

@@ -24,7 +24,7 @@ def dibujo(tp, w, h, t, ki):
         tp.poly([(x - 34, 352), (x, 296), (x + 34, 352)], fill=((240, 214, 160), (226, 190, 130))[i], outline=TINTA, w=4)
         tp.poly([(x - 9, 352), (x, 326), (x + 9, 352)], fill=TINTA)
     P.notas(tp, t, 316, 430, 286, 210, 4, AC, 0.7)
-    k = int(t * 0.8) % 2
+    k = P.fase(t, TT, ("x",), 1.3)
     if k == 0:
         tp.rect(214, 92, 366, 160, fill=WHITE, outline=TINTA, w=4, r=18)
         tp.poly([(226, 156), (250, 156), (208, 182)], fill=WHITE)
@@ -48,4 +48,4 @@ SPEC = P.spec(
     tarjetas=[('Bajaba', 'Pero Moises', 'JOSUÉ: ¡HAY', 'GUERRA ABAJO!'), ('Pero Moises', 'Lo que', 'NI VICTORIA,', 'NI DERROTA'), ('Lo que', 'Alguna', 'ES GENTE', 'CANTANDO')],
     preg=('Alguna', '¿Alguna vez', 'escuchaste mal?'),
     lado='izq', transicion='persiana', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'gente cantando'})

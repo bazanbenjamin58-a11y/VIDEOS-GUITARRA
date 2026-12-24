@@ -138,7 +138,7 @@ v(411,"La banda que se llama como su profe","turquesa","rock",
  ("Que profe","¿Qué profe","te marcó?"),"der","circulo","notas","""
     P.tit(tp, w, "¡A LA DIRECCIÓN!", AC, m=40)
     B = (24, 34, 40)
-    u = P.ida_vuelta(t, 1.1, 0.4)
+    u = P.paso(t, TT, "x", dur=0.6)
     tp.rect(44, 82, 446, 186, fill=(40, 84, 66), outline=(150, 100, 60), w=8, r=6)
     a, b = "LEONARD SKINNER", "LYNYRD SKYNYRD"
     s = a if u < 0.5 else b
@@ -168,7 +168,7 @@ v(411,"La banda que se llama como su profe","turquesa","rock",
         for j in range(3):
             tp.line([(182, 232 + j * 14), (204 + 8 * (j == 1), 226 + j * 20)], 5, (214, 60, 50))
 """,size=66,sfx="boom",tit="La banda que se llama como su profe de gimnasia 🏫🎸",alts=("El profe que odiaba el pelo largo","Lynyrd Skynyrd: una broma de la secundaria"),
- desc="En una secundaria de Jacksonville, Florida, el profesor Leonard Skinner castigaba a los chicos por el pelo largo. La banda usó su nombre, cambiando las vocales por y griegas. Años después se amigaron.",q="¿Qué profe te marcó?",tags="#lynyrdskynyrd #rock #sweethomealabama #guitarra #curiosidadesdeguitarra")
+ desc="En una secundaria de Jacksonville, Florida, el profesor Leonard Skinner castigaba a los chicos por el pelo largo. La banda usó su nombre, cambiando las vocales por y griegas. Años después se amigaron.",q="¿Qué profe te marcó?",tags="#lynyrdskynyrd #rock #sweethomealabama #guitarra #curiosidadesdeguitarra",tt={'x': 'uso su nombre'})
 
 v(412,"El bluesman que practicaba en un cementerio","oro","blues",
  "¡Dicen que le vendió el alma al diablo para tocar así! La verdad es mejor. Robert Johnson desapareció un tiempo, y volvió tocando como nadie. ¿El secreto? Un maestro, Ike Zimmerman, y horas de práctica… ¡en un cementerio! Ahí nadie se iba a quejar. ¿Vos dónde practicás?",

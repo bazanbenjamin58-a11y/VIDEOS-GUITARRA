@@ -139,7 +139,7 @@ v(350,"La primera canción vuelve al final","oro","epica",
     tp.poly([(30, 118), (228, 106), (240, 116), (252, 106), (450, 118), (450, 340), (252, 330), (240, 342), (228, 330), (30, 340)], fill=(120, 64, 34), outline=AC, w=4)
     tp.poly([(42, 126), (228, 114), (238, 122), (238, 330), (228, 322), (42, 330)], fill=(250, 240, 214))
     tp.poly([(438, 126), (252, 114), (242, 122), (242, 330), (252, 322), (438, 330)], fill=(250, 240, 214))
-    n = int(t * 0.9) % 2
+    n = P.fase(t, TT, ("x",), 1.2)
     tp.text(138, 150, "ÉXODO", "arialblack", 25, (190, 70, 30) if n == 0 else (120, 90, 60))
     tp.text(342, 150, "APOCALIPSIS", "arialblack", 22, (190, 70, 30) if n else (120, 90, 60))
     for lado, x0, cols in ((0, 54, ((50, 130, 190), (90, 170, 220))), (1, 254, ((230, 130, 60), (110, 200, 220)))):
@@ -154,7 +154,7 @@ v(350,"La primera canción vuelve al final","oro","epica",
             tp.line([(x - 6 + k * 6, y - 34 + k * 10), (x - 6 + k * 6, y - 2)], 2, (110, 60, 30))
     P.notas(tp, t, 96, 390, 116, 84, 3, AC, 0.45)
 """,size=62,sfx="magia",tit="La primera canción de la Biblia vuelve al final 🌊🎶",alts=("Éxodo 15 y Apocalipsis 15","El mismo capítulo y la misma canción"),
- desc="El cántico de Moisés suena en Éxodo 15, a la orilla del mar. En Apocalipsis 15:2-3 los vencedores vuelven a cantar el cántico de Moisés, con arpas, junto a un mar de vidrio.",q="¿Qué tema vas a cantar toda la vida?",tags="#biblia #moises #apocalipsis #musica #curiosidadesdeguitarra")
+ desc="El cántico de Moisés suena en Éxodo 15, a la orilla del mar. En Apocalipsis 15:2-3 los vencedores vuelven a cantar el cántico de Moisés, con arpas, junto a un mar de vidrio.",q="¿Qué tema vas a cantar toda la vida?",tags="#biblia #moises #apocalipsis #musica #curiosidadesdeguitarra",tt={'x': 'Apocalipsis'})
 
 v(351,"La banda de las veinticuatro arpas","violeta","epica",
  "¡En el Apocalipsis hay una banda con veinticuatro arpas! Juan ve a veinticuatro ancianos alrededor de un trono. Cada uno tiene un arpa, y una copa de oro llena de incienso. ¿Y qué es ese incienso? La Biblia lo dice: ¡son las oraciones de la gente! ¿Sabías que tu oración llega con música?",
@@ -237,7 +237,7 @@ v(353,"Los salmos traían título de melodía","rojo","folk",
  [("El veintidos","Eran","SALMOS 22, 56","Y 69"),("Eran","Y hoy","HITS QUE TODOS","CONOCÍAN"),("Y hoy","Que melodia les","NADIE SABE","CÓMO SONABAN")],
  ("Que melodia les","¿Qué melodía","les pondrías?"),"der","persiana","notas","""
     P.tit(tp, w, "LISTA DE TEMAS", AC, m=40)
-    n = int(t * 0.8) % 3
+    n = P.fase(t, TT, ("b", "c"), 1.25)
     f = (t * 0.8) % 1
     for i, (a, b) in enumerate((("LA CIERVA DE LA AURORA", "SALMO 22"), ("LA PALOMA SILENCIOSA", "SALMO 56"), ("LOS LIRIOS", "SALMO 69"))):
         y = 90 + i * 76
@@ -268,7 +268,7 @@ v(353,"Los salmos traían título de melodía","rojo","folk",
         tp.text(428, y + 45, str((22, 56, 69)[i]), "arialblack", 18, AC)
     tp.text(248, 338, "SONIDO: ?" if int(t * 3) % 2 else "SONIDO: ...", "arialblack", 26, TINTA)
 """,size=70,sfx="chime",tit="Los salmos te dicen con qué melodía cantarlos 📜🎶",alts=("Hits de hace casi tres mil años","La paloma silenciosa y otros temas perdidos"),
- desc="Los títulos de algunos salmos nombran la melodía con la que se cantaban: La cierva de la aurora (22), La paloma silenciosa (56), Los lirios (69). Las melodías se perdieron.",q="¿Qué melodía les pondrías vos?",tags="#biblia #salmos #melodia #musica #curiosidadesdeguitarra")
+ desc="Los títulos de algunos salmos nombran la melodía con la que se cantaban: La cierva de la aurora (22), La paloma silenciosa (56), Los lirios (69). Las melodías se perdieron.",q="¿Qué melodía les pondrías vos?",tags="#biblia #salmos #melodia #musica #curiosidadesdeguitarra",tt={'b': 'cincuenta y seis', 'c': 'sesenta y nueve'})
 
 v(354,"El salmo que es una canción de casamiento","lacre","vals",
  "¡Hay un salmo que es una canción de casamiento! Es el cuarenta y cinco, y el título dice: Canción de amores. Se escribió para la boda de un rey. Arranca así: mi lengua es pluma de escritor veloz. ¡Al autor le salían las palabras a borbotones! ¿Qué tema sonó en tu casamiento?",

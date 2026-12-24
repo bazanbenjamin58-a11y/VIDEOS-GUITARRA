@@ -33,7 +33,7 @@ def dibujo(tp, w, h, t, ki):
     tp.poly([(cx - 5, cy + 22), (cx + 7, cy + 22), (cx + 1, cy + 10)], fill=(222, 170, 140))
     tp.ellipse(cx - 15, cy + 38, cx + 15, cy + 50, fill=(210, 80, 90))
     tp.rect(258, 104, 442, 336, fill=papel, outline=som, w=4, r=5)
-    k = P.ida_vuelta(t, 0.6, 1.2)
+    k = P.paso(t, TT, "x", dur=1.2)
     for i in range(6):
         y = 132 + i * 34
         tp.line([(276, y), (276 + (146 - (i * 37) % 50), y)], 7, (170, 160, 176))
@@ -54,4 +54,4 @@ SPEC = P.spec(
     tarjetas=[('El tenia', 'Cuando', '19 AÑOS Y', 'ENAMORADO'), ('Cuando', 'la cambiaron', '¿CATÁLOGO DE', 'ROPA INTERIOR?'), ('la cambiaron', 'A quien', 'QUEDÓ UN CLÁSICO', 'DEL ROCK NACIONAL')],
     preg=('A quien', '¿A quién le mostrás', 'tus temas?'),
     lado='der', transicion='circulo', ambiente='luces', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'la cambiaron'})

@@ -15,7 +15,7 @@ CFG = dict(num=374, nombre='Dos notas que dan miedo', voz="Charon", rate="+0%", 
 
 
 def dibujo(tp, w, h, t, ki):
-    calma = int(t * 0.62) % 2
+    calma = int(P.paso(t, TT, "x") > 0.5)
     P.tit(tp, w, "TRASTE 2: PAZ" if calma else "TRASTE 1: MIEDO", (120, 236, 160) if calma else (255, 110, 110), m=42)
     c = (90, 210, 130) if calma else (236, 70, 80)
     P.diagrama(tp, [(4, 2 if calma else 1, "", c)], (226, 236, 246), x0=62, y0=140, dx=35, dy=52, trastes=4, arriba=[(6, "X", (120, 130, 150)), (5, "O", c), (3, "X", (120, 130, 150)), (2, "X", (120, 130, 150)), (1, "X", (120, 130, 150))])
@@ -52,4 +52,4 @@ SPEC = P.spec(
     tarjetas=[('Toca', 'Se llama', '5ª AL AIRE +', '4ª EN EL TRASTE 1'), ('Se llama', 'Ahora', 'EL TRITONO:', 'PURA TENSIÓN'), ('Ahora', 'Con que', 'TRASTE 2:', 'VUELVE LA CALMA')],
     preg=('Con que', '¿Con qué película', 'lo asociás?'),
     lado='der', transicion='persiana', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Ahora'})

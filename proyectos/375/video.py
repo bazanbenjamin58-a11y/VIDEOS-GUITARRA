@@ -16,7 +16,7 @@ CFG = dict(num=375, nombre='Bajá tres cuerdas y sonás a Irlanda', voz="Charon"
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "RE LA RE SOL LA RE", AC)
-    u = P.ida_vuelta(t, 0.8, 1.3)
+    u = P.paso(t, TT, "x", dur=1.3)
     viejo, nuevo = "MI LA RE SOL SI MI".split(), "RE LA RE SOL LA RE".split()
     tp.rect(40, 176, 440, 356, fill=(236, 204, 150), outline=TINTA, w=5, r=12)
     tp.rect(40, 176, 440, 196, fill=(90, 54, 34), outline=TINTA, w=3)
@@ -43,4 +43,4 @@ SPEC = P.spec(
     tarjetas=[('Baja', 'Te queda', 'UN TONO ABAJO:', '6ª, 2ª Y 1ª'), ('Te queda', 'La hizo', 'RE LA RE', 'SOL LA RE'), ('La hizo', 'Te animas', 'DAVEY GRAHAM,', 'AÑOS SESENTA')],
     preg=('Te animas', '¿Te animás a', 'desafinarla?'),
     lado='izq', transicion='circulo', ambiente='hojas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Baja un tono'})

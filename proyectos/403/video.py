@@ -16,7 +16,7 @@ CFG = dict(num=403, nombre='La guitarra que no tenía curvas', voz="Charon", rat
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "¿CURVAS? NO, GRACIAS", AC, m=36)
-    u = P.ida_vuelta(t, 0.9, 0.5)
+    u = P.paso(t, TT, "x", dur=0.6)
     B = (40, 22, 14)
     C = [(-96, 0), (-84, -56), (-38, -72), (6, -48), (42, -58), (76, -34), (84, 0), (76, 34), (42, 58), (6, 48), (-38, 72), (-84, 56)]
     R = [(-104, 0), (-104, -62), (-42, -62), (6, -62), (44, -62), (92, -62), (92, 0), (92, 62), (44, 62), (6, 62), (-42, 62), (-104, 62)]
@@ -52,4 +52,4 @@ SPEC = P.spec(
     tarjetas=[('chico', 'cajas', 'LA ARMÓ DE CHICO', 'EN LA ESCUELA'), ('cajas', 'Gretsch', 'COMO LAS GUITARRAS', 'DE CAJA DE CIGARROS'), ('Gretsch', 'Vos', 'EN 1958 SE LA', 'FABRICÓ GRETSCH')],
     preg=('Vos', '¿Tocarías', 'con una así?'),
     lado='der', transicion='fundido', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'cuadrada'})

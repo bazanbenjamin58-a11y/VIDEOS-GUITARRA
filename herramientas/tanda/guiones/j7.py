@@ -127,8 +127,8 @@ v(482,"Los que tocan con números","pizarra","folk",
  [("truco","piden","1 = EL ACORDE","PRINCIPAL"),("piden","miles","OTRO TONO,","MISMO PAPEL"),("miles","Lo probaste","1 - 4 - 5: MILES","DE TEMAS")],
  ("Lo probaste","¿Lo","probaste?"),"izq","fundido","notas","""
     tonos = (("SOL", ("Sol", "Do", "Re")), ("DO", ("Do", "Fa", "Sol")), ("LA", ("La", "Re", "Mi")))
-    k = int(t / 3) % 3
-    f = (t / 3) % 1
+    k = P.fase(t, TT, ("b", "c"), 3)
+    f = max(0, min(0.99, (t - (0, TT.get("b", 3), TT.get("c", 6))[k]) / 3))
     P.tit(tp, w, "TONO: " + tonos[k][0], AC, m=44)
     B = (20, 40, 32)
     cols = ((255, 214, 90), (130, 220, 255), (255, 150, 130))
@@ -160,7 +160,7 @@ v(482,"Los que tocan con números","pizarra","folk",
     tp.arc(104, 330, 8, 10, 170, 3, B)
     P.nota(tp, 160, 334 - 6 * abs(math.sin(t * 4)), 0.7, AC)
 """,size=66,sfx="magia",tit="En Nashville tocan sin acordes: solo números 🔢🎸",alts=("El papel que sirve para cualquier tono","1 - 4 - 5: el truco de los músicos de sesión"),
- desc="El sistema de números de Nashville reemplaza los acordes por su lugar en la escala. Lo empezó Neal Matthews, de los Jordanaires, a fines de los cincuenta, y se volvió la forma de anotar de los estudios: si cambia el tono, el papel sirve igual.",q="¿Lo probaste alguna vez?",tags="#nashville #acordes #teoriamusical #guitarra #curiosidadesdeguitarra")
+ desc="El sistema de números de Nashville reemplaza los acordes por su lugar en la escala. Lo empezó Neal Matthews, de los Jordanaires, a fines de los cincuenta, y se volvió la forma de anotar de los estudios: si cambia el tono, el papel sirve igual.",q="¿Lo probaste alguna vez?",tags="#nashville #acordes #teoriamusical #guitarra #curiosidadesdeguitarra",tt={'b': 'piden otro', 'c': 'Con uno'})
 
 v(483,"Una cuerda para encontrar todos los acordes","verde","rock",
  "¡Con una sola cuerda encontrás cualquier acorde mayor! En la sexta: traste uno, Fa. Tres, Sol. Cinco, La. Siete, Si. Ocho, Do. Diez, Re. Poné ahí la cejilla con la forma de Mi mayor, ¡y listo: ese es tu acorde! La misma mano, siete acordes. ¿Cuál te sale mejor?",
@@ -212,8 +212,8 @@ v(484,"Tu oído ya sabe intervalos","pizarra","pop",
  [("novia","Estrellita","MARCHA DE LA NOVIA:","CUARTA"),("Estrellita","cumpleaños","ESTRELLITA:","QUINTA"),("cumpleaños","Que cancion","FELIZ CUMPLEAÑOS:","UN TONO")],
  ("Que cancion","¿Qué canción","te sirve?"),"der","circulo","notas","""
     casos = (("CUARTA: DO - FA", "¡AHÍ VIENE LA NOVIA!", 5, (255, 170, 200)), ("QUINTA: DO - SOL", "ESTRELLITA…", 7, (255, 222, 110)), ("UN TONO: DO - RE", "¡QUE LOS CUMPLAS!", 2, (130, 220, 255)))
-    k = int(t / 3) % 3
-    f = (t / 3) % 1
+    k = P.fase(t, TT, ("b", "c"), 3)
+    f = ((t - (0, TT.get("b", 3), TT.get("c", 6))[k]) / 3) % 1
     ti, so, st, col = casos[k]
     P.tit(tp, w, ti, col, m=38)
     B = (20, 40, 32)
@@ -273,7 +273,7 @@ v(484,"Tu oído ya sabe intervalos","pizarra","pop",
             tp.poly(P.suave([(cx + d - 7, cy - 18), (cx + d + 2 * math.sin(t * 9 + d), cy - 38), (cx + d + 7, cy - 18), (cx + d, cy - 12)]), fill=(255, 190, 60), outline=(230, 110, 40), w=2)
     tp.text(196 if len(so) > 14 else 170, 98, so, "arialblack", 17, WHITE)
 """,size=66,sfx="magia",tit="Tu oído ya sabe intervalos (y no te diste cuenta) 👂🎶",alts=("Tres canciones que te afinan el oído","De la marcha nupcial a tu guitarra"),
- desc="Un truco clásico para reconocer distancias entre notas: la marcha de la novia empieza con una cuarta justa, «Estrellita, ¿dónde estás?» salta una quinta y el Feliz cumpleaños sube un tono.",q="¿Qué canción te sirve a vos?",tags="#intervalos #oidomusical #teoriamusical #aprenderguitarra #curiosidadesdeguitarra")
+ desc="Un truco clásico para reconocer distancias entre notas: la marcha de la novia empieza con una cuarta justa, «Estrellita, ¿dónde estás?» salta una quinta y el Feliz cumpleaños sube un tono.",q="¿Qué canción te sirve a vos?",tags="#intervalos #oidomusical #teoriamusical #aprenderguitarra #curiosidadesdeguitarra",tt={'b': 'Estrellita', 'c': 'Feliz'})
 
 v(485,"La correa que te arruina el Fa","rojo","rock",
  "¡Tu Fa suena mal por culpa de la correa! Si la guitarra cuelga muy abajo, la muñeca se dobla de más, y los dedos no llegan. Hacé esto: sentate, mirá a qué altura queda, y ajustá la correa para que parado quede igual. ¡Notás la diferencia hoy mismo! ¿Vos dónde la usás?",

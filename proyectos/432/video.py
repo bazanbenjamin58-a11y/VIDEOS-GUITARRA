@@ -30,7 +30,7 @@ def dibujo(tp, w, h, t, ki):
                 tp.line([(x, y + 14), (x, y)], 4, (110, 72, 40))
                 tp.circle(x, y - 4, 10, fill=(90, 140, 60))
                 tp.circle(x + 4, y + 4, 4, fill=(120, 50, 130))
-    u = P.ida_vuelta(t, 1.2, 0.5)
+    u = P.paso(t, TT, "x", dur=0.5)
     for k, (cx, col, a, b, an) in enumerate(((132, (226, 70, 60), "ALCOHOL", "ETÍLICO", "AÑOS 80"), (348, (40, 150, 90), "ENANITOS", "VERDES", "1994"))):
         on = (u < 0.5) == (k == 0)
         s = 1.0 + (0.06 * abs(math.sin(t * 7)) if on else -0.06)
@@ -62,4 +62,4 @@ SPEC = P.spec(
     tarjetas=[('escribieron', 'Mendoza', 'FAINGOLD Y BASS,', 'LOS AUTORES'), ('Mendoza', 'diez', 'ALCOHOL ETÍLICO,', 'DE MENDOZA'), ('diez', 'Vos', 'LOS ENANITOS,', 'AÑO 1994')],
     preg=('Vos', '¿Conocías', 'la original?'),
     lado='izq', transicion='persiana', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Casi diez'})

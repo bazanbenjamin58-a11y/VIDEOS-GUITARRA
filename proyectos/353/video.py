@@ -16,7 +16,7 @@ CFG = dict(num=353, nombre='Los salmos traían título de melodía', voz="Charon
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "LISTA DE TEMAS", AC, m=40)
-    n = int(t * 0.8) % 3
+    n = P.fase(t, TT, ("b", "c"), 1.25)
     f = (t * 0.8) % 1
     for i, (a, b) in enumerate((("LA CIERVA DE LA AURORA", "SALMO 22"), ("LA PALOMA SILENCIOSA", "SALMO 56"), ("LOS LIRIOS", "SALMO 69"))):
         y = 90 + i * 76
@@ -56,4 +56,4 @@ SPEC = P.spec(
     tarjetas=[('El veintidos', 'Eran', 'SALMOS 22, 56', 'Y 69'), ('Eran', 'Y hoy', 'HITS QUE TODOS', 'CONOCÍAN'), ('Y hoy', 'Que melodia les', 'NADIE SABE', 'CÓMO SONABAN')],
     preg=('Que melodia les', '¿Qué melodía', 'les pondrías?'),
     lado='der', transicion='persiana', ambiente='notas', sfx='chime')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'cincuenta y seis', 'c': 'sesenta y nueve'})

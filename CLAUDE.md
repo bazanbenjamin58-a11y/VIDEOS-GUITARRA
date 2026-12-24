@@ -116,8 +116,10 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
   escribas.
 - El plan gratis da 10 pedidos por día por modelo (se renueva a las 05:00 de Argentina). `herramientas/gemini_voz.py` pasa solo a otro
   de los cuatro modelos (3.1-flash-tts-preview, 3.8-flash-tts, 2.5-flash-preview-tts, 3.8-flash-lite-tts) cuando uno da 429. La voz Charon es la misma.
-- `herramientas/voz_lote.py 214 215 216` pide **tres guiones en un solo pedido** y los separa solo (rinde el triple). Necesita faster-whisper:
-  `WHISPER_DIR=<modelos> <venv>/bin/python herramientas/voz_lote.py NN NN NN`. Sale con 3 si no queda cupo.
+- `herramientas/voz_lote.py 214 215 … 221` pide **ocho guiones en un solo pedido** y los separa solo (320 voces por día con el plan gratis). Necesita faster-whisper:
+  `WHISPER_DIR=<modelos> <venv>/bin/python herramientas/voz_lote.py NN NN…`. Sale con 3 si no queda cupo y con 9 si alguno no se pudo separar. El audio entero
+  queda en `trabajo/lotes/`: se vuelve a separar sin gastar cupo con `voz_lote.py trabajo/lotes/lote_A_B.pcm A B`. Si 3.1-flash rechaza un grupo ("SAFETY"), sigue solo con otro modelo.
+- `herramientas/tanda/cola_voz.sh` pide todas las voces que faltan en grupos de ocho hasta que se acaba el cupo; `mide_voz.py` da duración y tono de cada una.
 - El modelo *lite* lee en voz alta la indicación de estilo en inglés: `recorta_voz.py` la recorta si están `RECORTA_PY` y `WHISPER_DIR`.
 - La voz se guarda en `trabajo/estilos_2d/gemini_*.pcm`. Si el texto no cambia, no se pide de nuevo.
 
@@ -125,18 +127,26 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Aprobados por el usuario ("perfecto y bello"). **Son los únicos que se usan desde el #166**, y cada tanda suma escenas nuevas.
 - `herramientas/fondos3d.py` los modela y renderiza con Blender (gratis, luz y materiales reales). El encabezado del archivo dice cómo
   instalar `bpy` y cómo probar en chico. Final 1080x1920: de 2 a 12 minutos cada uno, de a uno por vez (usa todos los núcleos).
-- Hechos (78 a 147): la lista está en `ESCENAS`, al final del archivo. Interiores, calles, ciudades, naturaleza, historia, espacio y fiestas.
+- Hechos (78 a 164): la lista está en `ESCENAS`, al final del archivo. Interiores, calles, ciudades, naturaleza, historia, espacio y fiestas.
 - Para una escena nueva: función con piezas ya hechas (`guitarra`, `violin`, `ampli`, `bandoneon`, `acordeon`, `saxo`, `metronomo`, `silla`,
   `lampara`, `bombitas`, `fuego`, `piso_tablas`, `ladrillos`, `terreno`...), `camara()` al final y una línea en `ESCENAS`
   (`herramientas/tanda/mete.py` la agrega o la reemplaza sin romper el archivo). `une(...)` junta piezas en una malla y `copia(...)` la repite sin gastar memoria.
+- **La cámara se mueve de verdad:** cada escena tiene su mapa de distancia en `fondos/prof/prof_NN.png` (lo hace `herramientas/tanda/prof.sh`). `rapido.Capas` separa el fondo en
+  capas y las corre distinto (empuje de entrada `EMPUJE = 0.4`). `PLANO=1` lo apaga. Una escena sin mapa se ve plana: hacelo siempre.
+- Las partículas dependen de la escena (nieve, hojas, luciérnagas, chispas, papelitos): tabla en `proyectos/comun.py`.
 - Composición: `camara(-5.6, 1.45, 1.8, 71)`; a la profundidad y se ve hasta |x| = (y+5.6)*0.4. Abajo al centro queda libre para el personaje;
   guitarras a los costados (escala 1.42, y -1.75, x ±1.2). Luz de frente con `brillo=False` y madera oscura ("a0602a") para que no se queme.
 
 ## Hacer una tanda grande (desde el #166)
 - `herramientas/tanda/` tiene los programas y los guiones de origen. Se copian a una carpeta de trabajo (`SC`). `cab.py` define `v(...)`: un video por llamada
   (guion, gancho de 3 renglones, fondos, poses, tarjetas y el dibujo). `arma.sh` escribe los `proyectos/NN/` y los textos.
-- Orden: `valida.py` (palabras clave, orden de tarjetas) → `dib.py`/`dibt.py` (dibujos sin voz) → voces → `prueba.sh NN` (hoja con la voz) →
-  `render_todo.py` (renderiza lo aprobado en `ok.txt` cuando ya tiene voz y fondos, revisa y nivela a −15 LUFS) → subir → `cola.py NN:posición` → `commitea.sh`.
+- Orden: `valida.py` (palabras clave, orden de tarjetas, momentos `tt`) → `dib.py` (dibujos sin voz, `T=1.0,3.6` elige los segundos) → `cola_voz.sh` → `tj.sh nombre NN NN…` (hoja con 5
+  cuadros de cada video, ya con voz y fondos) → `suma.py NN…` los aprueba → `render3.py` (de a dos; renderiza lo aprobado, revisa y nivela a −15 LUFS) → `vis.sh` (hoja de lo terminado) →
+  subir → `cola.py NN:posición` (nuevos) o `cambia.py NN` (cambia el link de uno que ya está en la cola) → `commitea.sh`.
+- **El dibujo sigue a la voz.** Si cambia de estado (antes/después, paso 1-2-3, dos personajes), no lo dejes girar por reloj: `P.fase(t, TT, ("b", "c"))`, `P.paso(t, TT, "x")` o
+  `P.tramo(...)` de `practica.py`, con los momentos en `tt={"x": "palabra o frase"}` al final de `v(...)`. Sin voz van rotando, para la vista previa.
+- `VIDEOS_ANIMADOS=<carpeta>` cambia dónde salen los videos (los de una tanda van fuera del repositorio). Un video tarda unos 3-5 minutos con el compositor `rapido.py`
+  (se usa solo si el SPEC tiene `acabado=True` y `vivo=True`; `LENTO=1` usa el viejo).
 - Guion de 38 a 53 palabras. Gancho: hasta 16 letras por renglón. La primera tarjeta arranca en la palabra `hasta` o después, y el sello (`err`) antes.
 - Las palabras clave buscan por texto sin acentos y la primera aparición; `('palabra', n)` toma la número n y también sirven frases.
 - Dibujos: colores sólidos con `P.lerp3` (nada transparente), `P.tit(..., m=)` limita el tamaño del título, todo entre x 26-454 e y 80-365. En `rojo` y `turquesa` hay
@@ -149,7 +159,8 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Manejo del perfil y criterios de publicación: ver `ESTRATEGIA.md`.
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#392** en adelante (#49-#185 hechos o en curso; #186-#391 con guion y dibujo listos, faltan voz y render: ver qué falta en `listos/`). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
+- Los próximos van del **#488** en adelante (#49-#178 hechos; #179-#487 con guion, dibujo y texto listos: la voz está si existe su `gemini_*.pcm`, y el video si su link está en `cola_publicacion.json`).
+  Los viejos de la cola (#50-#149) se rehicieron con fondos 3D: vale el link de la cola, no el MP4 de `listos/`. Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia

@@ -36,7 +36,7 @@ def dibujo(tp, w, h, t, ki):
         u = (t * 0.7 + j / 4) % 1
         r = 14 + 96 * u
         tp.line([(330 + r * math.cos(q), 238 + r * math.sin(q)) for q in [math.radians(d) for d in range(24, 157, 11)]], 5, P.lerp3((255, 236, 160), (126, 84, 52), u))
-    k = P.ida_vuelta(t, 0.7, 0.7)
+    k = P.paso(t, TT, "x", dur=0.7)
     pts = [(250 + i * 5, 150 + (1 - k) * (20 * math.sin(i * 0.5 + t * 6) + 12 * math.sin(i * 1.23 - t * 4)) + k * 24 * (1 if (i // 8) % 2 else -1)) for i in range(41)]
     tp.line(pts, 8, P.lerp3((226, 80, 60), AC, k))
     tp.text(350, 206, "AFINADO" if k > 0.6 else "DESAFINADO", "arialblack", 22, TINTA)
@@ -50,4 +50,4 @@ SPEC = P.spec(
     tarjetas=[('Andy', 'En una', 'SONIDO PARA VER', 'BAJO LA TIERRA'), ('En una', 'se dio', 'UN CHISTE', 'EN UNA COMIDA'), ('se dio', 'Autotune si', '1997: NACE', 'EL AUTO-TUNE')],
     preg=('Autotune si', '¿Autotune', 'sí, o no?'),
     lado='izq', transicion='barrido', ambiente='luces', sfx='chime')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'afinada'})

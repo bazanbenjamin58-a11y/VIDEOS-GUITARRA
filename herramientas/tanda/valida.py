@@ -48,5 +48,8 @@ for num,texto,g,hasta,err,fondos,poses,tarj,preg,k,sello,a in V:
     for x in tarj:
         for l in x[2:]:
             if len(l)>21: print(num,'largo',l)
+    q=[(f(z),y) for y,z in (k.get('tt') or {}).items()]
+    if any(i<0 for i,_ in q): print(num,'tt FALTA',k['tt'])
+    if q!=sorted(q): print(num,'tt desordenado',q)
     if len(k['alts'])!=2 or not k['tit']: print(num,'alts')
 print(sorted(uso.items()))

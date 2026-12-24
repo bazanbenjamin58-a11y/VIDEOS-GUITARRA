@@ -16,8 +16,8 @@ CFG = dict(num=484, nombre='Tu oído ya sabe intervalos', voz="Charon", rate="+0
 
 def dibujo(tp, w, h, t, ki):
     casos = (("CUARTA: DO - FA", "¡AHÍ VIENE LA NOVIA!", 5, (255, 170, 200)), ("QUINTA: DO - SOL", "ESTRELLITA…", 7, (255, 222, 110)), ("UN TONO: DO - RE", "¡QUE LOS CUMPLAS!", 2, (130, 220, 255)))
-    k = int(t / 3) % 3
-    f = (t / 3) % 1
+    k = P.fase(t, TT, ("b", "c"), 3)
+    f = ((t - (0, TT.get("b", 3), TT.get("c", 6))[k]) / 3) % 1
     ti, so, st, col = casos[k]
     P.tit(tp, w, ti, col, m=38)
     B = (20, 40, 32)
@@ -86,4 +86,4 @@ SPEC = P.spec(
     tarjetas=[('novia', 'Estrellita', 'MARCHA DE LA NOVIA:', 'CUARTA'), ('Estrellita', 'cumpleaños', 'ESTRELLITA:', 'QUINTA'), ('cumpleaños', 'Que cancion', 'FELIZ CUMPLEAÑOS:', 'UN TONO')],
     preg=('Que cancion', '¿Qué canción', 'te sirve?'),
     lado='der', transicion='circulo', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'Estrellita', 'c': 'Feliz'})

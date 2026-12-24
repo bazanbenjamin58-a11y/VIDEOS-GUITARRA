@@ -16,7 +16,7 @@ CFG = dict(num=234, nombre='Hallelujah te dicta los acordes', voz="Charon", rate
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "EN DO MAYOR", AC)
-    i = int(t * 0.95) % 4
+    i = P.fase(t, TT, ("b", "c", "d"), 1.05) if not TT or t < TT["e"] else int((t - TT["e"]) * 1.6) % 4
     u = (t * 0.95) % 1
     for j, (a, b, c) in enumerate((("4ª", "FA", (240, 170, 50)), ("5ª", "SOL", (60, 160, 90)), ("MENOR", "LAm", (90, 110, 200)), ("MAYOR", "FA", (226, 80, 60)))):
         x = 74 + j * 111
@@ -39,4 +39,4 @@ SPEC = P.spec(
     tarjetas=[('Escuchala', 'suenan', 'CUARTA, QUINTA,', 'MENOR Y MAYOR'), ('suenan', 'Leonard', 'FA - SOL - LAm - FA', 'EN TONO DE DO'), ('Leonard', 'animas', 'UNA CLASE ADENTRO', 'DE LA CANCIÓN')],
     preg=('animas', '¿Te animás a', 'tocarla?'),
     lado='izq', transicion='fundido', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'la quinta', 'c': 'la menor', 'd': 'la mayor', 'e': 'suenan'})

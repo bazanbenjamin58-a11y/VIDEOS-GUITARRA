@@ -19,7 +19,7 @@ def dibujo(tp, w, h, t, ki):
     tp.poly([(30, 118), (228, 106), (240, 116), (252, 106), (450, 118), (450, 340), (252, 330), (240, 342), (228, 330), (30, 340)], fill=(120, 64, 34), outline=AC, w=4)
     tp.poly([(42, 126), (228, 114), (238, 122), (238, 330), (228, 322), (42, 330)], fill=(250, 240, 214))
     tp.poly([(438, 126), (252, 114), (242, 122), (242, 330), (252, 322), (438, 330)], fill=(250, 240, 214))
-    n = int(t * 0.9) % 2
+    n = P.fase(t, TT, ("x",), 1.2)
     tp.text(138, 150, "ÉXODO", "arialblack", 25, (190, 70, 30) if n == 0 else (120, 90, 60))
     tp.text(342, 150, "APOCALIPSIS", "arialblack", 22, (190, 70, 30) if n else (120, 90, 60))
     for lado, x0, cols in ((0, 54, ((50, 130, 190), (90, 170, 220))), (1, 254, ((230, 130, 60), (110, 200, 220)))):
@@ -43,4 +43,4 @@ SPEC = P.spec(
     tarjetas=[('En Exodo', 'Y en', 'ÉXODO 15: A LA', 'ORILLA DEL MAR'), ('Y en', 'Mismo', 'APOCALIPSIS 15:', 'OTRO MAR, Y ARPAS'), ('Mismo', 'Que tema', 'MISMO CAPÍTULO,', 'MISMA CANCIÓN')],
     preg=('Que tema', '¿Qué tema vas a', 'cantar siempre?'),
     lado='izq', transicion='circulo', ambiente='luces', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Apocalipsis'})

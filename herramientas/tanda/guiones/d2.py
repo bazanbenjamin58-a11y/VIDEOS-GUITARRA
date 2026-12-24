@@ -165,7 +165,7 @@ v(254,"Cantar el Feliz Cumpleaños costaba plata","violeta","pop",
  [(None,128),("pelicula",104),("juez",107)],[(None,"señala"),("plata","susto"),("Durante","explica"),("Juntaba","susto"),("libre","festeja"),("sacaste","señala")],
  [("Durante","Juntaba","EN UNA PELÍCULA,","HABÍA QUE PAGAR"),("Juntaba","juez","2 MILLONES","POR AÑO"),("juez","sacaste","DESDE 2016","ES DE TODOS")],
  ("sacaste","¿Ya lo sacaste","en la guitarra?"),"der","persiana","notas","""
-    k = P.ida_vuelta(t, 1.0, 0.4)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "¡QUE LOS CUMPLAS!", COLOR)
     tp.ellipse(56, 330, 336, 360, fill=(210, 214, 230), outline=WHITE, w=3)
     tp.rect(84, 254, 308, 344, fill=(255, 176, 200), outline=WHITE, w=4, r=8)
@@ -189,7 +189,7 @@ v(254,"Cantar el Feliz Cumpleaños costaba plata","violeta","pop",
     if s > 0.3:
         tp.text(*f(0, 16 * s), "$ $ $" if k < 0.5 else "GRATIS", "arialblack", (40 if k < 0.5 else 27) * s, WHITE if k < 0.5 else (24, 60, 34))
 """,size=60,tit="Cantar el Feliz Cumpleaños costaba plata 🎂💸",alts=("La canción más cara de la fiesta","El juicio por el Feliz Cumpleaños"),
- desc="La editorial que decía ser dueña de Happy Birthday to You cobraba unos 2 millones de dólares por año en licencias. Un juez dijo que no le correspondía, y en 2016 pasó a dominio público.",q="¿Ya lo sacaste en la guitarra?",tags="#felizcumpleaños #guitarra #derechosdeautor #sabiasque #curiosidadesdeguitarra")
+ desc="La editorial que decía ser dueña de Happy Birthday to You cobraba unos 2 millones de dólares por año en licencias. Un juez dijo que no le correspondía, y en 2016 pasó a dominio público.",q="¿Ya lo sacaste en la guitarra?",tags="#felizcumpleaños #guitarra #derechosdeautor #sabiasque #curiosidadesdeguitarra",tt={'x': 'un juez'})
 
 v(255,"El mundial de guitarra sin guitarra","lima","rock",
  "¡Hay un mundial de guitarra sin guitarra! Es en Finlandia, desde mil novecientos noventa y seis. Tocan en el aire, y un jurado les pone puntaje. ¿El premio? ¡Una guitarra de verdad! Dicen que el que toca en el aire no puede agarrar un arma. ¿Te anotás?",

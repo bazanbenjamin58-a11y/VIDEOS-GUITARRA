@@ -19,7 +19,7 @@ v(432,"Lamento boliviano no es de los Enanitos","naranja","rock",
                 tp.line([(x, y + 14), (x, y)], 4, (110, 72, 40))
                 tp.circle(x, y - 4, 10, fill=(90, 140, 60))
                 tp.circle(x + 4, y + 4, 4, fill=(120, 50, 130))
-    u = P.ida_vuelta(t, 1.2, 0.5)
+    u = P.paso(t, TT, "x", dur=0.5)
     for k, (cx, col, a, b, an) in enumerate(((132, (226, 70, 60), "ALCOHOL", "ETÍLICO", "AÑOS 80"), (348, (40, 150, 90), "ENANITOS", "VERDES", "1994"))):
         on = (u < 0.5) == (k == 0)
         s = 1.0 + (0.06 * abs(math.sin(t * 7)) if on else -0.06)
@@ -42,7 +42,7 @@ v(432,"Lamento boliviano no es de los Enanitos","naranja","rock",
     tp.poly([(276, 322), (291, 334), (276, 346)], fill=B)
     tp.circle(206 + 62 * m, 334, 9, fill=(226, 70, 60), outline=B, w=3)
 """,size=64,sfx="boom",tit="Lamento boliviano NO es de los Enanitos Verdes 🎸😮",alts=("La banda que la escribió primero","De Mendoza para todo el continente"),
- desc="Lamento boliviano la escribieron Natalio Faingold y Raúl «Dimi Bass» Gómez para Alcohol Etílico, una banda mendocina de los 80. Enanitos Verdes, también de Mendoza, la grabó en 1994 y la hizo famosa en todo el continente.",q="¿Conocías la original?",tags="#enanitosverdes #lamentoboliviano #rocknacional #guitarra #curiosidadesdeguitarra")
+ desc="Lamento boliviano la escribieron Natalio Faingold y Raúl «Dimi Bass» Gómez para Alcohol Etílico, una banda mendocina de los 80. Enanitos Verdes, también de Mendoza, la grabó en 1994 y la hizo famosa en todo el continente.",q="¿Conocías la original?",tags="#enanitosverdes #lamentoboliviano #rocknacional #guitarra #curiosidadesdeguitarra",tt={'x': 'Casi diez'})
 
 v(433,"El profesor que escribió el himno del Mundial","cian","reggae",
  "¡El himno del Mundial lo escribió un profesor de catequesis! En dos mil veintiuno, Fernando Romero le cambió la letra a un tema de La Mosca. Lo cantó con amigos, se hizo viral, y la banda lo grabó. ¡Hasta Messi lo eligió! ¿Te lo sabés entero?",
@@ -101,7 +101,7 @@ v(434,"La canción de la bandera es de una ópera","azul","vals",
  ("Te la","¿Te la","acordás?"),"izq","fundido","notas","""
     P.tit(tp, w, "ALTA EN EL CIELO", AC, m=39)
     B = (30, 40, 70)
-    u = P.ida_vuelta(t, 1.7, 0.4)
+    u = P.paso(t, TT, "x", dur=0.4)
     ce, bl = (120, 190, 236), (252, 252, 254)
     if u < 0.5:
         tp.rect(28, 80, 452, 362, fill=(120, 34, 44))
@@ -153,7 +153,7 @@ v(434,"La canción de la bandera es de una ópera","azul","vals",
             P.monigote(tp, x, 354 - 3 * abs(math.sin(t * 4 + i)), 0.72, (250, 250, 252), pelo=((60, 40, 32), (150, 90, 40), (30, 26, 30), (110, 60, 40))[i], boca=0.8 * abs(math.sin(t * 6 + i)), pant=(250, 250, 252))
         P.notas(tp, t, 60, 170, 250, 110, 3, (30, 90, 200), 0.75)
 """,size=64,sfx="magia",tit="La cantabas en la escuela… ¡y es de una ópera! 🇦🇷🎭",alts=("Aurora se cantaba en italiano","El aria que hicieron repetir en el Colón"),
- desc="Aurora, la canción a la bandera argentina, es un aria de la ópera del mismo nombre de Héctor Panizza, estrenada el 5 de septiembre de 1908 en el Teatro Colón, en italiano. La versión en español llegó en 1945.",q="¿Te la acordás entera?",tags="#aurora #bandera #opera #teatrocolon #curiosidadesdeguitarra")
+ desc="Aurora, la canción a la bandera argentina, es un aria de la ópera del mismo nombre de Héctor Panizza, estrenada el 5 de septiembre de 1908 en el Teatro Colón, en italiano. La versión en español llegó en 1945.",q="¿Te la acordás entera?",tags="#aurora #bandera #opera #teatrocolon #curiosidadesdeguitarra",tt={'x': 'cuarenta y cinco'})
 
 v(435,"La marcha que se vendió por monedas","lacre","epica",
  "¡Escribió una de las marchas más famosas del país, y la vendió por monedas! Cayetano Silva era uruguayo, tocaba el violín, y en mil novecientos uno compuso San Lorenzo, en Venado Tuerto. Hoy suena en todos los actos… ¡y él murió en la pobreza! ¿La cantaste en la escuela?",

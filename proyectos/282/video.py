@@ -19,7 +19,7 @@ def dibujo(tp, w, h, t, ki):
           ("SOL", ((6, 3, "2"), (5, 2, "1")), ((4, "O"), (3, "O"))),
           ("REsus4", ((3, 2, "1"),), ((6, "X"), (5, "X"), (4, "O"))),
           ("LA7sus4", ((4, 2, "1"), (3, 2, "2")), ((6, "X"), (5, "O"))))
-    i = int(t * 0.9) % 4
+    i = P.fase(t, TT, ("b", "c", "d"), 1.1) if not TT or t < TT["e"] else int((t - TT["e"]) * 1.2) % 4
     u = (t * 0.9) % 1
     n, mov, arr = ac[i]
     P.tit(tp, w, n, COLOR)
@@ -45,4 +45,4 @@ SPEC = P.spec(
     tarjetas=[('Deja', 'Los otros', 'ANULAR Y MEÑIQUE:', 'NO SE LEVANTAN'), ('Los otros', 'Ya suena', 'SOLO SE MUEVEN', 'ÍNDICE Y MAYOR'), ('Ya suena', 'sale', 'CON CAPO EN EL 2', 'SUENA IGUAL')],
     preg=('sale', '¿Te', 'sale?'),
     lado='der', transicion='barrido', ambiente='notas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'Sol', 'c': 'Re sus', 'd': 'La siete', 'e': 'Ya suena'})

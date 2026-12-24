@@ -15,7 +15,7 @@ CFG = dict(num=254, nombre='Cantar el Feliz Cumpleaños costaba plata', voz="Cha
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.0, 0.4)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "¡QUE LOS CUMPLAS!", COLOR)
     tp.ellipse(56, 330, 336, 360, fill=(210, 214, 230), outline=WHITE, w=3)
     tp.rect(84, 254, 308, 344, fill=(255, 176, 200), outline=WHITE, w=4, r=8)
@@ -48,4 +48,4 @@ SPEC = P.spec(
     tarjetas=[('Durante', 'Juntaba', 'EN UNA PELÍCULA,', 'HABÍA QUE PAGAR'), ('Juntaba', 'juez', '2 MILLONES', 'POR AÑO'), ('juez', 'sacaste', 'DESDE 2016', 'ES DE TODOS')],
     preg=('sacaste', '¿Ya lo sacaste', 'en la guitarra?'),
     lado='der', transicion='persiana', ambiente='notas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'un juez'})

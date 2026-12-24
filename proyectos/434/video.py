@@ -17,7 +17,7 @@ CFG = dict(num=434, nombre='La canción de la bandera es de una ópera', voz="Ch
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "ALTA EN EL CIELO", AC, m=39)
     B = (30, 40, 70)
-    u = P.ida_vuelta(t, 1.7, 0.4)
+    u = P.paso(t, TT, "x", dur=0.4)
     ce, bl = (120, 190, 236), (252, 252, 254)
     if u < 0.5:
         tp.rect(28, 80, 452, 362, fill=(120, 34, 44))
@@ -78,4 +78,4 @@ SPEC = P.spec(
     tarjetas=[('Aurora', 'bandera', 'TEATRO COLÓN, 1908:', 'EN ITALIANO'), ('bandera', 'cuarenta', 'EL PÚBLICO PIDIÓ', 'REPETIRLA'), ('cuarenta', 'Te la', 'EN 1945, POR FIN,', 'EN ESPAÑOL')],
     preg=('Te la', '¿Te la', 'acordás?'),
     lado='izq', transicion='fundido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'cuarenta y cinco'})

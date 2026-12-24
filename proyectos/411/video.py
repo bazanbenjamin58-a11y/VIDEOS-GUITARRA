@@ -17,7 +17,7 @@ CFG = dict(num=411, nombre='La banda que se llama como su profe', voz="Charon", 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "¡A LA DIRECCIÓN!", AC, m=40)
     B = (24, 34, 40)
-    u = P.ida_vuelta(t, 1.1, 0.4)
+    u = P.paso(t, TT, "x", dur=0.6)
     tp.rect(44, 82, 446, 186, fill=(40, 84, 66), outline=(150, 100, 60), w=8, r=6)
     a, b = "LEONARD SKINNER", "LYNYRD SKYNYRD"
     s = a if u < 0.5 else b
@@ -56,4 +56,4 @@ SPEC = P.spec(
     tarjetas=[('llamaba', 'Para', 'LOS RETABA POR', 'EL PELO LARGO'), ('Para', 'despues', 'USARON SU NOMBRE', 'MAL ESCRITO'), ('despues', 'Que profe', 'EL PROFE TERMINÓ', 'AMIGO DE ELLOS')],
     preg=('Que profe', '¿Qué profe', 'te marcó?'),
     lado='der', transicion='circulo', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'uso su nombre'})

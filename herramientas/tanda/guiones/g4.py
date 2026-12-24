@@ -149,7 +149,8 @@ v(373,"Un Do en cinco lugares","azul","rock",
     x0, x1, y0, dy = 34, 446, 128, 23
     dx = (x1 - x0) / 13
     tp.rect(x0, y0 - 14, x1, y0 + 5 * dy + 14, fill=(105, 65, 40), r=6)
-    n = int(t * 1.1) % 5
+    d = t - TT["x"] if TT else t % 5
+    n = 0 if d < 0 else min(4, int(d / 0.5)) if d < 3 else int(d * 1.1) % 5
     formas = (("C", 0, 3, ((5, 3), (4, 2), (2, 1)), (230, 70, 60)), ("A", 3, 5, ((5, 3), (4, 5), (3, 5), (2, 5), (1, 3)), (245, 150, 40)), ("G", 5, 8, ((6, 8), (5, 7), (4, 5), (3, 5), (2, 5), (1, 8)), (60, 170, 90)), ("E", 8, 10, ((6, 8), (5, 10), (4, 10), (3, 9), (2, 8), (1, 8)), (40, 130, 220)), ("D", 10, 13, ((4, 10), (3, 12), (2, 13), (1, 12)), (150, 80, 200)))
     a, b, c = formas[n][1], formas[n][2], formas[n][4]
     tp.rect(x0 + max(0, a - 1) * dx + 2, y0 - 12, x0 + b * dx - 2, y0 + 5 * dy + 12, fill=P.lerp3((105, 65, 40), c, 0.55), r=5)
@@ -168,7 +169,7 @@ v(373,"Un Do en cinco lugares","azul","rock",
     for fr in (3, 5, 7, 9, 12):
         tp.circle(x0 + (fr - 0.5) * dx, y0 + 5 * dy + 26, 4, fill=TINTA)
 """,size=70,sfx="magia",tit="Un mismo acorde en 5 lugares del mástil 🔓🎸",alts=("El sistema CAGED en 20 segundos","Cinco formas para todo el mástil"),
- desc="Las formas abiertas de DO, LA, SOL, MI y RE (C-A-G-E-D) se pueden correr con cejilla. Encadenadas en ese orden cubren todo el mástil para un mismo acorde.",q="¿Cuál de las cinco te cuesta más?",tags="#guitarra #caged #mastil #aprenderguitarra #curiosidadesdeguitarra")
+ desc="Las formas abiertas de DO, LA, SOL, MI y RE (C-A-G-E-D) se pueden correr con cejilla. Encadenadas en ese orden cubren todo el mástil para un mismo acorde.",q="¿Cuál de las cinco te cuesta más?",tags="#guitarra #caged #mastil #aprenderguitarra #curiosidadesdeguitarra",tt={'x': 'Do'})
 
 v(374,"Dos notas que dan miedo","cian","lofi",
  "¡Dos notas que suenan a película de terror! Tocá juntas la quinta cuerda al aire, y la cuarta en el primer traste. ¿Escuchás la tensión? Se llama tritono. Ahora corré ese dedo un solo traste: ¡se va el monstruo, y vuelve la calma! ¿Con qué película lo asociás vos?",
@@ -176,7 +177,7 @@ v(374,"Dos notas que dan miedo","cian","lofi",
  [(None,132),("Se llama",104),("Ahora",157)],[(None,"señala"),("terror","susto"),("Toca","explica"),("Se llama","explica"),("se va","festeja"),("Con que","señala")],
  [("Toca","Se llama","5ª AL AIRE +","4ª EN EL TRASTE 1"),("Se llama","Ahora","EL TRITONO:","PURA TENSIÓN"),("Ahora","Con que","TRASTE 2:","VUELVE LA CALMA")],
  ("Con que","¿Con qué película","lo asociás?"),"der","persiana","luces","""
-    calma = int(t * 0.62) % 2
+    calma = int(P.paso(t, TT, "x") > 0.5)
     P.tit(tp, w, "TRASTE 2: PAZ" if calma else "TRASTE 1: MIEDO", (120, 236, 160) if calma else (255, 110, 110), m=42)
     c = (90, 210, 130) if calma else (236, 70, 80)
     P.diagrama(tp, [(4, 2 if calma else 1, "", c)], (226, 236, 246), x0=62, y0=140, dx=35, dy=52, trastes=4, arriba=[(6, "X", (120, 130, 150)), (5, "O", c), (3, "X", (120, 130, 150)), (2, "X", (120, 130, 150)), (1, "X", (120, 130, 150))])
@@ -204,7 +205,7 @@ v(374,"Dos notas que dan miedo","cian","lofi",
             tp.circle(cx + j + s * 26 + 3, cy - 28, 4, fill=WHITE)
         tp.ellipse(cx + j - 18, cy + 8, cx + j + 18, cy + 50, fill=(20, 24, 34))
 """,size=74,sfx="boom",tit="Dos notas que suenan a película de terror 👻🎸",alts=("El tritono en tu guitarra","Un traste entre el miedo y la calma"),
- desc="El tritono son dos notas separadas por tres tonos, como LA y RE sostenido: 5ª cuerda al aire y 4ª en el traste 1. Si corrés el dedo al traste 2 queda una quinta justa y la tensión desaparece.",q="¿Con qué película lo asociás vos?",tags="#guitarra #tritono #terror #teoriamusical #curiosidadesdeguitarra")
+ desc="El tritono son dos notas separadas por tres tonos, como LA y RE sostenido: 5ª cuerda al aire y 4ª en el traste 1. Si corrés el dedo al traste 2 queda una quinta justa y la tensión desaparece.",q="¿Con qué película lo asociás vos?",tags="#guitarra #tritono #terror #teoriamusical #curiosidadesdeguitarra",tt={'x': 'Ahora'})
 
 v(375,"Bajá tres cuerdas y sonás a Irlanda","verde","folk",
  "¡Aflojá tres cuerdas, y tu guitarra suena a castillo! Bajá un tono la sexta, la segunda y la primera. Te queda Re, La, Re, Sol, La, Re. Rasgueá todo al aire, sin poner un dedo: ¡ya es una película! La hizo famosa el inglés Davey Graham, en los sesenta. ¿Te animás a desafinarla?",
@@ -213,7 +214,7 @@ v(375,"Bajá tres cuerdas y sonás a Irlanda","verde","folk",
  [("Baja","Te queda","UN TONO ABAJO:","6ª, 2ª Y 1ª"),("Te queda","La hizo","RE LA RE","SOL LA RE"),("La hizo","Te animas","DAVEY GRAHAM,","AÑOS SESENTA")],
  ("Te animas","¿Te animás a","desafinarla?"),"izq","circulo","hojas","""
     P.tit(tp, w, "RE LA RE SOL LA RE", AC)
-    u = P.ida_vuelta(t, 0.8, 1.3)
+    u = P.paso(t, TT, "x", dur=1.3)
     viejo, nuevo = "MI LA RE SOL SI MI".split(), "RE LA RE SOL LA RE".split()
     tp.rect(40, 176, 440, 356, fill=(236, 204, 150), outline=TINTA, w=5, r=12)
     tp.rect(40, 176, 440, 196, fill=(90, 54, 34), outline=TINTA, w=3)
@@ -231,7 +232,7 @@ v(375,"Bajá tres cuerdas y sonás a Irlanda","verde","folk",
             k = (t * 1.4) % 1
             tp.poly([(x - 10, 158 + 6 * k), (x + 10, 158 + 6 * k), (x, 171 + 6 * k)], fill=(220, 70, 50))
 """,size=66,sfx="magia",tit="Aflojá 3 cuerdas y sonás a castillo 🏰🎸",alts=("La afinación que suena a Irlanda","DADGAD: rasgueá al aire y listo"),
- desc="La afinación DADGAD (RE LA RE SOL LA RE) baja un tono la 6ª, la 2ª y la 1ª. La popularizó el guitarrista inglés Davey Graham en los años sesenta y se usa mucho en la música celta.",q="¿Te animás a desafinarla?",tags="#guitarra #dadgad #afinacion #musicacelta #curiosidadesdeguitarra")
+ desc="La afinación DADGAD (RE LA RE SOL LA RE) baja un tono la 6ª, la 2ª y la 1ª. La popularizó el guitarrista inglés Davey Graham en los años sesenta y se usa mucho en la música celta.",q="¿Te animás a desafinarla?",tags="#guitarra #dadgad #afinacion #musicacelta #curiosidadesdeguitarra",tt={'x': 'Baja un tono'})
 
 v(376,"Cómo hacer chillar la guitarra","oro","rock",
  "¿Cómo hacen los rockeros para que la guitarra chille? Agarrá la púa bien cortita, que casi no asome. Cuando pegás, rozá la cuerda con el costado del pulgar, apenas. Con distorsión, ¡sale un chillido! Movés la mano un centímetro, y cambia la nota. ¿Te salió, o seguís peleando?",
@@ -303,7 +304,7 @@ v(378,"Por qué dice PIMA","turquesa","vals",
  [("Pulgar","El pulgar","PULGAR, ÍNDICE,","MEDIO, ANULAR"),("El pulgar","Repeti","CADA DEDO CON","SU CUERDA"),("Repeti","Te obedece","PIMA, PIMA, PIMA:","TU PRIMER ARPEGIO")],
  ("Te obedece","¿Te obedece","el anular?"),"izq","barrido","notas","""
     P.tit(tp, w, "P · I · M · A", AC, m=44)
-    n = int(t * 3) % 4
+    n = int(t * 3) % 4 if not TT or t >= TT["r"] or TT["a"] + 0.55 <= t < TT["g"] else 0 if t < TT["i"] or TT["g"] <= t < TT["o"] else 1 + int((t - TT["o"]) * 1.1) % 3 if t >= TT["o"] else 1 + (t >= TT["m"]) + (t >= TT["a"])
     f = (t * 3) % 1
     piel, som = (240, 196, 160), (206, 150, 116)
     for s in range(6):
@@ -328,7 +329,7 @@ v(378,"Por qué dice PIMA","turquesa","vals",
         tp.text(317 + i * 38, 284, l, "arialblack", 26 if on else 21, WHITE if on else TINTA)
     tp.text(376, 334, ("PULGAR", "ÍNDICE", "MEDIO", "ANULAR")[n], "arialblack", 24, TINTA)
 """,size=70,sfx="magia",tit="¿Por qué las partituras dicen PIMA? ✋🎸",alts=("Los nombres de tus dedos","Tu primer arpegio en 20 segundos"),
- desc="P, I, M y A son pulgar, índice, medio y anular. Regla básica: el pulgar toca las cuerdas 6, 5 y 4; el índice la 3, el medio la 2 y el anular la 1.",q="¿Te obedece el anular?",tags="#guitarra #arpegios #guitarraclasica #aprenderguitarra #curiosidadesdeguitarra")
+ desc="P, I, M y A son pulgar, índice, medio y anular. Regla básica: el pulgar toca las cuerdas 6, 5 y 4; el índice la 3, el medio la 2 y el anular la 1.",q="¿Te obedece el anular?",tags="#guitarra #arpegios #guitarraclasica #aprenderguitarra #curiosidadesdeguitarra",tt={'i': 'indice', 'm': 'medio', 'a': 'anular', 'g': 'El pulgar', 'o': 'Los otros', 'r': 'Repeti'})
 
 v(379,"El reggae toca donde los demás callan","lima","reggae",
  "¿Por qué el reggae da ganas de moverse? ¡Porque la guitarra toca justo donde los demás callan! Contá uno, dos, tres, cuatro, y rasgueá en el dos y en el cuatro, cortito, soltando la mano enseguida. Y el bombo cae en el tres. ¡Ya estás en la playa! ¿Te sale sin acelerarte?",

@@ -15,8 +15,9 @@ CFG = dict(num=206, nombre='La cuerda que siempre se corta', voz="Charon", rate=
 
 
 def dibujo(tp, w, h, t, ki):
-    u = t % 3
-    P.tit(tp, w, "¡CLAC!" if 1.2 < u < 1.8 else "¿DÓNDE SE CORTÓ?", ROJO if 1.2 < u < 1.8 else AC)
+    f = P.fase(t, TT, ("pu", "cl"), 1.6)
+    u = t % 1.2 if not f else 1.2 + (t - (TT["pu"], TT["cl"])[f - 1] if TT else t % 1.6)
+    P.tit(tp, w, ("¿DÓNDE SE CORTÓ?", "¡EN EL PUENTE!", "¡EN LA CLAVIJA!")[f], ROJO if f else AC)
     met = (196, 202, 214)
     tp.rect(30, 268, 200, 345, fill=(214, 150, 80), outline=TINTA, w=5, r=8)
     tp.rect(90, 225, 140, 270, fill=met, outline=TINTA, w=5, r=4)
@@ -27,10 +28,11 @@ def dibujo(tp, w, h, t, ki):
     if u < 1.2:
         P.vibra(tp, 115, 352, 222, 3 + 6 * u, t, 5, (170, 120, 40))
     else:
-        q = min(1, (u - 1.2) * 3)
-        tp.line([(115, 222), (150 + 10 * q, 200 - 60 * q), (128 + 60 * q, 150 - 40 * q), (170 + 20 * q, 120)], 5, (170, 120, 40))
-        tp.line([(352, 222), (310 - 10 * q, 190 - 40 * q), (322 - 50 * q, 160 - 30 * q)], 5, (170, 120, 40))
-        P.rayos(tp, 115, 222, 20, 38, 9, (255, 80, 60), t, 5)
+        q = max(0, min(1, (u - 1.2) * 3))
+        e = (lambda x: x) if f == 1 else (lambda x: 467 - x)      # la misma cuerda rota, cortada del lado que toca
+        tp.line([(e(115), 222), (e(150 + 10 * q), 200 - 60 * q), (e(128 + 60 * q), 150 - 40 * q), (e(170 + 20 * q), 120)], 5, (170, 120, 40))
+        tp.line([(e(352), 222), (e(310 - 10 * q), 190 - 40 * q), (e(322 - 50 * q), 160 - 30 * q)], 5, (170, 120, 40))
+        P.rayos(tp, e(115), 222, 20, 38, 9, (255, 80, 60), t, 5)
     tp.text(115, 308, "PUENTE", "arialblack", 26, TINTA)
     tp.text(370, 308, "CLAVIJA", "arialblack", 26, WHITE)
 
@@ -43,4 +45,4 @@ SPEC = P.spec(
     tarjetas=[('Mira', 'filo', 'MIRÁ DÓNDE', 'SE CORTÓ'), ('filo', 'arriba', 'EN EL PUENTE:', 'HAY UN FILO'), ('arriba', 'cual', 'EN LA CLAVIJA:', '2 O 3 VUELTAS')],
     preg=('cual', '¿Cuál se te', 'corta a vos?'),
     lado='izq', transicion='barrido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'pu': 'en el puente', 'cl': 'Si fue arriba'})

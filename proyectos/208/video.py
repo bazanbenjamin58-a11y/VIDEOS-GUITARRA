@@ -16,7 +16,7 @@ CFG = dict(num=208, nombre='Sacá un tema de oído', voz="Charon", rate="+0%", e
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "DE OÍDO", AC)
-    k = int(t / 1.4) % 3
+    k = P.fase(t, TT, ("b", "c"), 1.4)
     pal = (236, 188, 150)
     tp.ellipse(38, 95, 178, 300, fill=pal, outline=TINTA, w=6)
     tp.arc(112, 185, 50, 150, 400, 9, (180, 120, 90))
@@ -41,4 +41,4 @@ SPEC = P.spec(
     tarjetas=[('Uno', 'Dos', '1. CANTÁ LA NOTA', 'DEL BAJO'), ('Dos', ('Tres', 1), '2. BUSCALA EN', 'LA SEXTA CUERDA'), (('Tres', 1), 'queres', '3. PROBÁ MAYOR', 'Y MENOR')],
     preg=('queres', '¿Qué tema', 'querés sacar?'),
     lado='izq', transicion='circulo', ambiente='notas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'Dos', 'c': ('Tres', 1)})

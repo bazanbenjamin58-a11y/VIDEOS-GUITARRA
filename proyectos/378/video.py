@@ -16,7 +16,7 @@ CFG = dict(num=378, nombre='Por qué dice PIMA', voz="Charon", rate="+0%", estil
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "P · I · M · A", AC, m=44)
-    n = int(t * 3) % 4
+    n = int(t * 3) % 4 if not TT or t >= TT["r"] or TT["a"] + 0.55 <= t < TT["g"] else 0 if t < TT["i"] or TT["g"] <= t < TT["o"] else 1 + int((t - TT["o"]) * 1.1) % 3 if t >= TT["o"] else 1 + (t >= TT["m"]) + (t >= TT["a"])
     f = (t * 3) % 1
     piel, som = (240, 196, 160), (206, 150, 116)
     for s in range(6):
@@ -50,4 +50,4 @@ SPEC = P.spec(
     tarjetas=[('Pulgar', 'El pulgar', 'PULGAR, ÍNDICE,', 'MEDIO, ANULAR'), ('El pulgar', 'Repeti', 'CADA DEDO CON', 'SU CUERDA'), ('Repeti', 'Te obedece', 'PIMA, PIMA, PIMA:', 'TU PRIMER ARPEGIO')],
     preg=('Te obedece', '¿Te obedece', 'el anular?'),
     lado='izq', transicion='barrido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'i': 'indice', 'm': 'medio', 'a': 'anular', 'g': 'El pulgar', 'o': 'Los otros', 'r': 'Repeti'})

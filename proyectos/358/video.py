@@ -15,7 +15,7 @@ CFG = dict(num=358, nombre='El rey que volvió a prender la música', voz="Charo
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 0.7, 1.4)
+    u = P.paso(t, TT, "x", dur=0.9)
     P.tit(tp, w, "¡ABIERTO!" if u > 0.6 else "CERRADO", (210, 140, 20) if u > 0.6 else (110, 120, 140))
     piedra = P.lerp3((120, 128, 146), (240, 218, 170), u)
     osc = P.lerp3((80, 86, 104), (206, 176, 120), u)
@@ -55,4 +55,4 @@ SPEC = P.spec(
     tarjetas=[('Se llamaba', 'Su papa', 'EZEQUÍAS:', 'REY A LOS 25'), ('Su papa', 'En el primer', 'PUERTAS CERRADAS,', 'LÁMPARAS APAGADAS'), ('En el primer', 'Que volverias', 'CÍMBALOS, ARPAS', 'Y LIRAS')],
     preg=('Que volverias', '¿Qué volverías', 'a prender?'),
     lado='izq', transicion='fundido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'el abrio'})

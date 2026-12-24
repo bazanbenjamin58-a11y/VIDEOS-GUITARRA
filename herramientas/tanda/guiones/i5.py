@@ -6,7 +6,7 @@ v(424,"La voz que nadie podía escuchar","lacre","vals",
  ("Que voz","¿Qué voz","guardarías vos?"),"izq","fundido","notas","""
     P.tit(tp, w, "EL DIBUJO DE UNA VOZ", AC, m=36)
     B = (58, 32, 16)
-    u = P.ida_vuelta(t, 1.4, 0.35)
+    u = P.paso(t, TT, "x", dur=0.4)
     q = lambda k: math.sin(k * 0.55) * math.sin(k * 0.083) * (0.5 + 0.5 * math.sin(k * 0.021))
     tp.poly([(54, 92), (54, 226), (152, 186), (152, 134)], fill=(214, 164, 84), outline=B, w=5)
     for i in range(1, 4):
@@ -43,7 +43,7 @@ v(424,"La voz que nadie podía escuchar","lacre","vals",
         tp.text(304, 286, "EN 2008", "arialblack", 34, B)
         tp.text(304, 326, "¡SE ESCUCHÓ!", "arialblack", 26, AC)
 """,size=66,sfx="magia",tit="La primera voz grabada… ¡nadie la podía escuchar! 🗣️📜",alts=("148 años de silencio","La canción que estaba dibujada en humo"),
- desc="El 9 de abril de 1860, Édouard-Léon Scott de Martinville registró a alguien cantando Au clair de la lune con su fonoautógrafo, que dibujaba el sonido sobre papel ahumado. Recién en 2008 lograron reproducirlo.",q="¿Qué voz guardarías vos?",tags="#historiadelamusica #grabacion #sonido #musica #curiosidadesdeguitarra")
+ desc="El 9 de abril de 1860, Édouard-Léon Scott de Martinville registró a alguien cantando Au clair de la lune con su fonoautógrafo, que dibujaba el sonido sobre papel ahumado. Recién en 2008 lograron reproducirlo.",q="¿Qué voz guardarías vos?",tags="#historiadelamusica #grabacion #sonido #musica #curiosidadesdeguitarra",tt={'x': 'Una computadora'})
 
 v(425,"El órgano que toca una cueva","turquesa","epica",
  "¡Hay un órgano que no tiene tubos: toca una cueva entera! Está en Luray, Estados Unidos. Leland Sprinkle, un matemático, visitó las cavernas con su hijo, y escuchó una estalactita sonar. Eligió y pulió las mejores, y les puso martillitos de goma. ¡La cueva canta! ¿Te animás a entrar?",

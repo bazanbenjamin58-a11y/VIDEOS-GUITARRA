@@ -15,9 +15,12 @@ CFG = dict(num=224, nombre='Cincuenta años en un altillo', voz="Charon", rate="
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 0.8, 0.8)
+    k = P.paso(t, TT, "x", dur=2.0)
     m = int(2857500 * k)
-    P.tit(tp, w, "US$ " + f"{m:,}".replace(",", "."), AC)
+    P.tit(tp, w, "US$ " + f"{m:,}".replace(",", ".") if k > 0 else "¿QUÉ HAY ADENTRO?", AC, m=44 if k > 0 else 38)
+    if k == 0:
+        for j in range(3):
+            tp.text(150 + 90 * j, 150 - 14 * math.sin(t * 3 + j * 1.3), "?", "arialblack", 54 + 8 * math.sin(t * 4 + j), P.lerp3(AC, WHITE, 0.25 * j))
     if k > 0.05:
         for j in range(9):
             a = math.radians(-170 + j * 20 + 4 * math.sin(t * 2))
@@ -49,4 +52,4 @@ SPEC = P.spec(
     tarjetas=[('Era', 'perdida', 'LA DE 12 CUERDAS', 'DE JOHN LENNON'), ('perdida', 'remataron', 'LA ENCONTRARON', 'POR UNA MUDANZA'), ('remataron', 'Que hay', 'CASI 3 MILLONES', 'DE DÓLARES')],
     preg=('Que hay', '¿Qué hay en', 'tu altillo?'),
     lado='izq', transicion='circulo', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'la remataron'})
