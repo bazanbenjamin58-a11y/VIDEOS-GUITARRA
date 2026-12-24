@@ -667,5 +667,13 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 654 El canto de cancha que nació en Venezuela
 - 655 El disco que perdía plata con cada venta
 - 656 Bamboléo está hecha con dos canciones
+- 657 El grillo que dice la temperatura
+- 658 La ruta que toca música
+- 659 La trompeta de una sola nota
+- 660 El teclado con una orquesta adentro
+- 661 El cuerno más largo de la montaña
+- 662 El pianista que se arruinó la mano
+- 663 La guitarra con forma de pera
+- 664 El laúd más alto que vos
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
