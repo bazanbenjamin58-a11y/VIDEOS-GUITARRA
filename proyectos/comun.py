@@ -93,11 +93,15 @@ def setup(ctx, SPEC):
     ctx.SPEC = SPEC
     TEMA.update(SPEC.get("tema", {}))
     TEMA["acabado"] = SPEC.get("acabado", False)
-    ctx.fondos = [(T(ctx, a), fondo(n)) for a, n in SPEC["fondos"]]
-    if SPEC.get("acabado"):
-        ctx.fondos = [(a, fondo_profundo(im, n)) for (a, im), (_, n) in zip(ctx.fondos, SPEC["fondos"])]
-    if SPEC.get("vivo"):  # fondo un 7 % más grande, para que se pueda mover
-        ctx.fondos = [(a, im.resize((int(W * SS * 1.07), int(H * SS * 1.07)), Image.BICUBIC)) for a, im in ctx.fondos]
+    ya = dict(getattr(ctx, "guardados", {}))  # fondos 3D que rapido.py ya tiene separados en capas
+    for _, n in SPEC["fondos"]:
+        if n not in ya:
+            ya[n] = fondo(n)
+            if SPEC.get("acabado"):
+                ya[n] = fondo_profundo(ya[n], n)
+            if SPEC.get("vivo"):  # fondo un 7 % más grande, para que se pueda mover
+                ya[n] = ya[n].resize((int(W * SS * 1.07), int(H * SS * 1.07)), Image.BICUBIC)
+    ctx.fondos = [(T(ctx, a), ya[n]) for a, n in SPEC["fondos"]]
     ctx.poses = [(T(ctx, a), g) for a, g in SPEC.get("poses", [])]
     ctx.toca = [(T(ctx, a), T(ctx, b) if b else 1e9, kind) for a, b, kind in SPEC.get("toca", [])]
     ctx.caras = [(T(ctx, a), T(ctx, b) if b else 1e9, e) for a, b, e in SPEC.get("caras", [])]

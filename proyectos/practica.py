@@ -2,6 +2,7 @@
 import math
 from palitos import *
 import comun, formato36 as F
+from personajes import guitar
 from comun import WHITE
 
 ROJO = (225, 45, 55)
@@ -320,3 +321,71 @@ def zapatilla(tp, x, y, s, ang, col, borde):
         a, b = f(33 + i * 9, -47 + i * 5.5), f(27 + i * 9, -33 + i * 5)
         tp.line([a, b], 4, WHITE)
     tp.line([f(0, -44), f(20, -42)], 4, WHITE)
+
+
+def figura(tp, x, y, s, ropa, pelo=(60, 38, 30), piel=(238, 194, 158), brazos=(18, 18), codos=(0, 0), boca=0.0, borde=(28, 28, 38),
+           falda="corta", largo=True, pant=None, manga=None, barba=None, sombrero=None, guita=None, paso_=0.0, gira=0.0, lentes=False, ojos=True):
+    """persona de frente, más detallada que monigote; (x, y) = pies, s=1 son unos 205 px de alto.
+    falda: "corta", "larga" (hasta el piso) o None (pantalón); brazos: 0 colgando, 90 al costado, 180 arriba; codos: suma al antebrazo.
+    guita: tipo de guitarra ("criolla", "acustica", "electrica"…) o None. Devuelve las dos manos."""
+    G = lambda v, m=2: max(m, v * s)
+    Q = lambda a, b: (x + a * s, y + b * s)
+    manga = manga or ropa
+    hx = gira * 5
+    if largo:
+        tp.poly(suave([Q(-28 + hx, -124), Q(-37 + hx, -160), Q(-26 + hx, -198), Q(0 + hx, -209), Q(26 + hx, -198), Q(37 + hx, -160), Q(28 + hx, -124)]), fill=pelo, outline=borde, w=G(4))
+    for d in (-1, 1):
+        q = paso_ * d
+        if falda is None:
+            tp.line([Q(d * 13, -74), Q(d * 15 + q, -8)], G(25), borde)
+            tp.line([Q(d * 13, -74), Q(d * 15 + q, -10)], G(17), pant or (44, 48, 66))
+        elif falda == "corta":
+            tp.line([Q(d * 11, -76), Q(d * 12 + q, -6)], G(17), borde)
+            tp.line([Q(d * 11, -76), Q(d * 12 + q, -7)], G(10), piel)
+        if falda != "larga":
+            a, b = Q(d * 15 + q, -4)
+            tp.ellipse(a - G(12), b - G(6), a + G(12), b + G(6), fill=borde)
+    if falda == "corta":
+        cu = [(-20, -146), (20, -146), (22, -106), (41, -60), (-41, -60), (-22, -106)]
+    elif falda == "larga":
+        cu = [(-20, -146), (20, -146), (22, -106), (36, -54), (46 + paso_, -3), (-46 + paso_, -3), (-36, -54), (-22, -106)]
+    else:
+        cu = [(-30, -64), (-33, -122), (-15, -146), (15, -146), (33, -122), (30, -64)]
+    tp.poly(suave([Q(*c) for c in cu]), fill=ropa, outline=borde, w=G(5))
+    hom = 21 if falda else 27
+    manos = []
+    if guita:
+        guitar(tp, x + 4 * s, y - 88 * s, 0.37 * s, 66, guita)
+        cad = [[Q(-hom, -130), Q(-54, -94), Q(-12, -82 + brazos[0] * 0.12)], [Q(hom, -130), Q(52, -100), Q(74, -118)]]
+    else:
+        cad = []
+        for d, a, c in ((-1, brazos[0], codos[0]), (1, brazos[1], codos[1])):
+            a1, a2 = math.radians(a), math.radians(a + c)
+            e = (d * (hom + 35 * math.sin(a1)), -130 + 35 * math.cos(a1))
+            cad.append([Q(d * hom, -130), Q(*e), Q(e[0] + d * 34 * math.sin(a2), e[1] + 34 * math.cos(a2))])
+    for c in cad:
+        tp.line(c, G(18), borde)
+        tp.line(c, G(11), manga)
+        tp.circle(c[2][0], c[2][1], G(8), fill=piel, outline=borde, w=G(3))
+        manos.append(c[2])
+    tp.circle(*Q(hx, -174), G(27), fill=piel, outline=borde, w=G(4))
+    if barba:
+        tp.poly(suave([Q(-26 + hx, -174), Q(-23 + hx, -150), Q(0 + hx, -138), Q(23 + hx, -150), Q(26 + hx, -174), Q(12 + hx, -164), Q(-12 + hx, -164)]), fill=barba, outline=borde, w=G(3))
+    tp.poly(suave([Q(-29 + hx, -168), Q(-31 + hx, -190), Q(-14 + hx, -207), Q(14 + hx, -207), Q(31 + hx, -190), Q(29 + hx, -168), Q(17 + hx, -188), Q(-4 + hx, -193), Q(-19 + hx, -185)]), fill=pelo, outline=borde, w=G(3))
+    if sombrero:
+        tp.poly(suave([Q(-19 + hx, -190), Q(-16 + hx, -219), Q(16 + hx, -219), Q(19 + hx, -190)]), fill=sombrero, outline=borde, w=G(3))
+        tp.ellipse(*Q(-44 + hx, -199), *Q(44 + hx, -183), fill=sombrero, outline=borde, w=G(3))
+    m = hx * 1.6
+    for d in (-1, 1):
+        if ojos:
+            tp.circle(*Q(d * 9 + m, -172), G(3.2), fill=borde)
+        else:
+            tp.arc(*Q(d * 9 + m, -174), G(5), 10, 170, G(2.6), borde)
+        if lentes:
+            tp.circle(*Q(d * 11 + m, -172), G(9), outline=borde, w=G(3))
+    if boca > 0.05:
+        a, b = Q(m, -157)
+        tp.ellipse(a - G(6), b - G(2 + 3 * boca), a + G(6), b + G(2 + 5 * boca), fill=(170, 44, 54), outline=borde, w=G(2))
+    else:
+        tp.arc(*Q(m, -163), G(8), 25, 155, G(3), borde if barba is None else (250, 236, 226))
+    return manos

@@ -4,7 +4,7 @@ Antes cada cuadro se armaba entero a 2160x3840 (fondo, sombra, personaje, tarjet
 dibuja igual que siempre a doble tamaño, pero en un lienzo chico, y se pega ya ubicada por la cámara. Tarda unas 8 veces menos.
 Lo usa formato36.modulo() solo si está OpenCV (`pip install opencv-python-headless`); con LENTO=1 se fuerza el camino viejo.
 """
-import math, os
+import math, os, glob, hashlib, shutil
 import numpy as np
 from PIL import Image
 from palitos import *
@@ -77,9 +77,10 @@ class Capas:
     detrás de la que tiene adelante, así cuando la cámara se mueve asoma lo de atrás y las líneas rectas siguen rectas"""
     RELLENO = 46     # pixeles que cada capa se mete por detrás de la de adelante
 
-    def __init__(self, f, im, pies):
+    def __init__(self, f, im, px, py):
         d = self.limpia(cv2.imread(f, cv2.IMREAD_GRAYSCALE))
-        pie = pies(d)
+        self.piso = d[py - 8:py + 8].copy()
+        pie = self.pie(px)
         ts = self.umbrales(d)
         self.capas = []      # de atrás para adelante: (imagen, distancia, transparencia, mínimo y máximo de la transparencia por zonas)
         for j in range(len(ts) + 1):
@@ -93,6 +94,40 @@ class Capas:
             al = cv2.GaussianBlur(m.astype(np.uint8) * 255, (0, 0), 0.7)
             zona = al.reshape(H // 16, 16, W // 24, 24)
             self.capas.append((img, self.chico(dm - pie), al, zona.min((1, 3)), zona.max((1, 3))))
+        self.extremos()
+
+    def pie(self, px):   # el piso bajo los pies queda quieto; adelante y atrás se mueven en sentidos opuestos
+        return float(np.median(self.piso[:, px - 80:px + 80]))
+
+    def extremos(self):
+        self.k = [min(float(c[1].min()) for c in self.capas), 0.0, max(float(c[1].max()) for c in self.capas)]
+
+    # -- separar un fondo lleva unos 15 s de procesador: con CAPAS=carpeta queda guardado para los demás videos que lo usan
+    def guarda(self, dire, px):
+        tmp = f"{dire}.{os.getpid()}"
+        os.makedirs(tmp, exist_ok=True)
+        pie = self.pie(px)
+        np.save(f"{tmp}/piso.npy", self.piso)
+        for j, c in enumerate(self.capas):
+            for nom, a in zip(("img", "dis", "al", "mi", "ma"), (c[0], c[1] + np.float32(pie), *c[2:])):
+                if a is not None:
+                    np.save(f"{tmp}/{j}{nom}.npy", a)
+        try:
+            os.rename(tmp, dire)
+        except OSError:      # otro proceso lo guardó primero
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    @classmethod
+    def abre(cls, dire, px):
+        s = cls.__new__(cls)
+        s.piso, s.capas = np.load(f"{dire}/piso.npy"), []
+        pie, j = np.float32(s.pie(px)), 0
+        while os.path.exists(f"{dire}/{j}img.npy"):
+            al = [np.load(f"{dire}/{j}{n}.npy") for n in ("al", "mi", "ma")] if j else [None] * 3
+            s.capas.append((np.load(f"{dire}/{j}img.npy", mmap_mode="r"), np.load(f"{dire}/{j}dis.npy") - pie, *al))
+            j += 1
+        s.extremos()
+        return s
 
     @staticmethod
     def limpia(d):
@@ -186,17 +221,44 @@ def disco(q):
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (q, q))
 
 
+VERSION = 1      # cambiarlo si cambia la forma de separar las capas o el acabado del fondo
+ESCALA = 1.5     # tamaño de los fondos separados en capas, respecto de 1080x1920
+
+
+def carpeta(n):
+    """donde se guardan las capas del fondo n (None si no se usa el guardado)"""
+    f, g = comun.FONDOS + f"prof/prof_{n:02d}.png", glob.glob(comun.FONDOS + f"fondo_{n:02d}_*.jpg")
+    if not os.environ.get("CAPAS") or os.environ.get("PLANO") or not g or not os.path.exists(f):
+        return None
+    k = hashlib.sha1(repr([VERSION, ESCALA, comun.GROUND] + [hashlib.sha1(open(x, "rb").read()).hexdigest() for x in (g[0], f)]).encode())
+    return os.path.join(os.environ["CAPAS"], f"{n:02d}_{k.hexdigest()[:12]}")
+
+
+def guardados(ctx, SPEC):
+    """los fondos de este video que ya están separados y guardados: {n: Capas}"""
+    px = W - SPEC.get("pos_x", 250) if SPEC.get("espejo") else SPEC.get("pos_x", 250)
+    ctx.carpetas = {n: carpeta(n) for n in {n for _, n in SPEC["fondos"]}}
+    return {n: Capas.abre(d, px) for n, d in ctx.carpetas.items() if d and os.path.isdir(d)}
+
+
 def preparar(ctx):
-    ya = {}
-    ctx.fnp = [(a, ya[id(im)] if id(im) in ya else ya.setdefault(id(im), np.asarray(im))) for a, im in ctx.fondos]
-    ctx.prof = {}
     px, py = ctx.SPEC.get("pos_x", 250), comun.GROUND + 6
     px = W - px if ctx.SPEC.get("espejo") else px
-    for (_, im), (_, n) in zip(ctx.fnp, ctx.SPEC["fondos"]):
-        f = comun.FONDOS + f"prof/prof_{n:02d}.png"
-        if id(im) not in ctx.prof and os.path.exists(f) and not os.environ.get("PLANO"):
-            # el piso bajo los pies queda quieto; adelante y atrás se mueven en sentidos opuestos
-            ctx.prof[id(im)] = Capas(f, im, lambda d: float(np.median(d[py - 8:py + 8, px - 80:px + 80])))
+    ctx.fnp, ctx.prof, ctx.ult, ya = [], {}, None, {}
+    for j, (a, im) in enumerate(ctx.fondos):   # el último es otra vez el primero, para empalmar el loop
+        if id(im) not in ya:
+            c, n = im, ctx.SPEC["fondos"][j][1]
+            f = comun.FONDOS + f"prof/prof_{n:02d}.png"
+            if not isinstance(im, Capas):
+                c = np.asarray(im)
+                if os.path.exists(f) and not os.environ.get("PLANO"):
+                    c = Capas(f, cv2.resize(c, (int(W * ESCALA), int(H * ESCALA)), interpolation=cv2.INTER_AREA), px, py)
+                    if ctx.carpetas.get(n):
+                        c.guarda(ctx.carpetas[n], px)
+            ya[id(im)] = c
+            if isinstance(c, Capas):
+                ctx.prof[id(c)] = c
+        ctx.fnp.append((a, ya[id(im)]))
     ctx.fondos = [(a, None) for a, _ in ctx.fondos]
     # sombra en el piso: una sola vez
     x = ctx.SPEC.get("pos_x", 250)
@@ -223,16 +285,46 @@ def vista(ctx, cam):
 EMPUJE = 0.4
 
 
-def encuadre3d(ctx, p, t, v, desde=0.0):
-    """el fondo visto por una cámara que se mueve de verdad: cada punto se corre según su distancia. Da una vuelta por video"""
-    z, vx, vy = v
+def camara3d(ctx, t, desde):
     a = 2 * math.pi * t / ctx.dur
-    tx, ty, dz = 0.076 * math.sin(a), 0.028 * math.sin(2 * a), 0.12 * math.cos(a)
     # al entrar cada escenario lo del fondo arranca más cerca y se acomoda en un segundo; el final vuelve a ese lugar para empalmar el loop
     if desde > ctx.dur - 1.3:
         emp = 1.0
     else:
         emp = max(1 - ramp(t, max(desde - 0.3, 0), 1.0), 0 if ctx.fnp[-1][0] > ctx.dur - 1.3 else ramp(t, ctx.dur - 0.8, 0.8))
+    return 0.076 * math.sin(a), 0.028 * math.sin(2 * a), 0.12 * math.cos(a), emp
+
+
+REJA = np.stack(np.meshgrid(np.linspace(0, W, 5), np.linspace(0, H, 7))).reshape(2, -1)
+
+
+def donde(p, cam3, v):
+    """a qué punto del fondo mira una reja de puntos de la pantalla, para lo más lejano, lo del medio y lo más cercano"""
+    (z, vx, vy), (tx, ty, dz, emp), r = v, cam3, []
+    x, y = W / 2 + (vx + REJA[0] / z - W / 2) / 1.055, H / 2 + (vy + REJA[1] / z - H / 2) / 1.055
+    for k in p.k:
+        e = min(k, 0) * EMPUJE * emp
+        r.append((x - k * (FOCAL * tx + (x - W / 2) * dz) + e * (x - W / 2), y - k * (FOCAL * ty + (y - H / 2) * dz) + e * (y - H / 2)))
+    return np.array(r)
+
+
+def fondo3d(ctx, p, t, v, desde=0.0):
+    """el fondo se calcula en cada cuadro solo si se movió: mientras corre menos de 0,8 pixeles por cuadro, cada cálculo sirve para dos"""
+    c3 = camara3d(ctx, t, desde)
+    m = donde(p, c3, v)
+    u = ctx.ult
+    if u and u[0] is p and u[4] == desde and 0 < t - u[1] < 1.5 / FPS and np.hypot(*(m - u[2]).transpose(1, 0, 2)).max() < 0.8:
+        ctx.ult = None
+        return u[3]
+    img = encuadre3d(ctx, p, c3, v)
+    ctx.ult = (p, t, m, img.copy(), desde)
+    return img
+
+
+def encuadre3d(ctx, p, cam3, v):
+    """el fondo visto por una cámara que se mueve de verdad: cada punto se corre según su distancia. Da una vuelta por video"""
+    z, vx, vy = v
+    tx, ty, dz, emp = cam3
     m, tw, th, ma = 1 / 1.055, 216, 192, 52 + int(100 * EMPUJE * emp)
     e, g = p.capas[0][0].shape[1] / W, p.capas[0][0].shape[0] / H
     img = np.empty((H, W, 3), np.uint8)
@@ -277,7 +369,7 @@ def encuadre3d(ctx, p, t, v, desde=0.0):
 
 def encuadre(ctx, im, t, v, desde=0.0):
     if id(im) in ctx.prof:
-        return encuadre3d(ctx, ctx.prof[id(im)], t, v, desde)
+        return fondo3d(ctx, ctx.prof[id(im)], t, v, desde)
     z, vx, vy = v
     a = 2 * math.pi * t / ctx.dur
     x = (im.shape[1] - W * SS) * (0.5 + 0.48 * math.sin(a))

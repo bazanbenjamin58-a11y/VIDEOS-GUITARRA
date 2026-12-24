@@ -233,6 +233,9 @@ def modulo(SPEC, TT, tt=None, extra=None):
     """devuelve setup, frame, final, draw_subs, audio para un video del formato nuevo.
     tt: {nombre: momento} que se guardan en TT; extra(ctx) -> eventos de audio adicionales"""
     def _setup(ctx):
+        ctx.rapido = rapido.ACTIVO and SPEC.get("acabado") and SPEC.get("vivo")
+        if ctx.rapido:
+            ctx.guardados = rapido.guardados(ctx, SPEC)
         setup(ctx, SPEC)
         for k, v in (tt or {}).items():
             TT[k] = T(ctx, v)
@@ -240,7 +243,6 @@ def modulo(SPEC, TT, tt=None, extra=None):
         ctx.poses.append((tl, "saluda"))
         ctx.caras.append((tl, 1e9, "feliz"))
         ctx.toca = [(a, min(b, tl), k) for a, b, k in ctx.toca]
-        ctx.rapido = rapido.ACTIVO and SPEC.get("acabado") and SPEC.get("vivo")
         if ctx.rapido:
             rapido.preparar(ctx)
 
