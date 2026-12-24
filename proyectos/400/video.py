@@ -15,8 +15,9 @@ CFG = dict(num=400, nombre='El globo de plomo que voló', voz="Charon", rate="+0
 
 
 def dibujo(tp, w, h, t, ki):
-    P.tit(tp, w, "GLOBO DE PLOMO", AC)
-    u = P.ida_vuelta(t, 1.1, 0.55)
+    u = P.paso(t, TT, "s", dur=0.9)
+    al = P.paso(t, TT, "v", dur=1.3)
+    P.tit(tp, w, "LED ZEPPELIN" if u > 0.5 else "GLOBO DE PLOMO", AC)
     B, gris = (30, 32, 46), (140, 148, 164)
     tp.rect(28, 78, 452, 362, fill=(152, 208, 246))
     for i, (x, y) in enumerate(((92, 118), (384, 126), (330, 250))):
@@ -29,8 +30,8 @@ def dibujo(tp, w, h, t, ki):
         H = 20 + 9 * (i * 7 % 3)
         tp.rect(x, 336 - H, x + 40, 344, fill=((240, 196, 130), (232, 150, 120), (206, 214, 226))[i % 3], outline=B, w=3)
         tp.poly([(x - 5, 336 - H), (x + 20, 320 - H), (x + 45, 336 - H)], fill=(186, 70, 54), outline=B, w=3)
-    cy = 246 - 74 * u + 4 * math.sin(t * 2.4)
-    f = P.giro(240, cy, 1, 12 * (1 - u) - 8 * u)
+    cy = 246 - 74 * al + 4 * math.sin(t * 2.4)
+    f = P.giro(240, cy, 1, 12 * (1 - al) - 8 * al)
     for s in (-1, 1):
         tp.poly([f(-100, s * 24), f(-164, s * 62), f(-186, s * 60), f(-150, s * 6)], fill=(98, 104, 120), outline=B, w=4)
     tp.poly([f(-34, 46), f(34, 46), f(26, 70), f(-26, 70)], fill=(214, 92, 40), outline=B, w=4)
@@ -59,4 +60,4 @@ SPEC = P.spec(
     tarjetas=[('Cuando', 'ingles', 'VA A CAER COMO UN', 'GLOBO DE PLOMO'), ('ingles', 'ese', 'LE SACARON LA A:', 'DE LEAD A LED'), ('ese', 'Tu tema', '¡Y EL GLOBO', 'VOLÓ ALTÍSIMO!')],
     preg=('Tu tema', '¿Cuál es tu', 'tema favorito?'),
     lado='izq', transicion='barrido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'s': 'saco', 'v': 'volo'})

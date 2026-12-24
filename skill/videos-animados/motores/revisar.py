@@ -53,9 +53,10 @@ def main():
     lufs = re.search(r"Input Integrated:\s+([-\d.]+)", an)
     pico = re.search(r"Input True Peak:\s+([-\d.]+)", an)
 
-    # Hoja de contacto
+    # Hoja de contacto (con LIVIANO=1 van solo los controles automáticos: las hojas se miran aparte)
+    liviano = bool(os.environ.get("LIVIANO"))
     paso = max(dur / 25, 1)
-    run(["-i", video, "-vf", f"fps=1/{paso:.3f},scale=384:-2,tile=5x5", "-frames:v", "1", "-y", f"{out}/hoja.jpg"])
+    liviano or run(["-i", video, "-vf", f"fps=1/{paso:.3f},scale=384:-2,tile=5x5", "-frames:v", "1", "-y", f"{out}/hoja.jpg"])
 
     # Momentos para tiras de movimiento
     puntos = [dur * k / 7 for k in range(1, 7)]
@@ -71,6 +72,7 @@ def main():
         if not limpio or p - limpio[-1] > 3:
             limpio.append(p)
 
+    limpio = [] if liviano else limpio
     for i, t in enumerate(limpio[:24]):
         tmp = f"{out}/_t.jpg"
         run(["-ss", f"{t}", "-i", video, "-t", "2.5", "-vf", "fps=4,scale=400:-2,tile=5x2",

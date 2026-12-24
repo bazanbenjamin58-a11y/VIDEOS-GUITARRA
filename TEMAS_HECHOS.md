@@ -597,5 +597,14 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 584 La sinfonía para pedir vacaciones
 - 585 Se enteró por el diario
 - 586 El pájaro que cantaba a Mozart
+- 587 Beethoven nunca dijo Claro de luna
+- 588 La sinfonía del martillo gigante
+- 589 El cuento donde cada animal es un instrumento
+- 590 El canon olvidado más famoso
+- 591 Las canciones escondidas en la abadía
+- 592 El estreno con gato incluido
+- 593 El himno de la hinchada salió del teatro
+- 594 El Spotify de los barrios
+- 595 Lo repitió 26 veces por falta de letra
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
