@@ -95,7 +95,7 @@ v(289,"La marca que lleva un apodo","azul","pop",
     P.tit(tp, w, "¡EPIPHONE!" if u > 0.85 else "EPI + PHONE", AC)
     d = 34 * (1 - u)
     if u > 0.85:
-        P.rayos(tp, 240, 160, 96, 132, 18, COLOR, t, 7)
+        P.rayos(tp, 240, 164, 70, 88, 18, COLOR, t, 7)
     y = 160
     tp.poly([(64 - d, y - 48), (206 - d, y - 48), (206 - d, y - 16)] + [(206 - d + 18 * math.sin(q), y - 16 * math.cos(q)) for q in [i * math.pi / 8 for i in range(9)]] + [(206 - d, y + 48), (64 - d, y + 48)], fill=(226, 72, 60), outline=TINTA, w=5)
     tp.poly([(206 + d, y - 48), (420 + d, y - 48), (420 + d, y + 48), (206 + d, y + 48), (206 + d, y + 16)] + [(206 + d + 18 * math.sin(q), y - 16 * math.cos(q)) for q in [math.pi - i * math.pi / 8 for i in range(9)]] + [(206 + d, y - 16)], fill=(40, 110, 214), outline=TINTA, w=5)
@@ -114,7 +114,8 @@ v(290,"Squier no nació haciendo guitarras","rojo","rock",
  [(None,96),("Victor",158),("ochenta",120)],[(None,"señala"),("cuerdas","susto"),("Victor","explica"),("Fender","explica"),("ochenta","festeja"),("Vos","señala")],
  [("Victor","Fender","1890: CUERDAS","DE VIOLÍN Y BANJO"),("Fender","ochenta","FENDER COMPRÓ","TODA LA FÁBRICA"),("ochenta","Vos","1982: LLEGAN","LAS GUITARRAS")],
  ("Vos","¿Vos tuviste","una?"),"izq","barrido","notas","""
-    P.tit(tp, w, "1890: CUERDAS", AC, m=38)
+    u = P.paso(t, TT, "o")
+    P.tit(tp, w, "1982: GUITARRAS" if u > 0.5 else "1890: CUERDAS", AC, m=38)
     q = t * 3
     cx, cy = 128, 214
     tp.circle(cx, cy, 78, fill=(196, 140, 84), outline=TINTA, w=5)
@@ -127,7 +128,7 @@ v(290,"Squier no nació haciendo guitarras","rojo","rock",
     tp.circle(cx, cy, 8, fill=TINTA)
     tp.poly([(86, 344), (108, 262), (148, 262), (170, 344)], fill=(120, 80, 48), outline=TINTA, w=5)
     tp.circle(cx, cy, 8, fill=TINTA)
-    guitar(tp, 352, 266, 0.36, 12, "crema")
+    guitar(tp, 352 - 8 * u, 266 - 9 * u * abs(math.sin(t * 5)), 0.36 + 0.05 * u, 12, "crema")
     pts = [(cx + 10, cy - 70)]
     for i in range(1, 17):
         k = i / 16
@@ -135,7 +136,7 @@ v(290,"Squier no nació haciendo guitarras","rojo","rock",
     tp.line(pts, 4, (120, 126, 142))
     P.notas(tp, t, 196, 270, 330, 200, 3, AC, 0.7)
 """,size=66,sfx="chime",tit="Squier no nació haciendo guitarras 😮🎸",alts=("Antes de guitarras, hacía cuerdas","De dónde salió el nombre Squier"),
- desc="V. C. Squier fabricaba cuerdas de violín, banjo y guitarra en Michigan desde 1890. Fender compró la empresa en 1965, y en 1982 usó el nombre para su línea más accesible.",q="¿Vos tuviste una?",tags="#guitarra #squier #fender #primeraguitarra #curiosidadesdeguitarra")
+ desc="V. C. Squier fabricaba cuerdas de violín, banjo y guitarra en Michigan desde 1890. Fender compró la empresa en 1965, y en 1982 usó el nombre para su línea más accesible.",q="¿Vos tuviste una?",tags="#guitarra #squier #fender #primeraguitarra #curiosidadesdeguitarra",tt={'o': 'ochenta y dos'})
 
 v(291,"El luthier de los camarines","oro","rock",
  "¡Este luthier vendía sus guitarras colándose en los camarines! Paul Reed Smith iba a los recitales, y les mostraba su trabajo a las estrellas. El trato era simple: si no te enamorás, te devuelvo la plata. Así llegó a Carlos Santana, ¡y después nació PRS! ¿Vos te hubieras animado?",

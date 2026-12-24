@@ -19,7 +19,7 @@ def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "¡EPIPHONE!" if u > 0.85 else "EPI + PHONE", AC)
     d = 34 * (1 - u)
     if u > 0.85:
-        P.rayos(tp, 240, 160, 96, 132, 18, COLOR, t, 7)
+        P.rayos(tp, 240, 164, 70, 88, 18, COLOR, t, 7)
     y = 160
     tp.poly([(64 - d, y - 48), (206 - d, y - 48), (206 - d, y - 16)] + [(206 - d + 18 * math.sin(q), y - 16 * math.cos(q)) for q in [i * math.pi / 8 for i in range(9)]] + [(206 - d, y + 48), (64 - d, y + 48)], fill=(226, 72, 60), outline=TINTA, w=5)
     tp.poly([(206 + d, y - 48), (420 + d, y - 48), (420 + d, y + 48), (206 + d, y + 48), (206 + d, y + 16)] + [(206 + d + 18 * math.sin(q), y - 16 * math.cos(q)) for q in [math.pi - i * math.pi / 8 for i in range(9)]] + [(206 + d, y - 16)], fill=(40, 110, 214), outline=TINTA, w=5)

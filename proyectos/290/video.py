@@ -15,7 +15,8 @@ CFG = dict(num=290, nombre='Squier no nació haciendo guitarras', voz="Charon", 
 
 
 def dibujo(tp, w, h, t, ki):
-    P.tit(tp, w, "1890: CUERDAS", AC, m=38)
+    u = P.paso(t, TT, "o")
+    P.tit(tp, w, "1982: GUITARRAS" if u > 0.5 else "1890: CUERDAS", AC, m=38)
     q = t * 3
     cx, cy = 128, 214
     tp.circle(cx, cy, 78, fill=(196, 140, 84), outline=TINTA, w=5)
@@ -28,7 +29,7 @@ def dibujo(tp, w, h, t, ki):
     tp.circle(cx, cy, 8, fill=TINTA)
     tp.poly([(86, 344), (108, 262), (148, 262), (170, 344)], fill=(120, 80, 48), outline=TINTA, w=5)
     tp.circle(cx, cy, 8, fill=TINTA)
-    guitar(tp, 352, 266, 0.36, 12, "crema")
+    guitar(tp, 352 - 8 * u, 266 - 9 * u * abs(math.sin(t * 5)), 0.36 + 0.05 * u, 12, "crema")
     pts = [(cx + 10, cy - 70)]
     for i in range(1, 17):
         k = i / 16
@@ -45,4 +46,4 @@ SPEC = P.spec(
     tarjetas=[('Victor', 'Fender', '1890: CUERDAS', 'DE VIOLÍN Y BANJO'), ('Fender', 'ochenta', 'FENDER COMPRÓ', 'TODA LA FÁBRICA'), ('ochenta', 'Vos', '1982: LLEGAN', 'LAS GUITARRAS')],
     preg=('Vos', '¿Vos tuviste', 'una?'),
     lado='izq', transicion='barrido', ambiente='notas', sfx='chime')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'o': 'ochenta y dos'})

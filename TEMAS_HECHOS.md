@@ -573,5 +573,25 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 560 La música del Chavo es de Beethoven
 - 561 Las dos notas que hicieron reír a Spielberg
 - 562 La escena que casi sale sin música
+- 563 La música de los Simpson nació en un auto
+- 564 La canción que consoló a un nene
+- 565 El tema de James Bond nació con una cítara
+- 566 El tema que se escribió para un solo saxo
+- 567 La zamba prohibida que pidió el público
+- 568 Lo que quiere decir Kumbaya
+- 569 El disco de Bach hecho con cables
+- 570 La canción más alegre se toca en los entierros
+- 571 El cassette nació de un pedazo de madera
+- 572 La canción que hicieron con tres voces
+- 573 La música que ningún humano puede tocar
+- 574 La primera rocola se escuchaba por un tubo
+- 575 El acordeón que le ganó al diablo
+- 576 Blackbird salió de un tema de Bach
+- 577 La música que nació frenando una polca
+- 578 La trompeta de Star Wars, en su primer día
+- 579 La Cucaracha es más vieja que la Revolución
+- 580 El himno de la Champions viene de la Biblia
+- 581 La cajita musical tiene un peine adentro
+- 582 La canción de Friends duraba 45 segundos
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
