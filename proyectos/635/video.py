@@ -39,9 +39,9 @@ def dibujo(tp, w, h, t, ki):
                 tp.rect(max(44, 46 + i * 70 - (f_ % 2) * 34), 86 + f_ * 46, min(446, 112 + i * 70 - (f_ % 2) * 34), 128 + f_ * 46, outline=(98, 80, 108), w=3)
         for d, c in ((-1, (40, 40, 50)), (1, (170, 50, 60))):
             for i in range(3):
-                x = 245 + d * (62 + i * 58) + d * 4 * s
+                x = 245 + d * (56 + i * 53) + d * 4 * s
                 P.monigote(tp, x, 352 - (i % 2) * 8, 0.94, c, pelo=((40, 28, 28), (120, 74, 44), (24, 20, 24))[i], brazos=(34, 70) if d < 0 else (70, 34), boca=-0.7, borde=B)
-        tp.poly([(245 + (44 if i % 2 else 78) * 1.5 * math.cos(i * math.pi / 9), 146 + (30 if i % 2 else 50) * math.sin(i * math.pi / 9) * 1.1) for i in range(18)], fill=(255, 214, 70), outline=B, w=5)
+        tp.poly([(245 + (52 if i % 2 else 86) * 1.6 * math.cos(i * math.pi / 9), 146 + (30 if i % 2 else 50) * math.sin(i * math.pi / 9) * 1.1) for i in range(18)], fill=(255, 214, 70), outline=B, w=5)
         tp.text(245, 146, "RUMBLE", "arialblack", 28 + 2 * s, (200, 40, 40))
     else:
         tp.rect(44, 82, 446, 360, fill=(255, 224, 196))

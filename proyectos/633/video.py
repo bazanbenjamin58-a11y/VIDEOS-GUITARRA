@@ -11,7 +11,7 @@ OSCURO, COLOR, CARD, TINTA, AC, _ = P.PALETAS["naranja"]
 
 CFG = dict(num=633, nombre='La guitarra que apareció en YouTube', voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2, sub=P.sub("naranja", 74),
-           texto='¡Le robaron la guitarra, y apareció cuarenta y cinco años después en YouTube! Randy Bachman la perdió en un hotel de Toronto, en mil novecientos setenta y seis. Un fan la buscó por internet, comparando las vetas de la madera, hasta que la vio en un video: ¡la tocaba un músico en Tokio! ¿Cómo la recuperó? Le dio a cambio otra igualita. ¿Cuál es tu guitarra más querida?')
+           texto='¡Le robaron la guitarra, y apareció cuarenta y cinco años después en YouTube! Randy Bachman la perdió en un hotel de Toronto, en mil novecientos setenta y seis. Un fan la buscó comparando las vetas de la madera, hasta que la vio en un video: ¡la tocaba un músico en Tokio! ¿Cómo la recuperó? Le dio otra igualita. ¿Cuál es tu guitarra más querida?')
 
 
 def dibujo(tp, w, h, t, ki):
@@ -43,7 +43,7 @@ def dibujo(tp, w, h, t, ki):
             tp.ellipse(x + 6, 172, x + 34, 192, fill=(150, 66, 26))
             tp.text(x, 276, tx, "arialblack", 23, B)
         r_ = P.tramo(t, TT, "f", 2.2, 2.6)
-        x = 104 + 216 * P.smooth(min(1, r_ * 1.4)) if hasattr(P, "smooth") else 104 + 216 * min(1, r_ * 1.4)
+        x = 104 + 216 * smooth(min(1, r_ * 1.4))
         tp.line([(x + 34, 226), (x + 66, 262)], 16, B)
         tp.circle(x + 6, 194, 42, outline=B, w=12)
         tp.circle(x + 6, 194, 42, outline=(255, 214, 90), w=6)
@@ -54,11 +54,11 @@ def dibujo(tp, w, h, t, ki):
         P.figura(tp, 92, 352, 1.02, (90, 120, 90), pelo=(120, 78, 44), barba=(120, 78, 44), brazos=(20, 66), codos=(20, 20), boca=0.8, falda=None, largo=False, pant=(70, 80, 120), borde=B)
         P.figura(tp, 388, 352, 1.02, (40, 40, 50), pelo=(24, 20, 26), brazos=(66, 20), codos=(20, 20), boca=0.8, falda=None, largo=False, pant=(50, 60, 90), borde=B)
         o = 5 * s
-        guitar(tp, 196, 270 + o, 0.44, -14, "acustica")
-        guitar(tp, 284, 270 - o, 0.44, 14, "acustica")
-        tp.arc(240, 118, 40, 200, 340, 7, B)
+        guitar(tp, 200, 288 + o, 0.36, -12, "acustica")
+        guitar(tp, 280, 288 - o, 0.36, 12, "acustica")
+        tp.arc(240, 140, 34, 200, 340, 7, B)
         for d in (-1, 1):
-            x, y = 240 + d * 38, 106
+            x, y = 240 + d * 32, 129
             tp.poly([(x - 12, y - 6), (x + 12, y - 6), (x + d * 3, y + 12)], fill=B)
 
 

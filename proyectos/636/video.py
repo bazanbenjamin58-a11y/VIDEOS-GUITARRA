@@ -27,7 +27,7 @@ def dibujo(tp, w, h, t, ki):
         for x in (300, 345, 390):
             tp.line([(x, 162), (x, 316)], 4, MO)
         tp.ellipse(236, 176, 304, 304, fill=(50, 56, 66), outline=B, w=6)
-        P.figura(tp, 118, 352, 1.02, (200, 80, 60), pelo=(110, 70, 40), brazos=(150, 40), codos=(-60, 90), boca=0.95 if s > -0.4 else 0.6, falda=None, largo=False, pant=(60, 80, 130), borde=B)
+        P.figura(tp, 118, 352, 1.02, (200, 80, 60), pelo=(110, 70, 40), brazos=(26, 40), codos=(66, 90), boca=0.95 if s > -0.4 else 0.6, falda=None, largo=False, pant=(60, 80, 130), borde=B)
         for i in range(3):
             u = (t * 0.6 + i / 3) % 1
             tp.arc(160 + 60 * u, 206 + 20 * u, 14 + 24 * u, -50, 50, 6, (230, 90, 50))
@@ -67,9 +67,12 @@ def dibujo(tp, w, h, t, ki):
             y = 190 - 84 * u
             f_ = 10 * math.sin(t * 16 + i)
             c = ((70, 130, 200), (230, 100, 80), (90, 90, 110))[i % 3]
-            tp.poly(P.suave([(x - 13, y), (x - 4, y - 9), (x + 11, y - 5), (x + 13, y + 3), (x, y + 9)]), fill=c, outline=B, w=3)
-            tp.poly([(x - 6, y - 4), (x + 5, y - 4), (x - 4, y - 14 - f_)], fill=c, outline=B, w=3)
-            tp.poly([(x + 12, y - 2), (x + 21, y + 1), (x + 12, y + 4)], fill=(255, 190, 60))
+            tp.poly([(x - 14, y - 2), (x - 28, y - 8), (x - 26, y + 5)], fill=c, outline=B, w=2.5)
+            tp.ellipse(x - 16, y - 10, x + 12, y + 10, fill=c, outline=B, w=3)
+            tp.circle(x + 12, y - 8, 9, fill=c, outline=B, w=3)
+            tp.circle(x + 15, y - 10, 2.2, fill=WHITE)
+            tp.poly([(x + 20, y - 11), (x + 30, y - 7), (x + 20, y - 4)], fill=(255, 190, 60), outline=B, w=2)
+            tp.poly([(x - 9, y - 3), (x + 5, y - 3), (x - 4, y - 17 - f_)], fill=tuple(int(q_ + (255 - q_) * 0.35) for q_ in c), outline=B, w=2.5)
         q = 10 * s
         P.figura(tp, 118, 352, 1.02, (200, 80, 60), pelo=(110, 70, 40), brazos=(60, 112 + q), codos=(40, 0), boca=0.9, falda=None, largo=False, pant=(60, 80, 130), borde=B)
         a = math.radians(-28 - q)

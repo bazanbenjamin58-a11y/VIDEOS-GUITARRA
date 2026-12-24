@@ -643,5 +643,13 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 630 El Adagio de Albinoni no es de Albinoni
 - 631 Una sola toma y quince minutos
 - 632 La canción de la servilleta
+- 633 La guitarra que apareció en YouTube
+- 634 La mujer escondida detrás del guitarrista
+- 635 La canción sin letra que prohibieron
+- 636 El tanque de agua que hizo un éxito
+- 637 La guitarra que nació de una mentira
+- 638 El piano hecho con un bombardero
+- 639 El baile contra la araña
+- 640 El león que se vendió por diez chelines
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
