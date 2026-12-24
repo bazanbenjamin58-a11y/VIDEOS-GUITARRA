@@ -291,6 +291,56 @@ def ambiente(img, tipo, t, v):
                 mancha(img, x, y, r, col, al, lambda m, P, r=r: cv2.circle(m, P(x, y), int(r * 16), 255, -1, cv2.LINE_AA, 4))
 
 
+# partículas propias de cada escenario 3D (reemplazan a las luces u hojas sueltas; las notas se dibujan igual)
+DE_ESCENA = {**{n: "nieve" for n in (101, 135, 148, 149)}, **{n: "chispas" for n in (93, 94, 124, 155)}, 127: "burbujas", 126: "petalos",
+             **{n: "luciernagas" for n in (159, 150)}, **{n: "hojas" for n in (85, 139)}, **{n: "confeti" for n in (103, 144)},
+             **{n: "polvo" for n in (80, 81, 95, 107, 108, 114, 122, 146, 151, 152, 153, 157, 158, 162)}}
+CONFETI = ((250, 205, 60), (240, 80, 100), (80, 190, 240), (120, 210, 110), (250, 250, 250))
+
+
+def de_escena(img, tipo, t, v):
+    z, vx, vy = v
+    punto = lambda x, y, r, col, al: mancha(img, x, y, r, col, al, lambda m, P: cv2.circle(m, P(x, y), int(r * 16), 255, -1, cv2.LINE_AA, 4))
+    for i in range({"nieve": 46, "polvo": 30, "confeti": 26, "chispas": 24}.get(tipo, 16)):
+        r1, r2, r3 = (i * 0.618034) % 1, (i * 0.377 + 0.2) % 1, (i * 0.7393 + 0.5) % 1
+        if tipo == "nieve":  # la de adelante cae más rápido y es más grande
+            s = 2.5 + 8.5 * r3 ** 2
+            y = ((r2 + t * (0.03 + 0.014 * s)) % 1) * 2000 - 40
+            punto((1080 * r1 + 34 * math.sin(t * (0.5 + r2) + i) - vx) * z, (y - vy) * z, s * z, (246, 250, 255), 120 + 90 * r3)
+        elif tipo == "chispas":
+            u = (r2 + t * (0.10 + 0.16 * r3)) % 1
+            x, y = 1080 * r1 + 46 * math.sin(t * (1.2 + r3) + i * 2), 1260 - 860 * u
+            a, s = 235 * math.sin(math.pi * u), (1.8 + 2.6 * r3) * z
+            punto((x - vx) * z, (y - vy) * z, s * 3, (255, 130, 40), a / 5)
+            punto((x - vx) * z, (y - vy) * z, s, (255, 196, 110), a)
+        elif tipo == "luciernagas":
+            x = 1080 * r1 + 90 * math.sin(t * (0.25 + 0.3 * r3) + i)
+            y = 620 + 720 * r2 + 60 * math.sin(t * (0.35 + 0.3 * r1) + 2 * i)
+            a = 230 * max(0, math.sin(t * (0.9 + r3) + 3 * i)) ** 1.5
+            punto((x - vx) * z, (y - vy) * z, 13 * z, (190, 235, 90), a / 5)
+            punto((x - vx) * z, (y - vy) * z, 3.4 * z, (240, 255, 170), a)
+        elif tipo == "burbujas":
+            u = (r2 + t * (0.05 + 0.05 * r3)) % 1
+            x, y, s = 1080 * r1 + 30 * math.sin(t * 1.6 + i), 1500 - 1500 * u, (7 + 15 * r3) * z
+            x, y, a = (x - vx) * z, (y - vy) * z, 170 * min(1, 6 * u, 6 * (1 - u))
+            mancha(img, x, y, s + 3, (215, 245, 255), a, lambda m, P: cv2.circle(m, P(x, y), int(s * 16), 255, max(1, round(s * 0.16)), cv2.LINE_AA, 4))
+            punto(x - s * 0.38, y - s * 0.4, s * 0.2, (255, 255, 255), a)
+        elif tipo in ("petalos", "confeti"):
+            u = (r2 + t * (0.05 + 0.06 * r3)) % 1
+            x, y, s = (1080 * r1 + 70 * math.sin(t * (0.6 + r3) + i) - vx) * z, (1700 * u - 40 - vy) * z, (6 + 6 * r3) * z
+            c, sn, k = math.cos(t * 1.7 + i) * s, math.sin(t * 1.7 + i) * s, 0.35 + 0.65 * abs(math.sin(t * 2.3 + 2 * i))  # gira en el aire
+            pts = [(x + 1.5 * c - k * sn, y + 1.5 * sn + k * c), (x - 1.5 * c - k * sn, y - 1.5 * sn + k * c),
+                   (x - 1.5 * c + k * sn, y - 1.5 * sn - k * c), (x + 1.5 * c + k * sn, y + 1.5 * sn - k * c)]
+            if tipo == "petalos":
+                pts = [pts[0], (x - 1.5 * c, y - 1.5 * sn), pts[3], (x + 1.9 * c, y + 1.9 * sn)]
+            col = CONFETI[i % 5] if tipo == "confeti" else ((255, 196, 214), (250, 170, 196), (255, 224, 232))[i % 3]
+            mancha(img, x, y, 2.4 * s, col, 225, lambda m, P: cv2.fillPoly(m, [np.int32([P(*p) for p in pts])], 255, cv2.LINE_AA, 4))
+        else:  # polvo en la luz
+            u = (r2 + t * 0.025 * (0.6 + r3)) % 1
+            x, y = 1080 * r1 + 60 * math.sin(t * (0.2 + 0.2 * r3) + i), 1450 * (1 - u)
+            punto((x - vx) * z, (y - vy) * z, (1.4 + 2.2 * r3) * z, (255, 236, 200), 150 * math.sin(math.pi * u) * (0.6 + 0.4 * math.sin(t + i)))
+
+
 # ---------------------------------------------------------------- personaje
 def actor(ctx, t):
     """pose del momento (la misma cuenta de comun.base) y dibujo en un lienzo chico; devuelve (tile, centro x, centro y)"""
@@ -356,8 +406,14 @@ def cuadro(ctx, t, cam, kr=1.0):
         k = ramp(t, fs[i][0] - 0.3, 0.4)
         if k < 1:
             img = transicion(ctx, ctx.SPEC.get("transicion", "fundido"), encuadre(ctx, fs[i - 1][1], t, v), img, k)
-    if ctx.SPEC.get("ambiente"):
-        ambiente(img, ctx.SPEC["ambiente"], t, v)
+    fs3 = ctx.SPEC["fondos"]
+    propio, comun_ = DE_ESCENA.get(fs3[i][1] if i < len(fs3) else fs3[0][1]), ctx.SPEC.get("ambiente")
+    if propio == "hojas":
+        propio, comun_ = None, "hojas"
+    if comun_ and (not propio or comun_ == "notas"):
+        ambiente(img, comun_, t, v)
+    if propio:
+        de_escena(img, propio, t, v)
     # sombra en el piso
     sx, sy = (ctx.SPEC.get("pos_x", 250) - 220 - vx) * z, (comun.GROUND - 100 - vy) * z
     x0, y0 = max(0, int(sx)), max(0, int(sy))
