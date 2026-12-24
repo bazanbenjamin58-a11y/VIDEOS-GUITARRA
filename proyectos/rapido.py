@@ -220,12 +220,20 @@ def vista(ctx, cam):
     return z, clamp(cx, hw, W - hw) - hw, clamp(cy, hh, H - hh) - hh
 
 
-def encuadre3d(ctx, p, t, v):
+EMPUJE = 0.4
+
+
+def encuadre3d(ctx, p, t, v, desde=0.0):
     """el fondo visto por una cámara que se mueve de verdad: cada punto se corre según su distancia. Da una vuelta por video"""
     z, vx, vy = v
     a = 2 * math.pi * t / ctx.dur
     tx, ty, dz = 0.076 * math.sin(a), 0.028 * math.sin(2 * a), 0.12 * math.cos(a)
-    m, tw, th, ma = 1 / 1.055, 216, 192, 52
+    # al entrar cada escenario lo del fondo arranca más cerca y se acomoda en un segundo; el final vuelve a ese lugar para empalmar el loop
+    if desde > ctx.dur - 1.3:
+        emp = 1.0
+    else:
+        emp = max(1 - ramp(t, max(desde - 0.3, 0), 1.0), 0 if ctx.fnp[-1][0] > ctx.dur - 1.3 else ramp(t, ctx.dur - 0.8, 0.8))
+    m, tw, th, ma = 1 / 1.055, 216, 192, 52 + int(100 * EMPUJE * emp)
     e, g = p.capas[0][0].shape[1] / W, p.capas[0][0].shape[0] / H
     img = np.empty((H, W, 3), np.uint8)
     for y0 in range(0, H, th):
@@ -243,6 +251,7 @@ def encuadre3d(ctx, p, t, v):
                         usa = [j]  # tapa todo: lo de atrás no se ve
             x, y = np.meshgrid(lx, ly)
             ax, ay = FOCAL * tx + (x - W / 2) * dz, FOCAL * ty + (y - H / 2) * dz
+            ex, ey = (x - W / 2) * EMPUJE * emp, (y - H / 2) * EMPUJE * emp
             roi = None
             for j in usa:
                 im, d, al = p.capas[j][:3]
@@ -250,6 +259,9 @@ def encuadre3d(ctx, p, t, v):
                 for _ in range(3):
                     k = cv2.remap(d, px / 2 - 0.5, py / 2 - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
                     px, py = x - k * ax, y - k * ay
+                    if emp > 0:
+                        k = np.minimum(k, 0)
+                        px, py = px + k * ex, py + k * ey
                 px = cv2.resize(px, (tw + 4, th + 4), interpolation=cv2.INTER_LINEAR)[2:-2, 2:-2]
                 py = cv2.resize(py, (tw + 4, th + 4), interpolation=cv2.INTER_LINEAR)[2:-2, 2:-2]
                 fg = cv2.remap(im, px * e - 0.5, py * g - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
@@ -263,9 +275,9 @@ def encuadre3d(ctx, p, t, v):
     return img
 
 
-def encuadre(ctx, im, t, v):
+def encuadre(ctx, im, t, v, desde=0.0):
     if id(im) in ctx.prof:
-        return encuadre3d(ctx, ctx.prof[id(im)], t, v)
+        return encuadre3d(ctx, ctx.prof[id(im)], t, v, desde)
     z, vx, vy = v
     a = 2 * math.pi * t / ctx.dur
     x = (im.shape[1] - W * SS) * (0.5 + 0.48 * math.sin(a))
@@ -446,11 +458,11 @@ def cuadro(ctx, t, cam, kr=1.0):
     for n in range(len(fs)):
         if t >= fs[n][0] - 0.3:
             i = n
-    img = encuadre(ctx, fs[i][1], t, v)
+    img = encuadre(ctx, fs[i][1], t, v, fs[i][0])
     if i > 0:
         k = ramp(t, fs[i][0] - 0.3, 0.4)
         if k < 1:
-            img = transicion(ctx, ctx.SPEC.get("transicion", "fundido"), encuadre(ctx, fs[i - 1][1], t, v), img, k)
+            img = transicion(ctx, ctx.SPEC.get("transicion", "fundido"), encuadre(ctx, fs[i - 1][1], t, v, fs[i - 1][0]), img, k)
     fs3 = ctx.SPEC["fondos"]
     propio, comun_ = DE_ESCENA.get(fs3[i][1] if i < len(fs3) else fs3[0][1]), ctx.SPEC.get("ambiente")
     if propio == "hojas":
