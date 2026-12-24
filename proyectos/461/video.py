@@ -17,7 +17,7 @@ CFG = dict(num=461, nombre='La canción hecha para relajarte', voz="Charon", rat
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "RESPIRÁ HONDO…", AC, m=41)
     B = (14, 18, 34)
-    c = (t % 8) / 8
+    c = min(1, max(0, (t - TT["a"]) / max(1, TT["b"] - TT["a"]))) if TT else (t % 8) / 8
     bpm = 60 - 10 * c
     tp.rect(34, 82, 446, 360, fill=(34, 44, 92))
     tp.circle(376, 134, 28, fill=(255, 244, 206))
@@ -69,4 +69,4 @@ SPEC = P.spec(
     tarjetas=[('Weightless', 'pulsos', 'WEIGHTLESS, DE', 'MARCONI UNION'), ('pulsos', 'estudio', 'DE 60 A 50 PULSOS', 'POR MINUTO'), ('estudio', 'Que cancion', 'LA ANSIEDAD BAJÓ', 'UN 65 %')],
     preg=('Que cancion', '¿Qué canción', 'te calma?'),
     lado='der', transicion='fundido', ambiente='luces', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'sesenta', 'b': 'cincuenta'})

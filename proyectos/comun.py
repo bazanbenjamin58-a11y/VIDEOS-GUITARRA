@@ -224,19 +224,28 @@ def fondo_tarjeta(tp, w, h):
         tp.rect(0, 0, w, h, fill=fill, outline=bor, w=6, r=34)
 
 
-def card_tile(img, cx, cy, w, h, ang, sc, draw_fn, shadow_col=NAVY):
+def card_tile(img, cx, cy, w, h, ang, sc, draw_fn, shadow_col=NAVY, hechas=None, clave=None):
+    """hechas: diccionario del video donde quedan la tarjeta vacía y, si trae clave, la tarjeta terminada (las de texto no cambian)"""
     if sc <= 0.01:
         return
     sc *= 1.25
     pad = 30
-    tile = Image.new("RGBA", (int((w + pad * 2) * SS), int((h + pad * 2) * SS)), (0, 0, 0, 0))
-    tp = Pen(tile, SS, ox=pad, oy=pad)
-    tp.rect(10, 14, w + 10, h + 14, fill=shadow_col + (255,), r=34)
-    fondo_tarjeta(tp, w, h)
-    draw_fn(tp, w, h)
+    hechas = {} if hechas is None else hechas
+    tile = hechas.get(clave) if clave else None
+    if tile is None:
+        base = hechas.get((w, h, shadow_col))
+        if base is None:
+            base = hechas[(w, h, shadow_col)] = Image.new("RGBA", (int((w + pad * 2) * SS), int((h + pad * 2) * SS)), (0, 0, 0, 0))
+            tp = Pen(base, SS, ox=pad, oy=pad)
+            tp.rect(10, 14, w + 10, h + 14, fill=shadow_col + (255,), r=34)
+            fondo_tarjeta(tp, w, h)
+        tile = base.copy()
+        draw_fn(Pen(tile, SS, ox=pad, oy=pad), w, h)
     if isinstance(img, tuple):  # cuadro rápido (rapido.py): se pega ya ubicada por la cámara
         import rapido
         im, (z, vx, vy), kr = img
+        if clave and clave not in hechas:
+            tile = hechas[clave] = rapido.sombreado(np.asarray(tile.convert("RGBa")), SS)
         rapido.pega(im, tile, (cx - vx) * z, (cy - vy) * z, sc * z, ang, kr)
         return
     if TEMA.get("acabado"):
@@ -255,6 +264,7 @@ def draw_cards(ctx, t, img):
         if k <= 0:
             continue
         ki = pop(t, c["ti"], 0.3)
+        fija = not c.get("draw") and (c.get("icon") or ("txt",))[0] in ("txt", "check") and isinstance(img, tuple)
 
         def fn(tp, w, h, c=c, ki=ki):
             if c.get("draw"):
@@ -277,7 +287,8 @@ def draw_cards(ctx, t, img):
             if ic:
                 icon(tp, ic, (w - 80) if right else 72, h / 2, c.get("r", 48), t, ki if c.get("i") or right else 1.0)
         card_tile(img, c["x"] + 8 * math.sin(t * 2 + j), c["y"] + 10 * math.sin(t * 2.4 + j), c["w"], c["h"],
-                  c.get("ang", 0), k, fn, shadow_col=TEMA["acento"] if c.get("shadow") == "acento" else c.get("shadow", NAVY))
+                  c.get("ang", 0), k, fn, shadow_col=TEMA["acento"] if c.get("shadow") == "acento" else c.get("shadow", NAVY),
+                  hechas=ctx.__dict__.setdefault("hechas", {}), clave=("fija", j, round(ki, 4)) if fija else None)
 
 
 # ---------------------------------------------------------------- fondo vivo (desde el #110)

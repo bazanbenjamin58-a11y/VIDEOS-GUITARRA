@@ -47,10 +47,10 @@ def sombreado(fg, f):
 
 
 def pega(img, tile, cx, cy, q, ang=0.0, alfa=1.0, f=1.0):
-    """tile: imagen PIL RGBA a doble tamaño. (cx, cy): centro en pantalla. q: escala. ang: grados, sentido antihorario"""
-    if tile.mode != "RGBa":
-        tile = tile.convert("RGBa")
-    src = np.asarray(tile)
+    """tile: imagen PIL RGBA a doble tamaño, o ya lista (sombreada y con el color multiplicado por el alfa) como matriz.
+    (cx, cy): centro en pantalla. q: escala. ang: grados, sentido antihorario"""
+    lista = isinstance(tile, np.ndarray)
+    src = tile if lista else np.asarray(tile if tile.mode == "RGBa" else tile.convert("RGBa"))
     th, tw = src.shape[:2]
     c, s = math.cos(math.radians(ang)) * q, math.sin(math.radians(ang)) * q
     hw, hh = (abs(c) * tw + abs(s) * th) / 4, (abs(s) * tw + abs(c) * th) / 4
@@ -62,7 +62,8 @@ def pega(img, tile, cx, cy, q, ang=0.0, alfa=1.0, f=1.0):
     M = np.float64([[c, s, c * ux + s * uy + 2 * (cx - x0) - 0.5], [-s, c, -s * ux + c * uy + 2 * (cy - y0) - 0.5]])
     g = cv2.warpAffine(src, M, ((x1 - x0) * 2, (y1 - y0) * 2), flags=cv2.INTER_LINEAR if q >= 1 else cv2.INTER_AREA)
     g = cv2.resize(g, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
-    g = sombreado(g, f * q)
+    if not lista:
+        g = sombreado(g, f * q)
     if alfa < 1:
         g = cv2.convertScaleAbs(g, alpha=alfa)
     encima(img, g, x0, y0)
@@ -309,13 +310,12 @@ def donde(p, cam3, v):
 
 
 def fondo3d(ctx, p, t, v, desde=0.0):
-    """el fondo se calcula en cada cuadro solo si se movió: mientras corre menos de 0,8 pixeles por cuadro, cada cálculo sirve para dos"""
+    """el fondo se vuelve a calcular recién cuando se corrió 0,8 pixeles desde la última vez (o a los cuatro cuadros)"""
     c3 = camara3d(ctx, t, desde)
     m = donde(p, c3, v)
     u = ctx.ult
-    if u and u[0] is p and u[4] == desde and 0 < t - u[1] < 1.5 / FPS and np.hypot(*(m - u[2]).transpose(1, 0, 2)).max() < 0.8:
-        ctx.ult = None
-        return u[3]
+    if u and u[0] is p and u[4] == desde and 0 < t - u[1] < 3.5 / FPS and np.hypot(*(m - u[2]).transpose(1, 0, 2)).max() < 0.8:
+        return u[3].copy()
     img = encuadre3d(ctx, p, c3, v)
     ctx.ult = (p, t, m, img.copy(), desde)
     return img

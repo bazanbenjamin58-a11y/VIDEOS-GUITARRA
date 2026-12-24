@@ -21,6 +21,9 @@ def dibujo(tp, w, h, t, ki):
     f = (t / 1.5) % 1
     e = smooth(min(1, f / 0.25))
     col = P.lerp3(cols[k - 1][1], cols[k][1], e)
+    if TT and t > TT["a"] - 0.1:
+        k = 2 if t > TT["b"] - 0.1 else 0
+        col = P.lerp3(cols[0][1] if k else cols[3][1], cols[k][1], (t - TT["b" if k else "a"] + 0.1) / 0.3)
     P.tit(tp, w, "MISMA PINTURA", AC, m=41)
     tp.rect(28, 80, 452, 362, fill=(255, 232, 196))
     tp.rect(28, 318, 452, 362, fill=(120, 124, 140))
@@ -75,4 +78,4 @@ SPEC = P.spec(
     tarjetas=[('cincuenta', 'Fiesta', 'FENDER USABA', 'PINTURA DE AUTOS'), ('Fiesta', 'Olympic', 'FIESTA RED:', 'FORD THUNDERBIRD'), ('Olympic', 'De que color', 'OLYMPIC WHITE:', 'CADILLAC')],
     preg=('De que color', '¿De qué color', 'es la tuya?'),
     lado='izq', transicion='barrido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'Fiesta', 'b': 'Olympic'})
