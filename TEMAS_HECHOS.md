@@ -689,5 +689,13 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 677 El guitarrón mexicano
 - 678 La guitarra de diez cuerdas
 - 680 La murga nació de un fracaso
+- 681 El director que murió de un golpe en el pie
+- 682 El cantante que curó a un rey
+- 683 La sinfonía de la ciudad sitiada
+- 684 La canción que arrancó una revolución
+- 685 La actriz y el pianista que ayudaron a inventar el Bluetooth
+- 686 La canción que escuchaban los dos bandos
+- 687 El país que se liberó cantando
+- 688 El violín con corneta
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
