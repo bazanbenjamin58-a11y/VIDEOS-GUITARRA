@@ -15,9 +15,8 @@ CFG = dict(num=296, nombre='Lo subieron al escenario a escondidas', voz="Charon"
 
 
 def dibujo(tp, w, h, t, ki):
-    P.tit(tp, w, "¡Y SEGUÍA!", AC)
-    u = (t * 0.32) % 1
-    m = 45 * smooth(min(1, u * 1.2))
+    m = 45 * (smooth(max(0, min(1, (t - TT["x"]) / 2.6))) if TT else smooth(min(1, ((t * 0.32) % 1) * 1.2)))
+    P.tit(tp, w, "¡Y SEGUÍA!" if m > 1 else "¿LO CONOCERÁ?", AC, m=46 if m > 1 else 40)
     cx, cy, r = 148, 210, 98
     tp.circle(cx, cy, r, fill=(250, 246, 232), outline=AC, w=9)
     a = -math.pi / 2
@@ -44,4 +43,4 @@ SPEC = P.spec(
     tarjetas=[('Benny', 'eligio', 'GOODMAN NO QUERÍA', 'UNA ELÉCTRICA'), ('eligio', 'Cuentan', 'LE ELIGIÓ UN TEMA', 'PARA COMPLICARLO'), ('Cuentan', 'Cuanto', 'CHARLIE CHRISTIAN:', '40 MINUTOS DE SOLO')],
     preg=('Cuanto', '¿Cuánto durás', 'improvisando?'),
     lado='izq', transicion='persiana', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'improviso'})

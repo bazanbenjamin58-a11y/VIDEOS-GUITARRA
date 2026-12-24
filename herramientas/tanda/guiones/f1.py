@@ -308,9 +308,8 @@ v(296,"Lo subieron al escenario a escondidas","pizarra","vals",
  [(None,91),("Goodman",102),("Charlie",89)],[(None,"señala"),("escondidas","susto"),("Era","explica"),("eligio","explica"),("Charlie","festeja"),("Cuanto","señala")],
  [("Benny","eligio","GOODMAN NO QUERÍA","UNA ELÉCTRICA"),("eligio","Cuentan","LE ELIGIÓ UN TEMA","PARA COMPLICARLO"),("Cuentan","Cuanto","CHARLIE CHRISTIAN:","40 MINUTOS DE SOLO")],
  ("Cuanto","¿Cuánto durás","improvisando?"),"izq","persiana","notas","""
-    P.tit(tp, w, "¡Y SEGUÍA!", AC)
-    u = (t * 0.32) % 1
-    m = 45 * smooth(min(1, u * 1.2))
+    m = 45 * (smooth(max(0, min(1, (t - TT["x"]) / 2.6))) if TT else smooth(min(1, ((t * 0.32) % 1) * 1.2)))
+    P.tit(tp, w, "¡Y SEGUÍA!" if m > 1 else "¿LO CONOCERÁ?", AC, m=46 if m > 1 else 40)
     cx, cy, r = 148, 210, 98
     tp.circle(cx, cy, r, fill=(250, 246, 232), outline=AC, w=9)
     a = -math.pi / 2
@@ -328,7 +327,7 @@ v(296,"Lo subieron al escenario a escondidas","pizarra","vals",
     tp.line(pts, 7, AC)
     P.notas(tp, t, 270, 330, 260, 170, 3, WHITE, 0.6)
 """,size=66,sfx="magia",tit="Lo subieron al escenario a escondidas 🤫🎸",alts=("Un solo de más de 40 minutos","Así entró la guitarra eléctrica al jazz"),
- desc="En agosto de 1939, John Hammond hizo subir a Charlie Christian al escenario sin avisarle a Benny Goodman. Goodman eligió Rose Room, pensando que no lo iba a conocer. Cuentan que tocaron más de 40 minutos, y Christian entró a la banda.",q="¿Cuánto durás vos improvisando?",tags="#guitarra #charliechristian #jazz #improvisacion #curiosidadesdeguitarra")
+ desc="En agosto de 1939, John Hammond hizo subir a Charlie Christian al escenario sin avisarle a Benny Goodman. Goodman eligió Rose Room, pensando que no lo iba a conocer. Cuentan que tocaron más de 40 minutos, y Christian entró a la banda.",q="¿Cuánto durás vos improvisando?",tags="#guitarra #charliechristian #jazz #improvisacion #curiosidadesdeguitarra",tt={'x': 'improviso'})
 
 v(297,"Un tema en una sola cuerda","azul","rock",
  "¡Un chico le pidió un tema en una sola cuerda! Dick Dale se acordó de una melodía que tocaban sus tíos libaneses, la aceleró al máximo, y salió Misirlou, la de Pulp Fiction. Tocaba tan fuerte que quemó casi cincuenta parlantes, ¡y Fender le armó un equipo nuevo! ¿La ubicás?",

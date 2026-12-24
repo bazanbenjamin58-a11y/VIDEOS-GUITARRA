@@ -81,7 +81,7 @@ v(277,"La madera que no se vio nunca más","naranja","milonga",
  [("barco","arpas y","LLEGÓ EN BARCO","DESDE OFIR"),("arpas y","avisa","ARPAS Y LIRAS PARA","LOS CANTORES"),("avisa","sabes","1 REYES 10:12:","NO HUBO MÁS")],
  ("sabes","¿De qué madera","es tu guitarra?"),"der","barrido","hojas","""
     P.tit(tp, w, "1 REYES 10:12", AC)
-    k = P.ida_vuelta(t, 0.9, 0.7)
+    k = P.paso(t, TT, "x", dur=0.7)
     x, y = 142, 226
     r = 86
     tp.poly([(x, y - r), (x + 150 * (1 - k) + 20, y - r + 12), (x + 150 * (1 - k) + 20, y + r - 12), (x, y + r)], fill=(120, 66, 38), outline=TINTA, w=5)
@@ -104,7 +104,7 @@ v(277,"La madera que no se vio nunca más","naranja","milonga",
         P.notas(tp, t, 330, 440, 200, 90, 3, AC, 0.6 * k)
     tp.text(142, 344, "MADERA DE OFIR", "arialblack", 22, TINTA)
 """,size=60,tit="La madera que no se vio nunca más 🪵🎶",alts=("Las arpas de madera de Ofir","El mejor luthier de la Biblia"),
- desc="En 1 Reyes 10:11-12, en tiempos de Salomón, los barcos de Hiram trajeron de Ofir una madera con la que hicieron arpas y liras para los cantores. El texto dice que nunca más se vio madera así.",q="¿Vos sabés de qué madera es tu guitarra?",tags="#biblia #luthier #maderas #arpa #curiosidadesdeguitarra")
+ desc="En 1 Reyes 10:11-12, en tiempos de Salomón, los barcos de Hiram trajeron de Ofir una madera con la que hicieron arpas y liras para los cantores. El texto dice que nunca más se vio madera así.",q="¿Vos sabés de qué madera es tu guitarra?",tags="#biblia #luthier #maderas #arpa #curiosidadesdeguitarra",tt={'x': 'arpas y'})
 
 v(278,"Le cantaron a un pozo","turquesa","folk",
  "¡Le cantaron a un pozo! El pueblo de Israel cruzaba el desierto, y Dios les prometió agua. Entonces, mientras cavaban, cantaban todos juntos: ¡sube, oh pozo! Era una canción de trabajo, de esas que se cantan para hacer fuerza. Está en Números veintiuno. ¿Qué tema te da fuerza a vos?",

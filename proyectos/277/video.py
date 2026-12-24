@@ -16,7 +16,7 @@ CFG = dict(num=277, nombre='La madera que no se vio nunca más', voz="Charon", r
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "1 REYES 10:12", AC)
-    k = P.ida_vuelta(t, 0.9, 0.7)
+    k = P.paso(t, TT, "x", dur=0.7)
     x, y = 142, 226
     r = 86
     tp.poly([(x, y - r), (x + 150 * (1 - k) + 20, y - r + 12), (x + 150 * (1 - k) + 20, y + r - 12), (x, y + r)], fill=(120, 66, 38), outline=TINTA, w=5)
@@ -48,4 +48,4 @@ SPEC = P.spec(
     tarjetas=[('barco', 'arpas y', 'LLEGÓ EN BARCO', 'DESDE OFIR'), ('arpas y', 'avisa', 'ARPAS Y LIRAS PARA', 'LOS CANTORES'), ('avisa', 'sabes', '1 REYES 10:12:', 'NO HUBO MÁS')],
     preg=('sabes', '¿De qué madera', 'es tu guitarra?'),
     lado='der', transicion='barrido', ambiente='hojas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'arpas y'})
