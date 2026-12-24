@@ -99,7 +99,7 @@ v(348,"El rey que se sumó a una banda","naranja","folk",
 v(349,"La canción con final sorpresa","verde","folk",
  "¡Isaías empezó cantando una canción de amor, y terminó siendo un reto! Contaba de un amigo que cuidó su viña como nadie: sacó las piedras, plantó lo mejor, y esperó uvas ricas. ¡Pero salieron agrias! Recién al final reveló el secreto: la viña eran ellos. ¿Qué canción te hizo pensar así?",
  ["UNA CANCIÓN DE","AMOR QUE ERA","UN RETO"],"Contaba","reto","¡UN RETO!",
- [(None,139),("Pero salieron",130),("Recien",112)],[(None,"señala"),("reto","susto"),("Contaba","explica"),("Pero salieron","susto"),("Recien","festeja"),("Que cancion","señala")],
+ [(None,139),("Pero salieron",94),("Recien",112)],[(None,"señala"),("reto","susto"),("Contaba","explica"),("Pero salieron","susto"),("Recien","festeja"),("Que cancion","señala")],
  [("Contaba","Pero salieron","CUIDÓ SU VIÑA","COMO NADIE"),("Pero salieron","Recien","ESPERABA DULCES,","SALIERON AGRIAS"),("Recien","Que cancion","ISAÍAS 5:","LA VIÑA ERAN ELLOS")],
  ("Que cancion","¿Qué canción te","hizo pensar así?"),"der","persiana","hojas","""
     u = P.paso(t, TT, "x")

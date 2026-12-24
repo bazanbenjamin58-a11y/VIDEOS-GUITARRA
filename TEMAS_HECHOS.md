@@ -498,5 +498,37 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 485 La correa que te arruina el Fa
 - 486 Lo que nunca le tenés que poner a la guitarra
 - 487 El rasgueo de la cumbia
+- 488 La música del Tetris tiene más de 150 años
+- 489 La noche que Cosquín conoció a Mercedes Sosa
+- 490 La cacatúa que inventó catorce pasos
+- 491 El tema que empieza en código morse
+- 492 El baterista que toca lo mismo 169 veces
+- 493 El corazón de Chopin viajó escondido
+- 494 El cantante que maneja el avión de la gira
+- 495 El cómic con sangre de verdad
+- 496 El logo de rock que costó 50 libras
+- 497 La senda peatonal que es monumento
+- 498 La canción argentina que escuchó el Papa
+- 499 El recital a 303 metros bajo el mar
+- 500 La canción que llegó desde Marte
+- 501 El músico que tocó una bicicleta
+- 502 El grito del rock que nació lavando platos
+- 503 La mano que abarcaba doce teclas
+- 504 El cantante que multaba a su banda en vivo
+- 505 El bajista que tocaba con un solo dedo
+- 506 Por qué ABBA se vestía tan raro
+- 507 La isla donde se habla silbando
+- 508 La C del pentagrama no es una letra
+- 509 El concierto que se tocó con campanas
+- 510 El camión de basura que toca Beethoven
+- 511 El pianista que siguió con una sola mano
+- 512 El coro de 800 voces que lo despidió
+- 513 Se quedó sin canciones e inventó un himno
+- 514 El primer cantante latino en el Madison
+- 515 El lunar de Cielito lindo
+- 516 La chica de Ipanema fue a juicio
+- 517 Tocó en dos continentes el mismo día
+- 518 El paso de baile que tiene patente
+- 519 La corneta de cinco dólares
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

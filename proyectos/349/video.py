@@ -43,7 +43,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     349, "verde", "folk", ['UNA CANCIÓN DE', 'AMOR QUE ERA', 'UN RETO'], 'Contaba', 'reto', '¡UN RETO!',
-    fondos=[(None, 139), ('Pero salieron', 130), ('Recien', 112)],
+    fondos=[(None, 139), ('Pero salieron', 94), ('Recien', 112)],
     poses=[(None, 'señala'), ('reto', 'susto'), ('Contaba', 'explica'), ('Pero salieron', 'susto'), ('Recien', 'festeja'), ('Que cancion', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Contaba', 'Pero salieron', 'CUIDÓ SU VIÑA', 'COMO NADIE'), ('Pero salieron', 'Recien', 'ESPERABA DULCES,', 'SALIERON AGRIAS'), ('Recien', 'Que cancion', 'ISAÍAS 5:', 'LA VIÑA ERAN ELLOS')],
