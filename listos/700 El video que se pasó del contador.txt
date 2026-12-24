@@ -1,0 +1,15 @@
+TÍTULO: Este video le quedó grande a YouTube 📈🕺
+Alternativas:
+- El límite era 2.147.483.647… y se pasó
+- Nueve trillones por si acaso
+
+DESCRIPCIÓN:
+YouTube contaba las reproducciones con un número entero de 32 bits, que llega hasta 2.147.483.647. En diciembre de 2014, «Gangnam Style» de Psy estaba por superarlo y la empresa anunció, medio en chiste, que había pasado el contador a 64 bits: ahora aguanta más de 9,2 trillones. Dijeron que nunca pensaron que un video se vería tanto.
+
+¿Cuántas de esas vistas son tuyas? 👇
+
+Seguí @mundoguitarrab y aprendé algo nuevo de guitarra todos los días 🎸
+
+#gangnamstyle #psy #youtube #kpop #curiosidadesdeguitarra
+
+Música y efectos: generados por el motor del video (sin licencia de terceros).

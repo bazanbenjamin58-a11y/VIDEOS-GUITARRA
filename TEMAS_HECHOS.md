@@ -697,5 +697,17 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 686 La canción que escuchaban los dos bandos
 - 687 El país que se liberó cantando
 - 688 El violín con corneta
+- 689 La orquesta que salvó a mil personas
+- 690 El chelo frente al Muro de Berlín
+- 691 El estreno que terminó a los gritos
+- 692 El disco de rock hecho en un sótano
+- 693 El instrumento de dieciocho mil años que volvió a sonar
+- 694 La música que no soportan los mosquitos
+- 695 El instrumento que nació en el dos mil
+- 696 El himno de ciento cincuenta y ocho estrofas
+- 697 El aplauso más largo del mundo
+- 698 El texano que ganó en Moscú
+- 699 El pianista que gobernó un país
+- 700 El video que dejó chico al contador
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
