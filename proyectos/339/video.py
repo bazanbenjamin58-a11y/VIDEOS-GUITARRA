@@ -11,7 +11,7 @@ OSCURO, COLOR, CARD, TINTA, AC, _ = P.PALETAS["violeta"]
 
 CFG = dict(num=339, nombre='La novia que corrigió a Spinetta', voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2, sub=P.sub("violeta", 62),
-           texto='¡La novia de Spinetta le corrigió la letra de Muchacha ojos de papel! Él tenía diecinueve años, y la escribió para ella: Cristina Bustamante. Cuando se la cantó, ella le dijo que una parte sonaba a catálogo de ropa interior. ¡Y la cambiaron! ¿A quién le mostrás tus temas primero?')
+           texto='¡La novia de Spinetta le corrigió la letra de Muchacha ojos de papel! Él tenía diecinueve años, y la escribió para ella: Cristina Bustamante. Cuando se la cantó, ella le dijo que una parte sonaba a catálogo de ropa interior. ¡Y la cambiaron entre los dos! ¿A quién le mostrás tus temas primero?')
 
 
 def dibujo(tp, w, h, t, ki):

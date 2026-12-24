@@ -283,3 +283,15 @@ def suave(pts, n=6):
             out.append(tuple(0.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u
                                     + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3) for j in (0, 1)))
     return out
+
+
+def zapatilla(tp, x, y, s, ang, col, borde):
+    """zapatilla de costado mirando a la derecha; (x, y) es el talón apoyado y ang la levanta"""
+    f = giro(x, y, s, ang)
+    cuerpo = suave([f(-4, -8), f(-7, -34), f(-2, -56), f(10, -60), f(26, -57), f(34, -42), f(52, -31), f(76, -25), f(89, -15), f(88, -7)])
+    tp.poly(cuerpo, fill=col, outline=borde, w=4)
+    tp.poly([f(-10, -10), f(92, -10), f(92, 0), f(-10, 0)], fill=WHITE, outline=borde, w=3)
+    for i in range(3):
+        a, b = f(33 + i * 9, -47 + i * 5.5), f(27 + i * 9, -33 + i * 5)
+        tp.line([a, b], 4, WHITE)
+    tp.line([f(0, -44), f(20, -42)], 4, WHITE)
