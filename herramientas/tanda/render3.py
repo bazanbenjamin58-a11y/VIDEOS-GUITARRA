@@ -5,6 +5,7 @@ S = os.environ['SC']; D = S + '/t23/'; R = '/home/user/videos-guitarra/'
 visto = {}
 def fin(n):
     if visto.get(n): return True
+    if n == 9999: return False
     g = glob.glob(f'{R}fondos/fondo_{n:02d}_*.jpg')
     if n >= 78 and not os.path.exists(f'{R}fondos/prof/prof_{n:02d}.png'): return False
     try: visto[n] = bool(g) and Image.open(g[0]).size == (1080, 1920) and time.time() - os.path.getmtime(g[0]) > 5
@@ -12,7 +13,8 @@ def fin(n):
     return visto[n]
 def fondos(n):
     s = open(f'{R}proyectos/{n}/video.py').read()
-    return [int(x) for x in re.findall(r',\s*(\d+)\)', re.search(r'fondos\s*=\s*\[(.*?)\]\s*,[ ]*\n', s, re.S).group(1))]
+    m = re.search(r'fondos\s*=\s*\[(.*?)\]\s*,[ ]*\n', s, re.S)      # si justo se está regenerando, el archivo puede estar a medias
+    return [int(x) for x in re.findall(r',\s*(\d+)\)', m.group(1))] if m else [9999]
 sys.path.insert(0, R + 'herramientas'); import hashlib
 def voz(n):     # nunca lanzar uno sin la voz guardada: la pediría de nuevo y gasta cupo
     import gemini_voz as G

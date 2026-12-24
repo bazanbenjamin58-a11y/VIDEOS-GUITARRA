@@ -16,14 +16,15 @@ CFG = dict(num=361, nombre='La canción que puso celoso a un rey', voz="Charon",
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "EL RANKING", AC)
-    u = min(1, (t % 4.5) / 2.2)
-    for x, alto, n, col, nom in ((118, 70, 1000, (120, 130, 190), "SAÚL"), (246, 176, 10000, (255, 190, 70), "DAVID")):
-        h = alto * smooth(u)
+    u1, u2 = (P.paso(t, TT, "s", dur=0.7), P.paso(t, TT, "d", dur=1.3)) if TT else (min(1, (t % 4.5) / 1.2), min(1, max(0, (t % 4.5) - 1.2) / 1.3))
+    for x, alto, n, col, nom, u in ((118, 70, 1000, (120, 130, 190), "SAÚL", u1), (246, 176, 10000, (255, 190, 70), "DAVID", u2)):
+        h = max(alto * smooth(u), 40 + 4 * math.sin(t * 4 + x))
         tp.rect(x - 42, 338 - h, x + 42, 338, fill=col, outline=WHITE, w=4, r=5)
         tp.text(x, 318, nom, "arialblack", 22, (30, 20, 50))
-        tp.text(x, 338 - h - 20, ("%d" % int(n * smooth(u))) if n < 5000 else ("%d.%03d" % divmod(int(n * smooth(u)), 1000) if n * u > 999 else "%d" % int(n * u)), "arialblack", 26, WHITE)
+        nn = int(n * smooth(u))
+        tp.text(x, 338 - h - 20, "?" if u <= 0 else "%d.%03d" % divmod(nn, 1000) if nn > 999 else "%d" % nn, "arialblack", 26, WHITE)
     tp.line([(60, 341), (304, 341)], 6, WHITE)
-    enojo = smooth(max(0, u - 0.4) / 0.6)
+    enojo = P.paso(t, TT, "e", dur=0.6) if TT else smooth(u2)
     cx, cy = 378, 222 + 2 * math.sin(t * 22) * enojo
     tp.circle(cx, cy, 58, fill=P.lerp3((238, 194, 158), (236, 110, 90), enojo), outline=(20, 14, 34), w=5)
     tp.poly([(cx - 50, cy - 38), (cx - 56, cy - 92), (cx - 28, cy - 64), (cx, cy - 100), (cx + 28, cy - 64), (cx + 56, cy - 92), (cx + 50, cy - 38)], fill=(255, 210, 80), outline=(20, 14, 34), w=4)
@@ -49,4 +50,4 @@ SPEC = P.spec(
     tarjetas=[('Volvian', 'Al rey', 'SAÚL SUS MILES,', 'DAVID DIEZ MILES'), ('Al rey', 'Desde', 'AL REY NO LE', 'GUSTÓ EL RANKING'), ('Desde', 'Con quien', '1 SAMUEL 18:', 'CELOS DESDE ESE DÍA')],
     preg=('Con quien', '¿Con quién', 'te comparan?'),
     lado='der', transicion='barrido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'s': 'sus miles', 'd': 'diez miles', 'e': 'Al rey'})

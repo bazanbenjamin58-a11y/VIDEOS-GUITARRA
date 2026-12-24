@@ -15,7 +15,7 @@ def ata(C):
             if n not in C or n<214: continue
             b=m.group(0); cam,tt=C[n]
             for a,c in cam: assert b.count(a)==1,(n,b.count(a),a); b=b.replace(a,c)
-            k=b.rstrip(); assert k.endswith(')') and ',tt={' not in k,n
+            k=b.rstrip(); assert k.endswith(')') and (not tt or ',tt={' not in k),n
             if tt: b=k[:-1]+f',tt={tt!r})'+b[len(k):]
             s=s[:m.start()]+b+s[m.end():]; hechos.add(n)
         if s!=o: cambios[f]=s

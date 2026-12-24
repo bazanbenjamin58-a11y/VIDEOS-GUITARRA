@@ -530,5 +530,21 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 517 Tocó en dos continentes el mismo día
 - 518 El paso de baile que tiene patente
 - 519 La corneta de cinco dólares
+- 520 El anciano que rechazó el palacio
+- 521 El director de coro de la Biblia
+- 522 Los músicos que vivían en el templo
+- 523 El sonido que hizo temblar un campamento
+- 524 Lo que decían los cascabeles de los caballos
+- 525 Si ellos callaran, gritarían las piedras
+- 526 Les llevaban la comida para que no pararan
+- 527 El Salmo 151 existe
+- 528 Renunció a Eurovisión por el idioma
+- 529 Shazam nació antes que el iPhone
+- 530 El nombre que escondía a su mamá
+- 531 La canción que avisaba del peligro
+- 532 El himno que no tiene letra
+- 533 Faltó el bajista y ella hizo historia
+- 534 Una persona que canta dos notas a la vez
+- 535 La kalimba tiene más de mil años de historia
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

@@ -8,7 +8,7 @@ for f in glob.glob(S+'/up1[2-6]x.tsv'):
 q=json.load(open('cola_publicacion.json')); ya={e['num'] for e in q}
 for a in sys.argv[1:]:
     n,pos=a.split(':'); assert n not in ya,n
-    loc=os.path.getsize(glob.glob(f'listos/{n} *.mp4')[0])
+    loc=os.path.getsize((glob.glob(f'{S}/va/listos/{n} *.mp4')+glob.glob(f'listos/{n} *.mp4'))[0])
     h=subprocess.run(['curl','-sI',url[n]],capture_output=True,text=True).stdout
     r=int(re.search(r'content-length: (\d+)',h,re.I).group(1)); assert r==loc,(n,r,loc)
     pend=[i for i,e in enumerate(q) if e['instagram']=='pendiente']

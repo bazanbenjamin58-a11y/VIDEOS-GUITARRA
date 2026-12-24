@@ -16,7 +16,7 @@ CFG = dict(num=158, nombre='La falla que inventó el fuzz', voz="Charon", rate="
 
 def dibujo(tp, w, h, t, ki):
     u = t % 2.8
-    roto = u > 1.2
+    roto = (t >= TT["f"] or TT["r"] <= t < TT["r"] + 1.7) if TT else u > 1.2
     tp.text(w / 2, 46, "¡FUZZ!" if roto else "LIMPIO", "arialblack", 46, AC)
     pts = []
     for i in range(106):
@@ -46,4 +46,4 @@ SPEC = P.spec(
     tarjetas=[('Nashville', 'Dejaron', 'UN CANAL FALLADO', 'ENSUCIÓ EL SONIDO'), ('Dejaron', 'pedal', 'DEJARON LA TOMA', 'Y FUE N.º 1 COUNTRY'), ('pedal', 'borrado', 'DESPUÉS LLEGÓ', 'EL PEDAL DE FUZZ')],
     preg=('borrado', '¿La hubieras', 'borrado?'),
     lado='izq', transicion='barrido', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'r': 'rompio', 'f': 'canal fallado'})

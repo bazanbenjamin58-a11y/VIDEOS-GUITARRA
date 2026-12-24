@@ -1,11 +1,15 @@
 import os,json,sys
 import re
 V={}
-def v(num,nombre,pal,mus,texto,g,hasta,err,sello,fondos,poses,tarj,preg,lado,tr,amb,dib,size=68,sfx=None,tit=None,alts=(),desc="",q="",tags=""):
+def _w(ruta, texto):
+    """escribe solo si cambió y de un solo golpe: los renders pueden estar leyendo el archivo"""
+    if os.path.exists(ruta) and open(ruta).read() == texto: return
+    open(ruta+".n","w").write(texto); os.replace(ruta+".n", ruta)
+def v(num,nombre,pal,mus,texto,g,hasta,err,sello,fondos,poses,tarj,preg,lado,tr,amb,dib,size=68,sfx=None,tit=None,alts=(),desc="",q="",tags="",tt=None):
     V[num]=dict(tit=tit,desc=desc,q=q,tags=tags,nombre=nombre)
     os.makedirs(f"proyectos/{num}",exist_ok=True)
     extra=f", sfx={sfx!r}" if sfx else ""
-    open(f"proyectos/{num}/video.py","w").write(f'''"""{num} {nombre}."""
+    _w(f"proyectos/{num}/video.py",f'''"""{num} {nombre}."""
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from palitos import *
@@ -33,8 +37,8 @@ SPEC = P.spec(
     tarjetas={tarj!r},
     preg={preg!r},
     lado={lado!r}, transicion={tr!r}, ambiente={amb!r}{extra})
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={{}})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={tt or {}!r})
 ''')
-    open(f"listos/{num} {nombre}.txt","w").write(f"TÍTULO: {tit}\nAlternativas:\n- {alts[0]}\n- {alts[1]}\n\nDESCRIPCIÓN:\n{desc}\n\n{q} 👇\n\nSeguí @mundoguitarrab y aprendé algo nuevo de guitarra todos los días 🎸\n\n{tags}\n\nMúsica y efectos: generados por el motor del video (sin licencia de terceros).\n")
+    _w(f"listos/{num} {nombre}.txt",f"TÍTULO: {tit}\nAlternativas:\n- {alts[0]}\n- {alts[1]}\n\nDESCRIPCIÓN:\n{desc}\n\n{q} 👇\n\nSeguí @mundoguitarrab y aprendé algo nuevo de guitarra todos los días 🎸\n\n{tags}\n\nMúsica y efectos: generados por el motor del video (sin licencia de terceros).\n")
 
 

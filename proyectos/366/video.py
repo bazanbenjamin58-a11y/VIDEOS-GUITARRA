@@ -16,7 +16,7 @@ CFG = dict(num=366, nombre='Le dieron quince años y prometió tocar', voz="Char
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "¡TIEMPO EXTRA!", AC)
-    u = min(1, (t % 4.2) / 2.4)
+    u = P.paso(t, TT, "q", dur=1.6) if TT else min(1, (t % 4.2) / 2.4)
     n = int(15 * smooth(u))
     cx, cy = 152, 222
     tp.circle(cx, cy, 104, fill=WHITE, outline=TINTA, w=7)
@@ -48,4 +48,4 @@ SPEC = P.spec(
     tarjetas=[('El rey', 'Lloro', 'EZEQUÍAS SE', 'ESTABA MURIENDO'), ('Lloro', 'Escribio', 'DIOS LE DIO', '15 AÑOS MÁS'), ('Escribio', 'Que harias', 'ISAÍAS 38: CANTAR', 'CON CUERDAS')],
     preg=('Que harias', '¿Qué harías con', '15 años extra?'),
     lado='izq', transicion='circulo', ambiente='luces', sfx='chime')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'q': 'regalaron'})

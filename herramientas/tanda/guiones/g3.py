@@ -123,14 +123,15 @@ v(361,"La canción que puso celoso a un rey","violeta","rock",
  [("Volvian","Al rey","SAÚL SUS MILES,","DAVID DIEZ MILES"),("Al rey","Desde","AL REY NO LE","GUSTÓ EL RANKING"),("Desde","Con quien","1 SAMUEL 18:","CELOS DESDE ESE DÍA")],
  ("Con quien","¿Con quién","te comparan?"),"der","barrido","luces","""
     P.tit(tp, w, "EL RANKING", AC)
-    u = min(1, (t % 4.5) / 2.2)
-    for x, alto, n, col, nom in ((118, 70, 1000, (120, 130, 190), "SAÚL"), (246, 176, 10000, (255, 190, 70), "DAVID")):
-        h = alto * smooth(u)
+    u1, u2 = (P.paso(t, TT, "s", dur=0.7), P.paso(t, TT, "d", dur=1.3)) if TT else (min(1, (t % 4.5) / 1.2), min(1, max(0, (t % 4.5) - 1.2) / 1.3))
+    for x, alto, n, col, nom, u in ((118, 70, 1000, (120, 130, 190), "SAÚL", u1), (246, 176, 10000, (255, 190, 70), "DAVID", u2)):
+        h = max(alto * smooth(u), 40 + 4 * math.sin(t * 4 + x))
         tp.rect(x - 42, 338 - h, x + 42, 338, fill=col, outline=WHITE, w=4, r=5)
         tp.text(x, 318, nom, "arialblack", 22, (30, 20, 50))
-        tp.text(x, 338 - h - 20, ("%d" % int(n * smooth(u))) if n < 5000 else ("%d.%03d" % divmod(int(n * smooth(u)), 1000) if n * u > 999 else "%d" % int(n * u)), "arialblack", 26, WHITE)
+        nn = int(n * smooth(u))
+        tp.text(x, 338 - h - 20, "?" if u <= 0 else "%d.%03d" % divmod(nn, 1000) if nn > 999 else "%d" % nn, "arialblack", 26, WHITE)
     tp.line([(60, 341), (304, 341)], 6, WHITE)
-    enojo = smooth(max(0, u - 0.4) / 0.6)
+    enojo = P.paso(t, TT, "e", dur=0.6) if TT else smooth(u2)
     cx, cy = 378, 222 + 2 * math.sin(t * 22) * enojo
     tp.circle(cx, cy, 58, fill=P.lerp3((238, 194, 158), (236, 110, 90), enojo), outline=(20, 14, 34), w=5)
     tp.poly([(cx - 50, cy - 38), (cx - 56, cy - 92), (cx - 28, cy - 64), (cx, cy - 100), (cx + 28, cy - 64), (cx + 56, cy - 92), (cx + 50, cy - 38)], fill=(255, 210, 80), outline=(20, 14, 34), w=4)
@@ -147,7 +148,7 @@ v(361,"La canción que puso celoso a un rey","violeta","rock",
                 v = (t * 1.3 + j / 2) % 1
                 tp.circle(cx + s * (62 + 16 * v), cy - 18 - 26 * v, 4 + 6 * v, fill=P.lerp3(WHITE, CARD, v))
 """,size=62,sfx="boom",tit="El estribillo que puso celoso a un rey 👑😠",alts=("Saúl mil, David diez mil","La canción más peligrosa de la Biblia"),
- desc="En 1 Samuel 18:6-9, las mujeres reciben a los que vuelven de la batalla cantando que Saúl mató a sus miles y David a sus diez miles. Desde ese día Saúl no miró con buenos ojos a David.",q="¿Con quién te comparan a vos?",tags="#biblia #david #saul #cancion #curiosidadesdeguitarra")
+ desc="En 1 Samuel 18:6-9, las mujeres reciben a los que vuelven de la batalla cantando que Saúl mató a sus miles y David a sus diez miles. Desde ese día Saúl no miró con buenos ojos a David.",q="¿Con quién te comparan a vos?",tags="#biblia #david #saul #cancion #curiosidadesdeguitarra",tt={'s': 'sus miles', 'd': 'diez miles', 'e': 'Al rey'})
 
 v(362,"El jueguito que citó Jesús","turquesa","folk",
  "¡Jesús citó una cancioncita que cantaban los chicos en la plaza! Decía así: les tocamos la flauta, y no bailaron; les cantamos algo triste, y no lloraron. La usó para hablar de la gente a la que nada le viene bien. ¡Ni la fiesta, ni el lamento! ¿A quién le mandarías este video?",
@@ -285,7 +286,7 @@ v(366,"Le dieron quince años y prometió tocar","verde","folk",
  [("El rey","Lloro","EZEQUÍAS SE","ESTABA MURIENDO"),("Lloro","Escribio","DIOS LE DIO","15 AÑOS MÁS"),("Escribio","Que harias","ISAÍAS 38: CANTAR","CON CUERDAS")],
  ("Que harias","¿Qué harías con","15 años extra?"),"izq","circulo","luces","""
     P.tit(tp, w, "¡TIEMPO EXTRA!", AC)
-    u = min(1, (t % 4.2) / 2.4)
+    u = P.paso(t, TT, "q", dur=1.6) if TT else min(1, (t % 4.2) / 2.4)
     n = int(15 * smooth(u))
     cx, cy = 152, 222
     tp.circle(cx, cy, 104, fill=WHITE, outline=TINTA, w=7)
@@ -308,7 +309,7 @@ v(366,"Le dieron quince años y prometió tocar","verde","folk",
         tp.line([(hx - 14 + k * 8, hy - 24), (hx - 14 + k * 8 + d, hy), (hx - 11 + k * 6.5, hy + 28)], 2, TINTA)
     P.notas(tp, t, 404, 440, 216, 112, 2, AC, 0.8)
 """,size=70,sfx="chime",tit="Le regalaron 15 años… y eligió tocar ⏳🎶",alts=("La promesa de un rey que se moría","Tiempo extra para cantar"),
- desc="En Isaías 38, el rey Ezequías se enferma de muerte, ora, y Dios le agrega quince años de vida. Entonces escribe una canción y promete cantar con instrumentos de cuerda todos los días de su vida (38:20).",q="¿Qué harías con 15 años extra?",tags="#biblia #ezequias #isaias #musica #curiosidadesdeguitarra")
+ desc="En Isaías 38, el rey Ezequías se enferma de muerte, ora, y Dios le agrega quince años de vida. Entonces escribe una canción y promete cantar con instrumentos de cuerda todos los días de su vida (38:20).",q="¿Qué harías con 15 años extra?",tags="#biblia #ezequias #isaias #musica #curiosidadesdeguitarra",tt={'q': 'regalaron'})
 
 v(367,"El salmo que salió de adentro de un pez","azul","lofi",
  "¡Un salmo salió de adentro de un pez! Jonás escapó en barco, lo tiraron al mar, y se lo tragó un pez enorme. Estuvo tres días ahí adentro. Y en esa oscuridad, oró como en los salmos: me rodearon las aguas, y vos me sacaste. ¿Cuál fue el lugar más raro donde cantaste?",
