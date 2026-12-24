@@ -709,5 +709,15 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 698 El texano que ganó en Moscú
 - 699 El pianista que gobernó un país
 - 700 El video que dejó chico al contador
+- 679 La pieza de guitarra sin dueño
+- 701 La frase que Casablanca nunca dijo
+- 702 El hit con botellas de leche
+- 703 Cuatro notas que daban miedo
+- 704 La canción que dura mil años
+- 705 El instrumento de diez cuerdas
+- 706 El alquimista de los platillos
+- 707 La nota que no se muere nunca
+- 708 La maquinita que sonaba de verdad
+- 709 Los chicos que no querían jugar
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

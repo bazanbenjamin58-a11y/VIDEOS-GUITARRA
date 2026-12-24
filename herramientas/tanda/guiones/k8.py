@@ -166,7 +166,7 @@ v(575,"El acordeón que le ganó al diablo","violeta","folk",
         tp.ellipse(bx - 44, y - 164, bx + 28, y - 150, fill=(236, 206, 140), outline=B, w=4)
         tp.ellipse(bx - 26, y - 180, bx + 10, y - 154, fill=(236, 206, 140), outline=B, w=4)
         fuelle(bx - 8, y - 88, 0.72, a, (206, 60, 60), (206, 60, 60))
-        P.notas(tp, t, 70, 220, 100, 170, 3, (255, 214, 110), 0.9)
+        P.notas(tp, t, 70, 220, 170, 116, 3, (255, 214, 110), 0.9)
     if k == 1:
         x, y = 366, 346
         for r_ in (74, 60):
@@ -175,7 +175,7 @@ v(575,"El acordeón que le ganó al diablo","violeta","folk",
         for d in (-1, 1):
             tp.poly([(x + d * 10, y - 142), (x + d * 24, y - 146), (x + d * 25, y - 172)], fill=(250, 236, 200), outline=B, w=3)
         fuelle(x, y - 52, 0.86, -a, (40, 20, 30), (150, 26, 40))
-        P.notas(tp, t * 1.4, 290, 440, 96, 170, 3, (255, 110, 90), 1.0)
+        P.notas(tp, t * 1.4, 290, 440, 170, 120, 3, (255, 110, 90), 1.0)
     if k == 2:
         u = ((t - TT["c"]) if TT else (t % 2.3)) / 1.6
         x = min(470, 250 + 190 * max(0, u - 0.25))
@@ -283,7 +283,7 @@ v(577,"La música que nació frenando una polca","rojo","vals",
             tp.rect(x - 25, y - 155, x + 25, y - 148, fill=B, r=2)
             tp.circle(x, y - 162, 4.6, fill=(255, 214, 90))
             P.trompeta(tp, x - 4, y - 96, 0.36, (255, 206, 90), B, -8)
-        P.notas(tp, t, 250, 440, 96, 180, 5, (206, 60, 50), 0.9)
+        P.notas(tp, t, 250, 440, 180, 116, 5, (206, 60, 50), 0.9)
     elif k == 1:
         tp.rect(40, 82, 446, 360, fill=(250, 214, 150))
         q = min(1, max(0, (t - TT["p"] - 0.3) / 1.6)) if TT else min(1, (t % 2.3) / 1.6)
@@ -448,7 +448,7 @@ v(579,"La Cucaracha es más vieja que la Revolución","verde","pop",
                 tp.line([(262, 160 + i * 25), (390 - (i % 2) * 22, 156 + i * 25)], 3.4, (190, 170, 140))
         u = (t * 0.24) % 1
         bicho(250 + 140 * u, 236 + 8 * math.sin(t * 3), 0.84, t * 7)
-        P.notas(tp, t, 270, 400, 100, 180, 3, (60, 150, 110), 0.9)
+        P.notas(tp, t, 270, 400, 180, 116, 3, (60, 150, 110), 0.9)
 """,size=62,sfx="magia",tit="La Cucaracha se cantaba para burlarse del enemigo 🪳🎶",alts=("Dos bandos, la misma canción","Es mucho más vieja que la Revolución Mexicana"),
  desc="Durante la Revolución Mexicana, los dos bandos le inventaban estrofas a La Cucaracha para burlarse del otro. Pero ya se la nombra en La Quijotita y su prima, novela de Fernández de Lizardi de 1819, y no se sabe quién la compuso.",q="¿Qué estrofa te sabés?",tags="#lacucaracha #mexico #revolucionmexicana #musicapopular #curiosidadesdeguitarra",tt={"r":"los dos","n":"novela"})
 
@@ -515,7 +515,7 @@ v(580,"El himno de la Champions viene de la Biblia","azul","epica",
             ox, oy = c(17, -50)
             tp.ellipse(ox - 3, min(330, oy + 40 * u), ox + 4, min(334, oy + 9 + 40 * u), fill=(255, 226, 110), outline=B, w=1.6)
         P.trompeta(tp, 366, 200 + 3 * s, 0.6, (255, 206, 90), B, -20)
-        P.notas(tp, t, 316, 396, 104, 170, 3, (190, 60, 50), 0.9)
+        P.notas(tp, t, 316, 396, 170, 116, 3, (190, 60, 50), 0.9)
 """,size=60,sfx="boom",tit="El himno de la Champions viene de la Biblia ⚽📖",alts=("De Salomón a la Champions en tres pasos","Por qué ese himno te suena a coronación"),
  desc="Tony Britten hizo el himno de la Champions en 1992 inspirado en Zadok the Priest, que Händel escribió en 1727 para la coronación de Jorge II. La letra de Händel sale de 1 Reyes 1:38-40, cuando el sacerdote Sadoc unge rey a Salomón y todo el pueblo grita «¡Viva el rey!».",q="¿Se te pone la piel de gallina cuando suena?",tags="#championsleague #futbol #biblia #handel #curiosidadesdeguitarra",tt={"h":"sacerdote","r":"Primera","s":"Salomon"})
 

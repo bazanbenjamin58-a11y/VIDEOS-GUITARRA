@@ -569,7 +569,7 @@ v(543,"El trombón gigante de cartón","lima","pop",
             tp.line([(222 + q, 284 + q), (296 + q, 210 + q)], 1.6, WHITE)
         # 3: embudo
         tp.poly(P.suave([(372, 200), (398, 218), (420, 236 - 4 * s), (412, 268), (392, 250), (372, 212)]), fill=(250, 170, 60), outline=B, w=4)
-        P.notas(tp, t, 60, 420, 150, 92, 5, COLOR, 0.8)
+        P.notas(tp, t, 60, 420, 155, 111, 5, COLOR, 0.8)
         tp.rect(34, 354, 446, 361, fill=(130, 84, 56))
 """,size=70,sfx="boom",tit="El trombón gigante hecho de cartón 📦🎺",alts=("Así empezaron Les Luthiers","El invento con tubos de cartón"),
  desc="El bass-pipe a vara fue uno de los primeros instrumentos informales de Les Luthiers: tubos de cartón que se deslizan unos dentro de otros, sobre ruedas. Lo construyó Gerardo Masana, fundador del grupo en 1967.",q="¿Con qué cosa de tu casa armarías un instrumento?",tags="#lesluthiers #argentina #humor #instrumentos #curiosidadesdeguitarra",tt={"x":"Luthiers"})

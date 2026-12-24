@@ -143,7 +143,8 @@ def nota(tp, x, y, s, col):
 
 
 def notas(tp, t, x0, x1, y0, y1, n, col, s=0.8):
-    """notas que suben y se van"""
+    """notas que suben y se van, siempre de la más baja de las dos alturas a la más alta"""
+    y0, y1 = max(y0, y1), min(y0, y1)
     for j in range(n):
         u = (t * 0.45 + j / n) % 1
         k = s * min(1, u * 5, (1 - u) * 5)

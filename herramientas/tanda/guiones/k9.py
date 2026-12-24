@@ -35,7 +35,7 @@ v(583,"La obra que su autor prohibió","verde","vals",
                 tp.circle(x + d * 8, y - 137, 2, fill=B)
             tp.arc(x, y - 128, 8, 20, 160, 3, B)
             tp.poly([(x - 5, y - 150), (x - 3, y - 172), (x + 10, y - 184), (x + 16, y - 176), (x + 8, y - 160), (x + 4, y - 150)], fill=(255, 214, 90), outline=B, w=2.6)
-        P.notas(tp, t * 0.5, 60, 420, 92, 140, 4, (255, 226, 150), 0.8)
+        P.notas(tp, t * 0.5, 60, 420, 155, 111, 4, (255, 226, 150), 0.8)
     elif k == 1:
         tp.rect(28, 82, 452, 360, fill=(170, 220, 180))
         tp.rect(28, 324, 452, 360, fill=(200, 170, 110))
@@ -66,7 +66,7 @@ v(583,"La obra que su autor prohibió","verde","vals",
         tp.circle(x + 76, y - 118, 13, fill=WHITE, outline=B, w=4)
         tp.poly([(x + 86, y - 124), (x + 112, y - 112), (x + 86, y - 110)], fill=(255, 160, 60), outline=B, w=3)
         tp.circle(x + 79, y - 121, 2.6, fill=B)
-        P.notas(tp, t * 0.7, 50, 180, 100, 200, 4, (255, 236, 170), 1.0)
+        P.notas(tp, t * 0.7, 50, 180, 200, 120, 4, (255, 236, 170), 1.0)
 """,size=74,sfx="magia",tit="Prohibió su obra más famosa… por chistosa 🐢🎶",alts=("Tortugas bailando cancán en cámara lenta","El chiste que no quería que nadie escuchara"),
  desc="Saint-Saëns escribió El carnaval de los animales en 1886 para divertirse con amigos: tortugas que bailan el cancán lentísimo y hasta pianistas entre los animales. Temía que dañara su fama de compositor serio y pidió que se publicara después de su muerte, menos El cisne. Salió completa en 1922.",q="¿Vos qué animal serías?",tags="#saintsaens #musicaclasica #elcisne #humor #curiosidadesdeguitarra",tt={"p":"pianistas","c":"miedo"})
 
@@ -108,7 +108,7 @@ v(584,"La sinfonía para pedir vacaciones","lacre","vals",
                 a = s + j * math.pi / 4
                 tp.line([(x - 27 * math.cos(a), 320 - 27 * math.sin(a)), (x + 27 * math.cos(a), 320 + 27 * math.sin(a))], 4, B)
             tp.circle(x, 320, 7, fill=B)
-        P.notas(tp, t, 60, 300, 100, 180, 5, (190, 60, 50), 0.9)
+        P.notas(tp, t, 60, 300, 180, 116, 5, (190, 60, 50), 0.9)
         return
     tp.rect(40, 82, 440, 360, fill=(74, 48, 58) if n < 4 else (52, 34, 46))
     for x in (78, 402):
@@ -268,7 +268,7 @@ v(586,"El pájaro que cantaba a Mozart","naranja","vals",
         tp.circle(156, 90, 6, outline=B, w=4)
         s = math.sin(t * 2)
         P.figura(tp, 350, 350, 1.0, (190, 50, 60), pelo=(240, 236, 228), brazos=(80 + 10 * s, 24), codos=(30, 40), boca=0.9, falda=None, largo=True, pant=(240, 236, 228), borde=B)
-        P.notas(tp, t, 236, 310, 100, 190, 4, (206, 80, 40), 1.0)
+        P.notas(tp, t, 236, 310, 190, 120, 4, (206, 80, 40), 1.0)
     elif k == 1:
         tp.rect(28, 82, 452, 360, fill=(180, 120, 80))
         tp.poly([(52, 96), (428, 104), (420, 348), (60, 344)], fill=(252, 242, 216), outline=B, w=5)

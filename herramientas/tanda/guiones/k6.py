@@ -57,7 +57,7 @@ v(552,"El brazo que Les Paul pidió dejar doblado","azul","rock",
         tp.arc(cx, cy, 62, a0, math.degrees(a), 5, (255, 214, 90))
         tp.rect(196, 130, 296, 176, fill=(255, 214, 90), outline=B, w=4, r=12)
         tp.text(246, 153, "≈ 90°", "arialblack", 26, B)
-        P.notas(tp, t, 330, 430, 96, 190, 3, (255, 214, 90), 0.8)
+        P.notas(tp, t, 330, 430, 190, 111, 3, (255, 214, 90), 0.8)
     tp.text(74, 342, "LES PAUL", "arialblack", 15, (150, 190, 230))
     tp.text(414, 342, "1948", "arialblack", 15, (150, 190, 230))
 """,size=62,sfx="boom",tit="Pidió que le dejaran el brazo doblado para siempre 🦾🎸",alts=("El choque que casi deja a Les Paul sin guitarra","«Fíjelo así, doctor»: la decisión de Les Paul"),
@@ -131,7 +131,7 @@ v(553,"El nene que encontró a Bach en una tienda","lacre","vals",
         tp.line([(268, 206), (300 + 14 * s, 244), (mx, my)], 11, (46, 44, 60))
         tp.circle(mx, my, 9, fill=(238, 194, 158), outline=B, w=3)
         P.notas(tp, t, 70, 150, 110, 250, 3, (255, 224, 150), 1.0)
-        P.notas(tp, t + 1.7, 340, 420, 100, 200, 3, (255, 224, 150), 1.0)
+        P.notas(tp, t + 1.7, 340, 420, 200, 120, 3, (255, 224, 150), 1.0)
 """,size=66,sfx="magia",tit="Encontró la música más famosa del cello en una tienda de usados 🎻",alts=("El nene de 13 años que rescató a Bach","Doce años practicando antes de mostrarla"),
  desc="En 1890, con 13 años, Pau Casals encontró las suites para cello de Bach en una tienda de partituras usadas de Barcelona. Casi todos las veían como ejercicios. Las estudió unos doce años antes de tocar una en público, y después las grabó completas.",q="¿Qué tesoro encontraste vos de casualidad?",tags="#bach #paucasals #cello #musicaclasica #curiosidadesdeguitarra",tt={"s":"suites","p":"practico"})
 
@@ -559,7 +559,7 @@ v(560,"La música del Chavo es de Beethoven","naranja","pop",
             xa, xb = 290 + i * 33, 356 + i * 33
             tp.line([(xa + (xb - xa) * j / 10, 236 + 24 * math.sin(math.pi * j / 10)) for j in range(11)], 5, col)
         tp.text(356, 112, "MOOG, 1970", "arialblack", 20, B)
-        P.notas(tp, t, 200, 262, 96, 180, 2, (214, 70, 50), 0.9)
+        P.notas(tp, t, 200, 262, 180, 116, 2, (214, 70, 50), 0.9)
     else:
         tp.rect(28, 316, 452, 360, fill=(150, 92, 56), outline=B, w=4)
         c = (t * 0.9) % 1

@@ -104,7 +104,7 @@ def dibujo(tp, w, h, t, ki):
             tp.line(pts + [pts[0], pts[1]], 5, oro)
         P.rayos(tp, sx, sy, 34, 44, 12, oro, t, 4)
         corneta(336, 236, 0.98, -24 + 4 * math.sin(t * 3))
-        P.notas(tp, t, 300, 420, 190, 100, 4, (255, 214, 120), 0.9)
+        P.notas(tp, t, 300, 420, 190, 116, 4, (255, 214, 120), 0.9)
 
 
 SPEC = P.spec(

@@ -68,7 +68,7 @@ def dibujo(tp, w, h, t, ki):
         tp.arc(cx, cy, 62, a0, math.degrees(a), 5, (255, 214, 90))
         tp.rect(196, 130, 296, 176, fill=(255, 214, 90), outline=B, w=4, r=12)
         tp.text(246, 153, "≈ 90°", "arialblack", 26, B)
-        P.notas(tp, t, 330, 430, 96, 190, 3, (255, 214, 90), 0.8)
+        P.notas(tp, t, 330, 430, 190, 111, 3, (255, 214, 90), 0.8)
     tp.text(74, 342, "LES PAUL", "arialblack", 15, (150, 190, 230))
     tp.text(414, 342, "1948", "arialblack", 15, (150, 190, 230))
 

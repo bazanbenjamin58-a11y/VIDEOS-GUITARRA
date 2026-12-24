@@ -39,7 +39,7 @@ v(563,"La música de los Simpson nació en un auto","verde","pop",
             tp.circle(x, y + 16, 24, fill=(40, 42, 54), outline=B, w=3)
             tp.circle(x, y + 16, 12, fill=(230, 232, 238))
             tp.line([(x - 10 * math.cos(t * 12), y + 16 - 10 * math.sin(t * 12)), (x + 10 * math.cos(t * 12), y + 16 + 10 * math.sin(t * 12))], 3, (120, 126, 140))
-        P.notas(tp, t, 236, 400, 100, 210, 6, (40, 130, 90), 1.0)
+        P.notas(tp, t, 236, 400, 210, 120, 6, (40, 130, 90), 1.0)
     elif k == 1:
         tp.rect(28, 82, 452, 360, fill=(250, 226, 170))
         tp.rect(28, 316, 452, 360, fill=(180, 126, 84))
@@ -135,7 +135,7 @@ v(564,"La canción que consoló a un nene","violeta","folk",
             if h > 14 and c_ != " ":
                 tp.text(x, y - 1, c_, "arialblack", 46 * h / 40, (150, 40, 90))
         tp.text(240, 322, "MISMA CANCIÓN, OTRO NOMBRE", "arialblack", 17, (230, 200, 250))
-        P.notas(tp, t, 330, 430, 96, 190, 3, (255, 170, 220), 1.0)
+        P.notas(tp, t, 330, 430, 190, 120, 3, (255, 170, 220), 1.0)
 """,size=66,sfx="magia",tit="Hey Jude nació para consolar a un nene de 5 años 🧸🎶",alts=("La canción se llamaba Hey Jules","Lo que Paul le cantó al hijo de John"),
  desc="En 1968, mientras John y Cynthia Lennon se separaban, Paul McCartney fue en auto a visitar a Julian, de cinco años, y en el camino empezó a cantar «Hey Jules» para darle ánimo. Después lo cambió por Jude, porque le gustaba más cómo sonaba.",q="¿A quién le cantarías vos para levantarle el ánimo?",tags="#heyjude #thebeatles #paulmccartney #historiasdecanciones #curiosidadesdeguitarra",tt={"p":"inventó","j":"cambio"})
 
@@ -172,7 +172,7 @@ v(565,"El tema de James Bond nació con una cítara","cian","rock",
         for i in range(4):
             v_ = 2.4 * math.sin(t * 28 + i * 1.4)
             tp.line([z(-5 + i * 3.4, 46), z(-4 + i * 2.8 + v_, -60), z(-4 + i * 2.6, -166)], 1.6, (255, 244, 214))
-        P.notas(tp, t, 300, 430, 100, 200, 4, (255, 236, 170), 0.95)
+        P.notas(tp, t, 300, 430, 200, 118, 4, (255, 236, 170), 0.95)
         tp.rect(48, 96, 190, 146, fill=(250, 240, 214), outline=B, w=4, r=8)
         tp.text(119, 111, "UN MUSICAL", "arialblack", 15, B)
         tp.text(119, 131, "DE LA INDIA", "arialblack", 15, (190, 60, 40))

@@ -46,7 +46,7 @@ def dibujo(tp, w, h, t, ki):
         tp.circle(156, 90, 6, outline=B, w=4)
         s = math.sin(t * 2)
         P.figura(tp, 350, 350, 1.0, (190, 50, 60), pelo=(240, 236, 228), brazos=(80 + 10 * s, 24), codos=(30, 40), boca=0.9, falda=None, largo=True, pant=(240, 236, 228), borde=B)
-        P.notas(tp, t, 236, 310, 100, 190, 4, (206, 80, 40), 1.0)
+        P.notas(tp, t, 236, 310, 190, 120, 4, (206, 80, 40), 1.0)
     elif k == 1:
         tp.rect(28, 82, 452, 360, fill=(180, 120, 80))
         tp.poly([(52, 96), (428, 104), (420, 348), (60, 344)], fill=(252, 242, 216), outline=B, w=5)

@@ -82,7 +82,7 @@ def dibujo(tp, w, h, t, ki):
             tp.line([(222 + q, 284 + q), (296 + q, 210 + q)], 1.6, WHITE)
         # 3: embudo
         tp.poly(P.suave([(372, 200), (398, 218), (420, 236 - 4 * s), (412, 268), (392, 250), (372, 212)]), fill=(250, 170, 60), outline=B, w=4)
-        P.notas(tp, t, 60, 420, 150, 92, 5, COLOR, 0.8)
+        P.notas(tp, t, 60, 420, 155, 111, 5, COLOR, 0.8)
         tp.rect(34, 354, 446, 361, fill=(130, 84, 56))
 
 

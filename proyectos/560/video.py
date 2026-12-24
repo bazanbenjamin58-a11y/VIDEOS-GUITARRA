@@ -74,7 +74,7 @@ def dibujo(tp, w, h, t, ki):
             xa, xb = 290 + i * 33, 356 + i * 33
             tp.line([(xa + (xb - xa) * j / 10, 236 + 24 * math.sin(math.pi * j / 10)) for j in range(11)], 5, col)
         tp.text(356, 112, "MOOG, 1970", "arialblack", 20, B)
-        P.notas(tp, t, 200, 262, 96, 180, 2, (214, 70, 50), 0.9)
+        P.notas(tp, t, 200, 262, 180, 116, 2, (214, 70, 50), 0.9)
     else:
         tp.rect(28, 316, 452, 360, fill=(150, 92, 56), outline=B, w=4)
         c = (t * 0.9) % 1

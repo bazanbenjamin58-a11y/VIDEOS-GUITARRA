@@ -72,7 +72,7 @@ def dibujo(tp, w, h, t, ki):
             ox, oy = c(17, -50)
             tp.ellipse(ox - 3, min(330, oy + 40 * u), ox + 4, min(334, oy + 9 + 40 * u), fill=(255, 226, 110), outline=B, w=1.6)
         P.trompeta(tp, 366, 200 + 3 * s, 0.6, (255, 206, 90), B, -20)
-        P.notas(tp, t, 316, 396, 104, 170, 3, (190, 60, 50), 0.9)
+        P.notas(tp, t, 316, 396, 170, 116, 3, (190, 60, 50), 0.9)
 
 
 SPEC = P.spec(

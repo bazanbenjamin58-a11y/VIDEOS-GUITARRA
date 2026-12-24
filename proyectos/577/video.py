@@ -33,7 +33,7 @@ def dibujo(tp, w, h, t, ki):
             tp.rect(x - 25, y - 155, x + 25, y - 148, fill=B, r=2)
             tp.circle(x, y - 162, 4.6, fill=(255, 214, 90))
             P.trompeta(tp, x - 4, y - 96, 0.36, (255, 206, 90), B, -8)
-        P.notas(tp, t, 250, 440, 96, 180, 5, (206, 60, 50), 0.9)
+        P.notas(tp, t, 250, 440, 180, 116, 5, (206, 60, 50), 0.9)
     elif k == 1:
         tp.rect(40, 82, 446, 360, fill=(250, 214, 150))
         q = min(1, max(0, (t - TT["p"] - 0.3) / 1.6)) if TT else min(1, (t % 2.3) / 1.6)

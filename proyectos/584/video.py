@@ -47,7 +47,7 @@ def dibujo(tp, w, h, t, ki):
                 a = s + j * math.pi / 4
                 tp.line([(x - 27 * math.cos(a), 320 - 27 * math.sin(a)), (x + 27 * math.cos(a), 320 + 27 * math.sin(a))], 4, B)
             tp.circle(x, 320, 7, fill=B)
-        P.notas(tp, t, 60, 300, 100, 180, 5, (190, 60, 50), 0.9)
+        P.notas(tp, t, 60, 300, 180, 116, 5, (190, 60, 50), 0.9)
         return
     tp.rect(40, 82, 440, 360, fill=(74, 48, 58) if n < 4 else (52, 34, 46))
     for x in (78, 402):

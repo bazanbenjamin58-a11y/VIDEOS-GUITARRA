@@ -634,6 +634,6 @@ v(519,"La corneta de cinco dólares","rojo","blues",
             tp.line(pts + [pts[0], pts[1]], 5, oro)
         P.rayos(tp, sx, sy, 34, 44, 12, oro, t, 4)
         corneta(336, 236, 0.98, -24 + 4 * math.sin(t * 3))
-        P.notas(tp, t, 300, 420, 190, 100, 4, (255, 214, 120), 0.9)
+        P.notas(tp, t, 300, 420, 190, 116, 4, (255, 214, 120), 0.9)
 """,size=68,sfx="chime",tit="La corneta de 5 dólares que cambió la música 🎺✡️",alts=("Quién ayudó a Louis Armstrong de chico","Por qué llevaba una Estrella de David"),
  desc="De chico, Louis Armstrong trabajó con los Karnofsky, una familia de inmigrantes judíos de Nueva Orleans que le adelantó plata para comprar su primera corneta. De grande llevó una Estrella de David.",q="¿Quién te regaló tu primer instrumento?",tags="#louisarmstrong #jazz #trompeta #nuevaorleans #curiosidadesdeguitarra",tt={"pla":"adelantaron","est":"Estrella"})

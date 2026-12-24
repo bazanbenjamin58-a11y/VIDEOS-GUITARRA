@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
         for i in range(4):
             v_ = 2.4 * math.sin(t * 28 + i * 1.4)
             tp.line([z(-5 + i * 3.4, 46), z(-4 + i * 2.8 + v_, -60), z(-4 + i * 2.6, -166)], 1.6, (255, 244, 214))
-        P.notas(tp, t, 300, 430, 100, 200, 4, (255, 236, 170), 0.95)
+        P.notas(tp, t, 300, 430, 200, 118, 4, (255, 236, 170), 0.95)
         tp.rect(48, 96, 190, 146, fill=(250, 240, 214), outline=B, w=4, r=8)
         tp.text(119, 111, "UN MUSICAL", "arialblack", 15, B)
         tp.text(119, 131, "DE LA INDIA", "arialblack", 15, (190, 60, 40))

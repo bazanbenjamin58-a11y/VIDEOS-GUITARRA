@@ -266,7 +266,7 @@ v(548,"Así desfilaba la banda de la Biblia","turquesa","pop",
         if not TT or dt > 0 or t < TT["h"]:
             on = TT and 0 <= dt < 1.6
             P.cartel(tp, (x0 + x1) / 2, 339, 128, 32, lb, AC if on else (255, 253, 245), WHITE if on else B, 0, 23, B)
-    P.notas(tp, t, 330, 430, 150, 96, 3, (200, 60, 90), 0.7)
+    P.notas(tp, t, 330, 430, 151, 107, 3, (200, 60, 90), 0.7)
 """,size=72,sfx="magia",tit="Así se acomodaba la banda para desfilar 🥁🎶",alts=("Cantores adelante, cuerdas atrás","El orden de la banda, según un salmo"),
  desc="El Salmo 68:25 describe una procesión: adelante los cantores, detrás los que tocaban instrumentos de cuerda, y en medio las jóvenes con panderos.",q="¿Vos en qué lugar irías?",tags="#biblia #salmos #banda #musica #curiosidadesdeguitarra",tt={"h":"Salmo","a":"cantores","b":"cuerdas","c":"chicas"})
 

@@ -496,7 +496,7 @@ v(647,"La guitarra hecha con fósforos","naranja","folk",
         for i in range(6):
             tp.line([T_((i - 2.5) * 5, -100), T_((i - 2.5) * 8.8, 77)], 1.3, (250, 244, 225))
         P.notas(tp, t, 60, 140, 120, 220, 4, (255, 214, 90), 1.0)
-        P.notas(tp, t + 1, 330, 430, 110, 170, 3, (255, 214, 90), 1.0)
+        P.notas(tp, t + 1, 330, 430, 170, 120, 3, (255, 214, 90), 1.0)
 """,size=72,sfx="chime",tit="Una guitarra hecha con fósforos usados… ¡y suena! 🔥🎸",alts=("El marinero que juntaba fósforos usados","Fósforo por fósforo hasta que sonó"),
  desc="Jack Hall, marinero mercante de Brighton nacido en 1906, armó entre 1936 y 1939 un violín, una guitarra, un banjo y mandolinas con fósforos usados. Solo el violín lleva más de 18.000. Quedaron guardados décadas; los tocaron Yehudi Menuhin, Glen Campbell y Albert Lee, y en 1991 sonaron en la BBC.",q="¿Tendrías tanta paciencia?",tags="#guitarra #fosforos #luthier #manualidades #curiosidadesdeguitarra",tt={"p":"Primero","q":"Y suenan"})
 

@@ -56,7 +56,7 @@ def dibujo(tp, w, h, t, ki):
         if not TT or dt > 0 or t < TT["h"]:
             on = TT and 0 <= dt < 1.6
             P.cartel(tp, (x0 + x1) / 2, 339, 128, 32, lb, AC if on else (255, 253, 245), WHITE if on else B, 0, 23, B)
-    P.notas(tp, t, 330, 430, 150, 96, 3, (200, 60, 90), 0.7)
+    P.notas(tp, t, 330, 430, 151, 107, 3, (200, 60, 90), 0.7)
 
 
 SPEC = P.spec(

@@ -364,7 +364,7 @@ v(525,"Si ellos callaran, gritarían las piedras","verde","folk",
             for e in range(5):
                 for d in (-1, 1):
                     tp.poly([f(0, -18 - e * 10), f(d * 26, -34 - e * 9), f(d * 24, -26 - e * 9)], fill=(100, 170, 80))
-        P.notas(tp, t, 60, 290, 190, 96, 4, AC, 0.8)
+        P.notas(tp, t, 60, 290, 190, 111, 4, AC, 0.8)
         # el que pide silencio
         x, y = 388, 352
         tp.poly(P.suave([(x - 40, y), (x - 34, y - 88), (x - 10, y - 116), (x + 12, y - 116), (x + 34, y - 88), (x + 42, y)]), fill=(74, 84, 120), outline=B, w=5)

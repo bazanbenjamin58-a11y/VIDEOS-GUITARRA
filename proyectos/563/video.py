@@ -50,7 +50,7 @@ def dibujo(tp, w, h, t, ki):
             tp.circle(x, y + 16, 24, fill=(40, 42, 54), outline=B, w=3)
             tp.circle(x, y + 16, 12, fill=(230, 232, 238))
             tp.line([(x - 10 * math.cos(t * 12), y + 16 - 10 * math.sin(t * 12)), (x + 10 * math.cos(t * 12), y + 16 + 10 * math.sin(t * 12))], 3, (120, 126, 140))
-        P.notas(tp, t, 236, 400, 100, 210, 6, (40, 130, 90), 1.0)
+        P.notas(tp, t, 236, 400, 210, 120, 6, (40, 130, 90), 1.0)
     elif k == 1:
         tp.rect(28, 82, 452, 360, fill=(250, 226, 170))
         tp.rect(28, 316, 452, 360, fill=(180, 126, 84))

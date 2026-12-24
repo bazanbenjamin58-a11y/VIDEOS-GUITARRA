@@ -66,7 +66,7 @@ def dibujo(tp, w, h, t, ki):
             if h > 14 and c_ != " ":
                 tp.text(x, y - 1, c_, "arialblack", 46 * h / 40, (150, 40, 90))
         tp.text(240, 322, "MISMA CANCIÓN, OTRO NOMBRE", "arialblack", 17, (230, 200, 250))
-        P.notas(tp, t, 330, 430, 96, 190, 3, (255, 170, 220), 1.0)
+        P.notas(tp, t, 330, 430, 190, 120, 3, (255, 170, 220), 1.0)
 
 
 SPEC = P.spec(

@@ -46,7 +46,7 @@ def dibujo(tp, w, h, t, ki):
                 tp.circle(x + d * 8, y - 137, 2, fill=B)
             tp.arc(x, y - 128, 8, 20, 160, 3, B)
             tp.poly([(x - 5, y - 150), (x - 3, y - 172), (x + 10, y - 184), (x + 16, y - 176), (x + 8, y - 160), (x + 4, y - 150)], fill=(255, 214, 90), outline=B, w=2.6)
-        P.notas(tp, t * 0.5, 60, 420, 92, 140, 4, (255, 226, 150), 0.8)
+        P.notas(tp, t * 0.5, 60, 420, 155, 111, 4, (255, 226, 150), 0.8)
     elif k == 1:
         tp.rect(28, 82, 452, 360, fill=(170, 220, 180))
         tp.rect(28, 324, 452, 360, fill=(200, 170, 110))
@@ -77,7 +77,7 @@ def dibujo(tp, w, h, t, ki):
         tp.circle(x + 76, y - 118, 13, fill=WHITE, outline=B, w=4)
         tp.poly([(x + 86, y - 124), (x + 112, y - 112), (x + 86, y - 110)], fill=(255, 160, 60), outline=B, w=3)
         tp.circle(x + 79, y - 121, 2.6, fill=B)
-        P.notas(tp, t * 0.7, 50, 180, 100, 200, 4, (255, 236, 170), 1.0)
+        P.notas(tp, t * 0.7, 50, 180, 200, 120, 4, (255, 236, 170), 1.0)
 
 
 SPEC = P.spec(
