@@ -482,5 +482,21 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 469 El platillo de la carta de Pablo
 - 470 Los árboles que aplauden en la Biblia
 - 471 La fiesta de despedida que no fue
+- 472 Cuando Dios no quiso escuchar las arpas
+- 473 La receta de Santiago para cada ánimo
+- 474 La ciudad que se quedó sin música
+- 475 La orquesta que tocaba detrás de una reja
+- 476 Lutero tocaba el laúd
+- 477 La canción que suena cada Año Nuevo
+- 478 La canción de cuna que calma a los más chiquitos
+- 479 El disco de mil canciones de 30 segundos
+- 480 El aparatito que vuelve violín a tu guitarra
+- 481 El pedal verde que está en todos lados
+- 482 Los que tocan con números
+- 483 Una cuerda para encontrar todos los acordes
+- 484 Tu oído ya sabe intervalos
+- 485 La correa que te arruina el Fa
+- 486 Lo que nunca le tenés que poner a la guitarra
+- 487 El rasgueo de la cumbia
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
