@@ -619,5 +619,29 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 606 Mejor un reto que una canción
 - 607 El coro de una sola palabra
 - 608 Seis hijos, y todos en la banda
+- 609 El príncipe disfrazado de abejorro
+- 610 Se enteró en el estreno
+- 611 La rana en el bolsillo de Grieg
+- 612 Murió sin saber que era un éxito
+- 613 Por qué le decían Camarón
+- 614 Se olvidó la letra y ganó un Grammy
+- 615 Cindy Lou se llamaba Peggy Sue
+- 616 Los lentes de Roy Orbison
+- 617 Una banda entera sin avisarles
+- 618 El perro que escuchaba discos
+- 619 El baile griego que inventó una película
+- 620 La música que se hizo con tijera
+- 621 La ópera que se frenó en la última nota
+- 622 Volare nació de un cuadro
+- 623 Caminito no quedaba en La Boca
+- 624 La canción que cobraban otros
+- 625 El barrio que no existe
+- 626 El lado B que sobrevivió
+- 627 Merceditas dijo que no
+- 628 La canción que hizo de himno
+- 629 La Marsellesa no es de Marsella
+- 630 El Adagio de Albinoni no es de Albinoni
+- 631 Una sola toma y quince minutos
+- 632 La canción de la servilleta
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

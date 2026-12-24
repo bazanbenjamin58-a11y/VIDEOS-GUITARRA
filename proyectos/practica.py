@@ -240,6 +240,11 @@ def disco(tp, x, y, r, col, t, vueltas=0.5):
     tp.circle(x, y, r * 0.05, fill=(20, 20, 26))
 
 
+def oscuro(borde):
+    """color de ojos y boca: el del borde, salvo que el borde sea claro (sobre la piel no se verían)"""
+    return borde if sum(borde[:3]) < 390 else (34, 34, 44)
+
+
 def monigote(tp, x, y, s, ropa, pelo=(52, 34, 26), piel=(236, 188, 150), brazos=(18, 18), boca=0.0, borde=(28, 28, 38), pant=None, espalda=False):
     """personita genérica de apoyo (no es el conductor). x, y = pies; brazos en grados: 0 colgando, 90 al costado, 180 arriba"""
     pant = pant or tuple(int(c * 0.45) for c in ropa)
@@ -260,11 +265,11 @@ def monigote(tp, x, y, s, ropa, pelo=(52, 34, 26), piel=(236, 188, 150), brazos=
     tp.poly([(x + 20.5 * s * math.cos(a), y - 116 * s + 20.5 * s * math.sin(a)) for a in [math.pi + 0.12 + i * (math.pi - 0.24) / 14 for i in range(15)]]
             + [(x + 10 * s, y - 124 * s), (x - 6 * s, y - 126 * s)], fill=pelo)
     for d in (-1, 1):
-        tp.circle(x + d * 7 * s, y - 116 * s, 2.4 * s, fill=borde)
+        tp.circle(x + d * 7 * s, y - 116 * s, 2.4 * s, fill=oscuro(borde))
     if boca > 0.06:
         tp.ellipse(x - 5 * s, y - 107 * s - 5 * s * boca, x + 5 * s, y - 107 * s + 5 * s * boca, fill=(120, 30, 40))
     else:
-        tp.line([(x - 5 * s, y - 107 * s), (x, y - 105 * s), (x + 5 * s, y - 107 * s)], 2.4 * s, borde)
+        tp.line([(x - 5 * s, y - 107 * s), (x, y - 105 * s), (x + 5 * s, y - 107 * s)], 2.4 * s, oscuro(borde))
 
 
 def teclado(tp, x0, y0, x1, y1, n, activas=(), col=(255, 150, 60), borde=(28, 28, 38)):
@@ -389,20 +394,21 @@ def figura(tp, x, y, s, ropa, pelo=(60, 38, 30), piel=(238, 194, 158), brazos=(1
         tp.poly(suave([Q(-19 + hx, -190), Q(-16 + hx, -219), Q(16 + hx, -219), Q(19 + hx, -190)]), fill=sombrero, outline=borde, w=G(3))
         tp.ellipse(*Q(-44 + hx, -199), *Q(44 + hx, -183), fill=sombrero, outline=borde, w=G(3))
     m = hx * 1.6
+    osc = oscuro(borde)
     for d in (-1, 1):
         if ojos:
-            tp.circle(*Q(d * 9 + m, -172), G(3.2), fill=borde)
+            tp.circle(*Q(d * 9 + m, -172), G(3.2), fill=osc)
         else:
-            tp.arc(*Q(d * 9 + m, -174), G(5), 10, 170, G(2.6), borde)
+            tp.arc(*Q(d * 9 + m, -174), G(5), 10, 170, G(2.6), osc)
         if lentes:
-            tp.circle(*Q(d * 11 + m, -172), G(9), outline=borde, w=G(3))
+            tp.circle(*Q(d * 11 + m, -172), G(9), outline=osc, w=G(3))
     if boca > 0.05:
         a, b = Q(m, -157)
-        tp.ellipse(a - G(6), b - G(2 + 3 * boca), a + G(6), b + G(2 + 5 * boca), fill=(170, 44, 54), outline=borde, w=G(2))
+        tp.ellipse(a - G(6), b - G(2 + 3 * boca), a + G(6), b + G(2 + 5 * boca), fill=(170, 44, 54), outline=osc, w=G(2))
     elif boca < 0:
-        tp.arc(*Q(m, -151), G(8), 210, 330, G(3), borde if barba is None else (250, 236, 226))
+        tp.arc(*Q(m, -151), G(8), 210, 330, G(3), osc if barba is None else (250, 236, 226))
     else:
-        tp.arc(*Q(m, -163), G(8), 25, 155, G(3), borde if barba is None else (250, 236, 226))
+        tp.arc(*Q(m, -163), G(8), 25, 155, G(3), osc if barba is None else (250, 236, 226))
     return manos
 
 

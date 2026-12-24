@@ -37,8 +37,8 @@ def dibujo(tp, w, h, t, ki):
     if not TT and k:
         a = int((t % 2.4) * 2.6)
     C = ((200, 90, 70), (90, 140, 180), (110, 150, 90), (170, 110, 170), (220, 160, 70), (100, 110, 160))
-    P.figura(tp, 104, 352, 1.1, (150, 70, 60), pelo=(200, 196, 190), brazos=(30, 56), codos=(80, 60), boca=0.8, falda="larga", largo=False, faja=(240, 214, 130), barba=(200, 196, 190), borde=B)
-    P.lira(tp, 148, 264, 0.6, (214, 150, 80), B, ang=8 + 2 * s, t=t)
+    P.figura(tp, 112, 352, 1.06, (150, 70, 60), pelo=(200, 196, 190), brazos=(30, 56), codos=(80, 60), boca=0.8, falda="larga", largo=False, faja=(240, 214, 130), barba=(200, 196, 190), borde=B)
+    P.lira(tp, 156, 266, 0.56, (214, 150, 80), B, ang=8 + 2 * s, t=t)
     for i in range(6):
         x, y = 222 + (i % 3) * 84, 238 + (i // 3) * 114
         es = i == a
