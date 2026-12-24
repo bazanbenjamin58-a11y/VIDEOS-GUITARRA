@@ -73,13 +73,29 @@ FOCAL = 1346.0  # distancia focal de los fondos 3D (71 grados de alto), en pixel
 
 
 class Capas:
-    """separa un fondo 3D en dos capas con su mapa de distancias (fondos/prof): lo de adelante de cada borde y lo de atrás, con
-    el pedacito tapado ya rellenado. Así, cuando la cámara se mueve, asoma lo de atrás y las líneas rectas siguen rectas"""
-    BANDA, RELLENO = 84, 34     # pixeles a cada lado de un borde
+    """separa un fondo 3D en capas según su mapa de distancias (fondos/prof), como una maqueta de cartón: cada capa sigue un poco por
+    detrás de la que tiene adelante, así cuando la cámara se mueve asoma lo de atrás y las líneas rectas siguen rectas"""
+    RELLENO = 46     # pixeles que cada capa se mete por detrás de la de adelante
 
     def __init__(self, f, im, pies):
-        disco = lambda q: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (q, q))
-        d = cv2.imread(f, cv2.IMREAD_GRAYSCALE)
+        d = self.limpia(cv2.imread(f, cv2.IMREAD_GRAYSCALE))
+        pie = pies(d)
+        ts = self.umbrales(d)
+        self.capas = []      # de atrás para adelante: (imagen, distancia, transparencia, mínimo y máximo de la transparencia por zonas)
+        for j in range(len(ts) + 1):
+            img, dj = self.pela(im, d, ts[j]) if j < len(ts) else (im, d)
+            if j == 0:
+                self.capas.append((img, self.chico(dj - pie), None, None, None))
+                continue
+            m = dj >= ts[j - 1]
+            _, gx, gy = self.cerca(m)
+            dm = np.where(m, dj, cv2.dilate(dj, disco(9))[gy, gx])
+            al = cv2.GaussianBlur(m.astype(np.uint8) * 255, (0, 0), 0.7)
+            zona = al.reshape(H // 16, 16, W // 24, 24)
+            self.capas.append((img, self.chico(dm - pie), al, zona.min((1, 3)), zona.max((1, 3))))
+
+    @staticmethod
+    def limpia(d):
         lineas = np.zeros_like(d)
         for i in range(12):  # sin motas, copos ni chispas: solo lo que mide 17 pixeles en alguna dirección
             k = np.zeros((17, 17), np.uint8)
@@ -87,61 +103,72 @@ class Capas:
             cv2.line(k, (round(8 - c), round(8 - s_)), (round(8 + c), round(8 + s_)), 1)
             lineas = cv2.max(lineas, cv2.morphologyEx(d, cv2.MORPH_OPEN, k))
         for _ in range(12):
-            lineas = cv2.min(cv2.dilate(lineas, disco(3)), d)                  # lo pegado a un objeto (lamparitas, clavijas) vuelve entero
+            lineas = cv2.min(cv2.dilate(lineas, disco(3)), d)                      # lo pegado a un objeto (lamparitas, clavijas) vuelve entero
         d = cv2.max(lineas, cv2.morphologyEx(lineas, cv2.MORPH_CLOSE, disco(31)))  # las cuerdas de un arpa se mueven con el arpa
-        d = cv2.dilate(d, disco(5))                                            # cada cosa lleva un borde finito de lo que tiene atrás
-        d = np.minimum(d.astype(np.float32) * (0.8 / 255), 0.42)
-        d = cv2.GaussianBlur(d, (0, 0), 0.8)
-        pie = pies(d)
-        sube, baja = cv2.dilate(d, disco(7)) - d, d - cv2.erode(d, disco(7))
-        lejos, junto = (sube > 0.02) & (sube >= baja), (baja > 0.02) & (baja > sube)   # las dos orillas de cada borde
-        self.hay = bool(lejos.any() and junto.any())
-        if self.hay:
-            de, _, _ = self.cerca(lejos)
-            dj, _, _ = self.cerca(junto)
-            cerca = cv2.medianBlur(((de <= self.BANDA) & (dj < de)).astype(np.uint8), 5) > 0
-            self.hay = bool(cerca.any())
-        if self.hay:
-            # donde se cruzan tres cosas (banderín, techo, cielo) el techo también va adelante: crece por la misma superficie
-            paso = (cv2.dilate(d, disco(3)) - cv2.erode(d, disco(3)) < 0.01).astype(np.uint8)
-            crece = cerca.astype(np.uint8)
-            for _ in range(45):
-                crece = cv2.max(crece, cv2.min(cv2.dilate(crece, disco(3)), paso))
-            crece = cv2.morphologyEx(crece, cv2.MORPH_CLOSE, disco(9)) > 0
-            self.alfa = np.where(crece & ~cerca, 255, np.clip((self.BANDA - de) / 16, 0, 1) * cerca * 255).astype(np.uint8)
-            cerca = cerca | crece
-            self.alfa = cv2.GaussianBlur(self.alfa, (0, 0), 0.7)
-            _, gx, gy = self.cerca(cerca)
-            self.df = self.chico(cv2.dilate(d, disco(9))[gy, gx] - pie)
-            tapa = cv2.dilate(cerca.astype(np.uint8), disco(5)) > 0
-            _, cx, cy = self.cerca(~tapa)
-            pone = tapa & (de <= self.RELLENO)
-            y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-            largo = np.maximum(np.hypot(cx - x, cy - y), 1)
-            for q in (0, 2, largo * 0.9):  # copia espejada de lo que sigue al borde; si ahí hay otra cosa, el punto libre más cercano
-                nx, ny = np.clip(cx + (cx - x) / largo * q, 0, W - 1), np.clip(cy + (cy - y) / largo * q, 0, H - 1)
-                libre = ~tapa[ny.astype(int), nx.astype(int)]
-                mx, my = (np.where(libre, nx, mx), np.where(libre, ny, my)) if np.ndim(q) or q else (nx, ny)
-            mx, my = np.where(pone, mx, x), np.where(pone, my, y)
-            e, g = im.shape[1] / W, im.shape[0] / H
-            tam = (im.shape[1], im.shape[0])
-            yy, xx = np.mgrid[0:tam[1], 0:tam[0]].astype(np.float32)
-            va = cv2.resize(pone.astype(np.uint8), tam, interpolation=cv2.INTER_NEAREST) > 0
-            mx = np.where(va, (cv2.resize(mx.astype(np.float32), tam, interpolation=cv2.INTER_NEAREST) + 0.5) * e, xx)
-            my = np.where(va, (cv2.resize(my.astype(np.float32), tam, interpolation=cv2.INTER_NEAREST) + 0.5) * g, yy)
-            llena = cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-            va = cv2.GaussianBlur(va.astype(np.uint8) * 255, (0, 0), 1.2)
-            no = cv2.bitwise_not(va)
-            suave = cv2.GaussianBlur(llena, (0, 0), 3)
-            self.atras = cv2.add(cv2.multiply(llena, cv2.merge((no, no, no)), scale=1 / 255), cv2.multiply(suave, cv2.merge((va, va, va)), scale=1 / 255))
-            tapa = cv2.dilate(cerca.astype(np.uint8), disco(9)) > 0
-            _, cx, cy = self.cerca(~tapa)
-            d = np.where(tapa & (de <= self.RELLENO), cv2.erode(d, disco(5))[cy, cx], d)
-        else:
-            self.atras = im
-        self.adelante, self.db = im, self.chico(d - pie)
+        d = cv2.dilate(d, disco(5))                                                # cada cosa lleva un borde finito de lo que tiene atrás
+        return cv2.GaussianBlur(np.minimum(d.astype(np.float32) * (0.8 / 255), 0.42), (0, 0), 0.8)
 
-    def cerca(self, m):
+    @staticmethod
+    def umbrales(d):
+        """las distancias por donde conviene cortar: que cada borde importante tenga un corte entre lo de adelante y lo de atrás"""
+        sube = cv2.dilate(d, disco(7))
+        borde = sube - d > 0.02
+        kf, kn = d[borde][::3], sube[borde][::3]
+        falta, ts = np.ones(len(kf), bool), []
+        while len(ts) < 5 and falta.sum() > max(60, 0.01 * len(kf)):
+            q = np.arange(0.02, 0.41, 0.004)
+            n = np.array([(falta & (kf < t - 0.003) & (kn > t + 0.003)).sum() for t in q])
+            t = float(np.median(q[n >= n.max() * 0.97]))
+            ts.append(t)
+            falta &= ~((kf < t) & (kn >= t))
+        return sorted(ts)
+
+    def pela(self, im, d, t):
+        """saca del fondo lo que está más cerca que t, a RELLENO pixeles de cada borde, y completa con lo que sigue por detrás"""
+        borde = (d < t) & (cv2.dilate(d, disco(7)) >= t) & (cv2.dilate(d, disco(7)) - d > 0.02)
+        if not borde.any():
+            return im, d
+        de, _, _ = self.cerca(borde)
+        saca = ((d >= t) & (de <= self.RELLENO)).astype(np.uint8)
+        tapa = cv2.dilate(saca, disco(5)) > 0
+        libre = (d < t) & ~tapa
+        if not libre.any():
+            return im, d
+        _, cx, cy = self.cerca(libre)
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        largo = np.maximum(np.hypot(cx - x, cy - y), 1)
+        mx, my = cx.astype(np.float32), cy.astype(np.float32)
+        for q in (2, largo * 0.9):  # copia espejada de lo que sigue al borde; si ahí hay otra cosa, el punto libre más cercano
+            nx, ny = np.clip(cx + (cx - x) / largo * q, 0, W - 1), np.clip(cy + (cy - y) / largo * q, 0, H - 1)
+            va = libre[ny.astype(int), nx.astype(int)]
+            mx, my = np.where(va, nx, mx), np.where(va, ny, my)
+        # la cámara va sobre todo de costado: si hay algo libre cerca en la misma fila, se sigue de ahí (las tablas y los techos continúan)
+        izq = np.maximum.accumulate(np.where(libre, x, -9999), axis=1)
+        der = np.minimum.accumulate(np.where(libre, x, 9999)[:, ::-1], axis=1)[:, ::-1]
+        lado = np.where(x - izq <= der - x, -1, 1)
+        dist = np.minimum(x - izq, der - x)
+        fila = tapa & (dist < 64) & (dist <= 1.5 * largo + 1)   # en un cable casi horizontal, no
+        for q in (0, 2, dist * 0.9):
+            nx = np.clip(x + lado * (dist + q), 0, W - 1)
+            va = fila & libre[y.astype(int), nx.astype(int)]
+            mx, my = np.where(va, nx, mx), np.where(va, y, my)
+        e, g = im.shape[1] / W, im.shape[0] / H
+        tam = (im.shape[1], im.shape[0])
+        yy, xx = np.mgrid[0:tam[1], 0:tam[0]].astype(np.float32)
+        va = cv2.resize(tapa.astype(np.uint8), tam, interpolation=cv2.INTER_NEAREST) > 0
+        mx = np.where(va, (cv2.resize(mx.astype(np.float32), tam, interpolation=cv2.INTER_NEAREST) + 0.5) * e, xx)
+        my = np.where(va, (cv2.resize(my.astype(np.float32), tam, interpolation=cv2.INTER_NEAREST) + 0.5) * g, yy)
+        llena = cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+        va = cv2.GaussianBlur(va.astype(np.uint8) * 255, (0, 0), 1.2)
+        no = cv2.bitwise_not(va)
+        suave = cv2.GaussianBlur(llena, (0, 0), 1.2, sigmaY=3)
+        llena = cv2.add(cv2.multiply(llena, cv2.merge((no, no, no)), scale=1 / 255), cv2.multiply(suave, cv2.merge((va, va, va)), scale=1 / 255))
+        tapa = cv2.dilate(saca, disco(9)) > 0
+        _, cx, cy = self.cerca((d < t) & ~tapa)
+        return llena, np.where(tapa, cv2.erode(d, disco(5))[cy, cx], d).astype(np.float32)
+
+    @staticmethod
+    def cerca(m):
         """distancia y coordenadas del pixel de la máscara m más cercano a cada punto"""
         de, lab = cv2.distanceTransformWithLabels((~m).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
         y, x = np.nonzero(m)
@@ -150,8 +177,13 @@ class Capas:
         return de, t[0][lab], t[1][lab]
 
     @staticmethod
-    def chico(d):
-        return cv2.GaussianBlur(cv2.resize(d.astype(np.float32), (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 1.2)
+    def chico(d):  # los saltos chicos que quedaron dentro de una capa se vuelven suaves
+        d = cv2.GaussianBlur(cv2.dilate(d.astype(np.float32), disco(5)), (0, 0), 3.5)
+        return cv2.resize(d, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
+
+
+def disco(q):
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (q, q))
 
 
 def preparar(ctx):
@@ -165,7 +197,6 @@ def preparar(ctx):
         if id(im) not in ctx.prof and os.path.exists(f) and not os.environ.get("PLANO"):
             # el piso bajo los pies queda quieto; adelante y atrás se mueven en sentidos opuestos
             ctx.prof[id(im)] = Capas(f, im, lambda d: float(np.median(d[py - 8:py + 8, px - 80:px + 80])))
-    ctx.qx, ctx.qy = (np.arange(W // 2, dtype=np.float32) * 2 + 1), (np.arange(H // 2, dtype=np.float32) * 2 + 1)
     ctx.fondos = [(a, None) for a, _ in ctx.fondos]
     # sombra en el piso: una sola vez
     x = ctx.SPEC.get("pos_x", 250)
@@ -193,28 +224,42 @@ def encuadre3d(ctx, p, t, v):
     """el fondo visto por una cámara que se mueve de verdad: cada punto se corre según su distancia. Da una vuelta por video"""
     z, vx, vy = v
     a = 2 * math.pi * t / ctx.dur
-    tx, ty, dz = 0.085 * math.sin(a), 0.028 * math.sin(2 * a), 0.12 * math.cos(a)
-    m = 1 / 1.055
-    # posición de cada pixel de salida dentro del fondo, sin mover (a mitad de tamaño)
-    x = np.broadcast_to(W / 2 + (vx + ctx.qx / z - W / 2) * m, (H // 2, W // 2)).astype(np.float32)
-    y = np.broadcast_to((H / 2 + (vy + ctx.qy / z - H / 2) * m)[:, None], (H // 2, W // 2)).astype(np.float32)
-    ax, ay = FOCAL * tx + (x - W / 2) * dz, FOCAL * ty + (y - H / 2) * dz
-    e, g = p.adelante.shape[1] / W, p.adelante.shape[0] / H
-
-    def corre(d):
-        px, py = x, y
-        for _ in range(3):
-            k = cv2.remap(d, px / 2 - 0.5, py / 2 - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-            px, py = x - k * ax, y - k * ay
-        return cv2.resize(px, (W, H), interpolation=cv2.INTER_LINEAR), cv2.resize(py, (W, H), interpolation=cv2.INTER_LINEAR)
-    px, py = corre(p.db)
-    img = cv2.remap(p.atras, px * e - 0.5, py * g - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-    if p.hay:
-        px, py = corre(p.df)
-        al = cv2.remap(p.alfa, px - 0.5, py - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        fg = cv2.remap(p.adelante, px * e - 0.5, py * g - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-        no = cv2.bitwise_not(al)
-        img = cv2.add(cv2.multiply(img, cv2.merge((no, no, no)), scale=1 / 255), cv2.multiply(fg, cv2.merge((al, al, al)), scale=1 / 255))
+    tx, ty, dz = 0.076 * math.sin(a), 0.028 * math.sin(2 * a), 0.12 * math.cos(a)
+    m, tw, th, ma = 1 / 1.055, 216, 192, 52
+    e, g = p.capas[0][0].shape[1] / W, p.capas[0][0].shape[0] / H
+    img = np.empty((H, W, 3), np.uint8)
+    for y0 in range(0, H, th):
+        for x0 in range(0, W, tw):
+            # posición de cada pixel de salida dentro del fondo, sin mover (a mitad de tamaño y con un punto de más por lado)
+            lx, ly = np.arange(x0 - 1, x0 + tw + 2, 2, dtype=np.float32), np.arange(y0 - 1, y0 + th + 2, 2, dtype=np.float32)
+            lx, ly = W / 2 + (vx + lx / z - W / 2) * m, H / 2 + (vy + ly / z - H / 2) * m
+            c0, c1 = max(0, int(lx[0] - ma) // 24), min(W // 24, int(lx[-1] + ma) // 24 + 1)
+            f0, f1 = max(0, int(ly[0] - ma) // 16), min(H // 16, int(ly[-1] + ma) // 16 + 1)
+            usa = [0]
+            for j in range(1, len(p.capas)):
+                if p.capas[j][4][f0:f1, c0:c1].max() > 0:
+                    usa.append(j)
+                    if p.capas[j][3][f0:f1, c0:c1].min() == 255:
+                        usa = [j]  # tapa todo: lo de atrás no se ve
+            x, y = np.meshgrid(lx, ly)
+            ax, ay = FOCAL * tx + (x - W / 2) * dz, FOCAL * ty + (y - H / 2) * dz
+            roi = None
+            for j in usa:
+                im, d, al = p.capas[j][:3]
+                px, py = x, y
+                for _ in range(3):
+                    k = cv2.remap(d, px / 2 - 0.5, py / 2 - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                    px, py = x - k * ax, y - k * ay
+                px = cv2.resize(px, (tw + 4, th + 4), interpolation=cv2.INTER_LINEAR)[2:-2, 2:-2]
+                py = cv2.resize(py, (tw + 4, th + 4), interpolation=cv2.INTER_LINEAR)[2:-2, 2:-2]
+                fg = cv2.remap(im, px * e - 0.5, py * g - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+                if roi is None:
+                    roi = fg
+                    continue
+                al = cv2.remap(al, px - 0.5, py - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                no = cv2.bitwise_not(al)
+                roi = cv2.add(cv2.multiply(roi, cv2.merge((no, no, no)), scale=1 / 255), cv2.multiply(fg, cv2.merge((al, al, al)), scale=1 / 255))
+            img[y0:y0 + th, x0:x0 + tw] = roi
     return img
 
 
