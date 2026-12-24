@@ -112,24 +112,42 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 ## Voz (Gemini TTS)
 - La clave está guardada como secreto de red del entorno (header `x-goog-api-key`). No la pidas ni la
   escribas.
-- El plan gratis da 10 pedidos por día por modelo. `herramientas/gemini_voz.py` pasa solo a otro modelo
-  (3.1-flash-tts-preview, 3.8-flash-tts, 3.8-flash-lite-tts) cuando uno da 429. La voz Charon es la misma.
+- El plan gratis da 10 pedidos por día por modelo (se renueva a las 05:00 de Argentina). `herramientas/gemini_voz.py` pasa solo a otro
+  de los cuatro modelos (3.1-flash-tts-preview, 3.8-flash-tts, 2.5-flash-preview-tts, 3.8-flash-lite-tts) cuando uno da 429. La voz Charon es la misma.
+- `herramientas/voz_lote.py 214 215 216` pide **tres guiones en un solo pedido** y los separa solo (rinde el triple). Necesita faster-whisper:
+  `WHISPER_DIR=<modelos> <venv>/bin/python herramientas/voz_lote.py NN NN NN`. Sale con 3 si no queda cupo.
+- El modelo *lite* lee en voz alta la indicación de estilo en inglés: `recorta_voz.py` la recorta si están `RECORTA_PY` y `WHISPER_DIR`.
 - La voz se guarda en `trabajo/estilos_2d/gemini_*.pcm`. Si el texto no cambia, no se pide de nuevo.
 
 ## Fondos 3D de alta calidad (desde el #151, pedido del usuario 2026-12-23: "que se noten de muy buena calidad")
+- Aprobados por el usuario ("perfecto y bello"). **Son los únicos que se usan desde el #166**, y cada tanda suma escenas nuevas.
 - `herramientas/fondos3d.py` los modela y renderiza con Blender (gratis, luz y materiales reales). El encabezado del archivo dice cómo
-  instalar `bpy` y cómo probar en chico. Final 1080x1920: varios minutos cada uno, de a uno por vez (usa todos los núcleos).
-- Hechos: 78 estación espacial, 79 altiplano, 80 taller de violines, 81 iglesia de madera, 82 micro de noche, 83 disquería,
-  84 globos, 85 bosque de otoño, 86 ladrillo con neón, 87 estudio de grabación, 88 pared de guitarras, 89 azotea de noche,
-  90 sala con piano, 91 teatro. **Son los preferidos**: usar estos y sumar escenas 3D nuevas en cada tanda en vez de los dibujados planos.
-- Para una escena nueva: función con piezas ya hechas (`guitarra`, `violin`, `ampli`, `maceta`, `lampara`, `bombitas`, `piso_tablas`,
-  `ladrillos`, `terreno`...), `camara()` al final y una línea en `ESCENAS`. El centro de abajo queda libre para el personaje.
+  instalar `bpy` y cómo probar en chico. Final 1080x1920: de 2 a 12 minutos cada uno, de a uno por vez (usa todos los núcleos).
+- Hechos (78 a 147): la lista está en `ESCENAS`, al final del archivo. Interiores, calles, ciudades, naturaleza, historia, espacio y fiestas.
+- Para una escena nueva: función con piezas ya hechas (`guitarra`, `violin`, `ampli`, `bandoneon`, `acordeon`, `saxo`, `metronomo`, `silla`,
+  `lampara`, `bombitas`, `fuego`, `piso_tablas`, `ladrillos`, `terreno`...), `camara()` al final y una línea en `ESCENAS`
+  (`herramientas/tanda/mete.py` la agrega o la reemplaza sin romper el archivo). `une(...)` junta piezas en una malla y `copia(...)` la repite sin gastar memoria.
+- Composición: `camara(-5.6, 1.45, 1.8, 71)`; a la profundidad y se ve hasta |x| = (y+5.6)*0.4. Abajo al centro queda libre para el personaje;
+  guitarras a los costados (escala 1.42, y -1.75, x ±1.2). Luz de frente con `brillo=False` y madera oscura ("a0602a") para que no se queme.
+
+## Hacer una tanda grande (desde el #166)
+- `herramientas/tanda/` tiene los programas y los guiones de origen. Se copian a una carpeta de trabajo (`SC`). `cab.py` define `v(...)`: un video por llamada
+  (guion, gancho de 3 renglones, fondos, poses, tarjetas y el dibujo). `arma.sh` escribe los `proyectos/NN/` y los textos.
+- Orden: `valida.py` (palabras clave, orden de tarjetas) → `dib.py`/`dibt.py` (dibujos sin voz) → voces → `prueba.sh NN` (hoja con la voz) →
+  `render_todo.py` (renderiza lo aprobado en `ok.txt` cuando ya tiene voz y fondos, revisa y nivela a −15 LUFS) → subir → `cola.py NN:posición` → `commitea.sh`.
+- Guion de 38 a 53 palabras. Gancho: hasta 16 letras por renglón. La primera tarjeta arranca en la palabra `hasta` o después, y el sello (`err`) antes.
+- Las palabras clave buscan por texto sin acentos y la primera aparición; `('palabra', n)` toma la número n y también sirven frases.
+- Dibujos: colores sólidos con `P.lerp3` (nada transparente), `P.tit(..., m=)` limita el tamaño del título, todo entre x 26-454 e y 80-365. En `rojo` y `turquesa` hay
+  un margen en x=30: títulos con m 37-40. Ayudas en `practica.py`: `nota`, `onda`, `corazon`, `pua`, `rayos`, `carita`, `monigote`, `teclado`, `libro`, `cartel`, `zapatilla`, `suave`...
+- Paletas: azul, verde, naranja, pizarra, cian, violeta, oro, lima, rojo, turquesa, lacre. Música: folk, pop, rock, blues, lofi, vals, milonga, reggae, epica, bossa.
+- Los MP4 desde el 186 no se guardan en GitHub (el repositorio ya pesa 4,6 GB): quedan en Higgsfield, con su link en `cola_publicacion.json`.
+- No repetir temas ni personas: mirar siempre `TEMAS_HECHOS.md` (pedido del usuario 2026-12-23).
 
 ## Numeración
 - Manejo del perfil y criterios de publicación: ver `ESTRATEGIA.md`.
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#166** en adelante (#49-#165 ya están hechos). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
+- Los próximos van del **#392** en adelante (#49-#185 hechos o en curso; #186-#391 con guion y dibujo listos, faltan voz y render: ver qué falta en `listos/`). Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
 
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia

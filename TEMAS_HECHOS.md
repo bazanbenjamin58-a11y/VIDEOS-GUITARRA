@@ -176,5 +176,231 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 163 La madrina del rock tocaba góspel
 - 164 Canta al Señor nació en un piano desafinado
 - 165 La escribió en diez minutos
+- 166 El inventor que no sabía tocar
+- 167 Nació hablando por teléfono
+- 168 El bajo que no es un bajo
+- 169 Un papel entre las cuerdas
+- 170 El ringtone que era un vals
+- 171 El concierto de alguien que no tocaba
+- 172 El riff que salió probando sonido
+- 173 El rock argentino nació en un baño
+- 174 El riff que habla de un incendio
+- 175 El pedal que nació por accidente
+- 176 La guitarra de trece metros
+- 177 Slash no soportaba su riff
+- 178 La guitarra que volvió 30 años después
+- 179 Un solo de guitarra en el espacio
+- 180 El secreto de Paganini
+- 181 El cajón flamenco es peruano
+- 182 Significa pulga saltarina
+- 183 Se llamaba huevos revueltos
+- 184 Se te pegó una canción
+- 185 El colegial del rock
+- 186 Dios le pidió una canción
+- 187 El código de las trompetas
+- 188 Dios también canta
+- 189 El estribillo que suena 26 veces
+- 190 El capítulo más corto es una canción
+- 191 La oración que pedía cuerdas
+- 192 La jueza que cantó la victoria
+- 193 La iglesia que apagó la banda
+- 194 Corazones al mismo tiempo
+- 195 La grabó manejando
+- 196 Cómo suena así de pesado
+- 197 Acordes de rock con un dedo
+- 198 De alegre a triste con un dedo
+- 199 El dedo que hace bailar al Re
+- 200 Sacá un dedo y suena más lindo
+- 201 Grabate treinta segundos
+- 202 El doble de trabajo con la púa
+- 203 Si te cansás es por el brazo
+- 204 Convertí tu guitarra en batería
+- 205 Do Re Mi en una sola cuerda
+- 206 La cuerda que siempre se corta
+- 207 Por qué zumba tu guitarra
+- 208 Sacá un tema de oído
+- 209 El número del paquete de cuerdas
+- 210 La llavecita que cambia todo
+- 211 El plástico de la guitarra flamenca
+- 212 La guitarra sin cabeza
+- 213 El fracaso que vale una fortuna
+- 214 La guitarra que se llama como un barco
+- 215 La guitarra del fabricante de helicópteros
+- 216 La guitarra hecha con un pallet
+- 217 El secreto del logo de Yamaha
+- 218 Le quisieron prohibir hacer guitarras
+- 219 La marca japonesa con apellido español
+- 220 El baterista que creó el Marshall
+- 221 El señor Gibson nunca la escuchó
+- 222 La guitarra que pagaron los amigos
+- 223 Le robaron la guitarra y apareció en una zanja
+- 224 Cincuenta años en un altillo
+- 225 El tema que era aburrido
+- 226 Una estrella que seguía tomando clases
+- 227 El profe de los mejores
+- 228 El solo que se salvó por teléfono
+- 229 La que salió a tapar un hueco
+- 230 El himno que salió mirando la tele
+- 231 La balada que empieza con dos errores
+- 232 La canción que investigó el FBI
+- 233 El acorde que resolvió un matemático
+- 234 Hallelujah te dicta los acordes
+- 235 El número uno que sale de la Biblia
+- 236 U2 cerraba con un salmo
+- 237 Los tres Grammy de Elvis
+- 238 La bendición que cantó el mundo encerrado
+- 239 Escribió Bésame Mucho sin haber besado
+- 240 Cantaba La Bamba y no hablaba español
+- 241 Dos Oscar y no lee música
+- 242 De la calle a París con un cavaquinho
+- 243 El guitarrista del nombre al revés
+- 244 La orquesta hecha de basura
+- 245 El instrumento que se afina cantando una fruta
+- 246 El no que salvó a Piazzolla
+- 247 Asturias se escribió para piano
+- 248 La melodía que nadie sabe quién escribió
+- 249 Fue a alquilar una guitarra y se la regalaron
+- 250 Bach caminó 400 kilómetros
+- 251 La sinfonía de la renuncia
+- 252 Lo dieron vuelta para que viera los aplausos
+- 253 El concierto que termina en 2640
+- 254 Cantar el Feliz Cumpleaños costaba plata
+- 255 El mundial de guitarra sin guitarra
+- 256 La guitarra del tamaño de una célula
+- 257 La guitarra con trastes de Lego
+- 258 Las vacas que dan más leche con música
+- 259 A los perros les gusta el reggae
+- 260 El agujero negro que toca un Si bemol
+- 261 Inventó el karaoke y nunca lo patentó
+- 262 El instrumento que se toca sin tocarlo
+- 263 Trompetas mudas durante 3000 años
+- 264 La flauta hecha con un hueso de buitre
+- 265 La canción que dura un segundo
+- 266 Por qué se te pone la piel de gallina
+- 267 La memoria que más resiste
+- 268 Vos sí tenés oído
+- 269 Arrancar a los 70 también sirve
+- 270 Le dijo que no a Elvis
+- 271 La batalla que se ganó con trompetas
+- 272 El recital arriba de la muralla
+- 273 El director que casi tira todo
+- 274 A su papá lo tragó la tierra
+- 275 El salmo que es un abecedario
+- 276 El primer coro no fue de personas
+- 277 La madera que no se vio nunca más
+- 278 Le cantaron a un pozo
+- 279 Un consejo de guitarra en la Biblia
+- 280 Lo escuchaban como a un cantante
+- 281 La canción que nadie puede aprender
+- 282 Wonderwall con dos dedos quietos
+- 283 El dibujo que te dice qué acordes van
+- 284 Tu primer tapping
+- 285 El dedo que no podés levantar
+- 286 La guitarra que se toca acostada
+- 287 La guitarra con un plato de metal
+- 288 Micrófonos en tubos de labial
+- 289 La marca que lleva un apodo
+- 290 Squier no nació haciendo guitarras
+- 291 El luthier de los camarines
+- 292 El slide que era un frasco
+- 293 Dejó la púa por los vecinos
+- 294 La leyenda que limpiaba la casa
+- 295 Las cincuenta afinaciones de Joni Mitchell
+- 296 Lo subieron al escenario a escondidas
+- 297 Un tema en una sola cuerda
+- 298 Grabó el disco él solo
+- 299 Vendió sus guitarras por el clima
+- 300 Casi ocho mil guitarras a la vez
+- 301 El riff que sigue las piñas
+- 302 Suena en casamientos y no es de amor
+- 303 Abrió un libro y salió un clásico
+- 304 La melodía que tenía dueño
+- 305 El clásico que sale de un salmo
+- 306 El coro de iglesia que llegó al ranking
+- 307 El autor que perdió La cumparsita
+- 308 Misión Imposible es argentina
+- 309 El nene que corrigió al maestro
+- 310 Piaf le prestó su escenario
+- 311 El himno que parecía aburrido
+- 312 La guitarra de siete cuerdas de Compay
+- 313 El bandoneón nació para la iglesia
+- 314 El tambor que se escucha a cinco kilómetros
+- 315 El instrumento que se toca de a dos
+- 316 El instrumento de Benjamin Franklin
+- 317 El inventor que sobrevivía a todo
+- 318 El autotune salió del petróleo
+- 319 La canción más antigua estaba en una piedra
+- 320 Un violín millonario en el taxi
+- 321 El genio que nadie reconoció
+- 322 La banda del Titanic
+- 323 Una página que dura 18 horas
+- 324 La guitarra que se derrite
+- 325 La orquesta que se hace sopa
+- 326 Las ballenas tienen hits
+- 327 Por qué odiás tu voz grabada
+- 328 Dos cerebros en la misma onda
+- 329 El sonido de Windows se hizo en una Mac
+- 330 La madre del MP3
+- 331 La guitarra que Dylan olvidó en un avión
+- 332 Aserejé es un rap mal escuchado
+- 333 El Himno duraba veinte minutos
+- 334 El cuatro que tiene diez cuerdas
+- 335 El banjo no nació en el campo
+- 336 Cien metrónomos y ningún músico
+- 337 El poema que no era para la banda
+- 338 El número uno que fue relleno
+- 339 La novia que corrigió a Spinetta
+- 340 El videojuego que entró a la biblioteca
+- 341 El tubito que hace hablar a la guitarra
+- 342 La tormenta que terminó en canción
+- 343 Tres hermanos y veinticinco países
+- 344 El tango y el reggaetón son primos
+- 345 Por qué la orquesta afina con el oboe
+- 346 Las cuatro canciones de la Navidad
+- 347 La canción para el mejor amigo
+- 348 El rey que se sumó a una banda
+- 349 La canción con final sorpresa
+- 350 La primera canción vuelve al final
+- 351 La banda de las veinticuatro arpas
+- 352 El salmo que escribió un pastor de verdad
+- 353 Los salmos traían título de melodía
+- 354 El salmo que es una canción de casamiento
+- 355 El salmo que no es de David
+- 356 La playlist de los peregrinos
+- 357 El que despertaba al sol con el arpa
+- 358 El rey que volvió a prender la música
+- 359 La ropa que sonaba al caminar
+- 360 El buen oído de Moisés
+- 361 La canción que puso celoso a un rey
+- 362 El jueguito que citó Jesús
+- 363 El que escuchó la fiesta desde afuera
+- 364 La música que hacía temblar la tierra
+- 365 Reían y lloraban con la misma canción
+- 366 Le dieron quince años y prometió tocar
+- 367 El salmo que salió de adentro de un pez
+- 368 La canción de una mamá que volvió mil años después
+- 369 Cuatro acordes y ya sonás flamenco
+- 370 Si decís chocolate tocás semicorcheas
+- 371 Una guitarra que suena como dos
+- 372 El funk se toca con silencios
+- 373 Un Do en cinco lugares
+- 374 Dos notas que dan miedo
+- 375 Bajá tres cuerdas y sonás a Irlanda
+- 376 Cómo hacer chillar la guitarra
+- 377 La media para practicar de noche
+- 378 Por qué dice PIMA
+- 379 El reggae toca donde los demás callan
+- 380 La chacarera cuenta dos cosas a la vez
+- 381 Cuánto aguanta tu oído
+- 382 Cantar y tocar sin trabarte
+- 383 El truco para que tu solo suene gordo
+- 384 Tu guitarra se puede rajar sola
+- 385 La nota que convierte todo en blues
+- 386 La letra de Guantanamera es un poema
+- 387 El bajo perdido de McCartney
+- 388 El sonido que salió por un micrófono caído
+- 389 El instrumento que se llama madera
+- 390 Un cuarteto arriba de cuatro helicópteros
+- 391 El baño donde se afinó la bossa nova
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

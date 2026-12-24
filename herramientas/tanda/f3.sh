@@ -1,0 +1,1 @@
+CHICO=${CH:-.36} MUESTRAS=${MU:-24} SALIDA=$SC/f3 timeout 900 $SC/bl/bin/python /home/user/videos-guitarra/herramientas/fondos3d.py $1 > $SC/f3/$1.log 2>&1; grep -E "LISTO|Error|line [0-9]+, in" $SC/f3/$1.log | tail -4
