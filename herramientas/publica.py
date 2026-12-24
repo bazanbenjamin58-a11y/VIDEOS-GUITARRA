@@ -146,6 +146,7 @@ def sale():
         carr = next((x for r, x in todas if 'items' in x), None)
         t = re.sub(r'[^\w\s¿?¡!:,.…$%/()-]', '', vid['titulo']).strip()
         print(f"NOTIFICACIÓN: Ya salió el #{vid['num']} en Instagram, Facebook y TikTok: {t}{' + un carrusel' if carr else ''}. Próximo: {(prox or 'ninguno').split()[0]} {hora}")
+    print('COMENTARIOS: una sola lectura por red. Windsor entrega una copia que puede tener horas (cache_age) y force_refresh no entra en este plan.')
     print(f'Quedan {n} en Instagram después de este.')
     if nuevas:
         for r, x in nuevas: x[r] = 'enviando'
