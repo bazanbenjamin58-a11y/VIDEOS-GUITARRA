@@ -361,8 +361,9 @@ v(431,"El pez que reconoce a Bach","verde","vals",
  [(None,127),("Con Stravinski",91),("Acertaron",90)],[(None,"señala"),("Bach","susto"),("Keio","explica"),("Con Stravinski","explica"),("Acertaron","festeja"),("mascota","señala")],
  [("Keio","Con Stravinski","SONABA BACH:","MORDÍAN Y COMÍAN"),("Con Stravinski","Acertaron","SONABA STRAVINSKI:","NO HABÍA COMIDA"),("Acertaron","mascota","ACERTARON 3 DE","CADA 4 VECES")],
  ("mascota","¿Tu mascota","reacciona?"),"der","circulo","notas","""
-    bach = t % 4.6 < 2.7
-    c = t % 4.6 if bach else t % 4.6 - 2.7
+    q, e_, v_ = t if TT else t % 4.6, TT.get("x", 2.7), TT.get("y", 4.6)
+    bach = not e_ <= q < v_
+    c = (q if q < e_ else q - v_) if bach else q - e_
     P.tit(tp, w, "SUENA BACH" if bach else "STRAVINSKI", AC if bach else (206, 70, 50))
     B = (22, 44, 40)
     cx, cy, R = 190, 238, 122
@@ -410,4 +411,4 @@ v(431,"El pez que reconoce a Bach","verde","vals",
         tp.line([(370, 280), (410, 320)], 12, (206, 60, 50))
         tp.line([(410, 280), (370, 320)], 12, (206, 60, 50))
 """,size=66,sfx="boom",tit="Tu pez puede reconocer a Bach 🐠🎶",alts=("El experimento de los peces con oído","Bach sí, Stravinski no"),
- desc="Investigadores de la Universidad de Keio, en Japón, entrenaron peces dorados para morder una bolita con un compositor y no con el otro. Distinguieron a Bach de Stravinski el 75 % de las veces. El estudio salió en 2013.",q="¿Tu mascota reacciona a la música?",tags="#peces #bach #ciencia #mascotas #curiosidadesdeguitarra")
+ desc="Investigadores de la Universidad de Keio, en Japón, entrenaron peces dorados para morder una bolita con un compositor y no con el otro. Distinguieron a Bach de Stravinski el 75 % de las veces. El estudio salió en 2013.",q="¿Tu mascota reacciona a la música?",tags="#peces #bach #ciencia #mascotas #curiosidadesdeguitarra",tt={'x': 'Con Stravinski', 'y': 'Acertaron'})

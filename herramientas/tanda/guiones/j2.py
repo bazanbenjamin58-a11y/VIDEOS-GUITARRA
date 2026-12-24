@@ -388,7 +388,7 @@ v(447,"La cuerda que dirige una pelea","lima","reggae",
  [(None,92),("calabaza",85),("capoeira",98)],[(None,"señala"),("cuerda","susto"),("berimbau","explica"),("calabaza","explica"),("acelera","festeja"),("Te animas","señala")],
  [("berimbau","calabaza","UN ARCO CON ALAMBRE","DE NEUMÁTICO"),("calabaza","capoeira","LA CALABAZA HACE","DE CAJA"),("capoeira","Te animas","EL BERIMBAU MARCA","LA VELOCIDAD")],
  ("Te animas","¿Te animás con","una cuerda?"),"der","barrido","hojas","""
-    lento = t % 4.4 < 2.0
+    lento = P.paso(t, TT, "x") < 0.5
     P.tit(tp, w, "TOCA LENTO…" if lento else "¡TOCA RÁPIDO!", AC)
     B = (28, 32, 16)
     tp.rect(32, 82, 448, 362, fill=(255, 224, 150))
@@ -445,4 +445,4 @@ v(447,"La cuerda que dirige una pelea","lima","reggae",
             tp.circle(*z(0, 40), 17, fill=piel, outline=B, w=4)
             tp.arc(x - 8, 262, 88, a, a + 70, 4, (214, 150, 70)) if x + 80 < 440 else None
 """,size=64,sfx="boom",tit="Una sola cuerda dirige esta pelea 🎶🥋",alts=("El instrumento que manda en la capoeira","Un arco, un alambre y una calabaza"),
- desc="El berimbau tiene una sola cuerda, un alambre que muchas veces se saca de neumáticos viejos, y una calabaza como caja. En la roda de capoeira, su toque marca el estilo y la velocidad del juego.",q="¿Te animás a tocar con una sola cuerda?",tags="#berimbau #capoeira #brasil #percusion #curiosidadesdeguitarra")
+ desc="El berimbau tiene una sola cuerda, un alambre que muchas veces se saca de neumáticos viejos, y una calabaza como caja. En la roda de capoeira, su toque marca el estilo y la velocidad del juego.",q="¿Te animás a tocar con una sola cuerda?",tags="#berimbau #capoeira #brasil #percusion #curiosidadesdeguitarra",tt={'x': 'Si acelera'})

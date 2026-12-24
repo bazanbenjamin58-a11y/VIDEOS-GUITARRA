@@ -3,6 +3,7 @@
 
 Uso:  WHISPER_DIR=... python-con-faster-whisper herramientas/voz_lote.py 179 180 182          (un pedido con esos tres guiones)
       ... voz_lote.py --prueba 166 167 168     (no pide nada: pega voces ya guardadas y prueba que las separe bien)
+      ... voz_lote.py trabajo/lotes/lote_1_2_3.pcm 1 2 3     (no pide nada: vuelve a separar el audio de un pedido anterior)
 Reconoce las palabras con faster-whisper, busca dónde termina cada guion y dónde arranca el siguiente, y corta en el silencio
 del medio. Guarda cada voz con el mismo nombre que usaría gemini_voz.py, así que el resto del trabajo no cambia.
 Un guion que no se puede separar con seguridad no se guarda (se pide solo más adelante). Sale con 3 si todos los modelos dan 429.
@@ -20,15 +21,39 @@ SR = 24000
 # la misma indicación que gemini_voz.py: forma parte del nombre con que se guarda cada voz
 ESTILO = re.search(r'"energica": ("(?:.|\n)*?"),\n\}', open(REPO + "/herramientas/gemini_voz.py", encoding="utf-8").read()).group(1)
 ESTILO = "".join(json.loads(p) for p in re.findall(r'"(?:[^"\\]|\\.)*"', ESTILO))
-LOTE = ("Read these {n} separate Spanish texts from Argentina aloud, in a Rioplatense accent, like an enthusiastic, high-energy viral "
-        "short-video narrator: fast pace, lively and expressive, punchy emphasis on key words, short dramatic pause before the reveal, "
-        "sounding excited and talking directly to the viewer. Keep the same energy in every text and leave two seconds of silence between "
-        "one text and the next. Read only the texts after the colon, nothing else:\n")
+LOTE = ("""Synthesize speech only for the transcript. Never read these notes aloud.
+
+### DIRECTOR'S NOTES
+Style: enthusiastic, high-energy narrator of viral short videos. Lively and expressive, punchy emphasis on key words, a short dramatic pause before the reveal, excited, talking directly to the viewer.
+Pace: fast.
+Accent: Rioplatense Spanish, from Buenos Aires, Argentina.
+Structure: {n} separate texts. Same energy in every one. Leave two seconds of silence between one text and the next.
+
+#### TRANSCRIPT
+""")
 
 
 def norma(s):
     s = "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9]", "", s)
+
+
+U = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve".split()
+D = "x x x treinta cuarenta cincuenta sesenta setenta ochenta noventa".split()
+C = "x ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split()
+
+
+def letras(n):
+    """número en palabras sueltas, para comparar «1906» con «mil novecientos seis»"""
+    if n < 30:
+        return [U[n]]
+    if n < 100:
+        return [D[n // 10]] + (["y", U[n % 10]] if n % 10 else [])
+    if n < 1000:
+        return ["cien"] if n == 100 else [C[n // 100]] + (letras(n % 100) if n % 100 else [])
+    if n < 1000000:
+        return ([] if n < 2000 else letras(n // 1000)) + ["mil"] + (letras(n % 1000) if n % 1000 else [])
+    return letras(n // 1000000) + ["millones"] + (letras(n % 1000000) if n % 1000000 else [])
 
 
 def guion(n):
@@ -59,7 +84,10 @@ def pide(textos):
                 agotados += e.code == 429
                 break
             except (KeyError, IndexError, TimeoutError, urllib.error.URLError) as e:
-                print(f"   {m}: sin audio ({type(e).__name__})", flush=True)
+                motivo = (r.get("candidates") or [{}])[0].get("finishReason", r.get("promptFeedback")) if isinstance(e, (KeyError, IndexError)) else ""
+                print(f"   {m}: sin audio ({type(e).__name__} {motivo})", flush=True)
+                if motivo == "SAFETY":      # el filtro se confunde con alguna palabra: repetir igual gasta cupo, prueba el modelo que sigue
+                    break
                 continue
             d = base64.b64decode(p["data"])
             if "wav" in p.get("mimeType", ""):
@@ -80,22 +108,27 @@ def separa(a, textos):
     x = a.astype(np.float32) / 32768
     x = np.interp(np.arange(0, len(x), 1.5), np.arange(len(x)), x).astype(np.float32)
     W = [w for s in M.transcribe(x, language="es", word_timestamps=True, condition_on_previous_text=False)[0] for w in s.words]
-    oido = [norma(w.word) for w in W]
+    oido, ow = [], []          # palabras oídas y a cuál de W corresponde cada una
+    for k, w in enumerate(W):
+        q = norma(w.word)
+        for z in (letras(int(q)) if q.isdigit() and len(q) < 10 else [q]) + (["por", "ciento"] if "%" in w.word else []):
+            oido.append(z)
+            ow.append(k)
     todo, de = [], []
     for i, t in enumerate(textos):
         for p in t.split():
             if norma(p):
                 todo.append(norma(p))
                 de.append(i)
-    par = [(b.a + k, b.b + k) for b in difflib.SequenceMatcher(None, todo, oido, autojunk=False).get_matching_blocks() for k in range(b.size)]
+    par = [(b.a + k, ow[b.b + k]) for b in difflib.SequenceMatcher(None, todo, oido, autojunk=False).get_matching_blocks() for k in range(b.size)]
     H = SR // 100
     e = np.sqrt(np.convolve(a.astype(float) ** 2, np.ones(H) / H, "same"))[::H]
     umbral = max(60, .02 * np.percentile(e, 99))
 
-    def pausa(t0, t1):
+    def pausa(t0, t1, veces=1):
         """la pausa más larga entre dos momentos: (centésimas, inicio)"""
         k0, k1 = max(0, int(t0 * 100)), min(len(e), int(t1 * 100))
-        mejor, i, q = (0, k0), 0, e[k0:k1] < umbral
+        mejor, i, q = (0, k0), 0, e[k0:k1] < umbral * veces
         while i < len(q):
             j = i
             while j < len(q) and q[j]:
@@ -107,13 +140,17 @@ def separa(a, textos):
     for i, t in enumerate(textos):
         idx = [k for k, d in enumerate(de) if d == i]
         m = [(p, q) for p, q in par if idx[0] <= p <= idx[-1]]
+        if m:       # fuera las coincidencias sueltas (por ejemplo, si leyó en voz alta la indicación en inglés)
+            med = sorted(q - p for p, q in m)[len(m) // 2]
+            m = [(p, q) for p, q in m if abs(q - p - med) <= 8]
         datos.append(dict(n=len(idx), ok=len(m) / len(idx), ini=m[0][0] - idx[0] if m else 99, fin=idx[-1] - m[-1][0] if m else 99,
-                          t0=W[m[0][1]].start if m else None, t1=W[m[-1][1]].end if m else None))
+                          t0=W[m[0][1]].start if m else None, t0f=W[m[0][1]].end if m else None,
+                          t1=W[m[-1][1]].end if m else None, t1i=W[m[-1][1]].start if m else None))
     cortes = []
     for i in range(len(textos) + 1):
         if i == 0:
-            t0, t1 = 0, datos[0]["t0"]
-            largo, k = pausa(max(0, (t1 or 0) - 1.6), (t1 or 0) + .12) if t1 else (0, 0)
+            t1 = datos[0]["t0"]
+            largo, k = pausa(max(0, t1 - 1.6), max(t1 + .12, datos[0]["t0f"] - .1)) if t1 else (0, 0)
             cortes.append((max(0, (k + largo) * H - int(.05 * SR)) if largo >= 12 else 0, True))
         elif i == len(textos):
             cortes.append((len(a), True))
@@ -122,12 +159,16 @@ def separa(a, textos):
             if p["t1"] is None or q["t0"] is None:
                 cortes.append((None, False))
                 continue
-            largo, k = pausa(p["t1"] - .35, q["t0"] + .35)
+            # a veces el reconocedor le suma el silencio a la palabra de al lado: se busca también adentro de esas dos
+            t0, t1 = min(p["t1"] - .35, p["t1i"] + .15), max(q["t0"] + .35, q["t0f"] - .1)
+            largo, k = pausa(t0, t1)
+            if largo < 28:      # entre los dos se oye la respiración: alcanza con que baje bien el volumen
+                largo, k = pausa(t0, t1, 3)
             cortes.append(((k + largo // 2) * H, largo >= 28))
     sale = []
     for i, d in enumerate(datos):
         (c0, b0), (c1, b1) = cortes[i], cortes[i + 1]
-        if d["ok"] < .7 or d["ini"] > 3 or d["fin"] > 3:
+        if d["ok"] < (.55 if d["ini"] <= 1 and d["fin"] <= 1 else .7) or d["ini"] > 3 or d["fin"] > 3:
             sale.append((None, f"no coincide con el guion ({d['ok']:.0%}, faltan {d['ini']} al principio y {d['fin']} al final)"))
         elif not (b0 and b1):
             sale.append((None, "no hay una pausa clara en el borde"))
@@ -142,8 +183,9 @@ def separa(a, textos):
 
 if __name__ == "__main__":
     prueba = "--prueba" in sys.argv
+    lote = next((x for x in sys.argv[1:] if x.endswith(".pcm")), None)     # audio de un pedido ya hecho, para separarlo de nuevo
     nums = [x for x in sys.argv[1:] if x.isdigit()]
-    if not prueba:
+    if not prueba and not lote:
         nums = [n for n in nums if not os.path.exists(archivo(guion(n)))]
     if not nums:
         sys.exit(0)
@@ -152,6 +194,8 @@ if __name__ == "__main__":
         s = np.zeros(int(.7 * SR), "<i2")
         partes = [np.fromfile(archivo(t), "<i2") for t in textos]
         a, m = np.concatenate([z for p in partes for z in (p, s)]), "prueba"
+    elif lote:
+        a, m = np.fromfile(lote, "<i2"), "guardado"
     else:
         a, m = pide(textos)
     print(f"{m}: {len(a) / SR:.1f}s para {len(nums)} guiones", flush=True)
@@ -164,7 +208,7 @@ if __name__ == "__main__":
             v.astype("<i2").tofile(archivo(t) + ".tmp")
             os.replace(archivo(t) + ".tmp", archivo(t))
         print(f"  {n}: {'BIEN' if v is not None else 'NO SE GUARDA'}, {nota}", flush=True)
-    if malos and not prueba:
+    if malos and not prueba and not lote:
         os.makedirs(REPO + "/trabajo/lotes", exist_ok=True)
         a.astype("<i2").tofile(f"{REPO}/trabajo/lotes/lote_{'_'.join(nums)}.pcm")   # queda para revisarla a mano
     sys.exit(9 if malos else 0)

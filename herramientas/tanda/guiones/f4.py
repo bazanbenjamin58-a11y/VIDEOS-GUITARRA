@@ -225,7 +225,7 @@ v(328,"Dos cerebros en la misma onda","lima","lofi",
  [(None,111),("Las ondas",113),("Eso es",93)],[(None,"señala"),("cerebros","susto"),("Lo midieron","explica"),("Las ondas","explica"),("Eso es","festeja"),("Con quien","señala")],
  [("Lo midieron","Las ondas","CASCOS CON","ELECTRODOS"),("Las ondas","Eso es","LAS ONDAS","SE ALINEAN"),("Eso es","Con quien","EN LA MISMA ONDA,","DE VERDAD")],
  ("Con quien","¿Con quién","tocás vos?"),"der","circulo","luces","""
-    u = P.ida_vuelta(t, 0.8, 1.0)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¡EN LA MISMA ONDA!" if u > 0.9 else "CADA UNO POR SU LADO", AC, m=36)
     for s, x, piel, pelo in ((-1, 112, (236, 188, 150), (60, 38, 28)), (1, 368, (176, 124, 90), (30, 22, 20))):
         y = 160 + 3 * math.sin(t * 6)
@@ -245,7 +245,7 @@ v(328,"Dos cerebros en la misma onda","lima","lofi",
         pts = [(50 + i * 5, y + 24 * math.sin(i * 5 * F * (1 + (0.5 * k + 0.12) * (1 - u)) - t * 7 + f0 * (1 - u))) for i in range(77)]
         tp.line(pts, 8, c)
 """,size=58,sfx="magia",tit="Dos guitarristas, un mismo cerebro 🧠🎸",alts=("Tocar juntos sincroniza los cerebros","Estar en la misma onda, literal"),
- desc="Investigadores del Instituto Max Planck midieron la actividad cerebral de parejas de guitarristas tocando a dúo. Las ondas se sincronizaban más al arrancar y en los momentos que pedían más coordinación.",q="¿Con quién tocás vos?",tags="#guitarra #cerebro #cienciaymusica #tocarjuntos #curiosidadesdeguitarra")
+ desc="Investigadores del Instituto Max Planck midieron la actividad cerebral de parejas de guitarristas tocando a dúo. Las ondas se sincronizaban más al arrancar y en los momentos que pedían más coordinación.",q="¿Con quién tocás vos?",tags="#guitarra #cerebro #cienciaymusica #tocarjuntos #curiosidadesdeguitarra",tt={'x': 'alineaban'})
 
 v(329,"El sonido de Windows se hizo en una Mac","cian","lofi",
  "¡El sonido de Windows noventa y cinco se hizo en una Mac! Microsoft le pidió al músico Brian Eno algo optimista, futurista y emotivo, ¡de unos tres segundos! Él compuso ochenta y cuatro versiones. Y años después confesó que nunca usó una PC, porque no le gustan. ¿Te acordás cómo sonaba?",
@@ -383,7 +383,7 @@ v(333,"El Himno duraba veinte minutos","azul","epica",
  [(None,98),("Tenia",107),("En mil novecientos",103)],[(None,"señala"),("veinte","susto"),("Se aprobo","explica"),("Tenia","explica"),("lo acortaron","festeja"),("Te lo aguantarias","señala")],
  [("Se aprobo","Tenia","1813: LÓPEZ Y PLANES","Y BLAS PARERA"),("Tenia","lo acortaron","MUCHÍSIMAS","ESTROFAS"),("lo acortaron","Te lo aguantarias","1924: QUEDÓ EN","3 MINUTOS Y MEDIO")],
  ("Te lo aguantarias","¿Te lo aguantarías","entero?"),"izq","fundido","luces","""
-    u = P.ida_vuelta(t, 0.8, 1.1)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "VERSIÓN DE HOY" if u > 0.9 else "VERSIÓN ORIGINAL", AC)
     tp.line([(98, 88), (98, 262)], 9, (150, 120, 80))
     tp.circle(98, 86, 9, fill=(255, 206, 80), outline=TINTA, w=3)
@@ -403,4 +403,4 @@ v(333,"El Himno duraba veinte minutos","azul","epica",
     tp.rect(56, 292, 56 + 368 * m / 20, 314, fill=P.lerp3((230, 90, 60), (40, 170, 90), u), r=9)
     tp.text(240, 342, "%d:%02d MINUTOS" % (int(m), int(m * 60) % 60), "arialblack", 30, TINTA)
 """,size=58,sfx="boom",tit="El Himno Argentino duraba 20 minutos 🇦🇷⏱️",alts=("La versión que nadie canta","Lo acortaron en 1924"),
- desc="La Marcha Patriótica de 1813, con letra de Vicente López y Planes y música de Blas Parera, duraba unos 20 minutos. En 1924 quedó la versión de unos tres minutos y medio que cantamos hoy.",q="¿Te lo aguantarías entero, parado?",tags="#himnonacionalargentino #argentina #historia #musica #curiosidadesdeguitarra")
+ desc="La Marcha Patriótica de 1813, con letra de Vicente López y Planes y música de Blas Parera, duraba unos 20 minutos. En 1924 quedó la versión de unos tres minutos y medio que cantamos hoy.",q="¿Te lo aguantarías entero, parado?",tags="#himnonacionalargentino #argentina #historia #musica #curiosidadesdeguitarra",tt={'x': 'acortaron'})

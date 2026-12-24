@@ -15,7 +15,7 @@ CFG = dict(num=384, nombre='Tu guitarra se puede rajar sola', voz="Charon", rate
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 1.0, 1.0)
+    u = P.paso(t, TT, "x", "y")
     P.tit(tp, w, "AIRE SECO" if u > 0.5 else "AIRE JUSTO", (226, 90, 40) if u > 0.5 else AC, m=42)
     guitar(tp, 150, 284, 0.38, 0, "criolla")
     if u > 0.35:
@@ -56,4 +56,4 @@ SPEC = P.spec(
     tarjetas=[('La madera', 'Lo ideal', 'AIRE SECO =', 'MADERA QUE SE ABRE'), ('Lo ideal', 'Guardala', 'ENTRE 45 Y 55 %', 'DE HUMEDAD'), ('Guardala', 'Donde', 'EN EL ESTUCHE,', 'LEJOS DE LA ESTUFA')],
     preg=('Donde', '¿Dónde duerme', 'la tuya?'),
     lado='der', transicion='fundido', ambiente='hojas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'muy seco', 'y': 'Lo ideal'})

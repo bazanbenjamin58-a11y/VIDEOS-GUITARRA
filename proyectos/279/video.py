@@ -15,7 +15,7 @@ CFG = dict(num=279, nombre='Un consejo de guitarra en la Biblia', voz="Charon", 
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.1, 0.25)
+    k = P.paso(t, TT, "x")
     bien = k >= 0.5
     P.tit(tp, w, "¡A TOCAR CLARO!" if bien else "¿QUÉ DIJO?", AC if bien else (130, 110, 110), m=40)
     P.trompeta(tp, 134, 158, 0.80, (240, 186, 70), TINTA, -6 + 3 * math.sin(t * 9))
@@ -41,4 +41,4 @@ SPEC = P.spec(
     tarjetas=[('Pablo', 'dice lo', 'SI LA TROMPETA', 'NO SE ENTIENDE…'), ('dice lo', 'nadie sabe', 'LO MISMO CON LA', 'FLAUTA Y EL ARPA'), ('nadie sabe', 'Se entiende tu', '1 CORINTIOS', '14:7-8')],
     preg=('Se entiende tu', '¿Se entiende', 'tu rasgueo?'),
     lado='izq', transicion='fundido', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Toca claro'})

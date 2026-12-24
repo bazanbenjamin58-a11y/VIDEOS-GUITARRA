@@ -15,7 +15,7 @@ CFG = dict(num=402, nombre='Veintitrés veces le dijeron que no', voz="Charon", 
 
 
 def dibujo(tp, w, h, t, ki):
-    c = t % 4.4
+    c = P.tramo(t, TT, "x", 2.3, 4.4)
     n = min(23, int(c / 1.9 * 23) + 1)
     B = (50, 20, 26)
     P.tit(tp, w, "%d VECES NO" % n if c < 2.3 else "¡NÚMERO 1!", AC, m=40)
@@ -48,4 +48,4 @@ SPEC = P.spec(
     tarjetas=[('Nadie', 'Fundo', 'NADIE QUERÍA', 'PUBLICAR SU DISCO'), ('Fundo', 'tiempo', 'FUNDÓ SU SELLO:', 'BLACKHEART'), ('tiempo', 'A vos', '7 SEMANAS EN EL', 'NÚMERO 1')],
     preg=('A vos', '¿Y a vos te', 'dijeron que no?'),
     lado='izq', transicion='circulo', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'siete semanas'})

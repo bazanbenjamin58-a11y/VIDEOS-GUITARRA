@@ -15,7 +15,7 @@ CFG = dict(num=293, nombre='Dejó la púa por los vecinos', voz="Charon", rate="
 
 
 def dibujo(tp, w, h, t, ki):
-    pua = (t % 4.4) < 2.0
+    pua = P.paso(t, TT, "x") < 0.5
     P.tit(tp, w, "CON PÚA" if pua else "CON PULGAR", (255, 110, 110) if pua else AC)
     tp.rect(44, 88, 300, 356, fill=(58, 50, 78), outline=WHITE, w=4)
     for i in range(3):
@@ -53,4 +53,4 @@ SPEC = P.spec(
     tarjetas=[('Wes', 'Con la', 'DE DÍA, LA FÁBRICA;', 'DE NOCHE, GUITARRA'), ('Con la', 'redondo', 'CAMBIÓ LA PÚA', 'POR EL PULGAR'), ('redondo', 'Probaste', 'UN SONIDO REDONDO', 'Y SUAVE')],
     preg=('Probaste', '¿Probaste', 'alguna vez?'),
     lado='der', transicion='fundido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'con el pulgar'})

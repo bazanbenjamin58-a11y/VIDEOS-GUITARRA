@@ -102,7 +102,7 @@ v(349,"La canción con final sorpresa","verde","folk",
  [(None,139),("Pero salieron",130),("Recien",112)],[(None,"señala"),("reto","susto"),("Contaba","explica"),("Pero salieron","susto"),("Recien","festeja"),("Que cancion","señala")],
  [("Contaba","Pero salieron","CUIDÓ SU VIÑA","COMO NADIE"),("Pero salieron","Recien","ESPERABA DULCES,","SALIERON AGRIAS"),("Recien","Que cancion","ISAÍAS 5:","LA VIÑA ERAN ELLOS")],
  ("Que cancion","¿Qué canción te","hizo pensar así?"),"der","persiana","hojas","""
-    u = P.ida_vuelta(t, 0.9, 0.8)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "SALIÓ ESTO..." if u > 0.55 else "ESPERABA ESTO", AC)
     tp.line([(40, 108), (440, 100)], 13, (120, 78, 46))
     for x in (64, 416):
@@ -127,7 +127,7 @@ v(349,"La canción con final sorpresa","verde","folk",
     P.carita(tp, 372, 292, 42, P.lerp3((255, 214, 80), (190, 210, 90), u), 1 - 2 * u)
     P.notas(tp, t, 90, 140, 340, 230, 2, AC, 0.8)
 """,size=74,sfx="boom",tit="Empezó como canción de amor… y era un reto 🍇🎶",alts=("El primer final sorpresa","La canción de la viña"),
- desc="Isaías 5:1-7 es la canción de la viña: arranca como un canto para un amigo que cuidó su viña, y al final Isaías revela que la viña es el pueblo que lo está escuchando.",q="¿Qué canción te hizo pensar así?",tags="#biblia #isaias #cancion #musica #curiosidadesdeguitarra")
+ desc="Isaías 5:1-7 es la canción de la viña: arranca como un canto para un amigo que cuidó su viña, y al final Isaías revela que la viña es el pueblo que lo está escuchando.",q="¿Qué canción te hizo pensar así?",tags="#biblia #isaias #cancion #musica #curiosidadesdeguitarra",tt={'x': 'Pero salieron'})
 
 v(350,"La primera canción vuelve al final","oro","epica",
  "¡La primera canción de la Biblia vuelve a sonar en el último libro! En Éxodo quince, Moisés canta a la orilla del mar. Y en Apocalipsis quince cantan el cántico de Moisés, con arpas, ¡y al lado de otro mar! Mismo capítulo, misma canción. ¿Qué tema vas a cantar toda la vida?",
@@ -373,7 +373,7 @@ v(357,"El que despertaba al sol con el arpa","azul","folk",
  [(None,122),("Y en",159),("hare",106)],[(None,"señala"),("sol","susto"),("En el salmo","explica"),("Y en","explica"),("hare","festeja"),("A que","señala")],
  [("En el salmo","Y en","ESCONDIDO EN","UNA CUEVA"),("Y en","hare","DESPIERTEN,","ARPA Y LIRA"),("hare","A que","SALMO 57:","DESPIERTO AL DÍA")],
  ("A que","¿A qué hora","tocás mejor?"),"der","circulo","luces","""
-    u = P.ida_vuelta(t, 0.8, 1.2)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¡BUEN DÍA!" if u > 0.7 else "¡ARRIBA, SOL!", AC)
     tp.rect(24, 84, 456, 300, fill=P.lerp3((60, 70, 120), (176, 224, 250), u))
     if u < 0.6:
@@ -407,4 +407,4 @@ v(357,"El que despertaba al sol con el arpa","azul","folk",
         tp.line([(hx - 14 + k * 9, hy - 40 + k * 6), (hx - 14 + k * 9 + a, hy), (hx - 14 + k * 9, hy + 31)], 2, TINTA)
     P.notas(tp, t, 190, 270, 200, 120, 2, WHITE, 0.8)
 """,size=68,sfx="magia",tit="David no usaba despertador: usaba el arpa ☀️🎶",alts=("El que despertaba al sol","Cantó escondido en una cueva"),
- desc="El título del salmo 57 dice que David lo escribió cuando huía de Saúl, en una cueva. En el versículo 8 le pide a la lira y al arpa que despierten, porque él va a despertar al nuevo día.",q="¿A qué hora tocás mejor vos?",tags="#biblia #david #salmo57 #arpa #curiosidadesdeguitarra")
+ desc="El título del salmo 57 dice que David lo escribió cuando huía de Saúl, en una cueva. En el versículo 8 le pide a la lira y al arpa que despierten, porque él va a despertar al nuevo día.",q="¿A qué hora tocás mejor vos?",tags="#biblia #david #salmo57 #arpa #curiosidadesdeguitarra",tt={'x': 'hare despertar'})

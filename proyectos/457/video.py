@@ -15,7 +15,7 @@ CFG = dict(num=457, nombre='El repuesto que terminó de cenicero', voz="Charon",
 
 
 def dibujo(tp, w, h, t, ki):
-    c = t % 5
+    c = P.tramo(t, TT, "x", 1.3, 5)
     a = smooth(min(1, max(0, (c - 1.3) / 0.9)))
     P.tit(tp, w, "ASÍ VENÍA" if c < 1.7 else "¡Y ASÍ TERMINÓ!", AC, m=40)
     B = (32, 40, 34)
@@ -70,4 +70,4 @@ SPEC = P.spec(
     tarjetas=[('Telecaster', 'molestaba', 'TAPA CROMADA', 'SOBRE EL PUENTE'), ('molestaba', 'ashtray', 'NO DEJABA APOYAR', 'LA MANO'), ('ashtray', 'Vos', 'ASHTRAY =', 'CENICERO')],
     preg=('Vos', '¿Se la dejarías', 'puesta?'),
     lado='der', transicion='persiana', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'la usaban'})

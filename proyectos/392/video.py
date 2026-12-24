@@ -55,7 +55,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     392, "azul", "epica", ['LA PRIMERA', 'MÚSICA EN RADIO,', '¡EN NOCHEBUENA!'], 'Reginald', 'seis', '¡EN 1906!',
-    fondos=[(None, 105), ('golpe', 163), ('leyo', 101)],
+    fondos=[(None, 105), ('golpe', 136), ('leyo', 101)],
     poses=[(None, 'señala'), ('seis', 'susto'), ('Reginald', 'explica'), ('golpe', 'festeja'), ('leyo', 'explica'), ('Vos', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Reginald', 'golpe', 'LOS BARCOS ESPERABAN', 'PUNTOS Y RAYAS'), ('golpe', 'leyo', '¡UN VIOLÍN!', 'OH SANTA NOCHE'), ('leyo', 'Vos', 'Y LEYÓ LA BIBLIA:', 'LUCAS 2:14')],

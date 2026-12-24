@@ -63,7 +63,7 @@ v(457,"El repuesto que terminó de cenicero","verde","blues",
  [(None,88),("molestaba",80),("ashtray",102)],[(None,"señala"),("cenizas","susto"),("Telecaster","explica"),("molestaba","explica"),("ashtray","festeja"),("Vos","señala")],
  [("Telecaster","molestaba","TAPA CROMADA","SOBRE EL PUENTE"),("molestaba","ashtray","NO DEJABA APOYAR","LA MANO"),("ashtray","Vos","ASHTRAY =","CENICERO")],
  ("Vos","¿Se la dejarías","puesta?"),"der","persiana","notas","""
-    c = t % 5
+    c = P.tramo(t, TT, "x", 1.3, 5)
     a = smooth(min(1, max(0, (c - 1.3) / 0.9)))
     P.tit(tp, w, "ASÍ VENÍA" if c < 1.7 else "¡Y ASÍ TERMINÓ!", AC, m=40)
     B = (32, 40, 34)
@@ -109,7 +109,7 @@ v(457,"El repuesto que terminó de cenicero","verde","blues",
         tp.rect(284, 334, 432, 358, fill=(255, 226, 120), outline=B, w=3, r=6)
         tp.text(358, 346, "DECÍA FENDER" if False else "ASHTRAY COVER", "arialblack", 14, B)
 """,size=66,sfx="boom",tit="Esta pieza de la Telecaster terminó de cenicero 🎸😂",alts=("El repuesto que todos sacaban","Por qué a la tapa de la Tele le dicen ashtray"),
- desc="Las primeras Telecaster traían una tapa cromada sobre el puente. Como molestaba para apagar las cuerdas con la palma, casi todos la sacaban, y muchos la usaban de cenicero. Por eso en inglés le dicen «ashtray».",q="¿Vos se la dejarías puesta?",tags="#telecaster #fender #guitarraelectrica #curiosidades #curiosidadesdeguitarra")
+ desc="Las primeras Telecaster traían una tapa cromada sobre el puente. Como molestaba para apagar las cuerdas con la palma, casi todos la sacaban, y muchos la usaban de cenicero. Por eso en inglés le dicen «ashtray».",q="¿Vos se la dejarías puesta?",tags="#telecaster #fender #guitarraelectrica #curiosidades #curiosidadesdeguitarra",tt={'x': 'la usaban'})
 
 v(458,"La canción que mantuvo una olla popular","lima","reggae",
  "¡Bob Marley puso a un amigo como autor de su tema más famoso! Vincent Ford tenía una olla popular en Trenchtown, el barrio de Bob. Con los derechos de No Woman No Cry, la olla siguió prendida, ¡y mucha gente comió gracias a eso! ¿A quién le regalarías una?",

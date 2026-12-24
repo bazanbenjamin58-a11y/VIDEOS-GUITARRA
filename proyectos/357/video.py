@@ -15,7 +15,7 @@ CFG = dict(num=357, nombre='El que despertaba al sol con el arpa', voz="Charon",
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 0.8, 1.2)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¡BUEN DÍA!" if u > 0.7 else "¡ARRIBA, SOL!", AC)
     tp.rect(24, 84, 456, 300, fill=P.lerp3((60, 70, 120), (176, 224, 250), u))
     if u < 0.6:
@@ -58,4 +58,4 @@ SPEC = P.spec(
     tarjetas=[('En el salmo', 'Y en', 'ESCONDIDO EN', 'UNA CUEVA'), ('Y en', 'hare', 'DESPIERTEN,', 'ARPA Y LIRA'), ('hare', 'A que', 'SALMO 57:', 'DESPIERTO AL DÍA')],
     preg=('A que', '¿A qué hora', 'tocás mejor?'),
     lado='der', transicion='circulo', ambiente='luces', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'hare despertar'})

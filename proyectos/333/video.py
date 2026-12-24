@@ -15,7 +15,7 @@ CFG = dict(num=333, nombre='El Himno duraba veinte minutos', voz="Charon", rate=
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 0.8, 1.1)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "VERSIÓN DE HOY" if u > 0.9 else "VERSIÓN ORIGINAL", AC)
     tp.line([(98, 88), (98, 262)], 9, (150, 120, 80))
     tp.circle(98, 86, 9, fill=(255, 206, 80), outline=TINTA, w=3)
@@ -44,4 +44,4 @@ SPEC = P.spec(
     tarjetas=[('Se aprobo', 'Tenia', '1813: LÓPEZ Y PLANES', 'Y BLAS PARERA'), ('Tenia', 'lo acortaron', 'MUCHÍSIMAS', 'ESTROFAS'), ('lo acortaron', 'Te lo aguantarias', '1924: QUEDÓ EN', '3 MINUTOS Y MEDIO')],
     preg=('Te lo aguantarias', '¿Te lo aguantarías', 'entero?'),
     lado='izq', transicion='fundido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'acortaron'})

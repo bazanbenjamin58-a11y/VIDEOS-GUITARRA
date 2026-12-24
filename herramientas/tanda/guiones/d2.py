@@ -88,7 +88,7 @@ v(252,"Lo dieron vuelta para que viera los aplausos","rojo","epica",
  [(None,91),("cantante",90),("Ya tocaste",103)],[(None,"señala"),("aplausos","susto"),("estreno","explica"),("cantante","explica"),("vio","festeja"),("Ya tocaste","señala")],
  [("estreno","cantante","BEETHOVEN DIRIGIÓ","SIN ESCUCHAR"),("cantante","No los","UNA CANTANTE","LO DIO VUELTA"),("No los","Ya tocaste","VIENA, 1824:","LA SALA DE PIE")],
  ("Ya tocaste","¿Ya tocaste","para público?"),"der","circulo","luces","""
-    k = P.ida_vuelta(t, 1.1, 0.45)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "SILENCIO…" if k < 0.5 else "¡BRAVO!", (130, 110, 110) if k < 0.5 else AC)
     tp.poly([(190, 80), (310, 80), (372, 300), (128, 300)], fill=(255, 236, 190))
     tp.ellipse(130, 284, 370, 318, fill=(214, 170, 120), outline=TINTA, w=4)
@@ -126,7 +126,7 @@ v(252,"Lo dieron vuelta para que viera los aplausos","rojo","epica",
                 f = P.giro(a, b - 26, 1, q)
                 tp.line([f(0, -4), f(0, -13)], 4, AC)
 """,size=60,tit="Lo dieron vuelta para que viera los aplausos 😭👏",alts=("La noche más emocionante de Beethoven","Dirigió la Novena sin escuchar nada"),
- desc="El 7 de mayo de 1824, en el estreno de la Novena Sinfonía en Viena, Beethoven ya no oía. Fue la contralto Caroline Unger quien lo giró hacia el público para que viera la ovación.",q="¿Ya tocaste para público?",tags="#beethoven #novenasinfonia #musicaclasica #historiadelamusica #curiosidadesdeguitarra")
+ desc="El 7 de mayo de 1824, en el estreno de la Novena Sinfonía en Viena, Beethoven ya no oía. Fue la contralto Caroline Unger quien lo giró hacia el público para que viera la ovación.",q="¿Ya tocaste para público?",tags="#beethoven #novenasinfonia #musicaclasica #historiadelamusica #curiosidadesdeguitarra",tt={'x': 'lo giro'})
 
 v(253,"El concierto que termina en 2640","cian","lofi",
  "¡Este concierto termina en el año dos mil seiscientos cuarenta! En una iglesia de Alemania, un órgano toca una obra de John Cage que se llama Lo Más Lento Posible. Cada acorde dura meses, o años. El próximo cambio es en octubre de dos mil veintisiete. ¿Irías a escucharlo?",

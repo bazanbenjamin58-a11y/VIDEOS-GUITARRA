@@ -15,7 +15,7 @@ CFG = dict(num=349, nombre='La canción con final sorpresa', voz="Charon", rate=
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 0.9, 0.8)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "SALIÓ ESTO..." if u > 0.55 else "ESPERABA ESTO", AC)
     tp.line([(40, 108), (440, 100)], 13, (120, 78, 46))
     for x in (64, 416):
@@ -49,4 +49,4 @@ SPEC = P.spec(
     tarjetas=[('Contaba', 'Pero salieron', 'CUIDÓ SU VIÑA', 'COMO NADIE'), ('Pero salieron', 'Recien', 'ESPERABA DULCES,', 'SALIERON AGRIAS'), ('Recien', 'Que cancion', 'ISAÍAS 5:', 'LA VIÑA ERAN ELLOS')],
     preg=('Que cancion', '¿Qué canción te', 'hizo pensar así?'),
     lado='der', transicion='persiana', ambiente='hojas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Pero salieron'})

@@ -15,7 +15,7 @@ CFG = dict(num=243, nombre='El guitarrista del nombre al revés', voz="Charon", 
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 0.9, 0.9)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "AL REVÉS" if k < 0.5 else "¡AGUSTÍN!", AC)
     cols = ((226, 60, 50), (250, 180, 40), (40, 150, 200), (60, 170, 90), (240, 120, 40), (150, 80, 190), (226, 60, 50), (250, 180, 40), (40, 150, 200))
     for i, c in enumerate(cols):
@@ -43,4 +43,4 @@ SPEC = P.spec(
     tarjetas=[('Agustin', 'Dalo', 'AGUSTÍN BARRIOS', 'MANGORÉ'), ('Dalo', 'recorrio', 'NITSUGA:', 'AGUSTÍN AL REVÉS'), ('recorrio', 'Como queda', 'UN GRANDE DE LA', 'GUITARRA CLÁSICA')],
     preg=('Como queda', '¿Cómo queda tu', 'nombre al revés?'),
     lado='der', transicion='persiana', ambiente='hojas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Dalo vuelta'})

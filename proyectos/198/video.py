@@ -15,11 +15,18 @@ CFG = dict(num=198, nombre='De alegre a triste con un dedo', voz="Charon", rate=
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.0, 0.35)
-    P.tit(tp, w, "LA MAYOR" if k < 0.5 else "LA MENOR", AC)
-    P.diagrama(tp, [(4, 2, "", (120, 110, 160)), (3, 2, "", (120, 110, 160))], TINTA, x0=48, dx=38, dy=60, trastes=4, arriba=[(6, "X", (255, 90, 100)), (5, "O", (120, 220, 140)), (1, "O", (120, 220, 140))])
-    x, y = 48 + 4 * 38, 115 + (1.5 - k) * 60
-    tp.circle(x, y, 24, fill=(255, 60, 90), outline=WHITE, w=4)
+    f = P.fase(t, TT, ("men", "mi", "mim"))
+    k = P.paso(t, TT, "men" if f < 2 else "mim")
+    P.tit(tp, w, ("LA MAYOR", "LA MENOR", "MI MAYOR", "MI MENOR")[f], AC)
+    gris, ver = (120, 110, 160), (120, 220, 140)
+    pts, arr = ([(4, 2, "", gris), (3, 2, "", gris)], [(6, "X", (255, 90, 100)), (5, "O", ver), (1, "O", ver)]) if f < 2 else ([(5, 2, "", gris), (4, 2, "", gris)], [(6, "O", ver), (2, "O", ver), (1, "O", ver)])
+    if f == 3 and k > 0.8:
+        arr.append((3, "O", ver))
+    P.diagrama(tp, pts, TINTA, x0=48, dx=38, dy=60, trastes=4, arriba=arr)
+    if f < 2:
+        tp.circle(48 + 4 * 38, 115 + (1.5 - k) * 60, 24, fill=(255, 60, 90), outline=WHITE, w=4)
+    elif k < 0.8:
+        tp.circle(48 + 3 * 38, 115 + 30 - 55 * k, 24 - 12 * k, fill=(255, 60, 90), outline=WHITE, w=4)
     P.carita(tp, 372, 205, 74, P.lerp3((255, 210, 70), (110, 150, 230), k), 1 - 2 * k)
     tp.text(372, 316, "ALEGRE" if k < 0.5 else "TRISTE", "arialblack", 32, COLOR)
 
@@ -32,4 +39,4 @@ SPEC = P.spec(
     tarjetas=[('Toca', 'tercera', 'LA MAYOR: BAJÁ', 'EL DE LA 2ª CUERDA'), ('tercera', 'pasa', 'SE LLAMA TERCERA:', 'DECIDE EL ÁNIMO'), ('pasa', 'Team', 'MI MAYOR: LEVANTÁ', 'EL ÍNDICE')],
     preg=('Team', '¿Team mayor', 'o menor?'),
     lado='izq', transicion='circulo', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'men': 'baja un traste', 'mi': 'Con Mi', 'mim': 'levanta el indice'})

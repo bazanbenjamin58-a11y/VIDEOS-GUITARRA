@@ -15,7 +15,7 @@ CFG = dict(num=468, nombre='Cuándo NO hay que sacar la guitarra', voz="Charon",
 
 
 def dibujo(tp, w, h, t, ki):
-    c = (t % 6) / 6
+    c = P.tramo(t, TT, "x", 3, 6, True) / 6
     b_ = c >= 0.5
     P.tit(tp, w, "¡ASÍ NO!" if not b_ else "¡ASÍ SÍ!", (210, 50, 50) if not b_ else (30, 140, 80))
     B = (26, 34, 60)
@@ -90,4 +90,4 @@ SPEC = P.spec(
     tarjetas=[('Proverbios', 'abrigo', 'PROVERBIOS 25:20', 'CORAZÓN TRISTE'), ('abrigo', 'primero', 'COMO SACARLE', 'EL ABRIGO'), ('primero', 'Que cancion', 'PRIMERO ESCUCHAR,', 'DESPUÉS CANTAR')],
     preg=('Que cancion', '¿Qué canción', 'te abrigó?'),
     lado='izq', transicion='fundido', ambiente='hojas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'A veces'})

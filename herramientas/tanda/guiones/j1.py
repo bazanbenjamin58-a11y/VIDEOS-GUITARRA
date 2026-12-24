@@ -274,7 +274,7 @@ v(437,"La voz que no querían en el coro","violeta","pop",
  [(None,107),("cabra",110),("millones",103)],[(None,"señala"),("rechazaron","susto"),("profesor","explica"),("cabra","explica"),("millones","festeja"),("Alguna vez","señala")],
  [("profesor","cabra","DEMASIADO VIBRATO,","SEGÚN EL PROFESOR"),("cabra","millones","LOS COMPAÑEROS:","«PARECE UNA CABRA»"),("millones","Alguna vez","MILLONES DE DISCOS","CON ESA MISMA VOZ")],
  ("Alguna vez","¿Te dijeron que","no servías?"),"der","circulo","luces","""
-    c = t % 5
+    c = P.tramo(t, TT, "x", 2.7, 5, True)
     a = c < 2.7
     P.tit(tp, w, "¿SUENA A CABRA?" if a else "¡SUENA A ÉXITO!", AC, m=38)
     B = (22, 14, 40)
@@ -329,7 +329,7 @@ v(437,"La voz que no querían en el coro","violeta","pop",
         tp.rect(128, 318, 352, 352, fill=(236, 80, 130), outline=WHITE, w=3, r=10)
         tp.text(240, 335, "MISMA VOZ", "arialblack", 23, WHITE)
 """,size=66,sfx="boom",tit="Le decían que cantaba como una cabra 🐐🎤",alts=("La rechazaron del coro… y mirá ahora","Shakira y el coro que se la perdió"),
- desc="De chica, a Shakira no la dejaron entrar en el coro del colegio: su voz sonaba demasiado fuerte y con mucho vibrato, y le decían que parecía una cabra. Después vendió decenas de millones de discos con esa voz.",q="¿Alguna vez te dijeron que no servías para la música?",tags="#shakira #voz #musica #motivacion #curiosidadesdeguitarra")
+ desc="De chica, a Shakira no la dejaron entrar en el coro del colegio: su voz sonaba demasiado fuerte y con mucho vibrato, y le decían que parecía una cabra. Después vendió decenas de millones de discos con esa voz.",q="¿Alguna vez te dijeron que no servías para la música?",tags="#shakira #voz #musica #motivacion #curiosidadesdeguitarra",tt={'x': 'Hoy vendio'})
 
 v(438,"Las canciones que se bordaban","turquesa","folk",
  "¡La autora de Gracias a la vida también expuso en el Louvre! Violeta Parra, chilena, llevó a París sus arpilleras: telas bordadas con historias. Ella decía que eran canciones que se pintan. ¡Y fue la primera latinoamericana con una muestra propia ahí! ¿Cantás y también dibujás?",

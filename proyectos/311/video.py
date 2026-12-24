@@ -15,7 +15,7 @@ CFG = dict(num=311, nombre='El himno que parecía aburrido', voz="Charon", rate=
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 1.0, 0.5)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¡UN HIMNO!" if u > 0.5 else "¿ABURRIDA?", (36, 150, 70) if u > 0.5 else AC)
     P.carita(tp, 122, 216, 76, P.lerp3((170, 186, 210), (255, 210, 80), u), -0.7 + 1.7 * u)
     if u < 0.5:
@@ -42,4 +42,4 @@ SPEC = P.spec(
     tarjetas=[('La escribio', 'Charly', 'LEÓN GIECO', 'CASI NO LA GRABA'), ('Charly', 'Solo le', 'CHARLY GARCÍA:', 'GRABALA'), ('Solo le', 'La sabes', 'SÓLO LE PIDO', 'A DIOS')],
     preg=('La sabes', '¿La sabés', 'tocar?'),
     lado='der', transicion='circulo', ambiente='notas', sfx='chime')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Se llamaba'})

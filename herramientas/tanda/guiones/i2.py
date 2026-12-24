@@ -80,7 +80,7 @@ v(402,"Veintitrés veces le dijeron que no","rojo","rock",
  [(None,83),("Fundo",87),("tiempo",91)],[(None,"señala"),("no","susto"),("Nadie","explica"),("Fundo","festeja"),("tiempo","explica"),("A vos","señala")],
  [("Nadie","Fundo","NADIE QUERÍA","PUBLICAR SU DISCO"),("Fundo","tiempo","FUNDÓ SU SELLO:","BLACKHEART"),("tiempo","A vos","7 SEMANAS EN EL","NÚMERO 1")],
  ("A vos","¿Y a vos te","dijeron que no?"),"izq","circulo","luces","""
-    c = t % 4.4
+    c = P.tramo(t, TT, "x", 2.3, 4.4)
     n = min(23, int(c / 1.9 * 23) + 1)
     B = (50, 20, 26)
     P.tit(tp, w, "%d VECES NO" % n if c < 2.3 else "¡NÚMERO 1!", AC, m=40)
@@ -104,7 +104,7 @@ v(402,"Veintitrés veces le dijeron que no","rojo","rock",
             P.nota(tp, 244 + d * 168, 200 + 12 * math.sin(t * 5 + d), 1.0 * k, (222, 40, 48))
             tp.text(244 + d * 168, 300 + 8 * math.sin(t * 5 + d), "1", "arialblack", 62 * k, B)
 """,size=66,sfx="boom",tit="23 discográficas le dijeron que no 🖤🎸",alts=("Joan Jett se fundó su propio sello","De 23 rechazos al número 1"),
- desc="A Joan Jett la rechazaron 23 discográficas, así que con su productor Kenny Laguna fundó Blackheart Records. En 1982, I Love Rock 'n' Roll estuvo siete semanas en el número 1 de Estados Unidos.",q="¿A vos alguna vez te dijeron que no?",tags="#joanjett #iloverocknroll #rock #guitarra #curiosidadesdeguitarra")
+ desc="A Joan Jett la rechazaron 23 discográficas, así que con su productor Kenny Laguna fundó Blackheart Records. En 1982, I Love Rock 'n' Roll estuvo siete semanas en el número 1 de Estados Unidos.",q="¿A vos alguna vez te dijeron que no?",tags="#joanjett #iloverocknroll #rock #guitarra #curiosidadesdeguitarra",tt={'x': 'siete semanas'})
 
 v(403,"La guitarra que no tenía curvas","naranja","blues",
  "¿Quién dijo que una guitarra tiene que tener curvas? ¡Bo Diddley la hizo cuadrada! De chico, en la escuela, armó una con forma de caja, como las que se hacían con cajas de cigarros. En mil novecientos cincuenta y ocho, Gretsch se la fabricó. ¿Vos tocarías con una así?",

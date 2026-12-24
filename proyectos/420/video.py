@@ -15,13 +15,13 @@ CFG = dict(num=420, nombre='La música que te hace gastar', voz="Charon", rate="
 
 
 def dibujo(tp, w, h, t, ki):
-    c = t % 5.6
-    len_ = c < 3.4
+    c, x_ = t if TT else t % 5.6, TT.get("x", 3.4)
+    len_ = c < x_
     P.tit(tp, w, "MÚSICA LENTA" if len_ else "MÚSICA RÁPIDA", AC if len_ else (200, 40, 50))
     B = (54, 30, 20)
     tp.rect(28, 80, 452, 362, fill=(255, 240, 214))
     vel = 42 if len_ else 250
-    s = c * 42 if len_ else 3.4 * 42 + (c - 3.4) * 250
+    s = c * 42 if len_ else x_ * 42 + (c - x_) * 250
     for r, y in enumerate((158, 224)):
         for i in range(12):
             x = 28 + (i * 44 - s * 0.7) % 528 - 50
@@ -78,4 +78,4 @@ SPEC = P.spec(
     tarjetas=[('investigador', 'lenta', 'UN EXPERIMENTO', 'DE 1982'), ('lenta', 'rapida', 'MÚSICA LENTA:', 'CAMINÁS Y COMPRÁS MÁS'), ('rapida', 'Que musica', 'MÚSICA RÁPIDA:', 'SALÍS ANTES')],
     preg=('Que musica', '¿Qué suena', 'en tu súper?'),
     lado='izq', transicion='barrido', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Con musica rapida'})

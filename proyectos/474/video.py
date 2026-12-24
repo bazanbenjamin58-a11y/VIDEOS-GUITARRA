@@ -16,7 +16,7 @@ CFG = dict(num=474, nombre='La ciudad que se quedó sin música', voz="Charon", 
 
 def dibujo(tp, w, h, t, ki):
     B = (18, 12, 30)
-    c = (t % 6) / 6
+    c = P.tramo(t, TT, "x", 1.08, 6) / 6
     ap = min(1, max(0, (c - 0.18) / 0.5))
     fin = ap >= 1
     P.tit(tp, w, "BABILONIA: ON" if ap < 0.05 else ("APAGÁNDOSE…" if not fin else "BABILONIA: OFF"), AC if not fin else (150, 140, 170), m=41)
@@ -73,4 +73,4 @@ SPEC = P.spec(
     tarjetas=[('Apocalipsis', 'angel', 'APOCALIPSIS 18:', 'CAE BABILONIA'), ('angel', 'Asi suena', 'NI ARPA, NI FLAUTA,', 'NI TROMPETA'), ('Asi suena', 'Aguantarias', 'EL FINAL SUENA', 'A SILENCIO')],
     preg=('Aguantarias', '¿Un día sin', 'música?'),
     lado='der', transicion='fundido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'nunca mas'})

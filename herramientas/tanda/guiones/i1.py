@@ -1,7 +1,7 @@
 v(392,"La radio nació cantando en Nochebuena","azul","epica",
  "¡En Nochebuena de mil novecientos seis, la radio habría tocado música por primera vez! Reginald Fessenden contó que los barcos esperaban puntos y rayas… ¡y de golpe escucharon un violín! Tocó Oh santa noche, y leyó la Biblia: gloria a Dios en las alturas. ¿Vos qué escuchás esta noche?",
  ["LA PRIMERA","MÚSICA EN RADIO,","¡EN NOCHEBUENA!"],"Reginald","seis","¡EN 1906!",
- [(None,105),("golpe",163),("leyo",101)],[(None,"señala"),("seis","susto"),("Reginald","explica"),("golpe","festeja"),("leyo","explica"),("Vos","señala")],
+ [(None,105),("golpe",136),("leyo",101)],[(None,"señala"),("seis","susto"),("Reginald","explica"),("golpe","festeja"),("leyo","explica"),("Vos","señala")],
  [("Reginald","golpe","LOS BARCOS ESPERABAN","PUNTOS Y RAYAS"),("golpe","leyo","¡UN VIOLÍN!","OH SANTA NOCHE"),("leyo","Vos","Y LEYÓ LA BIBLIA:","LUCAS 2:14")],
  ("Vos","¿Qué escuchás","esta noche?"),"izq","fundido","luces","""
     P.tit(tp, w, "NOCHEBUENA DE 1906", AC, m=38)
@@ -309,7 +309,7 @@ v(399,"El himno que se llama como un desodorante","lima","rock",
  [(None,141),("penso",96),("Meses",103)],[(None,"señala"),("desodorante","susto"),("amiga","explica"),("penso","explica"),("Meses","festeja"),("Vos","señala")],
  [("amiga","penso","EN SU PARED DECÍA:","KURT HUELE A…"),("penso","Meses","ÉL CREYÓ QUE ERA","UNA FRASE REBELDE"),("Meses","Vos","ERA EL DESODORANTE","DE SU NOVIA")],
  ("Vos","¿Vos","lo sabías?"),"der","circulo","luces","""
-    u = P.ida_vuelta(t, 1.2, 0.4)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¿FRASE REBELDE?" if u < 0.5 else "¡ERA UNA MARCA!", AC, m=40)
     B = (22, 20, 26)
     tp.rect(28, 78, 452, 362, fill=(74, 48, 48))
@@ -347,4 +347,4 @@ v(399,"El himno que se llama como un desodorante","lima","rock",
                 q = (t * 0.8 + j / 3) % 1
                 tp.circle(X - 30 + j * 30 + 8 * math.sin(q * 6), Y - 98 - 26 * q, 5 + 5 * q, fill=P.lerp3((255, 214, 236), (150, 84, 72), q))
 """,size=66,sfx="boom",tit="El himno de Nirvana es… ¡un desodorante! 🧴🎸",alts=("Kurt Cobain no sabía de dónde salía el título","La pared que le puso nombre a un himno"),
- desc="Kathleen Hanna escribió Kurt smells like Teen Spirit en la pared de Kurt Cobain. Él lo tomó como un lema rebelde y lo usó de título. Después supo que Teen Spirit era una marca de desodorante.",q="¿Vos lo sabías?",tags="#nirvana #kurtcobain #grunge #guitarra #curiosidadesdeguitarra")
+ desc="Kathleen Hanna escribió Kurt smells like Teen Spirit en la pared de Kurt Cobain. Él lo tomó como un lema rebelde y lo usó de título. Después supo que Teen Spirit era una marca de desodorante.",q="¿Vos lo sabías?",tags="#nirvana #kurtcobain #grunge #guitarra #curiosidadesdeguitarra",tt={'x': 'era el desodorante'})

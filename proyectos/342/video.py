@@ -15,7 +15,7 @@ CFG = dict(num=342, nombre='La tormenta que terminó en canción', voz="Charon",
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 0.9, 1.0)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "DESPUÉS, LA CALMA" if u > 0.6 else "PRIMERO, EL TRUENO", AC, m=40)
     cielo = P.lerp3((70, 84, 120), (160, 218, 250), u)
     tp.rect(24, 84, 456, 270, fill=cielo)
@@ -57,4 +57,4 @@ SPEC = P.spec(
     tarjetas=[('En mil', 'Cuando paro', 'CARL BOBERG,', 'SUECIA, 1885'), ('Cuando paro', 'Esa noche', 'CALMA, Y', 'CAMPANAS DE FONDO'), ('Esa noche', 'Que tormenta', 'CUÁN GRANDE', 'ES ÉL')],
     preg=('Que tormenta', '¿Qué tormenta', 'te hizo cantar?'),
     lado='izq', transicion='fundido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Cuando paro'})

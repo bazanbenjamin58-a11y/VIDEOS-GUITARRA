@@ -73,7 +73,7 @@ v(216,"La guitarra hecha con un pallet","verde","folk",
  [(None,80),("Bob",158),("sonaba",87)],[(None,"señala"),("pallet","susto"),("Bob","explica"),("Agarro","explica"),("sonaba","festeja"),("comprarias","señala")],
  [("Bob","Agarro","NO TODO ES LA","MADERA CARA"),("Agarro","sonaba","ROBLE DE PALLET","Y TABLA DE OBRA"),("sonaba","comprarias","1995","Y SONABA BIEN")],
  ("comprarias","¿Vos la","comprarías?"),"izq","persiana","hojas","""
-    k = P.ida_vuelta(t, 1.0, 0.45)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "ANTES" if k < 0.5 else "DESPUÉS", ROJO if k < 0.5 else AC)
     if k < 0.5:
         s = 1 - 2 * k
@@ -96,7 +96,7 @@ v(216,"La guitarra hecha con un pallet","verde","folk",
         if s > 0.9:
             P.notas(tp, t, 60, 130, 330, 120, 3, AC)
 """,size=66,tit="Hizo una guitarra con un pallet 🪵🎸",alts=("El experimento de Bob Taylor","¿La madera cara hace la diferencia?"),
- desc="En 1995 Bob Taylor armó una guitarra con el roble de un pallet y una tabla de construcción, para mostrar que el diseño y las manos pesan tanto como la madera. Hoy se la conoce como la pallet guitar.",q="¿Vos la comprarías?",tags="#guitarra #taylorguitars #luthier #reciclado #curiosidadesdeguitarra")
+ desc="En 1995 Bob Taylor armó una guitarra con el roble de un pallet y una tabla de construcción, para mostrar que el diseño y las manos pesan tanto como la madera. Hoy se la conoce como la pallet guitar.",q="¿Vos la comprarías?",tags="#guitarra #taylorguitars #luthier #reciclado #curiosidadesdeguitarra",tt={'x': 'Los trabajo'})
 
 v(217,"El secreto del logo de Yamaha","violeta","pop",
  "¡Mirá bien el logo de tu Yamaha! No son flechas: son tres diapasones, los fierritos que se usan para afinar. Representan la melodía, la armonía y el ritmo. Y el fundador empezó arreglando el órgano de una escuela, en mil ochocientos ochenta y siete. ¿Lo habías notado?",
@@ -158,7 +158,7 @@ v(219,"La marca japonesa con apellido español","rojo","rock",
  [(None,98),("importarlas",126),("fabrico",119)],[(None,"señala"),("espanol","susto"),("Salvador","explica"),("importarlas","explica"),("fabrico","festeja"),("sabias","señala")],
  [("Salvador","importarlas","SALVADOR IBÁÑEZ","LUTHIER DE VALENCIA"),("importarlas","viaje","JAPÓN LAS IMPORTÓ","Y COPIÓ EL NOMBRE"),("viaje","sabias","EN EL VIAJE","PERDIÓ LA EÑE")],
  ("sabias","¿Vos lo","sabías?"),"der","persiana","luces","""
-    k = P.ida_vuelta(t, 1.0, 0.7)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "VALENCIA" if k < 0.5 else "JAPÓN", TINTA)
     x = [70, 134, 208, 284, 356, 420]
     for a, ch in zip(x, "IBANEZ"):
@@ -178,7 +178,7 @@ v(219,"La marca japonesa con apellido español","rojo","rock",
         for i in range(4):
             tp.rect(374, 246 + i * 14, 452, 252 + i * 14, fill=(205, 30, 45))
 """,size=58,tit="Tu Ibanez japonesa tiene apellido español 🇪🇸🇯🇵",alts=("De Valencia a Japón","La marca que perdió la eñe"),
- desc="La marca Ibanez lleva el apellido de Salvador Ibáñez, un luthier de Valencia. La empresa japonesa Hoshino importaba sus guitarras desde 1929, y a mediados de los 30 empezó a fabricar las propias con ese nombre.",q="¿Vos lo sabías?",tags="#guitarra #ibanez #guitarraelectrica #historiadelaguitarra #curiosidadesdeguitarra")
+ desc="La marca Ibanez lleva el apellido de Salvador Ibáñez, un luthier de Valencia. La empresa japonesa Hoshino importaba sus guitarras desde 1929, y a mediados de los 30 empezó a fabricar las propias con ese nombre.",q="¿Vos lo sabías?",tags="#guitarra #ibanez #guitarraelectrica #historiadelaguitarra #curiosidadesdeguitarra",tt={'x': 'empresa'})
 
 v(220,"El baterista que creó el Marshall","oro","rock",
  "El creador del Marshall… ¡era baterista! Jim Marshall daba clases de batería, y en mil novecientos sesenta abrió un local de música en Londres. Los guitarristas le pedían un equipo que sonara más fuerte. Entonces estudió un Fender, y armó el suyo. ¡Nació el sonido del rock! ¿Vos tocaste con uno?",
@@ -357,7 +357,7 @@ v(225,"El tema que era aburrido","rojo","pop",
  [(None,102),("Strat",86),("talento",96)],[(None,"señala"),("aburrido","susto"),("Mark","explica"),("Strat","festeja"),("talento","explica"),("paso","señala")],
  [("Mark","Strat","SULTANS OF SWING","SONABA SOSO"),("Strat","talento","LA TOCÓ EN UNA STRAT","Y COBRÓ VIDA"),("talento","paso","A VECES FALTA","CAMBIAR ALGO")],
  ("paso","¿Te pasó con","un tema tuyo?"),"der","persiana","notas","""
-    k = P.ida_vuelta(t, 1.1, 0.35)
+    k = P.paso(t, TT, "x")
     v_ = k > 0.5
     P.tit(tp, w, "¡COBRÓ VIDA!" if v_ else "MMM… SOSO", AC if v_ else (120, 120, 130))
     s = abs(1 - 2 * k)
@@ -375,4 +375,4 @@ v(225,"El tema que era aburrido","rojo","pop",
     P.onda(tp, 262, 452, 170, a, t if v_ else t * 0.2, AC if v_ else (150, 150, 160), 9, 0.07)
     P.carita(tp, 356, 290, 46, (255, 210, 80) if v_ else (200, 200, 206), 1.0 if v_ else -0.35)
 """,size=62,tit="Sultans of Swing al principio era aburrida 😴➡️🔥",alts=("El día que Knopfler cambió de guitarra","Un tema soso que se volvió himno"),
- desc="Mark Knopfler contó que compuso Sultans of Swing en una National de metal y le parecía sosa. Cuando la tocó en su Stratocaster de 1961, en 1977, el tema cobró vida.",q="¿Te pasó con un tema tuyo?",tags="#guitarra #direstraits #markknopfler #sultansofswing #curiosidadesdeguitarra")
+ desc="Mark Knopfler contó que compuso Sultans of Swing en una National de metal y le parecía sosa. Cuando la tocó en su Stratocaster de 1961, en 1977, el tema cobró vida.",q="¿Te pasó con un tema tuyo?",tags="#guitarra #direstraits #markknopfler #sultansofswing #curiosidadesdeguitarra",tt={'x': 'cobro'})

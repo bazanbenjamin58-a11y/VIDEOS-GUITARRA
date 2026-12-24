@@ -134,7 +134,7 @@ v(474,"La ciudad que se quedó sin música","violeta","lofi",
  [("Apocalipsis","angel","APOCALIPSIS 18:","CAE BABILONIA"),("angel","Asi suena","NI ARPA, NI FLAUTA,","NI TROMPETA"),("Asi suena","Aguantarias","EL FINAL SUENA","A SILENCIO")],
  ("Aguantarias","¿Un día sin","música?"),"der","fundido","luces","""
     B = (18, 12, 30)
-    c = (t % 6) / 6
+    c = P.tramo(t, TT, "x", 1.08, 6) / 6
     ap = min(1, max(0, (c - 0.18) / 0.5))
     fin = ap >= 1
     P.tit(tp, w, "BABILONIA: ON" if ap < 0.05 else ("APAGÁNDOSE…" if not fin else "BABILONIA: OFF"), AC if not fin else (150, 140, 170), m=41)
@@ -182,7 +182,7 @@ v(474,"La ciudad que se quedó sin música","violeta","lofi",
         for i in range(k):
             tp.circle(214 + i * 24, 190, 6, fill=(170, 160, 190))
 """,size=66,sfx="boom",tit="La ciudad que se quedó sin nada de música 🌃🔇",alts=("Así suena el final en Apocalipsis","Ni arpa, ni flauta, ni trompeta"),
- desc="Apocalipsis 18:22 anuncia la caída de Babilonia así: «Voz de arpistas, de músicos, de flautistas y de trompeteros no se oirá más en ti». El silencio es la señal de que todo terminó.",q="¿Aguantarías un día entero sin música?",tags="#apocalipsis #babilonia #biblia #silencio #curiosidadesdeguitarra")
+ desc="Apocalipsis 18:22 anuncia la caída de Babilonia así: «Voz de arpistas, de músicos, de flautistas y de trompeteros no se oirá más en ti». El silencio es la señal de que todo terminó.",q="¿Aguantarías un día entero sin música?",tags="#apocalipsis #babilonia #biblia #silencio #curiosidadesdeguitarra",tt={'x': 'nunca mas'})
 
 v(475,"La orquesta que tocaba detrás de una reja","oro","vals",
  "¡La mejor orquesta de Venecia tocaba escondida detrás de una reja! Eran chicas criadas en un hogar para huérfanos, la Pietà. Su profe de violín era un cura pelirrojo: Antonio Vivaldi. Iba gente de toda Europa a escucharlas, ¡sin poder verles la cara! ¿Qué instrumento hubieras tocado vos ahí?",

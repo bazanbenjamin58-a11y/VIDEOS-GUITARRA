@@ -227,7 +227,7 @@ v(233,"El acorde que resolvió un matemático","cian","pop",
  [(None,111),("Beatles",87),("piano",90)],[(None,"señala"),("matematico","susto"),("golpe","explica"),("Jason","explica"),("piano","festeja"),("reconoces","señala")],
  [("golpe","Jason","A HARD DAY'S NIGHT","ARRANCA CON UN GOLPE"),("Jason","encontro","MIDIÓ CADA","FRECUENCIA"),("encontro","reconoces","NO SOLO GUITARRAS:","HAY UN PIANO")],
  ("reconoces","¿Lo reconocés","cuando suena?"),"der","persiana","luces","""
-    u = (t * 0.42) % 1
+    u = 0.42 * P.tramo(t, TT, "x", 0.62 / 0.42, 1 / 0.42, True)
     P.tit(tp, w, "¿QUÉ NOTAS SON?" if u < 0.62 else "¡HAY UN PIANO!", COLOR)
     tp.line([(44, 262), (440, 262)], 4, WHITE)
     tp.line([(44, 262), (44, 92)], 4, WHITE)
@@ -247,7 +247,7 @@ v(233,"El acorde que resolvió un matemático","cian","pop",
     act = [2, 5, 9] if u >= 0.62 else []
     P.teclado(tp, 60, 288, 424, 356, 13, act, (255, 190, 70))
 """,size=58,tit="El acorde que resolvió un matemático 🧮🎸",alts=("El misterio de A Hard Day's Night","40 años discutiendo un acorde"),
- desc="El matemático Jason Brown analizó con transformadas de Fourier el primer acorde de A Hard Day's Night, y concluyó que ahí también suena un piano, tocado por George Martin.",q="¿Lo reconocés cuando suena?",tags="#guitarra #beatles #acordes #matematica #curiosidadesdeguitarra")
+ desc="El matemático Jason Brown analizó con transformadas de Fourier el primer acorde de A Hard Day's Night, y concluyó que ahí también suena un piano, tocado por George Martin.",q="¿Lo reconocés cuando suena?",tags="#guitarra #beatles #acordes #matematica #curiosidadesdeguitarra",tt={'x': 'tambien habia'})
 
 v(234,"Hallelujah te dicta los acordes","naranja","vals",
  "¡La letra de Hallelujah te dicta los acordes! Escuchala bien: nombra la cuarta, la quinta, la menor que cae y la mayor que sube. Y justo ahí suenan Fa, Sol, La menor y Fa. Leonard Cohen escondió una clase de armonía adentro de la canción. ¿Te animás a tocarla?",

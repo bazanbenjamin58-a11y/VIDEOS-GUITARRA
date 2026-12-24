@@ -15,7 +15,7 @@ CFG = dict(num=225, nombre='El tema que era aburrido', voz="Charon", rate="+0%",
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.1, 0.35)
+    k = P.paso(t, TT, "x")
     v_ = k > 0.5
     P.tit(tp, w, "¡COBRÓ VIDA!" if v_ else "MMM… SOSO", AC if v_ else (120, 120, 130))
     s = abs(1 - 2 * k)
@@ -42,4 +42,4 @@ SPEC = P.spec(
     tarjetas=[('Mark', 'Strat', 'SULTANS OF SWING', 'SONABA SOSO'), ('Strat', 'talento', 'LA TOCÓ EN UNA STRAT', 'Y COBRÓ VIDA'), ('talento', 'paso', 'A VECES FALTA', 'CAMBIAR ALGO')],
     preg=('paso', '¿Te pasó con', 'un tema tuyo?'),
     lado='der', transicion='persiana', ambiente='notas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'cobro'})

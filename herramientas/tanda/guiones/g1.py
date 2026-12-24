@@ -278,7 +278,7 @@ v(342,"La tormenta que terminó en canción","azul","folk",
  [(None,85),("Cuando paro",105),("Esa noche",101)],[(None,"señala"),("tormenta","susto"),("En mil","explica"),("Cuando paro","explica"),("Esa noche","festeja"),("Que tormenta","señala")],
  [("En mil","Cuando paro","CARL BOBERG,","SUECIA, 1885"),("Cuando paro","Esa noche","CALMA, Y","CAMPANAS DE FONDO"),("Esa noche","Que tormenta","CUÁN GRANDE","ES ÉL")],
  ("Que tormenta","¿Qué tormenta","te hizo cantar?"),"izq","fundido","luces","""
-    u = P.ida_vuelta(t, 0.9, 1.0)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "DESPUÉS, LA CALMA" if u > 0.6 else "PRIMERO, EL TRUENO", AC, m=40)
     cielo = P.lerp3((70, 84, 120), (160, 218, 250), u)
     tp.rect(24, 84, 456, 270, fill=cielo)
@@ -311,7 +311,7 @@ v(342,"La tormenta que terminó en canción","azul","folk",
     else:
         P.notas(tp, t, 190, 320, 220, 128, 3, WHITE, 0.8)
 """,size=66,sfx="boom",tit="Una tormenta inspiró Cuán grande es Él ⛈️🎶",alts=("Primero el trueno, después la canción","El poema de Carl Boberg"),
- desc="En 1885, el sueco Carl Boberg volvía de una reunión cuando lo sorprendió una tormenta. Al pasar, vio la bahía en calma y escuchó campanas. Esa noche escribió el poema que hoy conocemos como Cuán grande es Él.",q="¿Qué tormenta te hizo cantar a vos?",tags="#cuangrandeesel #musicacristiana #historiasdecanciones #guitarra #curiosidadesdeguitarra")
+ desc="En 1885, el sueco Carl Boberg volvía de una reunión cuando lo sorprendió una tormenta. Al pasar, vio la bahía en calma y escuchó campanas. Esa noche escribió el poema que hoy conocemos como Cuán grande es Él.",q="¿Qué tormenta te hizo cantar a vos?",tags="#cuangrandeesel #musicacristiana #historiasdecanciones #guitarra #curiosidadesdeguitarra",tt={'x': 'Cuando paro'})
 
 v(343,"Tres hermanos y veinticinco países","naranja","pop",
  "¡Tres hermanos de Guatemala pusieron a cantar a más de veinticinco países! Josh, Luis y Samy Morales arrancaron en el año dos mil, en la ciudad de San Marcos. Así nació Miel San Marcos. Hoy sus canciones se cantan en iglesias de todo el continente. ¿Qué tema de ellos tocás vos?",

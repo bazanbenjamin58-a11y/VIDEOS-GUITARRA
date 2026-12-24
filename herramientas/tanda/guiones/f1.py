@@ -91,7 +91,7 @@ v(289,"La marca que lleva un apodo","azul","pop",
  [(None,88),("llamaba",129),("Epiphone",87)],[(None,"señala"),("apodo","susto"),("llamaba","explica"),("Le sumo","explica"),("Epiphone","festeja"),("Vos","señala")],
  [("llamaba","Le sumo","EPAMINONDAS:","PARA TODOS, EPI"),("Le sumo","Anos","EPI + PHONE,","SONIDO EN GRIEGO"),("Anos","Vos","EN 1957","LA COMPRÓ GIBSON")],
  ("Vos","¿Qué nombre","le pondrías?"),"der","fundido","notas","""
-    u = P.ida_vuelta(t, 0.8, 0.5)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¡EPIPHONE!" if u > 0.85 else "EPI + PHONE", AC)
     d = 34 * (1 - u)
     if u > 0.85:
@@ -106,7 +106,7 @@ v(289,"La marca que lleva un apodo","azul","pop",
     if u > 0.85:
         P.notas(tp, t, 180, 420, 280, 226, 4, AC, 0.6)
 """,size=62,sfx="magia",tit="Esta marca de guitarras lleva un apodo 🎸",alts=("¿Por qué se llama Epiphone?","Epi + phone"),
- desc="Epaminondas Stathopoulos, Epi para todos, era hijo de un luthier griego y llevó adelante el taller de la familia en Nueva York. Unió su apodo con phone, sonido en griego. Gibson compró la marca en 1957.",q="¿Qué nombre le pondrías a tu marca de guitarras?",tags="#guitarra #epiphone #gibson #marcasdeguitarra #curiosidadesdeguitarra")
+ desc="Epaminondas Stathopoulos, Epi para todos, era hijo de un luthier griego y llevó adelante el taller de la familia en Nueva York. Unió su apodo con phone, sonido en griego. Gibson compró la marca en 1957.",q="¿Qué nombre le pondrías a tu marca de guitarras?",tags="#guitarra #epiphone #gibson #marcasdeguitarra #curiosidadesdeguitarra",tt={'x': 'quedo Epiphone'})
 
 v(290,"Squier no nació haciendo guitarras","rojo","rock",
  "¡Squier no nació haciendo guitarras: hacía cuerdas! Victor Squier las fabricaba desde mil ochocientos noventa. Fender se las compraba, y un día compró la fábrica entera. En el ochenta y dos les puso ese nombre a sus guitarras más accesibles, ¡y medio mundo arrancó con una! ¿Vos tuviste una?",
@@ -206,7 +206,7 @@ v(293,"Dejó la púa por los vecinos","cian","lofi",
  [(None,115),("Con la",99),("redondo",91)],[(None,"señala"),("vecinos","susto"),("Wes","explica"),("Con la","explica"),("redondo","festeja"),("Probaste","señala")],
  [("Wes","Con la","DE DÍA, LA FÁBRICA;","DE NOCHE, GUITARRA"),("Con la","redondo","CAMBIÓ LA PÚA","POR EL PULGAR"),("redondo","Probaste","UN SONIDO REDONDO","Y SUAVE")],
  ("Probaste","¿Probaste","alguna vez?"),"der","fundido","notas","""
-    pua = (t % 4.4) < 2.0
+    pua = P.paso(t, TT, "x") < 0.5
     P.tit(tp, w, "CON PÚA" if pua else "CON PULGAR", (255, 110, 110) if pua else AC)
     tp.rect(44, 88, 300, 356, fill=(58, 50, 78), outline=WHITE, w=4)
     for i in range(3):
@@ -235,7 +235,7 @@ v(293,"Dejó la púa por los vecinos","cian","lofi",
         tp.poly([(cx - 19, cy + 74), (cx - 21, cy + 2), (cx - 15, cy - 22), (cx, cy - 31), (cx + 15, cy - 22), (cx + 21, cy + 2), (cx + 19, cy + 74)], fill=(150, 98, 66), outline=WHITE, w=4)
         tp.poly([(cx - 11, cy - 2), (cx - 9, cy - 19), (cx, cy - 24), (cx + 9, cy - 19), (cx + 11, cy - 2)], fill=(214, 170, 140))
 """,size=62,sfx="magia",tit="Dejó la púa para no molestar a los vecinos 🤫🎸",alts=("El pulgar más famoso del jazz","Wes Montgomery practicaba de noche"),
- desc="Wes Montgomery trabajaba en una fábrica y estudiaba de noche. Se cuenta que por las quejas de los vecinos (y de su esposa) dejó la púa y empezó a tocar con el pulgar. Ese sonido redondo se volvió su marca.",q="¿Probaste alguna vez tocar con el pulgar?",tags="#guitarra #wesmontgomery #jazz #jazzguitar #curiosidadesdeguitarra")
+ desc="Wes Montgomery trabajaba en una fábrica y estudiaba de noche. Se cuenta que por las quejas de los vecinos (y de su esposa) dejó la púa y empezó a tocar con el pulgar. Ese sonido redondo se volvió su marca.",q="¿Probaste alguna vez tocar con el pulgar?",tags="#guitarra #wesmontgomery #jazz #jazzguitar #curiosidadesdeguitarra",tt={'x': 'con el pulgar'})
 
 v(294,"La leyenda que limpiaba la casa","lacre","folk",
  "¡Trabajaba limpiando la casa de unos músicos, y la leyenda era ella! Elizabeth Cotten había escrito Freight Train cuando era una nena. Dejó la guitarra muchos años, hasta que en esa casa la escucharon tocar… ¡al revés, porque era zurda! Con más de noventa, ganó un Grammy. ¿Conocías su historia?",

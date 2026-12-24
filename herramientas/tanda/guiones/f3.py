@@ -31,7 +31,7 @@ v(311,"El himno que parecía aburrido","azul","folk",
  [(None,138),("Charly",87),("Solo le",121)],[(None,"señala"),("aburrida","susto"),("La escribio","explica"),("Charly","explica"),("la canto","festeja"),("La sabes","señala")],
  [("La escribio","Charly","LEÓN GIECO","CASI NO LA GRABA"),("Charly","Solo le","CHARLY GARCÍA:","GRABALA"),("Solo le","La sabes","SÓLO LE PIDO","A DIOS")],
  ("La sabes","¿La sabés","tocar?"),"der","circulo","notas","""
-    u = P.ida_vuelta(t, 1.0, 0.5)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¡UN HIMNO!" if u > 0.5 else "¿ABURRIDA?", (36, 150, 70) if u > 0.5 else AC)
     P.carita(tp, 122, 216, 76, P.lerp3((170, 186, 210), (255, 210, 80), u), -0.7 + 1.7 * u)
     if u < 0.5:
@@ -49,7 +49,7 @@ v(311,"El himno que parecía aburrido","azul","folk",
     tp.circle(272, 298, 11, fill=(236, 50, 60) if on else (90, 30, 40))
     tp.text(322, 298, "REC", "arialblack", 26, WHITE)
 """,size=68,sfx="chime",tit="Le parecía aburrida… y fue un himno 🕊️🎸",alts=("Casi no graba su mejor canción","El consejo que le dieron a León Gieco"),
- desc="León Gieco contó que Sólo le pido a Dios le parecía aburrida y monótona, y que Charly García le insistió en que la grabara. Salió en 1978 y se cantó en todo el mundo.",q="¿La sabés tocar?",tags="#guitarra #leongieco #sololepidoadios #rocknacional #curiosidadesdeguitarra")
+ desc="León Gieco contó que Sólo le pido a Dios le parecía aburrida y monótona, y que Charly García le insistió en que la grabara. Salió en 1978 y se cantó en todo el mundo.",q="¿La sabés tocar?",tags="#guitarra #leongieco #sololepidoadios #rocknacional #curiosidadesdeguitarra",tt={'x': 'Se llamaba'})
 
 v(312,"La guitarra de siete cuerdas de Compay","naranja","bossa",
  "¡Inventó una guitarra de siete cuerdas, y el mundo lo descubrió a los ochenta y nueve! Compay Segundo juntó la guitarra con el tres cubano, y la llamó armónico. Tocó toda la vida en Cuba, hasta que llegó Buena Vista Social Club. ¿Vos qué cuerda le agregarías a la tuya?",

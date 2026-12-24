@@ -156,7 +156,7 @@ v(243,"El guitarrista del nombre al revés","verde","milonga",
  [(None,91),("Dalo",133),("recorrio",79)],[(None,"señala"),("plumas","susto"),("Agustin","explica"),("Dalo","festeja"),("recorrio","explica"),("Como queda","señala")],
  [("Agustin","Dalo","AGUSTÍN BARRIOS","MANGORÉ"),("Dalo","recorrio","NITSUGA:","AGUSTÍN AL REVÉS"),("recorrio","Como queda","UN GRANDE DE LA","GUITARRA CLÁSICA")],
  ("Como queda","¿Cómo queda tu","nombre al revés?"),"der","persiana","hojas","""
-    k = P.ida_vuelta(t, 0.9, 0.9)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "AL REVÉS" if k < 0.5 else "¡AGUSTÍN!", AC)
     cols = ((226, 60, 50), (250, 180, 40), (40, 150, 200), (60, 170, 90), (240, 120, 40), (150, 80, 190), (226, 60, 50), (250, 180, 40), (40, 150, 200))
     for i, c in enumerate(cols):
@@ -175,7 +175,7 @@ v(243,"El guitarrista del nombre al revés","verde","milonga",
         tp.rect(x - 26, y - 31, x + 26, y + 31, fill=(250, 246, 230), outline=TINTA, w=4, r=8)
         tp.text(x, y, ch, "arialblack", 38, AC if (k < 0.02 or k > 0.98) else TINTA)
 """,size=60,tit="Tocaba Bach con plumas de cacique 🪶🎸",alts=("Nitsuga es Agustín al revés","La historia de Barrios Mangoré"),
- desc="Agustín Barrios, el gran guitarrista paraguayo, se presentaba como Nitsuga Mangoré, vestido de cacique. Nitsuga es Agustín al revés. Hoy sus obras, como La Catedral, las estudia todo guitarrista clásico.",q="¿Cómo queda tu nombre al revés?",tags="#guitarraclasica #agustinbarrios #mangore #paraguay #curiosidadesdeguitarra")
+ desc="Agustín Barrios, el gran guitarrista paraguayo, se presentaba como Nitsuga Mangoré, vestido de cacique. Nitsuga es Agustín al revés. Hoy sus obras, como La Catedral, las estudia todo guitarrista clásico.",q="¿Cómo queda tu nombre al revés?",tags="#guitarraclasica #agustinbarrios #mangore #paraguay #curiosidadesdeguitarra",tt={'x': 'Dalo vuelta'})
 
 v(244,"La orquesta hecha de basura","lima","pop",
  "¡Este instrumento era basura! En Cateura, Paraguay, los chicos tocan con violines y guitarras hechos de latas, caños y tapitas, sacados de un basural. Los arma un reciclador, y los dirige Favio Chávez. ¡Llegaron a abrir los shows de Metallica! ¿Vos con qué harías una guitarra?",
@@ -344,7 +344,7 @@ v(249,"Fue a alquilar una guitarra y se la regalaron","naranja","folk",
  [(None,80),("museo",95),("hubieras",91)],[(None,"señala"),("regalaron","festeja"),("Andres","explica"),("luthier","explica"),("museo","festeja"),("hubieras","señala")],
  [("Andres","luthier","ANDRÉS SEGOVIA,","UN PIBE DE 19"),("luthier","Hoy","RAMÍREZ LO ESCUCHÓ","Y SE LA DIO"),("Hoy","hubieras","HOY ESTÁ EN EL","MUSEO MET")],
  ("hubieras","¿Vos se la","hubieras dado?"),"der","barrido","hojas","""
-    k = P.ida_vuelta(t, 1.0, 0.4)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "PARA ALQUILAR" if k < 0.5 else "¡TE LA REGALO!", (120, 100, 84) if k < 0.5 else AC)
     tp.poly([(150, 84), (330, 84), (366, 330), (114, 330)], fill=(255, 238, 200))
     tp.rect(120, 324, 360, 356, fill=(196, 140, 84), outline=TINTA, w=5, r=5)
@@ -363,4 +363,4 @@ v(249,"Fue a alquilar una guitarra y se la regalaron","naranja","folk",
     if s > 0.35:
         tp.text(*f(36, 0), "ALQUILER" if k < 0.5 else "REGALO", "arialblack", 21 * s, TINTA)
 """,size=60,tit="Fue a alquilar una guitarra y se la regalaron 🎁🎸",alts=("Segovia y la guitarra de Ramírez","La guitarra que hoy está en el Met"),
- desc="Hacia 1912, Andrés Segovia fue al taller de Manuel Ramírez a alquilar una guitarra para tocar en Madrid. Cuando lo escucharon, se la dieron. Hoy se puede ver en el Metropolitan Museum de Nueva York.",q="¿Vos se la hubieras dado?",tags="#guitarraclasica #andressegovia #luthier #historiadelaguitarra #curiosidadesdeguitarra")
+ desc="Hacia 1912, Andrés Segovia fue al taller de Manuel Ramírez a alquilar una guitarra para tocar en Madrid. Cuando lo escucharon, se la dieron. Hoy se puede ver en el Metropolitan Museum de Nueva York.",q="¿Vos se la hubieras dado?",tags="#guitarraclasica #andressegovia #luthier #historiadelaguitarra #curiosidadesdeguitarra",tt={'x': 'se la dio'})

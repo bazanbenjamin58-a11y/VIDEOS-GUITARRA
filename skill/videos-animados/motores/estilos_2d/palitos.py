@@ -636,6 +636,18 @@ def sfx(name, dur=None, seed=0):
             tt = tt[:len(out) - s]
             out[s:s + len(tt)] += tt
         return out
+    if name == "magia":        # campanitas que suben de golpe y dejan destellos en el aire
+        out = np.zeros(int(1.5 * SR), np.float32)
+        rng = np.random.default_rng(seed)
+        golpes = [(i * 0.036, f, 0.30, 0.55 + 0.03 * i) for i, f in enumerate([784, 880, 1046, 1175, 1318, 1568, 1760, 2093, 2349, 2637, 3136])]
+        golpes += [(rng.uniform(0.45, 1.05), f, 0.14, 0.22) for f in rng.choice([2637, 3136, 3520, 4186, 4699], 9)]
+        for s, f, dec, v in golpes:
+            s = int(s * SR)
+            t = np.arange(len(out) - s) / SR
+            x = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2.76 * f * t) * np.exp(-t / 0.05) + 0.15 * np.sin(2 * np.pi * 2.002 * f * t) * np.exp(-t / 0.12)
+            out[s:] += (x * np.exp(-t / dec) * (1 - np.exp(-t / 0.0015)) * v).astype(np.float32)
+        out *= np.minimum(1, np.arange(len(out))[::-1] / (0.12 * SR))
+        return out / np.abs(out).max() * 0.9
     if name == "buzz":
         return tone(110, 0.4, "square", decay=0.3) * 0.4
     raise ValueError(name)

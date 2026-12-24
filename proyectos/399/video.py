@@ -15,7 +15,7 @@ CFG = dict(num=399, nombre='El himno que se llama como un desodorante', voz="Cha
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 1.2, 0.4)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¿FRASE REBELDE?" if u < 0.5 else "¡ERA UNA MARCA!", AC, m=40)
     B = (22, 20, 26)
     tp.rect(28, 78, 452, 362, fill=(74, 48, 48))
@@ -62,4 +62,4 @@ SPEC = P.spec(
     tarjetas=[('amiga', 'penso', 'EN SU PARED DECÍA:', 'KURT HUELE A…'), ('penso', 'Meses', 'ÉL CREYÓ QUE ERA', 'UNA FRASE REBELDE'), ('Meses', 'Vos', 'ERA EL DESODORANTE', 'DE SU NOVIA')],
     preg=('Vos', '¿Vos', 'lo sabías?'),
     lado='der', transicion='circulo', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'era el desodorante'})

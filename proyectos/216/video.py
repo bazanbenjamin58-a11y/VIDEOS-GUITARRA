@@ -15,7 +15,7 @@ CFG = dict(num=216, nombre='La guitarra hecha con un pallet', voz="Charon", rate
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.0, 0.45)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "ANTES" if k < 0.5 else "DESPUÉS", ROJO if k < 0.5 else AC)
     if k < 0.5:
         s = 1 - 2 * k
@@ -47,4 +47,4 @@ SPEC = P.spec(
     tarjetas=[('Bob', 'Agarro', 'NO TODO ES LA', 'MADERA CARA'), ('Agarro', 'sonaba', 'ROBLE DE PALLET', 'Y TABLA DE OBRA'), ('sonaba', 'comprarias', '1995', 'Y SONABA BIEN')],
     preg=('comprarias', '¿Vos la', 'comprarías?'),
     lado='izq', transicion='persiana', ambiente='hojas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Los trabajo'})

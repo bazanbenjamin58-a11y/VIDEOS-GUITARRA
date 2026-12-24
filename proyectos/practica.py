@@ -52,6 +52,31 @@ def spec(num, pal, musica, gancho, hasta, error, sello, fondos, poses, dibujo, t
         + [tarj(*x) for x in tarjetas] + [fin])
 
 
+def fase(t, TT, claves, previa=1.8):
+    """en qué tramo del guion va el dibujo: 0 antes de claves[0], 1 después, 2 después de claves[1]...
+    Las claves son los momentos guardados con tt={"clave": "palabra"}; sin voz (vista previa) va rotando solo."""
+    if not TT:
+        return int(t / previa) % (len(claves) + 1)
+    return sum(t >= TT[k] - 0.1 for k in claves)
+
+
+def paso(t, TT, clave, vuelta=None, dur=0.45):
+    """0 -> 1 cuando la voz dice la palabra (y vuelve a 0 en `vuelta`, si se pasa); sin voz (vista previa) va y viene solo"""
+    if not TT:
+        return ida_vuelta(t)
+    k = smooth(max(0, min(1, (t - TT[clave] + 0.1) / dur)))
+    return k * (1 - smooth(max(0, min(1, (t - TT[vuelta] + 0.1) / dur)))) if vuelta else k
+
+
+def tramo(t, TT, clave, corte, ciclo, repite=False):
+    """reloj de un dibujo de dos partes: va por [0, corte) hasta que la voz dice la palabra y por [corte, ciclo) después;
+    al llegar al final de cada parte se queda quieto, o la repite"""
+    if not TT:
+        return t % ciclo
+    u, a, b = (t, 0, corte) if t < TT[clave] - 0.1 else (t - TT[clave] + 0.1, corte, ciclo - corte)
+    return a + (u % b if repite else min(u, b - 1e-3))
+
+
 def ida_vuelta(t, quieto=0.9, viaje=0.45):
     """0 -> 1 -> 0 con pausas"""
     c = 2 * (quieto + viaje)

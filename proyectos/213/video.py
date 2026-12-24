@@ -15,7 +15,7 @@ CFG = dict(num=213, nombre='El fracaso que vale una fortuna', voz="Charon", rate
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.2, 0.5)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "1958: NADIE" if k < 0.5 else "HOY: TODOS", ROJO if k < 0.5 else AC)
     a = math.radians(-24 + 5 * math.sin(t * 1.6))
 
@@ -43,4 +43,4 @@ SPEC = P.spec(
     tarjetas=[('Gibson', 'Hicieron', 'FLYING V', 'AÑO 1958'), ('Hicieron', 'leyenda', '98 GUITARRAS', 'EN DOS AÑOS'), ('leyenda', 'sentado', 'EL ROCK LA HIZO', 'LEYENDA')],
     preg=('sentado', '¿La tocarías', 'sentado?'),
     lado='der', transicion='barrido', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Despues'})

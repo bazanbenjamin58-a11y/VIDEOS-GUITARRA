@@ -15,7 +15,7 @@ CFG = dict(num=362, nombre='El jueguito que citó Jesús', voz="Charon", rate="+
 
 
 def dibujo(tp, w, h, t, ki):
-    k = int(t * 0.55) % 2
+    k = int(P.paso(t, TT, "x") > 0.5)
     P.tit(tp, w, "¿Y SI ES TRISTE?" if k else "¿BAILAMOS?", AC, m=40)
     tp.rect(46, 326, 452, 352, fill=(230, 214, 180), outline=TINTA, w=3)
     for i in range(6):
@@ -50,4 +50,4 @@ SPEC = P.spec(
     tarjetas=[('Decia', 'les cantamos', 'TOCAMOS FLAUTA', 'Y NO BAILARON'), ('les cantamos', 'La uso', 'ALGO TRISTE,', 'Y NO LLORARON'), ('La uso', 'A quien', 'NADA LES', 'VIENE BIEN')],
     preg=('A quien', '¿A quién se lo', 'mandarías?'),
     lado='izq', transicion='circulo', ambiente='hojas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'les cantamos'})

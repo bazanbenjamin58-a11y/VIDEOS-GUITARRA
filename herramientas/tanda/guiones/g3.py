@@ -155,7 +155,7 @@ v(362,"El jueguito que citó Jesús","turquesa","folk",
  [(None,137),("La uso",164),("Ni la",159)],[(None,"señala"),("plaza","susto"),("Decia","explica"),("La uso","explica"),("Ni la","festeja"),("A quien","señala")],
  [("Decia","les cantamos","TOCAMOS FLAUTA","Y NO BAILARON"),("les cantamos","La uso","ALGO TRISTE,","Y NO LLORARON"),("La uso","A quien","NADA LES","VIENE BIEN")],
  ("A quien","¿A quién se lo","mandarías?"),"izq","circulo","hojas","""
-    k = int(t * 0.55) % 2
+    k = int(P.paso(t, TT, "x") > 0.5)
     P.tit(tp, w, "¿Y SI ES TRISTE?" if k else "¿BAILAMOS?", AC, m=40)
     tp.rect(46, 326, 452, 352, fill=(230, 214, 180), outline=TINTA, w=3)
     for i in range(6):
@@ -181,7 +181,7 @@ v(362,"El jueguito que citó Jesús","turquesa","folk",
     tp.line([(356, 159), (366, 176), (380, 159)], 4, TINTA)
     tp.text(371, 127, "BLEH..." if k else "NAH...", "arialblack", 28, TINTA)
 """,size=66,sfx="magia",tit="Jesús citó una cancioncita de chicos 👧🎶",alts=("Les tocamos flauta y no bailaron","Para los que nada les viene bien"),
- desc="En Mateo 11:16-17, Jesús compara a su generación con chicos en la plaza que se quejan: les tocamos la flauta y no bailaron, les cantamos lamentos y no lloraron.",q="¿A quién le mandarías este video?",tags="#biblia #jesus #mateo #musica #curiosidadesdeguitarra")
+ desc="En Mateo 11:16-17, Jesús compara a su generación con chicos en la plaza que se quejan: les tocamos la flauta y no bailaron, les cantamos lamentos y no lloraron.",q="¿A quién le mandarías este video?",tags="#biblia #jesus #mateo #musica #curiosidadesdeguitarra",tt={'x': 'les cantamos'})
 
 v(363,"El que escuchó la fiesta desde afuera","naranja","folk",
  "¡La parábola del hijo pródigo tiene música! Cuando el menor vuelve a casa, el papá arma una fiesta. El mayor viene del campo, y antes de ver nada, escucha la música y los bailes. Se enoja, y no quiere entrar. ¡Y el papá sale a buscarlo también a él! ¿Vos entrarías a la fiesta?",

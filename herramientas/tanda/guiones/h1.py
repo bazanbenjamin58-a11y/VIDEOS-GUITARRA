@@ -99,7 +99,7 @@ v(384,"Tu guitarra se puede rajar sola","turquesa","lofi",
  [(None,80),("Lo ideal",111),("Guardala",114)],[(None,"señala"),("rajar","susto"),("La madera","explica"),("Lo ideal","explica"),("Guardala","festeja"),("Donde","señala")],
  [("La madera","Lo ideal","AIRE SECO =","MADERA QUE SE ABRE"),("Lo ideal","Guardala","ENTRE 45 Y 55 %","DE HUMEDAD"),("Guardala","Donde","EN EL ESTUCHE,","LEJOS DE LA ESTUFA")],
  ("Donde","¿Dónde duerme","la tuya?"),"der","fundido","hojas","""
-    u = P.ida_vuelta(t, 1.0, 1.0)
+    u = P.paso(t, TT, "x", "y")
     P.tit(tp, w, "AIRE SECO" if u > 0.5 else "AIRE JUSTO", (226, 90, 40) if u > 0.5 else AC, m=42)
     guitar(tp, 150, 284, 0.38, 0, "criolla")
     if u > 0.35:
@@ -131,7 +131,7 @@ v(384,"Tu guitarra se puede rajar sola","turquesa","lofi",
         else:
             tp.line([(x + 6 * math.sin(k * 6 + q2), 346 - 34 * k - 8 * q2) for q2 in range(3)], 6, (240, 130, 60))
 """,size=68,sfx="boom",tit="Tu guitarra se puede rajar SOLA 💥🎸",alts=("La madera también tiene sed","Dónde NO dejar la guitarra"),
- desc="La madera pierde agua en ambientes secos y se puede abrir. Los fabricantes suelen recomendar entre 45 % y 55 % de humedad. El estuche cerrado, lejos de estufas y aires, es el mejor lugar.",q="¿Dónde duerme la tuya?",tags="#guitarra #cuidados #guitarraacustica #luthier #curiosidadesdeguitarra")
+ desc="La madera pierde agua en ambientes secos y se puede abrir. Los fabricantes suelen recomendar entre 45 % y 55 % de humedad. El estuche cerrado, lejos de estufas y aires, es el mejor lugar.",q="¿Dónde duerme la tuya?",tags="#guitarra #cuidados #guitarraacustica #luthier #curiosidadesdeguitarra",tt={'x': 'muy seco', 'y': 'Lo ideal'})
 
 v(385,"La nota que convierte todo en blues","cian","blues",
  "¡Una sola nota convierte cualquier solo en blues! Tocá la pentatónica de La menor, en el traste cinco. En la quinta cuerda usás el cinco y el siete. Ahora metele el seis en el medio, de pasada. ¡Esa es la nota azul! No te quedes ahí: pasala rápido, como si quemara. ¿La escuchaste?",

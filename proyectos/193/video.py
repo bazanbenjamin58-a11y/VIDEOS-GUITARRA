@@ -15,7 +15,7 @@ CFG = dict(num=193, nombre='La iglesia que apagó la banda', voz="Charon", rate=
 
 
 def dibujo(tp, w, h, t, ki):
-    u = t % 4
+    u = 4 * P.paso(t, TT, "x", "y")
     off = u > 1.4
     P.tit(tp, w, "SOLO LAS VOCES" if off else "CON TODO", AC)
     g = (52, 56, 72)
@@ -47,4 +47,4 @@ SPEC = P.spec(
     tarjetas=[('Inglaterra', 'silencio', 'LA MÚSICA TAPABA', 'LO IMPORTANTE'), ('silencio', 'volvieron', 'NACIÓ THE HEART', 'OF WORSHIP'), ('volvieron', 'cantarias', 'LA BANDA VOLVIÓ,', 'PERO DISTINTO')],
     preg=('cantarias', '¿Cantarías', 'sin banda?'),
     lado='der', transicion='fundido', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'quedaron solo', 'y': 'instrumentos'})

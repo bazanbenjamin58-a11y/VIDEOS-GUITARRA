@@ -15,7 +15,7 @@ CFG = dict(num=233, nombre='El acorde que resolvió un matemático', voz="Charon
 
 
 def dibujo(tp, w, h, t, ki):
-    u = (t * 0.42) % 1
+    u = 0.42 * P.tramo(t, TT, "x", 0.62 / 0.42, 1 / 0.42, True)
     P.tit(tp, w, "¿QUÉ NOTAS SON?" if u < 0.62 else "¡HAY UN PIANO!", COLOR)
     tp.line([(44, 262), (440, 262)], 4, WHITE)
     tp.line([(44, 262), (44, 92)], 4, WHITE)
@@ -44,4 +44,4 @@ SPEC = P.spec(
     tarjetas=[('golpe', 'Jason', "A HARD DAY'S NIGHT", 'ARRANCA CON UN GOLPE'), ('Jason', 'encontro', 'MIDIÓ CADA', 'FRECUENCIA'), ('encontro', 'reconoces', 'NO SOLO GUITARRAS:', 'HAY UN PIANO')],
     preg=('reconoces', '¿Lo reconocés', 'cuando suena?'),
     lado='der', transicion='persiana', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'tambien habia'})

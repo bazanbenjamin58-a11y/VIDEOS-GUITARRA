@@ -15,7 +15,7 @@ CFG = dict(num=485, nombre='La correa que te arruina el Fa', voz="Charon", rate=
 
 
 def dibujo(tp, w, h, t, ki):
-    c = (t % 5) / 5
+    c = P.tramo(t, TT, "x", 2, 4.65) / 5
     e = smooth(min(1, max(0, (c - 0.4) / 0.14))) * (1 - smooth(min(1, max(0, (c - 0.94) / 0.06))))
     P.tit(tp, w, "FACHERO… E INCÓMODO" if e < 0.5 else "¡AHORA SÍ LLEGÁS!", AC if e < 0.5 else (30, 140, 80), m=31 if e < 0.5 else 36)
     B = (50, 24, 28)
@@ -81,4 +81,4 @@ SPEC = P.spec(
     tarjetas=[('cuelga', 'Hace esto', 'MUY ABAJO: LA', 'MUÑECA SE DOBLA'), ('Hace esto', 'diferencia', 'SENTADO Y PARADO,', 'LA MISMA ALTURA'), ('diferencia', 'Vos donde', 'LOS DEDOS', 'LLEGAN SOLOS')],
     preg=('Vos donde', '¿Vos dónde', 'la usás?'),
     lado='izq', transicion='persiana', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'ajusta'})

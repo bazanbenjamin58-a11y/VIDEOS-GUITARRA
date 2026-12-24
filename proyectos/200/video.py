@@ -15,17 +15,22 @@ CFG = dict(num=200, nombre='Sacá un dedo y suena más lindo', voz="Charon", rat
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.0, 0.35)
-    P.tit(tp, w, "LA MENOR" if k < 0.5 else "LA MENOR 7", AC)
-    arr = [(6, "X", ROJO), (5, "O", VERDE), (1, "O", VERDE)]
+    f = P.fase(t, TT, ("am7", "do", "maj7"))
+    k = P.paso(t, TT, "am7" if f < 2 else "maj7")
+    P.tit(tp, w, ("LA MENOR", "LA MENOR 7", "DO MAYOR", "DO MAYOR 7")[f], AC)
+    if f < 2:
+        pts, arr, s_, tr, n_ = [(2, 1, "1", AC), (4, 2, "2", AC)], [(6, "X", ROJO), (5, "O", VERDE), (1, "O", VERDE)], 3, 2, "3"
+    else:
+        pts, arr, s_, tr, n_ = [(4, 2, "2", AC), (5, 3, "3", AC)], [(6, "X", ROJO), (3, "O", VERDE), (1, "O", VERDE)], 2, 1, "1"
     if k > 0.6:
-        arr.append((3, "O", VERDE))
-    P.diagrama(tp, [(2, 1, "1", AC), (4, 2, "2", AC)], TINTA, arriba=arr)
-    x, y = 130 + 3 * 44 + 118 * k, 115 + 1.5 * 58 - 24 * math.sin(math.pi * k) + 46 * k
+        arr.append((s_, "O", VERDE))
+    P.diagrama(tp, pts, TINTA, arriba=arr)
+    x0, y0 = 130 + (6 - s_) * 44, 115 + (tr - 0.5) * 58
+    x, y = x0 + (390 - x0) * k, y0 + (248 - y0) * k - 24 * math.sin(math.pi * k)
     tp.circle(x, y, 22, fill=ROJO)
-    tp.text(x, y, "3", "arialblack", 26, WHITE)
+    tp.text(x, y, n_, "arialblack", 26, WHITE)
     if k > 0.9:
-        P.rayos(tp, 262, 90, 18, 28, 8, (255, 190, 60), t, 4)
+        P.rayos(tp, x0, 90, 18, 28, 8, (255, 190, 60), t, 4)
         tp.text(414, 306, "¡CHAU!", "arialblack", 24, ROJO)
 
 
@@ -37,4 +42,4 @@ SPEC = P.spec(
     tarjetas=[('Hace', 'abierto', 'LA MENOR SIN', 'EL ANULAR'), ('abierto', 'parecido', 'ES LA MENOR 7:', 'MÁS ABIERTO'), ('parecido', 'Cual', 'DO SIN EL ÍNDICE:', 'DO MAYOR 7')],
     preg=('Cual', '¿Cuál te gusta', 'más?'),
     lado='izq', transicion='fundido', ambiente='hojas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'am7': 'levanta el anular', 'do': 'Con Do', 'maj7': 'saca el indice'})

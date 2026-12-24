@@ -15,8 +15,9 @@ CFG = dict(num=431, nombre='El pez que reconoce a Bach', voz="Charon", rate="+0%
 
 
 def dibujo(tp, w, h, t, ki):
-    bach = t % 4.6 < 2.7
-    c = t % 4.6 if bach else t % 4.6 - 2.7
+    q, e_, v_ = t if TT else t % 4.6, TT.get("x", 2.7), TT.get("y", 4.6)
+    bach = not e_ <= q < v_
+    c = (q if q < e_ else q - v_) if bach else q - e_
     P.tit(tp, w, "SUENA BACH" if bach else "STRAVINSKI", AC if bach else (206, 70, 50))
     B = (22, 44, 40)
     cx, cy, R = 190, 238, 122
@@ -73,4 +74,4 @@ SPEC = P.spec(
     tarjetas=[('Keio', 'Con Stravinski', 'SONABA BACH:', 'MORDÍAN Y COMÍAN'), ('Con Stravinski', 'Acertaron', 'SONABA STRAVINSKI:', 'NO HABÍA COMIDA'), ('Acertaron', 'mascota', 'ACERTARON 3 DE', 'CADA 4 VECES')],
     preg=('mascota', '¿Tu mascota', 'reacciona?'),
     lado='der', transicion='circulo', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Con Stravinski', 'y': 'Acertaron'})

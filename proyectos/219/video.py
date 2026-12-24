@@ -15,7 +15,7 @@ CFG = dict(num=219, nombre='La marca japonesa con apellido español', voz="Charo
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.0, 0.7)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "VALENCIA" if k < 0.5 else "JAPÓN", TINTA)
     x = [70, 134, 208, 284, 356, 420]
     for a, ch in zip(x, "IBANEZ"):
@@ -44,4 +44,4 @@ SPEC = P.spec(
     tarjetas=[('Salvador', 'importarlas', 'SALVADOR IBÁÑEZ', 'LUTHIER DE VALENCIA'), ('importarlas', 'viaje', 'JAPÓN LAS IMPORTÓ', 'Y COPIÓ EL NOMBRE'), ('viaje', 'sabias', 'EN EL VIAJE', 'PERDIÓ LA EÑE')],
     preg=('sabias', '¿Vos lo', 'sabías?'),
     lado='der', transicion='persiana', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'empresa'})

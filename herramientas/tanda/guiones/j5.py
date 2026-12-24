@@ -229,7 +229,7 @@ v(468,"Cuándo NO hay que sacar la guitarra","azul","blues",
  [(None,101),("abrigo",124),("acompañar",120)],[(None,"señala"),("avisa","susto"),("Proverbios","explica"),("abrigo","explica"),("acompañar","festeja"),("Que cancion","señala")],
  [("Proverbios","abrigo","PROVERBIOS 25:20","CORAZÓN TRISTE"),("abrigo","primero","COMO SACARLE","EL ABRIGO"),("primero","Que cancion","PRIMERO ESCUCHAR,","DESPUÉS CANTAR")],
  ("Que cancion","¿Qué canción","te abrigó?"),"izq","fundido","hojas","""
-    c = (t % 6) / 6
+    c = P.tramo(t, TT, "x", 3, 6, True) / 6
     b_ = c >= 0.5
     P.tit(tp, w, "¡ASÍ NO!" if not b_ else "¡ASÍ SÍ!", (210, 50, 50) if not b_ else (30, 140, 80))
     B = (26, 34, 60)
@@ -295,7 +295,7 @@ v(468,"Cuándo NO hay que sacar la guitarra","azul","blues",
         guitar(tp, 60, 306, 0.27, 8, "criolla")
         P.notas(tp, t * 0.5, 44, 110, 190, 110, 2, (200, 110, 50), 0.6)
 """,size=66,sfx="boom",tit="La Biblia también dice cuándo NO cantar 🧥🎶",alts=("Proverbios 25:20 y el abrigo","Primero escuchar, después la guitarra"),
- desc="Proverbios 25:20 dice que cantarle canciones a un corazón afligido es como quitarle la ropa a alguien en un día de frío. A veces, antes de sacar la guitarra, hace falta escuchar y acompañar.",q="¿Qué canción te abrigó a vos en un mal día?",tags="#proverbios #biblia #musicacristiana #acompañar #curiosidadesdeguitarra".replace("#acompañar","#amistad"))
+ desc="Proverbios 25:20 dice que cantarle canciones a un corazón afligido es como quitarle la ropa a alguien en un día de frío. A veces, antes de sacar la guitarra, hace falta escuchar y acompañar.",q="¿Qué canción te abrigó a vos en un mal día?",tags="#proverbios #biblia #musicacristiana #acompañar #curiosidadesdeguitarra".replace("#acompañar","#amistad"),tt={'x': 'A veces'})
 
 v(469,"El platillo de la carta de Pablo","oro","rock",
  "¡Pablo comparó hablar sin amor con un platillo ruidoso! En Primera de Corintios trece, dice que puedo hablar todos los idiomas, pero si no tengo amor, soy un metal que resuena. ¡Podés tocar perfecto, y sonar vacío! ¿Quién toca con el corazón en tu banda?",

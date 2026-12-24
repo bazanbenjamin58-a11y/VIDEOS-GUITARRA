@@ -281,7 +281,7 @@ v(485,"La correa que te arruina el Fa","rojo","rock",
  [(None,96),("sentate",120),("diferencia",103)],[(None,"señala"),("culpa","susto"),("cuelga","explica"),("Hace esto","explica"),("diferencia","festeja"),("Vos donde","señala")],
  [("cuelga","Hace esto","MUY ABAJO: LA","MUÑECA SE DOBLA"),("Hace esto","diferencia","SENTADO Y PARADO,","LA MISMA ALTURA"),("diferencia","Vos donde","LOS DEDOS","LLEGAN SOLOS")],
  ("Vos donde","¿Vos dónde","la usás?"),"izq","persiana","luces","""
-    c = (t % 5) / 5
+    c = P.tramo(t, TT, "x", 2, 4.65) / 5
     e = smooth(min(1, max(0, (c - 0.4) / 0.14))) * (1 - smooth(min(1, max(0, (c - 0.94) / 0.06))))
     P.tit(tp, w, "FACHERO… E INCÓMODO" if e < 0.5 else "¡AHORA SÍ LLEGÁS!", AC if e < 0.5 else (30, 140, 80), m=31 if e < 0.5 else 36)
     B = (50, 24, 28)
@@ -338,7 +338,7 @@ v(485,"La correa que te arruina el Fa","rojo","rock",
     tp.text(cx, 278, "MUÑECA", "arialblack", 19, B)
     tp.text(cx, 302, "DOBLADA" if e < 0.5 else "RECTA", "arialblack", 21, (210, 40, 50) if e < 0.5 else (30, 140, 80))
 """,size=66,sfx="boom",tit="Tu Fa suena mal… ¿y si es la correa? 🎸📏",alts=("La altura justa para que los dedos lleguen","Muy facha, muy incómodo"),
- desc="Con la guitarra muy baja, la muñeca de la mano izquierda se dobla de más y cuesta llegar a la cejilla. Un truco: sentate, mirá a qué altura te queda cómoda, y ajustá la correa para que parado quede igual.",q="¿Vos dónde la usás: alta, media o baja?",tags="#correa #postura #guitarraprincipiante #tipsdeguitarra #curiosidadesdeguitarra")
+ desc="Con la guitarra muy baja, la muñeca de la mano izquierda se dobla de más y cuesta llegar a la cejilla. Un truco: sentate, mirá a qué altura te queda cómoda, y ajustá la correa para que parado quede igual.",q="¿Vos dónde la usás: alta, media o baja?",tags="#correa #postura #guitarraprincipiante #tipsdeguitarra #curiosidadesdeguitarra",tt={'x': 'ajusta'})
 
 v(486,"Lo que nunca le tenés que poner a la guitarra","naranja","pop",
  "¡No le pongas aceite de cocina a tu guitarra! Se pone rancio, queda pegajoso, y junta mugre. Si el diapasón es de madera oscura, usá aceite para diapasón: dos gotitas, un trapo, y sacás lo que sobra. Si es claro y laqueado, ¡alcanza un trapito! ¿Cada cuánto limpiás la tuya?",
@@ -346,7 +346,7 @@ v(486,"Lo que nunca le tenés que poner a la guitarra","naranja","pop",
  [(None,120),("oscura",80),("claro",102)],[(None,"señala"),("cocina","susto"),("rancio","explica"),("oscura","explica"),("trapito","festeja"),("Cada cuanto","señala")],
  [("rancio","oscura","SE PONE RANCIO","Y PEGAJOSO"),("oscura","claro","DOS GOTITAS DE","ACEITE PARA DIAPASÓN"),("claro","Cada cuanto","CLARO Y LAQUEADO:","SOLO UN TRAPITO")],
  ("Cada cuanto","¿Cada cuánto","la limpiás?"),"der","barrido","luces","""
-    c = (t % 6) / 6
+    c = P.tramo(t, TT, "x", 2.76, 6) / 6
     b_ = c >= 0.46
     P.tit(tp, w, "¡PUAJ, PEGAJOSO!" if not b_ else "¡COMO NUEVO!", (200, 60, 30) if not b_ else (40, 140, 70), m=40)
     B = (60, 36, 20)
@@ -414,7 +414,7 @@ v(486,"Lo que nunca le tenés que poner a la guitarra","naranja","pop",
             r = 7 + 5 * abs(math.sin(t * 4 + i * 1.3))
             tp.poly([(sx, sy - r), (sx + r * 0.28, sy - r * 0.28), (sx + r, sy), (sx + r * 0.28, sy + r * 0.28), (sx, sy + r), (sx - r * 0.28, sy + r * 0.28), (sx - r, sy), (sx - r * 0.28, sy - r * 0.28)], fill=(255, 190, 50))
 """,size=66,sfx="boom",tit="Esto de tu cocina arruina la guitarra 🫒🚫🎸",alts=("Por qué no va aceite de oliva en el diapasón","Dos gotitas y un trapo: así se limpia"),
- desc="Los aceites de cocina se ponen rancios, quedan pegajosos y juntan suciedad. Para diapasones de madera sin laca, como palisandro o ébano, van aceites hechos para eso, en poca cantidad. El arce laqueado se limpia con un paño apenas húmedo.",q="¿Cada cuánto limpiás la tuya?",tags="#mantenimiento #diapason #guitarra #tipsdeguitarra #curiosidadesdeguitarra")
+ desc="Los aceites de cocina se ponen rancios, quedan pegajosos y juntan suciedad. Para diapasones de madera sin laca, como palisandro o ébano, van aceites hechos para eso, en poca cantidad. El arce laqueado se limpia con un paño apenas húmedo.",q="¿Cada cuánto limpiás la tuya?",tags="#mantenimiento #diapason #guitarra #tipsdeguitarra #curiosidadesdeguitarra",tt={'x': 'usa aceite'})
 
 v(487,"El rasgueo de la cumbia","lima","reggae",
  "¡La cumbia se toca más con la mano izquierda que con la derecha! La derecha hace: bajo con el pulgar, y dos golpecitos, abajo, arriba. El secreto es la izquierda: apenas suena, aflojás los dedos, ¡y se corta! Chun, taca. Chun, taca. ¿Con qué cumbia vas a probar?",

@@ -15,7 +15,7 @@ CFG = dict(num=309, nombre='El nene que corrigió al maestro', voz="Charon", rat
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 1.0, 0.6)
+    u = P.paso(t, TT, "x")
     ok = u > 0.9
     col = (130, 220, 120) if ok else (255, 120, 90)
     P.tit(tp, w, "¡AHORA SÍ!" if ok else "DESAFINADA", col)
@@ -42,4 +42,4 @@ SPEC = P.spec(
     tarjetas=[('Eduardo', 'El nene', 'EDUARDO FALÚ', 'REVISÓ, Y ERA CIERTO'), ('El nene', 'Era Charly', 'OÍDO ABSOLUTO:', 'SABE CADA NOTA'), ('Era Charly', 'Vos', 'ESE NENE ERA', 'CHARLY GARCÍA')],
     preg=('Vos', '¿Vos tenés', 'buen oído?'),
     lado='der', transicion='fundido', ambiente='notas', sfx='chime')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'razon'})

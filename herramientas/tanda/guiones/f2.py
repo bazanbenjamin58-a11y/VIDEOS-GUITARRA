@@ -333,7 +333,7 @@ v(309,"El nene que corrigió al maestro","pizarra","folk",
  [(None,93),("El nene",90),("Era Charly",103)],[(None,"señala"),("desafinado","susto"),("Eduardo","explica"),("El nene","explica"),("Era Charly","festeja"),("Vos","señala")],
  [("Eduardo","El nene","EDUARDO FALÚ","REVISÓ, Y ERA CIERTO"),("El nene","Era Charly","OÍDO ABSOLUTO:","SABE CADA NOTA"),("Era Charly","Vos","ESE NENE ERA","CHARLY GARCÍA")],
  ("Vos","¿Vos tenés","buen oído?"),"der","fundido","notas","""
-    u = P.ida_vuelta(t, 1.0, 0.6)
+    u = P.paso(t, TT, "x")
     ok = u > 0.9
     col = (130, 220, 120) if ok else (255, 120, 90)
     P.tit(tp, w, "¡AHORA SÍ!" if ok else "DESAFINADA", col)
@@ -351,4 +351,4 @@ v(309,"El nene que corrigió al maestro","pizarra","folk",
     P.monigote(tp, 88, 354, 0.88, (70, 130, 220), pelo=(30, 22, 20), brazos=(20, 108 + 10 * math.sin(t * 8)), boca=0.5 + 0.4 * math.sin(t * 10) if not ok else 0.0, borde=(20, 28, 24))
     guitar(tp, 402, 296, 0.27, -8 + 2 * math.sin(t * 6), "criolla")
 """,size=58,sfx="chime",tit="El nene que le dijo al maestro: estás desafinado 👂🎸",alts=("Tenía razón, y se llamaba Charly","El oído absoluto de un nene"),
- desc="Se cuenta que de chico Charly García le avisó a Eduardo Falú que su guitarra estaba desafinada. Falú revisó y tenía razón: el nene tenía oído absoluto, o sea que reconocía cada nota sin comparar con otra.",q="¿Vos tenés buen oído?",tags="#guitarra #charlygarcia #eduardofalu #oidoabsoluto #curiosidadesdeguitarra")
+ desc="Se cuenta que de chico Charly García le avisó a Eduardo Falú que su guitarra estaba desafinada. Falú revisó y tenía razón: el nene tenía oído absoluto, o sea que reconocía cada nota sin comparar con otra.",q="¿Vos tenés buen oído?",tags="#guitarra #charlygarcia #eduardofalu #oidoabsoluto #curiosidadesdeguitarra",tt={'x': 'razon'})

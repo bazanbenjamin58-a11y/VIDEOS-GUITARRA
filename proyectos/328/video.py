@@ -15,7 +15,7 @@ CFG = dict(num=328, nombre='Dos cerebros en la misma onda', voz="Charon", rate="
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 0.8, 1.0)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¡EN LA MISMA ONDA!" if u > 0.9 else "CADA UNO POR SU LADO", AC, m=36)
     for s, x, piel, pelo in ((-1, 112, (236, 188, 150), (60, 38, 28)), (1, 368, (176, 124, 90), (30, 22, 20))):
         y = 160 + 3 * math.sin(t * 6)
@@ -44,4 +44,4 @@ SPEC = P.spec(
     tarjetas=[('Lo midieron', 'Las ondas', 'CASCOS CON', 'ELECTRODOS'), ('Las ondas', 'Eso es', 'LAS ONDAS', 'SE ALINEAN'), ('Eso es', 'Con quien', 'EN LA MISMA ONDA,', 'DE VERDAD')],
     preg=('Con quien', '¿Con quién', 'tocás vos?'),
     lado='der', transicion='circulo', ambiente='luces', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'alineaban'})

@@ -15,7 +15,7 @@ CFG = dict(num=486, nombre='Lo que nunca le tenés que poner a la guitarra', voz
 
 
 def dibujo(tp, w, h, t, ki):
-    c = (t % 6) / 6
+    c = P.tramo(t, TT, "x", 2.76, 6) / 6
     b_ = c >= 0.46
     P.tit(tp, w, "¡PUAJ, PEGAJOSO!" if not b_ else "¡COMO NUEVO!", (200, 60, 30) if not b_ else (40, 140, 70), m=40)
     B = (60, 36, 20)
@@ -92,4 +92,4 @@ SPEC = P.spec(
     tarjetas=[('rancio', 'oscura', 'SE PONE RANCIO', 'Y PEGAJOSO'), ('oscura', 'claro', 'DOS GOTITAS DE', 'ACEITE PARA DIAPASÓN'), ('claro', 'Cada cuanto', 'CLARO Y LAQUEADO:', 'SOLO UN TRAPITO')],
     preg=('Cada cuanto', '¿Cada cuánto', 'la limpiás?'),
     lado='der', transicion='barrido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'usa aceite'})

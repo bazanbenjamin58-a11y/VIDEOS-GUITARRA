@@ -15,7 +15,7 @@ CFG = dict(num=289, nombre='La marca que lleva un apodo', voz="Charon", rate="+0
 
 
 def dibujo(tp, w, h, t, ki):
-    u = P.ida_vuelta(t, 0.8, 0.5)
+    u = P.paso(t, TT, "x")
     P.tit(tp, w, "¡EPIPHONE!" if u > 0.85 else "EPI + PHONE", AC)
     d = 34 * (1 - u)
     if u > 0.85:
@@ -39,4 +39,4 @@ SPEC = P.spec(
     tarjetas=[('llamaba', 'Le sumo', 'EPAMINONDAS:', 'PARA TODOS, EPI'), ('Le sumo', 'Anos', 'EPI + PHONE,', 'SONIDO EN GRIEGO'), ('Anos', 'Vos', 'EN 1957', 'LA COMPRÓ GIBSON')],
     preg=('Vos', '¿Qué nombre', 'le pondrías?'),
     lado='der', transicion='fundido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'quedo Epiphone'})

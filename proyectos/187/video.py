@@ -15,8 +15,7 @@ CFG = dict(num=187, nombre='El código de las trompetas', voz="Charon", rate="+0
 
 
 def dibujo(tp, w, h, t, ki):
-    u = t % 3.6
-    dos = u < 1.8
+    dos = P.fase(t, TT, ("una", "alarma")) != 1
     P.tit(tp, w, "¡TODOS!" if dos else "LOS JEFES", AC)
     n = 11 if dos else 3
     for i, y in enumerate((130, 205)):
@@ -40,4 +39,4 @@ SPEC = P.spec(
     tarjetas=[('Numeros', 'jefes', 'SI SUENAN LAS DOS,', 'VIENEN TODOS'), ('jefes', 'alarma', 'SI SUENA UNA,', 'VIENEN LOS JEFES'), ('alarma', 'sabias', 'TOQUE DE ALARMA:', '¡EN MARCHA!')],
     preg=('sabias', '¿Lo', 'sabías?'),
     lado='der', transicion='barrido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={"una": "una sola", "alarma": "alarma"})

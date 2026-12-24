@@ -15,7 +15,7 @@ CFG = dict(num=252, nombre='Lo dieron vuelta para que viera los aplausos', voz="
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.1, 0.45)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "SILENCIO…" if k < 0.5 else "¡BRAVO!", (130, 110, 110) if k < 0.5 else AC)
     tp.poly([(190, 80), (310, 80), (372, 300), (128, 300)], fill=(255, 236, 190))
     tp.ellipse(130, 284, 370, 318, fill=(214, 170, 120), outline=TINTA, w=4)
@@ -62,4 +62,4 @@ SPEC = P.spec(
     tarjetas=[('estreno', 'cantante', 'BEETHOVEN DIRIGIÓ', 'SIN ESCUCHAR'), ('cantante', 'No los', 'UNA CANTANTE', 'LO DIO VUELTA'), ('No los', 'Ya tocaste', 'VIENA, 1824:', 'LA SALA DE PIE')],
     preg=('Ya tocaste', '¿Ya tocaste', 'para público?'),
     lado='der', transicion='circulo', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'lo giro'})

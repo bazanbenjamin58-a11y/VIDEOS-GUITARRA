@@ -15,7 +15,7 @@ CFG = dict(num=437, nombre='La voz que no querían en el coro', voz="Charon", ra
 
 
 def dibujo(tp, w, h, t, ki):
-    c = t % 5
+    c = P.tramo(t, TT, "x", 2.7, 5, True)
     a = c < 2.7
     P.tit(tp, w, "¿SUENA A CABRA?" if a else "¡SUENA A ÉXITO!", AC, m=38)
     B = (22, 14, 40)
@@ -79,4 +79,4 @@ SPEC = P.spec(
     tarjetas=[('profesor', 'cabra', 'DEMASIADO VIBRATO,', 'SEGÚN EL PROFESOR'), ('cabra', 'millones', 'LOS COMPAÑEROS:', '«PARECE UNA CABRA»'), ('millones', 'Alguna vez', 'MILLONES DE DISCOS', 'CON ESA MISMA VOZ')],
     preg=('Alguna vez', '¿Te dijeron que', 'no servías?'),
     lado='der', transicion='circulo', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Hoy vendio'})

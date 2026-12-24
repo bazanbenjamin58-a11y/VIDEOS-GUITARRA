@@ -208,13 +208,13 @@ v(420,"La música que te hace gastar","naranja","bossa",
  [(None,137),("lenta",102),("rapida",134)],[(None,"señala"),("musica","susto"),("investigador","explica"),("lenta","explica"),("rapida","festeja"),("Que musica","señala")],
  [("investigador","lenta","UN EXPERIMENTO","DE 1982"),("lenta","rapida","MÚSICA LENTA:","CAMINÁS Y COMPRÁS MÁS"),("rapida","Que musica","MÚSICA RÁPIDA:","SALÍS ANTES")],
  ("Que musica","¿Qué suena","en tu súper?"),"izq","barrido","notas","""
-    c = t % 5.6
-    len_ = c < 3.4
+    c, x_ = t if TT else t % 5.6, TT.get("x", 3.4)
+    len_ = c < x_
     P.tit(tp, w, "MÚSICA LENTA" if len_ else "MÚSICA RÁPIDA", AC if len_ else (200, 40, 50))
     B = (54, 30, 20)
     tp.rect(28, 80, 452, 362, fill=(255, 240, 214))
     vel = 42 if len_ else 250
-    s = c * 42 if len_ else 3.4 * 42 + (c - 3.4) * 250
+    s = c * 42 if len_ else x_ * 42 + (c - x_) * 250
     for r, y in enumerate((158, 224)):
         for i in range(12):
             x = 28 + (i * 44 - s * 0.7) % 528 - 50
@@ -262,7 +262,7 @@ v(420,"La música que te hace gastar","naranja","bossa",
     tp.text(406, 271, "TOTAL", "arialblack", 15, B)
     tp.text(406, 296, "$%d" % (n * 13), "arialblack", 27, (200, 40, 50) if len_ else (40, 150, 70))
 """,size=66,sfx="boom",tit="Esta música te hace gastar más en el súper 🛒🎶",alts=("Por qué el supermercado pone música lenta","El experimento que cambió los súper"),
- desc="En 1982, Ronald Milliman comparó música lenta y rápida durante nueve semanas en un supermercado. Con la lenta, la gente caminaba más despacio y las ventas subían.",q="¿Qué música suena en tu súper?",tags="#musica #supermercado #psicologia #marketing #curiosidadesdeguitarra")
+ desc="En 1982, Ronald Milliman comparó música lenta y rápida durante nueve semanas en un supermercado. Con la lenta, la gente caminaba más despacio y las ventas subían.",q="¿Qué música suena en tu súper?",tags="#musica #supermercado #psicologia #marketing #curiosidadesdeguitarra",tt={'x': 'Con musica rapida'})
 
 v(421,"La ruta que toca música… desafinada","azul","folk",
  "¡En California hay una ruta que toca música con las ruedas! Según la distancia entre ranuras, cambia la nota: al pasar, suena la obertura de Guillermo Tell. Pero los que la hicieron midieron mal las ranuras… ¡y suena desafinada! Todos van a escucharla. ¿La recorrerías con la ventanilla baja?",

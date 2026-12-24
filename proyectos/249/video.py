@@ -15,7 +15,7 @@ CFG = dict(num=249, nombre='Fue a alquilar una guitarra y se la regalaron', voz=
 
 
 def dibujo(tp, w, h, t, ki):
-    k = P.ida_vuelta(t, 1.0, 0.4)
+    k = P.paso(t, TT, "x")
     P.tit(tp, w, "PARA ALQUILAR" if k < 0.5 else "¡TE LA REGALO!", (120, 100, 84) if k < 0.5 else AC)
     tp.poly([(150, 84), (330, 84), (366, 330), (114, 330)], fill=(255, 238, 200))
     tp.rect(120, 324, 360, 356, fill=(196, 140, 84), outline=TINTA, w=5, r=5)
@@ -43,4 +43,4 @@ SPEC = P.spec(
     tarjetas=[('Andres', 'luthier', 'ANDRÉS SEGOVIA,', 'UN PIBE DE 19'), ('luthier', 'Hoy', 'RAMÍREZ LO ESCUCHÓ', 'Y SE LA DIO'), ('Hoy', 'hubieras', 'HOY ESTÁ EN EL', 'MUSEO MET')],
     preg=('hubieras', '¿Vos se la', 'hubieras dado?'),
     lado='der', transicion='barrido', ambiente='hojas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'se la dio'})

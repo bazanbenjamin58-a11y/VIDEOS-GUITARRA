@@ -15,7 +15,7 @@ CFG = dict(num=447, nombre='La cuerda que dirige una pelea', voz="Charon", rate=
 
 
 def dibujo(tp, w, h, t, ki):
-    lento = t % 4.4 < 2.0
+    lento = P.paso(t, TT, "x") < 0.5
     P.tit(tp, w, "TOCA LENTO…" if lento else "¡TOCA RÁPIDO!", AC)
     B = (28, 32, 16)
     tp.rect(32, 82, 448, 362, fill=(255, 224, 150))
@@ -81,4 +81,4 @@ SPEC = P.spec(
     tarjetas=[('berimbau', 'calabaza', 'UN ARCO CON ALAMBRE', 'DE NEUMÁTICO'), ('calabaza', 'capoeira', 'LA CALABAZA HACE', 'DE CAJA'), ('capoeira', 'Te animas', 'EL BERIMBAU MARCA', 'LA VELOCIDAD')],
     preg=('Te animas', '¿Te animás con', 'una cuerda?'),
     lado='der', transicion='barrido', ambiente='hojas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Si acelera'})

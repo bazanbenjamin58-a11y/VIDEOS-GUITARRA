@@ -15,7 +15,8 @@ CFG = dict(num=199, nombre='El dedo que hace bailar al Re', voz="Charon", rate="
 
 
 def dibujo(tp, w, h, t, ki):
-    q = int(t * 1.5) % 4
+    f = P.fase(t, TT, ("sus4", "re", "sus2", "baila"), 0.7)
+    q = f if f < 4 else int(t * 1.5) % 4
     P.tit(tp, w, ("RE", "RE SUS4", "RE", "RE SUS2")[q], AC)
     arr = [(6, "X", ROJO), (5, "X", ROJO), (4, "O", VERDE)]
     pts = [(3, 2, "1", AC), (2, 3, "3", AC)]
@@ -43,4 +44,4 @@ SPEC = P.spec(
     tarjetas=[('Hace', 'Sacalo', 'RE MAYOR Y EL', 'MEÑIQUE AL 3'), ('Sacalo', 'baila', 'LEVANTÁ EL DEDO', 'DEL TRASTE 2'), ('baila', 'suena', 'RE SUSPENDIDO:', 'RESUS4 Y RESUS2')],
     preg=('suena', '¿Te suena', 'a algún tema?'),
     lado='der', transicion='barrido', ambiente='notas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'sus4': 'apoya', 're': 'Sacalo', 'sus2': 'levanta', 'baila': 'baila'})

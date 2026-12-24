@@ -144,7 +144,7 @@ v(279,"Un consejo de guitarra en la Biblia","rojo","rock",
  [(None,129),("batalla",124),("claro",87)],[(None,"señala"),("guitarristas","susto"),("Pablo","explica"),("batalla","susto"),("distinguen","explica"),("Toca claro","festeja"),("Se entiende tu","señala")],
  [("Pablo","dice lo","SI LA TROMPETA","NO SE ENTIENDE…"),("dice lo","nadie sabe","LO MISMO CON LA","FLAUTA Y EL ARPA"),("nadie sabe","Se entiende tu","1 CORINTIOS","14:7-8")],
  ("Se entiende tu","¿Se entiende","tu rasgueo?"),"izq","fundido","luces","""
-    k = P.ida_vuelta(t, 1.1, 0.25)
+    k = P.paso(t, TT, "x")
     bien = k >= 0.5
     P.tit(tp, w, "¡A TOCAR CLARO!" if bien else "¿QUÉ DIJO?", AC if bien else (130, 110, 110), m=40)
     P.trompeta(tp, 134, 158, 0.80, (240, 186, 70), TINTA, -6 + 3 * math.sin(t * 9))
@@ -161,7 +161,7 @@ v(279,"Un consejo de guitarra en la Biblia","rojo","rock",
         if not bien:
             tp.text(x + 44, 232 + 5 * math.sin(t * 4 + i), "?", "arialblack", 40, AC)
 """,size=56,tit="La Biblia tiene un consejo para guitarristas 🎺🎸",alts=("Tocá claro: lo dice Pablo","Si no se distinguen las notas…"),
- desc="En 1 Corintios 14:7-8, Pablo usa la música como ejemplo: si la flauta o el arpa no dan notas distinguibles, nadie sabe qué se toca, y si la trompeta suena confusa, nadie se prepara para la batalla.",q="¿Se entiende tu rasgueo?",tags="#biblia #guitarra #ritmo #aprenderguitarra #curiosidadesdeguitarra")
+ desc="En 1 Corintios 14:7-8, Pablo usa la música como ejemplo: si la flauta o el arpa no dan notas distinguibles, nadie sabe qué se toca, y si la trompeta suena confusa, nadie se prepara para la batalla.",q="¿Se entiende tu rasgueo?",tags="#biblia #guitarra #ritmo #aprenderguitarra #curiosidadesdeguitarra",tt={'x': 'Toca claro'})
 
 v(280,"Lo escuchaban como a un cantante","verde","bossa",
  "¡Les encantaba escucharlo, y no le hacían ni caso! Dios le dijo a Ezequiel que, para la gente, él era como un cantante de canciones de amor: linda voz, y toca bien. Oían sus palabras, pero no cambiaban nada. ¿Te pasó con alguna letra, que recién años después la entendiste?",
