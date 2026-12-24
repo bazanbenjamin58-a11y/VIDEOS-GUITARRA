@@ -11,7 +11,7 @@ OSCURO, COLOR, CARD, TINTA, AC, _ = P.PALETAS["naranja"]
 
 CFG = dict(num=647, nombre='La guitarra hecha con fósforos', voz="Charon", rate="+0%", estilo_voz="energica",
            max_voz=17.0, max_dur=19.0, tail=1.2, sub=P.sub("naranja", 72),
-           texto='¡Hizo una guitarra con veinticinco mil fósforos! Jack Hall era un marinero inglés, y en los viajes largos juntaba los fósforos usados de toda la tripulación. Los pegó uno por uno, y armó una guitarra, mandolinas y un violín. Quedaron guardados décadas, hasta que alguien se animó a probarlos. ¿Sonaban? ¡Sonaban de verdad! Hasta los tocó Yehudi Menuhin. ¿Vos tendrías tanta paciencia?')
+           texto='¡Esta guitarra está hecha con fósforos usados! Jack Hall era un marinero inglés, y en los viajes largos juntaba los fósforos de toda la tripulación. Primero armó un violín: ¡más de dieciocho mil, pegados uno por uno! Después, la guitarra, un banjo y mandolinas. Estuvieron guardados décadas. ¿Y suenan? ¡Suenan de verdad! Hasta los tocó Yehudi Menuhin. ¿Vos tendrías tanta paciencia?')
 
 
 def dibujo(tp, w, h, t, ki):
@@ -52,26 +52,38 @@ def dibujo(tp, w, h, t, ki):
     elif k == 1:
         tp.rect(28, 82, 452, 360, fill=(120, 76, 50))
         n = P.tramo(t, TT, "p", 3.2, 3.6)
-        z = P.giro(232, 226, 1, 90)
+        z = P.giro(214, 226, 1, 90)
         L = []
-        for i in range(27):
-            x = -78 + i * 6
-            L.append((x, 34 - math.sqrt(max(0, 80 ** 2 - x * x)), 34 + math.sqrt(max(0, 80 ** 2 - x * x))))
-        for i in range(21):
-            x = -60 + i * 6
-            L.append((x, -62 - math.sqrt(max(0, 62 ** 2 - x * x)), -62 + math.sqrt(max(0, 62 ** 2 - x * x))))
-        for px_, py_, r in ((0, 34, 84), (0, -62, 66)):
+        for i in range(23):
+            x = -66 + i * 6
+            L.append((x, 40 - math.sqrt(max(0, 68 ** 2 - x * x)), 40 + math.sqrt(max(0, 68 ** 2 - x * x))))
+        for i in range(19):
+            x = -54 + i * 6
+            L.append((x, -56 - math.sqrt(max(0, 56 ** 2 - x * x)), -56 + math.sqrt(max(0, 56 ** 2 - x * x))))
+        for i in range(13):
+            x = -36 + i * 6
+            L.append((x, -34, 6))
+        for px_, py_, r in ((0, 40, 73), (0, -56, 61)):
             tp.circle(*z(px_, py_), r, fill=B)
+        tp.poly([z(-42, -40), z(42, -40), z(42, 10), z(-42, 10)], fill=B)
         for i, (x, y0, y1) in enumerate(L):
-            if n * 1.15 > i / len(L):
+            if n * 1.2 > i / len(L):
                 tp.line([z(x, y0), z(x, y1)], 4.4, ((250, 214, 146), (240, 196, 124))[i % 2])
-        tp.circle(*z(0, -24), 25, fill=(50, 30, 24), outline=(220, 60, 40), w=5)
+        for d in (-1, 1):
+            tp.line([z(d * 25, -30), z(d * 21, -22), z(d * 27, -6), z(d * 33, 10), z(d * 28, 17)], 5, (50, 30, 24))
         for i in range(5):
-            if n * 1.15 > 0.8 + i * 0.05:
-                tp.line([z(-10 + i * 5, -116), z(-10 + i * 5, -192)], 4.4, ((250, 214, 146), (240, 196, 124))[i % 2])
+            if n * 1.2 > 0.8 + i * 0.05:
+                tp.line([z(-10 + i * 5, -108), z(-10 + i * 5, -186)], 4.4, ((250, 214, 146), (240, 196, 124))[i % 2])
+        if n * 1.2 > 1:
+            tp.poly([z(-9, -20), z(9, -20), z(7, -170), z(-7, -170)], fill=(60, 36, 28))
+            tp.poly([z(-13, 60), z(13, 60), z(8, 104), z(-8, 104)], fill=(60, 36, 28))
+            tp.poly([z(-24, 22), z(24, 22), z(20, 28), z(-20, 28)], fill=(200, 60, 40), outline=B, w=2)
+            for i in range(4):
+                tp.line([z(-7 + i * 4.6, -184), z(-10 + i * 6.6, 62)], 1.6, (250, 244, 225))
+            tp.circle(*z(0, -194), 10, fill=(200, 60, 40), outline=B, w=3)
         for i in range(9):
             fosf(76 + i * 41, 352 - (i % 3) * 5, -60 + (i * 47) % 120, 38)
-        tp.text(110, 112, str(int(25000 * min(1, n * 1.15))), "arialblack", 36, (255, 226, 140))
+        tp.text(110, 112, ("%d" % int(18000 * min(1, n * 1.2))), "arialblack", 36, (255, 226, 140))
     else:
         tp.rect(28, 82, 452, 360, fill=(110, 30, 44))
         tp.poly([(200, 82), (280, 82), (356, 356), (124, 356)], fill=(150, 54, 62))
@@ -94,11 +106,11 @@ def dibujo(tp, w, h, t, ki):
 
 
 SPEC = P.spec(
-    647, "naranja", "folk", ['UNA GUITARRA', 'CON 25.000', 'FÓSFOROS'], 'Jack Hall', 'veinticinco', '¿¡DE FÓSFOROS!?',
-    fondos=[(None, 100), ('Los pego', 131), ('Sonaban', 91)],
-    poses=[(None, 'señala'), ('veinticinco', 'susto'), ('Jack Hall', 'explica'), ('Los pego', 'explica'), ('alguien se', 'susto'), ('Sonaban de', 'festeja'), ('Hasta los', 'festeja'), ('Vos tendrias', 'señala')],
+    647, "naranja", "folk", ['UNA GUITARRA', 'HECHA CON', 'FÓSFOROS'], 'Jack Hall', 'usados', '¿¡DE FÓSFOROS!?',
+    fondos=[(None, 100), ('Primero', 131), ('Y suenan', 91)],
+    poses=[(None, 'señala'), ('usados', 'susto'), ('Jack Hall', 'explica'), ('Primero', 'explica'), ('uno por uno', 'susto'), ('Suenan de', 'festeja'), ('Hasta los', 'festeja'), ('Vos tendrias', 'señala')],
     dibujo=dibujo,
-    tarjetas=[('Jack Hall', 'Los pego', 'JACK HALL,', 'MARINERO INGLÉS'), ('Los pego', 'Sonaban', 'FÓSFORO POR', 'FÓSFORO'), ('Sonaban', 'Vos tendrias', '¡Y SUENA', 'DE VERDAD!')],
+    tarjetas=[('Jack Hall', 'Primero', 'JACK HALL,', 'MARINERO INGLÉS'), ('Primero', 'Y suenan', 'VIOLÍN: MÁS DE', '18.000 FÓSFOROS'), ('Y suenan', 'Vos tendrias', '¡Y SUENAN', 'DE VERDAD!')],
     preg=('Vos tendrias', '¿Tendrías tanta', 'paciencia?'),
     lado='izq', transicion='persiana', ambiente='notas', sfx='chime')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'p': 'Los peg', 'q': 'Sonaban?'})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'p': 'Primero', 'q': 'Y suenan'})

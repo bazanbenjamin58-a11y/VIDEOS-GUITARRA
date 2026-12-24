@@ -659,5 +659,13 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 646 La música que daba vergüenza
 - 647 La guitarra hecha con fósforos
 - 648 La guitarra que viaja con pasaporte
+- 649 Por qué el Mambo es número cinco
+- 650 El primer video de MTV
+- 651 El piano con nueve teclas de más
+- 652 La música de Minecraft es historia
+- 653 El cencerro que nadie sabe quién tocó
+- 654 El canto de cancha que nació en Venezuela
+- 655 El disco que perdía plata con cada venta
+- 656 Bamboléo está hecha con dos canciones
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
