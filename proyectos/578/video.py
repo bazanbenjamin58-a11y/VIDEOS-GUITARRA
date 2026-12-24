@@ -50,7 +50,7 @@ def dibujo(tp, w, h, t, ki):
             tp.ellipse(152 + 10 * u - 4, 158 + 26 * u, 152 + 10 * u + 4, 170 + 26 * u, fill=(120, 200, 250), outline=B, w=2)
     else:
         s = math.sin(t * 5)
-        P.figura(tp, 118, 356, 1.06, (44, 48, 70), pelo=(110, 74, 46), brazos=(30, 74), codos=(112, 62), falda=None, largo=False, pant=(44, 48, 70), borde=B)
+        P.figura(tp, 118, 356, 1.06, (44, 48, 70), pelo=(110, 74, 46), brazos=(-115, 98), codos=(-5, 70), falda=None, largo=False, pant=(44, 48, 70), borde=B)
         P.trompeta(tp, 226, 172 + 2 * s, 0.86, (255, 214, 90), B, -7)
         for i in range(4):
             u = (t * 0.9 + i / 4) % 1

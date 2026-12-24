@@ -255,7 +255,7 @@ v(566,"El tema que se escribió para un solo saxo","violeta","lofi",
         tp.rect(34, 82, 446, 360, fill=(110, 40, 96))
         P.rayos(tp, 240, 220, 104, 126, 20, (150, 60, 126), t * 0.4, 12)
         s = math.sin(t * 2.6)
-        P.figura(tp, 150, 350, 1.14, (250, 170, 206), pelo=(26, 20, 24), piel=(108, 70, 50), brazos=(26, 60), codos=(60, 66), falda=None, largo=False, pant=(44, 34, 66), borde=B)
+        P.figura(tp, 150, 350, 1.14, (250, 170, 206), pelo=(26, 20, 24), piel=(108, 70, 50), brazos=(-70, 44), codos=(-10, 0), falda=None, largo=False, pant=(44, 34, 66), borde=B)
         z = P.giro(244, 230, 1.0, 12 + 4 * s)
         cu = [z(-66, -66), z(-42, -76), z(-22, -66), z(-6, -30), z(10, 40), z(28, 72), z(58, 74), z(76, 46), z(80, -4)]
         tp.line(P.suave(cu)[:-6], 27, B)

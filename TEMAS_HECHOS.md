@@ -593,5 +593,9 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 580 El himno de la Champions viene de la Biblia
 - 581 La cajita musical tiene un peine adentro
 - 582 La canción de Friends duraba 45 segundos
+- 583 La obra que su autor prohibió
+- 584 La sinfonía para pedir vacaciones
+- 585 Se enteró por el diario
+- 586 El pájaro que cantaba a Mozart
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
