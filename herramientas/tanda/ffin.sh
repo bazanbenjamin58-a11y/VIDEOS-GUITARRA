@@ -1,1 +1,1 @@
-MUESTRAS=${MU:-36} SALIDA=/home/user/videos-guitarra/fondos timeout 2400 $SC/bl/bin/python /home/user/videos-guitarra/herramientas/fondos3d.py $1 > $SC/f3/fin$1.log 2>&1; grep -E "LISTO|Error|line [0-9]+, in" $SC/f3/fin$1.log | tail -4
+MUESTRAS=${MU:-36} SALIDA=/home/user/videos-guitarra/fondos timeout 40000 nice -n 15 $SC/bl/bin/python /home/user/videos-guitarra/herramientas/fondos3d.py $1 > $SC/f3/fin$1.log 2>&1; grep -E "LISTO|Error|line [0-9]+, in" $SC/f3/fin$1.log | tail -4

@@ -141,10 +141,13 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - `herramientas/tanda/` tiene los programas y los guiones de origen. Se copian a una carpeta de trabajo (`SC`). `cab.py` define `v(...)`: un video por llamada
   (guion, gancho de 3 renglones, fondos, poses, tarjetas y el dibujo). `arma.sh` escribe los `proyectos/NN/` y los textos.
 - Orden: `valida.py` (palabras clave, orden de tarjetas, momentos `tt`) → `dib.py` (dibujos sin voz, `T=1.0,3.6` elige los segundos) → `cola_voz.sh` → `tj.sh nombre NN NN…` (hoja con 5
-  cuadros de cada video, ya con voz y fondos) → `suma.py NN…` los aprueba → `render3.py` (de a dos; renderiza lo aprobado, revisa y nivela a −15 LUFS) → `vis.sh` (hoja de lo terminado) →
-  subir → `cola.py NN:posición` (nuevos) o `cambia.py NN` (cambia el link de uno que ya está en la cola) → `commitea.sh`.
+  cuadros de cada video, ya con voz y fondos) → `suma.py NN…` los aprueba → `render3.py` (el archivo `paralelo` dice cuántos a la vez: 4 en una máquina de 4 núcleos, unos 60-70 por hora; usa `fin2.sh`: renderiza, revisa y nivela a −15 LUFS) → `vis.sh` (hoja de lo terminado) →
+  subir (`media_upload` de a 15-20 archivos por pedido) → `acomoda.py NN…` (nuevos al final, bíblicos separados) o `cola.py NN:posición` o `cambia.py NN` (cambia el link de uno que ya está en la cola) → `commitea.sh`.
 - **El dibujo sigue a la voz.** Si cambia de estado (antes/después, paso 1-2-3, dos personajes), no lo dejes girar por reloj: `P.fase(t, TT, ("b", "c"))`, `P.paso(t, TT, "x")` o
   `P.tramo(...)` de `practica.py`, con los momentos en `tt={"x": "palabra o frase"}` al final de `v(...)`. Sin voz van rotando, para la vista previa.
+- `CAPAS=<carpeta>` guarda las capas de cada fondo ya separadas (6,5 GB) y acelera mucho. Con Blender a la vez: `echo 0 > /proc/sys/kernel/sched_autogroup_enabled`, para que `nice` valga entre procesos.
+- `busca.py "palabra|otra"` busca un tema en todos los guiones: correlo con cada tema y mirá lo que encuentra ANTES de escribir. `caps.py` arma los textos, `ver.py NN` muestra el guion, `ata.py` lo edita.
+- Personas: `P.figura(...)` (brazos y codos en grados; devuelve las dos manos para apoyar el objeto ahí) y `P.lira(...)`. `P.suave` devuelve una curva cerrada. En `P.notas`, la altura menor va de 124 para abajo, si no tapan el título.
 - `VIDEOS_ANIMADOS=<carpeta>` cambia dónde salen los videos (los de una tanda van fuera del repositorio). Un video tarda unos 3-5 minutos con el compositor `rapido.py`
   (se usa solo si el SPEC tiene `acabado=True` y `vivo=True`; `LENTO=1` usa el viejo).
 - Guion de 38 a 53 palabras. Gancho: hasta 16 letras por renglón. La primera tarjeta arranca en la palabra `hasta` o después, y el sello (`err`) antes.
@@ -159,7 +162,11 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Manejo del perfil y criterios de publicación: ver `ESTRATEGIA.md`.
 - Ya publicados en Drive ("Vídeos listos"): 6-11, 14, 15, 22, 24, 26-30, 36-47 y 101-103.
 - Hechos con este motor: 1-5, 12, 13, 16-21, 23, 25, 31-35 y 48 (en `listos/`).
-- Los próximos van del **#488** en adelante (#49-#178 hechos; #179-#487 con guion, dibujo y texto listos: la voz está si existe su `gemini_*.pcm`, y el video si su link está en `cola_publicacion.json`).
+- **Producción frenada por el usuario el 2026-12-24** («ya no hagas mas videos son suficientes por el momento»): no hacer videos, voces ni escenas nuevas hasta que lo pida. La cola se sigue publicando sola.
+- Para retomar: `herramientas/tanda/por_renderizar.txt` (166 con voz y tarjetas aprobadas, falta el video; 95 esperan una escena 3D: 132, 134, 135, 137-147 y 158, en el orden de `cola3d.txt`);
+  sin voz: 329, 330, 365, 416, 449, 450, 495, 496 y 514-717 (el 666 no existe). El 718-721 son borradores con detalles del dibujo por corregir (719: brazo fuera del cuadro; 720: guitarra encima del título;
+  721: texto del rollo encimado y 66 palabras). El próximo número libre es el **#722**. `python3 herramientas/tanda/listos.py` muestra el estado (usa la carpeta de trabajo `SC`).
+- Antes de grabar la voz: confirmar en la web el #708 (Queen y Peter Gabriel con la LM-1), el #712 (apretar las cuerdas sube la nota) y el #715 (18 millones); corregir en el #696 la nota sobre el mástil y la bandera griega.
   Los viejos de la cola (#50-#149) se rehicieron con fondos 3D: vale el link de la cola, no el MP4 de `listos/`. Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
 
 ## Créditos

@@ -18,7 +18,7 @@ print(*f[:8])
 P
 )
   [ -z "$L" ] && { echo "TODAS"; break; }
-  timeout 900 $SC/wh/bin/python herramientas/voz_lote.py $L > $SC/voz/ult.txt 2>&1; r=$?
+  timeout 1800 $SC/wh/bin/python herramientas/voz_lote.py $L > $SC/voz/ult.txt 2>&1; r=$?
   date -u +%H:%M; cat $SC/voz/ult.txt
   grep -oE "^  [0-9]+: NO SE" $SC/voz/ult.txt | grep -oE "[0-9]+" >> $SC/voz/malos.txt
   [ $r = 3 ] && { echo "SIN CUPO"; break; }
