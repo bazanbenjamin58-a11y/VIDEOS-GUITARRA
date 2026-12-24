@@ -16,7 +16,7 @@ CFG = dict(num=245, nombre='El instrumento que se afina cantando una fruta', voz
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "CAM - BUR - PIN - TÓN", AC)
-    i = int(t * 1.7) % 4
+    i = P.fase(t, TT, ("b", "c", "d"), 0.6) if not TT or t < TT["e"] else P.fase(t, TT, ("f", "g", "h")) if t < TT["h"] + 0.8 else int(t * 1.7) % 4
     u = (t * 1.7) % 1
     for j, (s, n_) in enumerate((("CAM", "LA"), ("BUR", "RE"), ("PIN", "FA#"), ("TÓN", "SI"))):
         x = 98 + j * 74
@@ -44,4 +44,4 @@ SPEC = P.spec(
     tarjetas=[('cuatro venezolano', 'Son La', 'CUATRO CUERDAS:', 'CUATRO SÍLABAS'), ('Son La', 'En Venezuela', 'LA - RE', 'FA# - SI'), ('En Venezuela', 'frase', 'CAMBUR PINTÓN:', 'BANANA CASI MADURA')],
     preg=('frase', '¿Qué frase le', 'pondrías a la tuya?'),
     lado='der', transicion='persiana', ambiente='hojas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'bur', 'c': 'pin', 'd': 'ton', 'e': 'Son La', 'f': ('Re', 0, 'exact'), 'g': ('Fa', 0, 'exact'), 'h': ('Si', 0, 'exact')})

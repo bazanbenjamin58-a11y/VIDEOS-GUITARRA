@@ -31,7 +31,7 @@ v(392,"La radio nació cantando en Nochebuena","azul","epica",
     tp.poly([(28, 362)] + [(28 + i * 13, 340 + 4 * math.sin(i * 0.8 + t * 3)) for i in range(20)] + [(275, 362)], fill=(24, 72, 134))
     tp.poly([(106, 196), (136, 196), (120, 226)], fill=WHITE)
     tp.rect(44, 126, 216, 200, fill=WHITE, r=16)
-    if t % 4.4 > 1.8:
+    if P.paso(t, TT, "x") > 0.5:
         for j in range(3):
             P.nota(tp, 78 + j * 50, 180 + 7 * math.sin(t * 6 + j * 2), 0.74, (214, 60, 50))
     else:
@@ -41,7 +41,7 @@ v(392,"La radio nació cantando en Nochebuena","azul","epica",
             tp.rect(x, 158, x + L, 170, fill=(30, 60, 150) if (t * 6) % 7 > j else (204, 212, 230), r=5)
             x += L + 11
 """,size=66,sfx="magia",tit="La primera música en la radio… ¡fue en Nochebuena! 📻🎻",alts=("El violín que asustó a los barcos","Nochebuena de 1906: la radio cantó"),
- desc="Según contó el propio Reginald Fessenden, la Nochebuena de 1906 transmitió desde Brant Rock, Massachusetts: un disco, Oh santa noche en violín y un pasaje de Lucas 2. Los historiadores todavía lo discuten, porque no quedó registro de los barcos.",q="¿Qué escuchás esta noche?",tags="#nochebuena #navidad #radio #historiadelamusica #curiosidadesdeguitarra")
+ desc="Según contó el propio Reginald Fessenden, la Nochebuena de 1906 transmitió desde Brant Rock, Massachusetts: un disco, Oh santa noche en violín y un pasaje de Lucas 2. Los historiadores todavía lo discuten, porque no quedó registro de los barcos.",q="¿Qué escuchás esta noche?",tags="#nochebuena #navidad #radio #historiadelamusica #curiosidadesdeguitarra",tt={'x': 'de golpe'})
 
 v(393,"El riff que nació medio dormido","naranja","rock",
  "¡El riff más famoso de los Rolling Stones nació medio dormido! Keith Richards guardaba un grabador al lado de la cama. A la mañana siguiente, la cinta estaba terminada. La rebobinó, y ahí estaba el riff de Satisfaction… ¡y después, sus ronquidos! ¿Vos grabás tus ideas?",

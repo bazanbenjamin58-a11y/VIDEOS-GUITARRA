@@ -83,7 +83,7 @@ def pide(textos):
                 print(f"   {m}: {e.code} {'cupo del día' if 'PerDay' in det else det[:90]!r}", flush=True)
                 agotados += e.code == 429
                 break
-            except (KeyError, IndexError, TimeoutError, urllib.error.URLError) as e:
+            except (KeyError, IndexError, TimeoutError, ConnectionError, urllib.error.URLError) as e:
                 motivo = (r.get("candidates") or [{}])[0].get("finishReason", r.get("promptFeedback")) if isinstance(e, (KeyError, IndexError)) else ""
                 print(f"   {m}: sin audio ({type(e).__name__} {motivo})", flush=True)
                 if motivo == "SAFETY":      # el filtro se confunde con alguna palabra: repetir igual gasta cupo, prueba el modelo que sigue

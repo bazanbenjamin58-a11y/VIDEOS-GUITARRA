@@ -15,7 +15,7 @@ CFG = dict(num=251, nombre='La sinfonía de la renuncia', voz="Charon", rate="+0
 
 
 def dibujo(tp, w, h, t, ki):
-    u = (t * 0.27) % 1
+    u = max(0, min(0.9, 0.54 * (t - TT["a"]) / (TT["q"] - TT["a"]))) if TT else (t * 0.27) % 1
     n = max(2, 6 - int(u * 7.5))
     P.tit(tp, w, "QUEDAN %d" % n if n > 2 else "ADIÓS, HAYDN" if False else "QUEDAN 2", COLOR)
     cols = ((190, 60, 60), (70, 110, 180), (80, 150, 90), (200, 140, 50), (140, 80, 160), (60, 150, 160))
@@ -55,4 +55,4 @@ SPEC = P.spec(
     tarjetas=[('principe', 'Entonces', 'NO LOS DEJABAN', 'VOLVER A CASA'), ('Entonces', 'Quedaron', 'APAGAN LA VELA', 'Y SE VAN'), ('Quedaron', 'harias', 'QUEDAN DOS VIOLINES', 'Y SILENCIO')],
     preg=('harias', '¿Se lo harías', 'a tu jefe?'),
     lado='izq', transicion='fundido', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'Entonces', 'q': 'Quedaron'})

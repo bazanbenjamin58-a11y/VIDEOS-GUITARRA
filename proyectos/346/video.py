@@ -28,7 +28,7 @@ def dibujo(tp, w, h, t, ki):
     tp.circle(x, y, 17, fill=(255, 246, 214))
     tp.poly([(30, 356), (30, 316), (78, 282), (126, 316), (126, 356)], fill=(110, 72, 46), outline=oro, w=4)
     tp.poly([(54, 356), (54, 324), (102, 324), (102, 356)], fill=(255, 226, 140))
-    n = int(t * 1.5) % 4
+    n = P.fase(t, TT, ("b", "c", "d"), 0.7)
     for i, (a, b) in enumerate((("MARÍA", "1:46"), ("ZACARÍAS", "1:68"), ("ÁNGELES", "2:14"), ("SIMEÓN", "2:29"))):
         y0 = 126 + i * 60
         on = i == n
@@ -46,4 +46,4 @@ SPEC = P.spec(
     tarjetas=[('La de Maria', 'La de los', 'MARÍA Y', 'ZACARÍAS'), ('La de los', 'Y la de', 'LOS ÁNGELES', 'Y LOS PASTORES'), ('Y la de', 'Cual', 'SIMEÓN: ME VOY', 'EN PAZ')],
     preg=('Cual', '¿Cuál leerías', 'esta noche?'),
     lado='izq', transicion='fundido', ambiente='luces', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'La de Zacarias', 'c': 'La de los', 'd': 'Y la de'})

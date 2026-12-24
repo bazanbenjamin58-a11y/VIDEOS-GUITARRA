@@ -16,7 +16,7 @@ CFG = dict(num=244, nombre='La orquesta hecha de basura', voz="Charon", rate="+0
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "LATA + CAÑO + TENEDOR", COLOR)
-    k = P.ida_vuelta(t, 0.7, 0.6)
+    k = P.paso(t, TT, "x", dur=1.0)
     e = 1 - k
     f = P.giro(150 - 40 * e, 222, 1, 0)
     tp.rect(*f(-92, -72), *f(92, 72), fill=(196, 202, 212), outline=WHITE, w=4, r=10)
@@ -25,14 +25,14 @@ def dibujo(tp, w, h, t, ki):
     for x in (-80, -66, 66, 80):
         tp.line([f(x, -70), f(x, 70)], 3, (150, 158, 170))
     tp.circle(*f(48, 0), 25, fill=(30, 30, 34), outline=(255, 230, 170), w=5)
-    x0 = 242 + 60 * e
+    x0 = 242 + 28 * e
     y0 = 222 - 70 * e
     tp.rect(x0, y0 - 14, x0 + 176, y0 + 14, fill=(176, 116, 62), outline=WHITE, w=4, r=4)
     for i in range(5):
         tp.line([(x0 + 24 + i * 24, y0 - 12), (x0 + 24 + i * 24, y0 + 12)], 3, (230, 230, 235))
     for i, c in enumerate(((60, 150, 230), (250, 200, 60), (80, 190, 110), (230, 80, 70))):
         a = x0 + 126 + (i % 2) * 34
-        b = y0 + (-28 if i < 2 else 28) + (90 if i >= 2 else -56) * e
+        b = y0 + (-28 if i < 2 else 28) + (90 if i >= 2 else -14) * e
         q = t * 3 * e + i
         tp.circle(a, b, 14, fill=c, outline=WHITE, w=3)
         tp.line([(a - 7 * math.cos(q), b - 7 * math.sin(q)), (a + 7 * math.cos(q), b + 7 * math.sin(q))], 3, WHITE)
@@ -56,4 +56,4 @@ SPEC = P.spec(
     tarjetas=[('Cateura', 'arma', 'CATEURA,', 'PARAGUAY'), ('arma', 'Metallica', 'LATAS, CAÑOS', 'Y TAPITAS'), ('Metallica', 'harias', 'TOCARON CON', 'METALLICA')],
     preg=('harias', '¿Con qué harías', 'una guitarra?'),
     lado='izq', transicion='circulo', ambiente='luces')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Los arma'})

@@ -4,7 +4,7 @@ v(250,"Bach caminó 400 kilómetros","turquesa","folk",
  [(None,85),("organista",108),("volvio",101)],[(None,"señala"),("musico","susto"),("Bach","explica"),("pie","explica"),("gusto","festeja"),("volvio","susto"),("Por quien","señala")],
  [("Bach","pie","BACH, 20 AÑOS:","4 SEMANAS DE PERMISO"),("pie","gusto","A PIE HASTA","LÜBECK"),("gusto","Por quien","VOLVIÓ","TRES MESES TARDE")],
  ("Por quien","¿Por quién","caminarías tanto?"),"der","barrido","hojas","""
-    u = (t * 0.19) % 1
+    u = min(0.99, 0.893 * t / TT["x"]) if TT else (t * 0.19) % 1
     km = int(400 * min(1, u * 1.12))
     P.tit(tp, w, "%d KM" % km if km < 400 else "¡400 KM!", AC)
     tp.poly([(40, 300), (110, 236), (180, 276), (262, 220), (340, 270), (440, 232), (440, 300)], fill=(196, 226, 214))
@@ -41,7 +41,7 @@ v(250,"Bach caminó 400 kilómetros","turquesa","folk",
         tp.circle(x + c, y + d, r, fill=(246, 244, 238), outline=(200, 196, 188), w=2)
     tp.circle(x + 13, y - 119, 2.8, fill=TINTA)
 """,size=60,tit="Caminó 400 km para escuchar a un músico 🚶🎶",alts=("El viaje más loco de Bach","Pidió 4 semanas y volvió 3 meses tarde"),
- desc="En 1705, con 20 años, Johann Sebastian Bach caminó unos 400 km hasta Lübeck para escuchar al organista Dietrich Buxtehude. Tenía permiso por cuatro semanas y se quedó como tres meses más.",q="¿Por quién caminarías tanto vos?",tags="#bach #musicaclasica #musica #historiadelamusica #curiosidadesdeguitarra")
+ desc="En 1705, con 20 años, Johann Sebastian Bach caminó unos 400 km hasta Lübeck para escuchar al organista Dietrich Buxtehude. Tenía permiso por cuatro semanas y se quedó como tres meses más.",q="¿Por quién caminarías tanto vos?",tags="#bach #musicaclasica #musica #historiadelamusica #curiosidadesdeguitarra",tt={'x': 'Buxtehude'})
 
 v(251,"La sinfonía de la renuncia","oro","vals",
  "¡Esta sinfonía termina con los músicos yéndose! El príncipe no los dejaba volver a casa con sus familias. Entonces Haydn escribió un final donde cada uno termina su parte, apaga la vela y se va. Quedaron dos violines solos. ¡El príncipe entendió la indirecta! ¿Se lo harías a tu jefe?",
@@ -49,7 +49,7 @@ v(251,"La sinfonía de la renuncia","oro","vals",
  [(None,132),("Haydn",91),("indirecta",100)],[(None,"señala"),("yendose","susto"),("principe","explica"),("Haydn","explica"),("Quedaron","susto"),("indirecta","festeja"),("jefe","señala")],
  [("principe","Entonces","NO LOS DEJABAN","VOLVER A CASA"),("Entonces","Quedaron","APAGAN LA VELA","Y SE VAN"),("Quedaron","harias","QUEDAN DOS VIOLINES","Y SILENCIO")],
  ("harias","¿Se lo harías","a tu jefe?"),"izq","fundido","luces","""
-    u = (t * 0.27) % 1
+    u = max(0, min(0.9, 0.54 * (t - TT["a"]) / (TT["q"] - TT["a"]))) if TT else (t * 0.27) % 1
     n = max(2, 6 - int(u * 7.5))
     P.tit(tp, w, "QUEDAN %d" % n if n > 2 else "ADIÓS, HAYDN" if False else "QUEDAN 2", COLOR)
     cols = ((190, 60, 60), (70, 110, 180), (80, 150, 90), (200, 140, 50), (140, 80, 160), (60, 150, 160))
@@ -80,7 +80,7 @@ v(251,"La sinfonía de la renuncia","oro","vals",
             tp.ellipse(x + 44 - 6, y - 70 - 16 * k, x + 44 + 6, y - 64, fill=(255, 170, 50))
             tp.ellipse(x + 44 - 3, y - 70 - 7 * k, x + 44 + 3, y - 65, fill=(255, 244, 180))
 """,size=58,tit="La sinfonía donde los músicos se van 🕯️🚪",alts=("La indirecta más elegante de la historia","Haydn y la sinfonía de los adioses"),
- desc="En 1772 los músicos del príncipe Esterházy llevaban meses sin ver a sus familias. Haydn escribió la sinfonía de Los Adioses: al final cada uno apaga su vela y se va, hasta que quedan dos violines. Al otro día los dejaron volver.",q="¿Se lo harías a tu jefe?",tags="#haydn #musicaclasica #violin #historiadelamusica #curiosidadesdeguitarra")
+ desc="En 1772 los músicos del príncipe Esterházy llevaban meses sin ver a sus familias. Haydn escribió la sinfonía de Los Adioses: al final cada uno apaga su vela y se va, hasta que quedan dos violines. Al otro día los dejaron volver.",q="¿Se lo harías a tu jefe?",tags="#haydn #musicaclasica #violin #historiadelamusica #curiosidadesdeguitarra",tt={'a': 'Entonces', 'q': 'Quedaron'})
 
 v(252,"Lo dieron vuelta para que viera los aplausos","rojo","epica",
  "¡Lo tuvieron que dar vuelta para que viera los aplausos! En el estreno de la Novena, Beethoven ya estaba sordo. La sala explotó, y él seguía mirando a la orquesta. Una cantante lo tomó del brazo, y lo giró hacia la gente. No los escuchaba… pero los vio. ¿Ya tocaste para público?",
@@ -303,7 +303,8 @@ v(258,"Las vacas que dan más leche con música","verde","bossa",
  [(None,110),("universidad",111),("relaja",121)],[(None,"señala"),("lenta","festeja"),("midieron","explica"),("tranquilos","explica"),("nada","susto"),("relaja","festeja"),("tocarias","señala")],
  [("midieron","rapidos","CON TEMAS LENTOS:","HASTA +3 %"),("rapidos","idea","CON TEMAS RÁPIDOS:","NADA"),("idea","tocarias","RELAJADA","DA MÁS LECHE")],
  ("tocarias","¿Qué tema les","tocarías vos?"),"der","fundido","hojas","""
-    P.tit(tp, w, "+3 % DE LECHE", AC)
+    r = P.paso(t, TT, "r", "s") > 0.5
+    P.tit(tp, w, "+0 % DE LECHE" if r else "+3 % DE LECHE", ROJO if r else AC)
     tp.poly([(22, 362), (22, 316), (140, 300), (300, 306), (458, 296), (458, 362)], fill=(150, 206, 110))
     b = 3 * math.sin(t * 2.2)
     bl, ne, ro = (250, 248, 242), (40, 36, 40), (244, 170, 170)
@@ -329,16 +330,16 @@ v(258,"Las vacas que dan más leche con música","verde","bossa",
         tp.arc(hx + d * 14, hy - 8, 7, 200, 340, 4, TINTA)
         tp.rect(hx + d * 38 - 9, hy - 20, hx + d * 38 + 9, hy + 14, fill=(226, 60, 70), outline=TINTA, w=3, r=8)
     tp.arc(hx, hy - 12, 42, 196, 344, 8, (226, 60, 70))
-    P.notas(tp, t, 384, 444, 200, 92, 2, AC, 0.8)
-    n = (t * 0.3) % 1
+    P.notas(tp, t * (3 if r else 1), 384, 444, 200, 92, 2, ROJO if r else AC, 0.8)
+    n = 0.25 if r else (t * 0.3) % 1
     tp.poly([(366, 256), (448, 256), (438, 340), (376, 340)], fill=(196, 206, 216), outline=TINTA, w=5)
     y = 334 - 66 * n
     e = (y - 256) / 84 * 10
     tp.poly([(369 + e, y), (445 - e, y), (436, 336), (378, 336)], fill=(255, 255, 252))
     tp.arc(407, 256, 40, 180, 360, 5, TINTA)
-    tp.text(407, 306, "+3%", "arialblack", 24, AC)
+    tp.text(407, 306, "+0%" if r else "+3%", "arialblack", 24, ROJO if r else AC)
 """,size=60,tit="Las vacas dan más leche con música lenta 🐄🎶",alts=("El experimento de las vacas y la música","¿Qué le tocarías a una vaca?"),
- desc="En 2001, psicólogos de la Universidad de Leicester midieron que las vacas daban hasta un 3 % más de leche con música lenta que con música rápida. Es un estudio puntual, pero quedó en la historia.",q="¿Qué tema les tocarías vos?",tags="#guitarra #musica #vacas #ciencia #curiosidadesdeguitarra")
+ desc="En 2001, psicólogos de la Universidad de Leicester midieron que las vacas daban hasta un 3 % más de leche con música lenta que con música rápida. Es un estudio puntual, pero quedó en la historia.",q="¿Qué tema les tocarías vos?",tags="#guitarra #musica #vacas #ciencia #curiosidadesdeguitarra",tt={'r': 'Con temas rapidos', 's': 'La idea'})
 
 v(259,"A los perros les gusta el reggae","naranja","reggae",
  "¡A los perros les gusta el reggae! En la universidad de Glasgow les pusieron distintos estilos a los perros de un refugio, y les midieron el corazón. Con reggae y rock suave se relajaban más que con los otros. Probalo con el tuyo: tocale lento y suave. ¿Qué hace tu perro cuando tocás?",

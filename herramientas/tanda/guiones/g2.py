@@ -17,7 +17,7 @@ v(346,"Las cuatro canciones de la Navidad","cian","vals",
     tp.circle(x, y, 17, fill=(255, 246, 214))
     tp.poly([(30, 356), (30, 316), (78, 282), (126, 316), (126, 356)], fill=(110, 72, 46), outline=oro, w=4)
     tp.poly([(54, 356), (54, 324), (102, 324), (102, 356)], fill=(255, 226, 140))
-    n = int(t * 1.5) % 4
+    n = P.fase(t, TT, ("b", "c", "d"), 0.7)
     for i, (a, b) in enumerate((("MARÍA", "1:46"), ("ZACARÍAS", "1:68"), ("ÁNGELES", "2:14"), ("SIMEÓN", "2:29"))):
         y0 = 126 + i * 60
         on = i == n
@@ -26,7 +26,7 @@ v(346,"Las cuatro canciones de la Navidad","cian","vals",
         tp.text(280, y0 + 25, a, "arialblack", 26, WHITE if on else (190, 206, 220))
         tp.text(406, y0 + 25, b, "arialblack", 20, oro)
 """,size=74,sfx="magia",tit="La Navidad tiene cuatro canciones 🌟🎶",alts=("María, Zacarías, los ángeles y Simeón","La banda sonora de la primera Navidad"),
- desc="En los capítulos 1 y 2 de Lucas hay cuatro cánticos: el de María (1:46-55), el de Zacarías (1:68-79), el de los ángeles (2:14) y el de Simeón (2:29-32).",q="¿Cuál leerías esta noche?",tags="#navidad #biblia #lucas #musica #curiosidadesdeguitarra")
+ desc="En los capítulos 1 y 2 de Lucas hay cuatro cánticos: el de María (1:46-55), el de Zacarías (1:68-79), el de los ángeles (2:14) y el de Simeón (2:29-32).",q="¿Cuál leerías esta noche?",tags="#navidad #biblia #lucas #musica #curiosidadesdeguitarra",tt={'b': 'La de Zacarias', 'c': 'La de los', 'd': 'Y la de'})
 
 v(347,"La canción para el mejor amigo","lacre","folk",
  "¡David le escribió una canción a su mejor amigo, y mandó que todo su pueblo la aprendiera! Jonatán había muerto en la batalla, y David lloró cantando. Muchos la llaman El canto del arco, porque nombra el arco de Jonatán. ¿A qué amigo le escribirías una canción vos?",

@@ -15,7 +15,8 @@ CFG = dict(num=258, nombre='Las vacas que dan más leche con música', voz="Char
 
 
 def dibujo(tp, w, h, t, ki):
-    P.tit(tp, w, "+3 % DE LECHE", AC)
+    r = P.paso(t, TT, "r", "s") > 0.5
+    P.tit(tp, w, "+0 % DE LECHE" if r else "+3 % DE LECHE", ROJO if r else AC)
     tp.poly([(22, 362), (22, 316), (140, 300), (300, 306), (458, 296), (458, 362)], fill=(150, 206, 110))
     b = 3 * math.sin(t * 2.2)
     bl, ne, ro = (250, 248, 242), (40, 36, 40), (244, 170, 170)
@@ -41,14 +42,14 @@ def dibujo(tp, w, h, t, ki):
         tp.arc(hx + d * 14, hy - 8, 7, 200, 340, 4, TINTA)
         tp.rect(hx + d * 38 - 9, hy - 20, hx + d * 38 + 9, hy + 14, fill=(226, 60, 70), outline=TINTA, w=3, r=8)
     tp.arc(hx, hy - 12, 42, 196, 344, 8, (226, 60, 70))
-    P.notas(tp, t, 384, 444, 200, 92, 2, AC, 0.8)
-    n = (t * 0.3) % 1
+    P.notas(tp, t * (3 if r else 1), 384, 444, 200, 92, 2, ROJO if r else AC, 0.8)
+    n = 0.25 if r else (t * 0.3) % 1
     tp.poly([(366, 256), (448, 256), (438, 340), (376, 340)], fill=(196, 206, 216), outline=TINTA, w=5)
     y = 334 - 66 * n
     e = (y - 256) / 84 * 10
     tp.poly([(369 + e, y), (445 - e, y), (436, 336), (378, 336)], fill=(255, 255, 252))
     tp.arc(407, 256, 40, 180, 360, 5, TINTA)
-    tp.text(407, 306, "+3%", "arialblack", 24, AC)
+    tp.text(407, 306, "+0%" if r else "+3%", "arialblack", 24, ROJO if r else AC)
 
 
 SPEC = P.spec(
@@ -59,4 +60,4 @@ SPEC = P.spec(
     tarjetas=[('midieron', 'rapidos', 'CON TEMAS LENTOS:', 'HASTA +3 %'), ('rapidos', 'idea', 'CON TEMAS RÁPIDOS:', 'NADA'), ('idea', 'tocarias', 'RELAJADA', 'DA MÁS LECHE')],
     preg=('tocarias', '¿Qué tema les', 'tocarías vos?'),
     lado='der', transicion='fundido', ambiente='hojas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'r': 'Con temas rapidos', 's': 'La idea'})

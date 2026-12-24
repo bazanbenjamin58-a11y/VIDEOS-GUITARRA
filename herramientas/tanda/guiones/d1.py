@@ -184,7 +184,7 @@ v(244,"La orquesta hecha de basura","lima","pop",
  [("Cateura","arma","CATEURA,","PARAGUAY"),("arma","Metallica","LATAS, CAÑOS","Y TAPITAS"),("Metallica","harias","TOCARON CON","METALLICA")],
  ("harias","¿Con qué harías","una guitarra?"),"izq","circulo","luces","""
     P.tit(tp, w, "LATA + CAÑO + TENEDOR", COLOR)
-    k = P.ida_vuelta(t, 0.7, 0.6)
+    k = P.paso(t, TT, "x", dur=1.0)
     e = 1 - k
     f = P.giro(150 - 40 * e, 222, 1, 0)
     tp.rect(*f(-92, -72), *f(92, 72), fill=(196, 202, 212), outline=WHITE, w=4, r=10)
@@ -193,14 +193,14 @@ v(244,"La orquesta hecha de basura","lima","pop",
     for x in (-80, -66, 66, 80):
         tp.line([f(x, -70), f(x, 70)], 3, (150, 158, 170))
     tp.circle(*f(48, 0), 25, fill=(30, 30, 34), outline=(255, 230, 170), w=5)
-    x0 = 242 + 60 * e
+    x0 = 242 + 28 * e
     y0 = 222 - 70 * e
     tp.rect(x0, y0 - 14, x0 + 176, y0 + 14, fill=(176, 116, 62), outline=WHITE, w=4, r=4)
     for i in range(5):
         tp.line([(x0 + 24 + i * 24, y0 - 12), (x0 + 24 + i * 24, y0 + 12)], 3, (230, 230, 235))
     for i, c in enumerate(((60, 150, 230), (250, 200, 60), (80, 190, 110), (230, 80, 70))):
         a = x0 + 126 + (i % 2) * 34
-        b = y0 + (-28 if i < 2 else 28) + (90 if i >= 2 else -56) * e
+        b = y0 + (-28 if i < 2 else 28) + (90 if i >= 2 else -14) * e
         q = t * 3 * e + i
         tp.circle(a, b, 14, fill=c, outline=WHITE, w=3)
         tp.line([(a - 7 * math.cos(q), b - 7 * math.sin(q)), (a + 7 * math.cos(q), b + 7 * math.sin(q))], 3, WHITE)
@@ -215,7 +215,7 @@ v(244,"La orquesta hecha de basura","lima","pop",
         P.notas(tp, t, 90, 380, 190, 90, 4, COLOR)
     tp.text(240, 334, "¡SUENA!" if k > 0.95 else "ARMANDO…", "arialblack", 34, COLOR)
 """,size=62,tit="Esta guitarra era basura ♻️🎸",alts=("La orquesta reciclada de Cateura","Del basural a tocar con Metallica"),
- desc="En Cateura, junto al basural de Asunción, los chicos tocan instrumentos hechos con latas, caños, tenedores y tapitas. La Orquesta de Reciclados, que dirige Favio Chávez, llegó a abrir shows de Metallica.",q="¿Vos con qué harías una guitarra?",tags="#guitarra #cateura #paraguay #reciclaje #curiosidadesdeguitarra")
+ desc="En Cateura, junto al basural de Asunción, los chicos tocan instrumentos hechos con latas, caños, tenedores y tapitas. La Orquesta de Reciclados, que dirige Favio Chávez, llegó a abrir shows de Metallica.",q="¿Vos con qué harías una guitarra?",tags="#guitarra #cateura #paraguay #reciclaje #curiosidadesdeguitarra",tt={'x': 'Los arma'})
 
 v(245,"El instrumento que se afina cantando una fruta","turquesa","vals",
  "¡Este instrumento se afina cantando una fruta! Es el cuatro venezolano, y sus cuatro cuerdas se cantan así: cam, bur, pin, tón. Son La, Re, Fa sostenido y Si. En Venezuela, un cambur pintón es una banana a medio madurar. ¿Qué frase le pondrías a tu guitarra?",
@@ -224,7 +224,7 @@ v(245,"El instrumento que se afina cantando una fruta","turquesa","vals",
  [("cuatro venezolano","Son La","CUATRO CUERDAS:","CUATRO SÍLABAS"),("Son La","En Venezuela","LA - RE","FA# - SI"),("En Venezuela","frase","CAMBUR PINTÓN:","BANANA CASI MADURA")],
  ("frase","¿Qué frase le","pondrías a la tuya?"),"der","persiana","hojas","""
     P.tit(tp, w, "CAM - BUR - PIN - TÓN", AC)
-    i = int(t * 1.7) % 4
+    i = P.fase(t, TT, ("b", "c", "d"), 0.6) if not TT or t < TT["e"] else P.fase(t, TT, ("f", "g", "h")) if t < TT["h"] + 0.8 else int(t * 1.7) % 4
     u = (t * 1.7) % 1
     for j, (s, n_) in enumerate((("CAM", "LA"), ("BUR", "RE"), ("PIN", "FA#"), ("TÓN", "SI"))):
         x = 98 + j * 74
@@ -243,7 +243,7 @@ v(245,"El instrumento que se afina cantando una fruta","turquesa","vals",
     tp.poly([f(-6, -88), f(8, -90), f(8, -70), f(-3, -66)], fill=(120, 150, 50), outline=TINTA, w=3)
     tp.poly([f(-4, 66), f(5, 70), f(2, 80), f(-7, 78)], fill=(90, 66, 30))
 """,size=60,tit="Se afina cantando una fruta 🍌🎶",alts=("Cam-bur-pin-tón: el cuatro venezolano","El truco para afinar un cuatro"),
- desc="El cuatro venezolano se afina La - Re - Fa sostenido - Si, y para acordarse se canta cam-bur-pin-tón. Cambur es banana, y pintón, que está a medio madurar.",q="¿Qué frase le pondrías a tu guitarra?",tags="#cuatrovenezolano #venezuela #guitarra #afinacion #curiosidadesdeguitarra")
+ desc="El cuatro venezolano se afina La - Re - Fa sostenido - Si, y para acordarse se canta cam-bur-pin-tón. Cambur es banana, y pintón, que está a medio madurar.",q="¿Qué frase le pondrías a tu guitarra?",tags="#cuatrovenezolano #venezuela #guitarra #afinacion #curiosidadesdeguitarra",tt={'b': 'bur', 'c': 'pin', 'd': 'ton', 'e': 'Son La', 'f': ('Re', 0, 'exact'), 'g': ('Fa', 0, 'exact'), 'h': ('Si', 0, 'exact')})
 
 v(246,"El no que salvó a Piazzolla","pizarra","milonga",
  "¡Un no de su papá le salvó la vida a Piazzolla! Tenía catorce años y vivía en Nueva York. Gardel lo escuchó tocar el bandoneón, y lo invitó a su gira. El papá dijo que era muy chico. Poco después, el avión de Gardel se estrelló en Medellín. ¿Conocías esta historia?",

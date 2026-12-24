@@ -42,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
     tp.poly([(28, 362)] + [(28 + i * 13, 340 + 4 * math.sin(i * 0.8 + t * 3)) for i in range(20)] + [(275, 362)], fill=(24, 72, 134))
     tp.poly([(106, 196), (136, 196), (120, 226)], fill=WHITE)
     tp.rect(44, 126, 216, 200, fill=WHITE, r=16)
-    if t % 4.4 > 1.8:
+    if P.paso(t, TT, "x") > 0.5:
         for j in range(3):
             P.nota(tp, 78 + j * 50, 180 + 7 * math.sin(t * 6 + j * 2), 0.74, (214, 60, 50))
     else:
@@ -61,4 +61,4 @@ SPEC = P.spec(
     tarjetas=[('Reginald', 'golpe', 'LOS BARCOS ESPERABAN', 'PUNTOS Y RAYAS'), ('golpe', 'leyo', '¡UN VIOLÍN!', 'OH SANTA NOCHE'), ('leyo', 'Vos', 'Y LEYÓ LA BIBLIA:', 'LUCAS 2:14')],
     preg=('Vos', '¿Qué escuchás', 'esta noche?'),
     lado='izq', transicion='fundido', ambiente='luces', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'de golpe'})

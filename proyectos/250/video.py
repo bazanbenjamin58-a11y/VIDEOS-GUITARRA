@@ -15,7 +15,7 @@ CFG = dict(num=250, nombre='Bach caminó 400 kilómetros', voz="Charon", rate="+
 
 
 def dibujo(tp, w, h, t, ki):
-    u = (t * 0.19) % 1
+    u = min(0.99, 0.893 * t / TT["x"]) if TT else (t * 0.19) % 1
     km = int(400 * min(1, u * 1.12))
     P.tit(tp, w, "%d KM" % km if km < 400 else "¡400 KM!", AC)
     tp.poly([(40, 300), (110, 236), (180, 276), (262, 220), (340, 270), (440, 232), (440, 300)], fill=(196, 226, 214))
@@ -61,4 +61,4 @@ SPEC = P.spec(
     tarjetas=[('Bach', 'pie', 'BACH, 20 AÑOS:', '4 SEMANAS DE PERMISO'), ('pie', 'gusto', 'A PIE HASTA', 'LÜBECK'), ('gusto', 'Por quien', 'VOLVIÓ', 'TRES MESES TARDE')],
     preg=('Por quien', '¿Por quién', 'caminarías tanto?'),
     lado='der', transicion='barrido', ambiente='hojas')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'Buxtehude'})
