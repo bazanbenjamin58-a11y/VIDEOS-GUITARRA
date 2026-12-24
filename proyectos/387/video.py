@@ -17,6 +17,8 @@ CFG = dict(num=387, nombre='El bajo perdido de McCartney', voz="Charon", rate="+
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "¿DÓNDE ESTÁ?", AC)
     a = 1972 + int(min(1, (t % 4.4) / 3.0) * 51)
+    if TT:
+        a = 1961 if t < TT["r"] - 0.1 else 1972 + int(51 * max(0, min(1, (t - TT["r"] - 0.9) / max(0.5, TT["f"] - TT["r"] - 1.0))))
     listo = a >= 2023
     tp.poly([(24, 356), (24, 190), (240, 84), (456, 190), (456, 356)], fill=(74, 50, 34))
     for x0, x1 in ((24, 240), (456, 240)):
@@ -60,4 +62,4 @@ SPEC = P.spec(
     tarjetas=[('Lo compro', 'Se lo robaron', 'HAMBURGO, 1961:', '30 LIBRAS'), ('Se lo robaron', 'Hicieron', 'ROBADO EN', '1972'), ('Hicieron', 'Que perdiste', 'APARECIÓ EN', 'UN ALTILLO')],
     preg=('Que perdiste', '¿Qué querés', 'recuperar vos?'),
     lado='izq', transicion='persiana', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'r': 'mil novecientos', 'f': 'y aparecio'})

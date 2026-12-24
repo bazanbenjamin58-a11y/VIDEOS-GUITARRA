@@ -546,5 +546,13 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 533 Faltó el bajista y ella hizo historia
 - 534 Una persona que canta dos notas a la vez
 - 535 La kalimba tiene más de mil años de historia
+- 536 La flor de la canela era una lavandera
+- 537 Amanda y Manuel existieron de verdad
+- 538 El serrucho que canta
+- 539 El instrumento que es un dragón
+- 540 Setenta y una generaciones con la misma música
+- 541 El Ave María que nació en una cueva
+- 542 Por qué el piano tiene 88 teclas
+- 543 El trombón gigante de cartón
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

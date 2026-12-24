@@ -16,6 +16,8 @@ CFG = dict(num=417, nombre='El hit que fracasó dos veces', voz="Charon", rate="
 
 def dibujo(tp, w, h, t, ki):
     c = t % 4.8
+    if TT:
+        c = min(t % 2.4, 1.19) if t < TT["b"] - 0.1 else min(1.3 + t - TT["b"], 2.09) if t < TT["c"] - 0.1 else min(2.2 + t - TT["c"], 4.7)
     n = 0 if c < 1.2 else 1 if c < 2.1 else 2
     P.tit(tp, w, "INTENTO %d" % (n + 1), AC)
     B, gr = (30, 28, 40), (120, 120, 128)
@@ -66,4 +68,4 @@ SPEC = P.spec(
     tarjetas=[('primera', 'regrabaron', 'PRIMER INTENTO:', '300 DISCOS'), ('regrabaron', 'tercera', 'SEGUNDO INTENTO:', 'NADA'), ('tercera', 'Vos', 'EL VIDEO DIBUJADO:', '¡NÚMERO 1!')],
     preg=('Vos', '¿Cuántas veces', 'lo intentás?'),
     lado='der', transicion='persiana', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'b': 'regrabaron', 'c': 'tercera'})

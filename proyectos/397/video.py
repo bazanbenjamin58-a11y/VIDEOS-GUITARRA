@@ -46,6 +46,8 @@ def dibujo(tp, w, h, t, ki):
     for j in range(3):
         tp.line([f(34 + 4 * j, -8 + 6 * j), g(6 + 5 * j, 12 + 9 * j)], 2, (226, 230, 238))
     n = min(1.0, ((t * 0.3) % 1.4))
+    if TT:
+        n = 1 if t < TT["d"] - 0.1 else max(0, min(1, (t - TT["s"]) / max(0.4, TT["m"] - TT["s"])))
     tp.rect(44, 310, 436, 322, fill=(214, 222, 236), r=6)
     tp.rect(44, 310, 52 + 384 * n, 322, fill=ROJO, r=6)
     tp.text(240, 345, "{:,} VISTAS".format(int(1000000 * n)).replace(",", "."), "arialblack", 29, TINTA)
@@ -59,4 +61,4 @@ SPEC = P.spec(
     tarjetas=[('Dave', 'Entonces', 'RECLAMÓ MESES:', 'LE DIJERON QUE NO'), ('Entonces', 'millon', 'ESCRIBIÓ UNA CANCIÓN', 'Y LA SUBIÓ'), ('millon', 'Te paso', '1 MILLÓN DE VISTAS', 'EN 4 DÍAS')],
     preg=('Te paso', '¿Te pasó', 'algo así?'),
     lado='der', transicion='barrido', ambiente='notas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'d': 'Dave', 's': 'la subio', 'm': 'millon'})

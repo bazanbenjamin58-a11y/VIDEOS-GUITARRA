@@ -17,7 +17,7 @@ CFG = dict(num=408, nombre='La guitarra que le robó las efes al violín', voz="
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "LE ROBÓ LAS EFES", AC, m=40)
     B, mad = (58, 32, 16), (206, 128, 58)
-    u = P.ida_vuelta(t, 0.9, 0.7)
+    u = max(P.paso(t, TT, "v", "l", 0.7), P.paso(t, TT, "e", dur=0.7))
 
     def efe(x, y, s, d, col, ang=0):
         f = P.giro(x, y, s, ang)
@@ -68,4 +68,4 @@ SPEC = P.spec(
     tarjetas=[('Lloyd', 'copio', 'LLOYD LOAR QUERÍA', 'MÁS SONIDO'), ('copio', 'Nacio', 'TAPA CURVADA Y', 'DOS EFES'), ('Nacio', 'Preferis', 'GIBSON L-5,', 'AÑO 1922')],
     preg=('Preferis', '¿Redondo', 'o efe?'),
     lado='izq', transicion='fundido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'v': 'violin', 'l': 'trabajaba', 'e': 'copio'})

@@ -16,12 +16,12 @@ CFG = dict(num=382, nombre='Cantar y tocar sin trabarte', voz="Charon", rate="+0
 
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "DE A UNA CAPA", AC)
-    v = (t * 0.62) % 1.6
+    listo = not TT or t < TT["a"] - 0.25
     capas = (((160, 96, 60), "1  RITMO"), ((250, 176, 90), "2  TARAREO"), ((255, 226, 236), "3  LETRA"))
     tp.ellipse(76, 326, 404, 358, fill=(206, 214, 220), outline=TINTA, w=4)
     tp.rect(222, 344, 258, 358, fill=(206, 214, 220))
     for i, (c, s) in enumerate(capas):
-        u = max(0, min(1, (v - 0.3 * i) / 0.24))
+        u = 1 if listo else max(0, min(1, (t - TT["abc"[i]] + 0.1) / 0.35))
         if u <= 0:
             continue
         a = 138 - i * 20
@@ -32,7 +32,7 @@ def dibujo(tp, w, h, t, ki):
         for k in range(int(a * 2 // 24)):
             tp.circle(240 - a + 14 + k * 24, y - 55, 8, fill=(255, 250, 244))
         tp.text(240, y - 25, s, "arialblack", 28, TINTA if i else WHITE)
-    if v > 0.92:
+    if listo or t > TT["c"] + 0.3:
         y = 330 - 3 * 62 + 4
         for d in (-34, 0, 34):
             tp.rect(240 + d - 5, y - 30, 240 + d + 5, y, fill=((226, 60, 80), (70, 140, 220), (90, 180, 90))[(d + 34) // 34], outline=TINTA, w=2)
@@ -50,4 +50,4 @@ SPEC = P.spec(
     tarjetas=[('Es normal', 'Despues', '1. EL RITMO,', 'SIN PENSAR'), ('Despues', 'Recien', '2. TARAREÁ,', 'SIN LETRA'), ('Recien', 'Que cancion', '3. SUMÁ LAS', 'PALABRAS')],
     preg=('Que cancion', '¿Qué canción', 'querés cantar?'),
     lado='der', transicion='circulo', ambiente='hojas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'Primero', 'b': 'Despues', 'c': 'Recien'})

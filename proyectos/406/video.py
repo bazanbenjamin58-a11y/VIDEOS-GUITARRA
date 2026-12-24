@@ -17,8 +17,10 @@ CFG = dict(num=406, nombre='El pedal que vale más que tu guitarra', voz="Charon
 def dibujo(tp, w, h, t, ki):
     P.tit(tp, w, "¿ORO? NO, UN PEDAL", AC, m=38)
     B, oro = (34, 24, 10), (226, 176, 62)
-    u = (t % 3.6) / 3.6
-    precio = int(230 + 4800 * smooth(min(1, max(0, (u - 0.15) / 0.55))))
+    sube, cae = t % 3.6 - 0.54, t % 3.6 - 0.18
+    if TT:
+        sube, cae = t - 0.2 if t < TT["l"] - 0.1 else t - TT["p"] + 0.1, t - TT["r"] + 0.1
+    precio = int(230 + 4800 * smooth(min(1, max(0, sube / 1.4))))
     P.rayos(tp, 160, 224, 128, 146, 16, (120, 94, 40), t, 7)
     tp.rect(72, 92, 248, 358, fill=oro, outline=B, w=5, r=12)
     tp.rect(82, 102, 238, 348, outline=(250, 216, 120), w=3, r=8)
@@ -40,7 +42,7 @@ def dibujo(tp, w, h, t, ki):
         tp.line([(294, y), (330 + 20 * (i % 3), y), (346 + 20 * (i % 3), y + 12), (436, y + 12)], 3, (150, 214, 130))
     for x, y in ((312, 124), (372, 150), (414, 118), (330, 186), (420, 190)):
         tp.rect(x - 12, y - 7, x + 12, y + 7, fill=(214, 170, 110), outline=B, w=2, r=3)
-    k = smooth(min(1, max(0, (u - 0.05) / 0.4)))
+    k = smooth(min(1, max(0, cae / 1.3)))
     Y = 92 + 122 * k
     if k > 0.02:
         tp.poly([(284, 92), (446, 92)] + [(446 - i * 13.5, Y - 7 + 10 * math.sin(i * 1.6 + 1)) if Y > 112 else (446 - i * 13.5, Y) for i in range(13)], fill=(18, 16, 20))
@@ -61,4 +63,4 @@ SPEC = P.spec(
     tarjetas=[('llama', 'resina', 'KLON CENTAUR: SE', 'HICIERON 8.000'), ('resina', 'precio', 'CIRCUITO TAPADO', 'CON RESINA NEGRA'), ('precio', 'Vos', 'HOY CUESTA MÁS DE', '5.000 DÓLARES')],
     preg=('Vos', '¿Cuánto', 'pagarías vos?'),
     lado='izq', transicion='circulo', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'l': 'llama', 'r': 'resina', 'p': 'precio'})
