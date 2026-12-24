@@ -778,7 +778,8 @@ class Subs:
                     if sc < best:
                         best, bl = sc, [g[:cut], g[cut:]]
                 lines = bl
-            out.append(dict(lines=lines, t0=self.words[g[0]]["t0"], ids=g))
+            largo = max(sum(wl[k] for k in ln) + sp * (len(ln) - 1) for ln in lines)
+            out.append(dict(lines=lines, t0=self.words[g[0]]["t0"], ids=g, esc=min(1, (c["maxw"] + 60) / largo)))  # renglón muy largo: letra más chica
         for i in range(len(out)):
             out[i]["t1"] = out[i + 1]["t0"] if i + 1 < len(out) else 99
         return out
@@ -792,10 +793,11 @@ class Subs:
         if pg is None:
             return
         d = ImageDraw.Draw(img, "RGBA")
-        f = font(c["font"], c["size"], c["index"])
-        sp = f.getlength(" ") + c["stroke"] * 0.8 + c["size"] * c["pop"] * 1.5
+        tam = c["size"] * pg["esc"]
+        f = font(c["font"], tam, c["index"])
+        sp = f.getlength(" ") + c["stroke"] * 0.8 + tam * c["pop"] * 1.5
         asc, desc = f.getmetrics()
-        lh = c["size"] * c["line_h"]
+        lh = tam * c["line_h"]
         nl = len(pg["lines"])
         y0 = c["y"] - (nl - 1) * lh / 2
         appear = clamp((t - pg["t0"] + 0.05) / 0.12)
@@ -833,7 +835,7 @@ class Subs:
             if active and c["hi_box"]:
                 d.rounded_rectangle((x - 12, yy - asc * 0.62, x + wd + 12, yy + asc * 0.62), radius=14, fill=c["hi_box"])
             if sc != 1.0:
-                ff = font(c["font"], c["size"] * sc, c["index"])
+                ff = font(c["font"], tam * sc, c["index"])
             else:
                 ff = f
             if c["shadow"]:

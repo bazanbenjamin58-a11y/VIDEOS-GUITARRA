@@ -158,14 +158,15 @@ def error(ctx, t, img):
     size = 120 if len(txt) <= 7 else 104
     tw = font("arialblack", size).getbbox(txt)
     tw = tw[2] - tw[0]
-    ancho = int(min(900, max(640, tw + 90)))          # el sello crece con el texto (hasta 900 px)
+    ancho = int(min(700, max(560, tw + 90)))          # crece con el texto, sin llegar a tapar la cara del personaje
     size = min(size, size * (ancho - 70) / max(1, tw))  # y si igual no entra, achica la letra
+    lado = 1 if ctx.SPEC.get("pos_x", 250) < 540 else -1
 
     def fn(tp, w, h):
         tp.rect(0, 0, w, h, fill=sc_col + (255,), outline=WHITE + (255,), w=10, r=22)
         tp.rect(16, 16, w - 16, h - 16, outline=WHITE + (255,), w=4, r=14)
         tp.text(w / 2, h / 2 + 4, txt, "arialblack", size, WHITE + (255,))
-    sticker(img, max(560, ancho / 2 + 40), 840, ancho, 190, 9, sc, fn)
+    sticker(img, 540 + 165 * lado, 835, ancho, max(150, int(size * 1.5) + 34), 7 * lado, sc, fn)
 
 
 def draw_subs(ctx, t, img, subs):

@@ -29,7 +29,7 @@ def dibujo(tp, w, h, t, ki):
     if u < 0.65:
         tp.circle(xm, y - 24, 22, fill=(236, 188, 150), outline=TINTA, w=4)
     else:
-        r = 30 + 90 * (u - 0.65)
+        r = 30 + 42 * (u - 0.65)
         for j in range(8):
             q = math.radians(j * 45 + 20)
             tp.line([(xm + r * math.cos(q), y + r * 0.8 * math.sin(q)), (xm + (r + 20) * math.cos(q), y + (r + 20) * 0.8 * math.sin(q))], 6, (255, 205, 60))

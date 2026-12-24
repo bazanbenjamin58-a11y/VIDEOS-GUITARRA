@@ -28,8 +28,8 @@ def trompetas(tp, w, h, t, ki):
                     outline=TINTA, w=2)
             tp.circle(x - 30, y, 4, fill=TINTA)
     for j in range(3):
-        r = 30 + ((t * 110 + j * 40) % 120)
-        tp.arc(w / 2, h - 30, r, 205, 335, 4, TERRA)
+        r = 50 + ((t * 100 + j * 36) % 108)
+        tp.arc(w / 2, h - 34, r, 215, 325, 4, TERRA)
     tp.text(w / 2, h - 30, "COMO UNA SOLA", "arialblack", 32, TINTA)
 
 

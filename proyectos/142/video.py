@@ -19,7 +19,7 @@ def dibujo(tp, w, h, t, ki):
     s, d = 6 - paso // 4, paso % 4 + 1
     tp.text(w / 2, 46, "LA ARAÑA", "arialblack", 44, AC)
     cols = ((225, 45, 55), (240, 140, 30), (45, 175, 85), (30, 110, 220))
-    P.mastil(tp, w, [(s, f, str(f), cols[f - 1]) for f in range(1, d + 1)], TINTA, primero=1, trastes=4)
+    P.mastil(tp, w, [(s, f, str(f), cols[f - 1]) for f in range(1, d + 1)], TINTA, primero=1, trastes=4, y0=98, dy=34)
     tp.text(w / 2, 354, f"CUERDA {s}", "arialblack", 28, TINTA)
 
 

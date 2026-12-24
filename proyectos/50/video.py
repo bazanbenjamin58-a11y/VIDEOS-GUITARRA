@@ -22,11 +22,11 @@ CFG = dict(num=50, nombre="Hendrix tocaba al revés", voz="Charon", rate="+2%", 
 
 def giro(tp, w, h, t, ki):
     k = smooth(ramp(t, TT["vuelta"] - 0.2, 0.9))
-    tp.text(w / 2, 46, "ERA ZURDO", "arialblack", 46, WHITE)
     ang = -90 + 180 * k
     sc = 0.66 * (0.4 + 0.6 * abs(math.sin(math.radians(ang))))
     bx = w / 2 + 190 * (1 - 2 * k) * abs(math.sin(math.radians(ang)))
-    guitar(tp, bx, h / 2 + 30, sc, ang, "crema")
+    guitar(tp, bx, h / 2 + 34, sc * 0.94, ang, "crema")
+    tp.text(w / 2, 46, "ERA ZURDO", "arialblack", 46, WHITE, stroke=6, stroke_fill=(24, 24, 32))
     lab, col = ("DE DIESTRO", (170, 170, 185)) if k < 0.5 else ("DADA VUELTA", YEL)
     tp.text(w / 2, h - 36, lab, "arialblack", 36, col)
 

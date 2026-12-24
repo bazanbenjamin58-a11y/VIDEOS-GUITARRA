@@ -199,7 +199,7 @@ def fondo_tarjeta(tp, w, h):
     if est == "neon":
         tp.rect(-8, -8, w + 8, h + 8, outline=bor + (90,), w=12, r=40)
         tp.rect(0, 0, w, h, fill=fill, outline=bor, w=6, r=34)
-        tp.rect(10, 10, w - 10, h - 10, outline=bor + (120,), w=2, r=26)
+        tp.rect(10, 10, w - 10, h - 10, outline=mix(fill, bor, 0.47), w=2, r=26)
     elif est == "cuaderno":
         tp.rect(0, 0, w, h, fill=fill, outline=bor, w=6, r=20)
         y = 52
@@ -212,10 +212,10 @@ def fondo_tarjeta(tp, w, h):
     elif est == "pizarra":
         tp.rect(0, 0, w, h, fill=bor + (255,), r=20)
         tp.rect(14, 14, w - 14, h - 14, fill=fill, r=10)
-        tp.rect(14, 14, w - 14, h - 14, outline=(0, 0, 0, 60), w=4, r=10)
+        tp.rect(14, 14, w - 14, h - 14, outline=mix(fill, (0, 0, 0), 0.28), w=4, r=10)  # colores llenos: uno transparente deja ver el fondo
     elif est == "pergamino":
         tp.rect(0, 0, w, h, fill=fill, outline=bor, w=5, r=12)
-        tp.rect(12, 12, w - 12, h - 12, outline=bor + (140,), w=2, r=6)
+        tp.rect(12, 12, w - 12, h - 12, outline=mix(fill, bor, 0.55), w=2, r=6)
     else:
         tp.rect(0, 0, w, h, fill=fill, outline=bor, w=6, r=34)
 

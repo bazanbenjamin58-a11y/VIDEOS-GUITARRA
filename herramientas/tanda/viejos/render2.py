@@ -6,6 +6,7 @@ visto = {}
 def fin(n):
     if visto.get(n): return True
     g = glob.glob(f'{R}fondos/fondo_{n:02d}_*.jpg')
+    if n >= 78 and not os.path.exists(f'{R}fondos/prof/prof_{n:02d}.png'): return False
     try: visto[n] = bool(g) and Image.open(g[0]).size == (1080, 1920) and time.time() - os.path.getmtime(g[0]) > 5
     except Exception: visto[n] = False
     return visto[n]

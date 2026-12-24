@@ -17,11 +17,11 @@ CFG = dict(num=77, nombre="La banda de 4000 músicos", voz="Charon", rate="+0%",
 def multitud(tp, w, h, t, ki):
     n = int(4000 * smooth(ramp(t, 0.0, 0.8)))
     tp.text(w / 2, 52, f"{n:,}".replace(",", "."), "arialblack", 64, TERRA)
-    for f in range(5):
+    for f in range(4):
         for c in range(9):
             x = 40 + c * 50 + (f % 2) * 25
-            y = 130 + f * 52 + 4 * math.sin(t * 8 + c + f)
-            if (f * 9 + c) / 45 <= n / 4000:
+            y = 126 + f * 54 + 4 * math.sin(t * 8 + c + f)
+            if (f * 9 + c) / 36 <= n / 4000:
                 tp.circle(x, y, 13, fill=(235, 190, 150), outline=TINTA, w=3)
                 tp.rect(x - 14, y + 12, x + 14, y + 34, fill=(240, 235, 220) if (c + f) % 3 else DORADO, r=5)
     tp.text(w / 2, h - 30, "MÚSICOS", "arialblack", 36, TINTA)

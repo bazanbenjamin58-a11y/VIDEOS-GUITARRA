@@ -18,7 +18,7 @@ CFG = dict(num=99, nombre="Colgaron las arpas en los árboles", voz="Charon", ra
 
 
 def arpas(tp, w, h, t, ki):
-    tp.line([(w / 2, h - 20), (w / 2, 90)], 18, MADERA)
+    tp.line([(w / 2, h - 74), (w / 2, 90)], 18, MADERA)
     tp.line([(w / 2, 150), (90, 70)], 10, MADERA)
     tp.line([(w / 2, 150), (w - 90, 70)], 10, MADERA)
     for j, x in enumerate((140, w - 140)):

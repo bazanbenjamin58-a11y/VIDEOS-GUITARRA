@@ -38,7 +38,7 @@ def etapas(tp, w, h, t, ki):
         kk = pop(t, TT[k] - 0.1, 0.35)
         if kk <= 0:
             continue
-        y = 110 + i * 76
+        y = 106 + i * 68
         col = YEL if i == 3 else TIZA
         tp.circle(54, y, 24 * kk, fill=NAR)
         tp.text(54, y, str(i + 1), "arialblack", 28 * kk, VERDE_P)

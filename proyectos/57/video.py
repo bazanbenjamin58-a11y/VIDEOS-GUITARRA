@@ -23,9 +23,8 @@ def tres(tp, w, h, t, ki):
     cols = ("crema", "electrica", "crema")
     tp.text(w / 2, 50, "3 VIEJAS = 1", "arialblack", 48, NAVY)
     for j, c in enumerate(cols):
-        x0 = w * (0.2 + 0.3 * j)
-        x = x0 + (w / 2 - x0) * k
-        guitar(tp, x, h / 2 + 30, 0.5, -90 + (j - 1) * 14 * (1 - k), c)
+        # tres guitarras acostadas, una sobre otra, que se juntan en una sola
+        guitar(tp, w / 2 + 75, h / 2 + 22 + (j - 1) * 92 * (1 - k), 0.42 + 0.08 * k, -90 + (j - 1) * 5 * (1 - k), c)
     if k > 0.95:
         tp.text(w / 2, h - 40, "CASI US$ 1 MILLÓN", "arialblack", 38, VERDE)
 
