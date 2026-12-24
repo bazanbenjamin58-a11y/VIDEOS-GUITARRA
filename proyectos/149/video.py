@@ -30,7 +30,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     149, "verde", "pop", ['WAY MAKER NO', 'NACIÓ DONDE', 'VOS CREÉS'], 'escribio', 'nacio', '¡DE NIGERIA!',
-    fondos=[(None, 76), ('escribio', 31), ('Billboard', 26)],
+    fondos=[(None, 160), ('escribio', 87), ('Billboard', 103)],
     poses=[(None, 'señala'), ('nacio', 'susto'), ('escribio', 'explica'), ('numero', 'festeja'), ('primera', 'explica'), (('iglesia', 0, 'exact'), 'señala')],
     dibujo=dibujo,
     tarjetas=[('escribio', 'numero', 'LA ESCRIBIÓ SINACH', 'CANTANTE NIGERIANA'), ('numero', 'primera', 'NÚMERO UNO', 'DE COMPOSITORES'), ('primera', ('iglesia', 0, 'exact'), 'LA PRIMERA PERSONA', 'DE ÁFRICA EN LOGRARLO')],

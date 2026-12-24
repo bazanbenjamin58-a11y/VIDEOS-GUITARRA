@@ -22,7 +22,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     111, "pizarra", "lofi", ['SI SABÉS MI MAYOR', 'YA SABÉS', 'LA MENOR'], 'misma', 'menor', '¡YA LO SABÉS!',
-    fondos=[(None, 59), ('Bajas', 61)],
+    fondos=[(None, 98), ('Bajas', 92)],
     poses=[(None, 'señala'), ('menor', 'festeja'), ('misma', 'explica'), ('Bajas', 'explica'), ('precio', 'festeja'), ('cuenta', 'señala')],
     dibujo=dibujo,
     tarjetas=[('misma', 'Bajas', 'LA MISMA FORMA', 'LOS MISMOS DEDOS'), ('Bajas', 'precio', 'BAJÁS TODO', 'UNA CUERDA'), ('precio', 'cuenta', '2 ACORDES', 'POR EL PRECIO DE 1')],

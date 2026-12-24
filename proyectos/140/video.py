@@ -41,7 +41,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     140, "violeta", "blues", ['TU GUITARRA', 'PUEDE LLORAR', 'ASÍ'], 'bend', 'estirando', '¡ESTIRALA!',
-    fondos=[(None, 63), ('bend', 58), ('secreto', 32)],
+    fondos=[(None, 83), ('bend', 102), ('secreto', 91)],
     poses=[(None, 'señala'), ('estirando', 'festeja'), ('Empujala', 'explica'), ('secreto', 'explica'), ('antes', 'festeja'), ('afinados', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Empujala', 'secreto', 'EMPUJÁ EN EL 7', 'QUE SUENE COMO EL 9'), ('secreto', 'antes', 'TRES DEDOS JUNTOS', 'NO UNO SOLO'), ('antes', 'afinados', 'PRIMERO TOCÁ EL 9', 'Y ESCUCHALO')],

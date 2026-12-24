@@ -31,7 +31,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     144, "rojo", "rock", ['SU GUITARRA', 'SALIÓ DE UNA', 'CHIMENEA'], 'adolescente', 'chimenea', '¡UNA CHIMENEA!',
-    fondos=[(None, 72), ('palanca', 10), ('Queen', 31)],
+    fondos=[(None, 101), ('palanca', 96), ('Queen', 103)],
     poses=[(None, 'señala'), ('chimenea', 'susto'), ('adolescente', 'explica'), ('palanca', 'explica'), ('Queen', 'festeja'), ('armarias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('adolescente', 'palanca', 'LA ARMÓ CON SU PAPÁ', 'MADERA DE CHIMENEA'), ('palanca', 'Queen', 'RESORTES DE MOTO', 'Y AGUJA DE TEJER'), ('Queen', 'armarias', 'CON ESA GUITARRA', 'TOCÓ EN QUEEN')],

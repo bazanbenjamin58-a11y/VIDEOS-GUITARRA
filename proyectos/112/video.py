@@ -28,7 +28,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     112, "cian", "rock", ['1 MINUTO POR DÍA', 'PARA CAMBIAR', 'MEJOR DE ACORDE'], 'Elegi', 'mejoran', '¡RETO!',
-    fondos=[(None, 68), ('reloj', 63)],
+    fondos=[(None, 146), ('reloj', 97)],
     poses=[(None, 'señala'), ('mejoran', 'festeja'), ('Elegi', 'explica'), ('reloj', 'explica'), ('Anota', 'piensa'), ('haces', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Elegi', 'reloj', 'ELEGÍ', '2 ACORDES'), ('reloj', 'Anota', 'CONTÁ LOS CAMBIOS', 'QUE SALEN LIMPIOS'), ('Anota', 'haces', 'ANOTÁ EL NÚMERO', 'Y MAÑANA SUPERALO')],

@@ -28,7 +28,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     147, "pizarra", "folk", ['TIENE UN AGUJERO', 'Y NO LA CAMBIA', 'POR NADA'], 'Trigger', 'cambia', '¡NI LOCO!',
-    fondos=[(None, 59), ('compro', 18), ('tocar', 69)],
+    fondos=[(None, 130), ('compro', 106), ('tocar', 93)],
     poses=[(None, 'señala'), ('cambia', 'susto'), ('Trigger', 'explica'), ('compro', 'explica'), ('tocar', 'explica'), ('mandarias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Trigger', 'compro', 'SE LLAMA TRIGGER', 'Y ES DE WILLIE NELSON'), ('compro', 'tocar', 'LA COMPRÓ SIN VERLA', 'POR 750 DÓLARES'), ('tocar', 'mandarias', 'MÁS DE 50 AÑOS', 'GASTANDO LA MADERA')],

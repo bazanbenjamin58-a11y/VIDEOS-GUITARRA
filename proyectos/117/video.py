@@ -33,7 +33,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     117, "pizarra", "folk", ['UN SOLO RITMO', 'PARA MUCHÍSIMAS', 'CANCIONES'], ('abajo', 0), 'muchisimas', '¡UNO SOLO!',
-    fondos=[(None, 61), ('secreto', 59)],
+    fondos=[(None, 121), ('secreto', 85)],
     poses=[(None, 'señala'), ('muchisimas', 'festeja'), (('abajo', 0), 'explica'), ('secreto', 'explica'), ('Empeza', 'festeja'), ('probarias', 'señala')],
     dibujo=dibujo,
     tarjetas=[(('abajo', 0), 'secreto', 'ABAJO, ABAJO, ARRIBA', 'ARRIBA, ABAJO, ARRIBA'), ('secreto', 'Empeza', 'EL SECRETO:', 'LA MANO NUNCA FRENA'), ('Empeza', 'probarias', 'EMPEZÁ LENTO', 'Y REPETILO')],

@@ -32,7 +32,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     116, "azul", "pop", ['CON ESTE DIBUJO', 'LEÉS CUALQUIER', 'ACORDE'], 'paradas', 'cualquier', '¡CUALQUIERA!',
-    fondos=[(None, 70), ('puntos', 67)],
+    fondos=[(None, 107), ('puntos', 99)],
     poses=[(None, 'señala'), ('cualquier', 'festeja'), ('paradas', 'explica'), ('puntos', 'explica'), ('equis', 'encoge'), ('leias', 'señala')],
     dibujo=dibujo,
     tarjetas=[('paradas', 'puntos', 'PARADAS: CUERDAS', 'ACOSTADAS: TRASTES'), ('puntos', 'equis', 'LOS PUNTOS', 'SON TUS DEDOS'), ('equis', 'leias', 'X = NO SE TOCA', 'O = AL AIRE')],

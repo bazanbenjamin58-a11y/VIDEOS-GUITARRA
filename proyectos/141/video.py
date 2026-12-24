@@ -28,7 +28,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     141, "pizarra", "blues", ['CON 3 ACORDES', 'TOCÁS UN MONTÓN', 'DE BLUES'], 'vuelta', 'monton', '¡SOLO TRES!',
-    fondos=[(None, 71), ('Cuatro', 73), ('cerras', 67)],
+    fondos=[(None, 83), ('Cuatro', 161), ('cerras', 89)],
     poses=[(None, 'señala'), ('monton', 'festeja'), ('Cuatro', 'explica'), ('vuelve', 'festeja'), ('animas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Cuatro', 'cerras', '4 DE LA, 2 DE RE', '2 DE LA'), ('cerras', 'vuelve', 'CERRÁS CON', 'MI, RE, LA, MI'), ('vuelve', 'animas', 'SON 12 COMPASES', 'Y VUELVE A EMPEZAR')],

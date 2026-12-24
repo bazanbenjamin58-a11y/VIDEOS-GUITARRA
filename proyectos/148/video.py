@@ -27,7 +27,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     148, "rojo", "rock", ['UN ÍCONO DEL ROCK', 'POR 130', 'DÓLARES'], 'armo', 'treinta', '¡130 DÓLARES!',
-    fondos=[(None, 77), ('cuerpo', 11), ('dicen', 33)],
+    fondos=[(None, 88), ('cuerpo', 96), ('dicen', 103)],
     poses=[(None, 'señala'), ('treinta', 'susto'), ('armo', 'explica'), ('pinto', 'explica'), ('dicen', 'festeja'), ('Cuanto', 'señala')],
     dibujo=dibujo,
     tarjetas=[('armo', 'pinto', 'CUERPO: 50 DÓLARES', 'MÁSTIL: 80 DÓLARES'), ('pinto', 'dicen', 'LA PINTÓ ÉL MISMO', 'CON CINTA Y AEROSOL'), ('dicen', 'Cuanto', 'LE DICEN', 'FRANKENSTEIN')],

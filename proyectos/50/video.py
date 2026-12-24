@@ -63,6 +63,7 @@ def lista(tp, w, h, t, ki):
 
 
 SPEC = dict(
+    acabado=True,
     num=50,
     musica="rock",
     tema=dict(barra=NEGRO, num=ROJO, num_txt=WHITE, gancho_borde=NEGRO, card=(26, 24, 32), borde=ROJO, tinta=WHITE,
@@ -72,7 +73,8 @@ SPEC = dict(
     error=("Verdad", 1),
     sello=("¡VERDAD!", VERDE),
     sello_sfx="chime",
-    fondos=[(None, 31), ("Stratocaster", 32), ("Asi", 33)],
+    fondos=[(None, 86), ("Stratocaster", 88), ("Asi", 103)],
+    vivo=True, transicion="barrido", ambiente="luces",
     poses=[(("Verdad", 1), "festeja"), ("zurdo", "explica"), ("cuerdas", "señala_arriba"), ("Asi", "explica"),
            ("microfono", "brazos_arriba"), ("Mandaselo", "señala")],
     toca=[(None, ("Verdad", 1), "crema")],

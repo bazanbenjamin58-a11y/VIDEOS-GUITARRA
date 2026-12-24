@@ -23,7 +23,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     121, "verde", "blues", ['CON 5 NOTAS', 'PODÉS IMPROVISAR', '¡UN SOLO!'], 'pentatonica', 'improvisar', '¡5 NOTAS!',
-    fondos=[(None, 69), ('traste', 65)],
+    fondos=[(None, 89), ('traste', 87)],
     poses=[(None, 'señala'), ('improvisar', 'festeja'), ('pentatonica', 'explica'), ('traste', 'explica'), ('base', 'festeja'), ('improvisaste', 'señala')],
     dibujo=dibujo,
     tarjetas=[('pentatonica', 'traste', 'SE LLAMA ESCALA', 'PENTATÓNICA'), ('traste', 'base', 'TRASTE 5', '2 NOTAS POR CUERDA'), ('base', 'improvisaste', 'PONÉ UNA BASE', 'Y JUGÁ')],

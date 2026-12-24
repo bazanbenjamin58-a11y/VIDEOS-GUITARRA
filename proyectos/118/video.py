@@ -33,7 +33,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     118, "rojo", "rock", ['SE TE TRABA LA PÚA', 'MOSTRÁS MUCHA', 'PUNTA'], 'costado', 'demasiada', '¡MUCHA!',
-    fondos=[(None, 64), ('asomen', 62)],
+    fondos=[(None, 99), ('asomen', 120)],
     poses=[(None, 'encoge'), ('demasiada', 'susto'), ('costado', 'explica'), ('asomen', 'explica'), ('firme', 'festeja'), ('dejas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('costado', 'asomen', 'SOBRE EL ÍNDICE', 'TAPADA CON EL PULGAR'), ('asomen', 'firme', 'QUE ASOMEN', 'UNOS MILÍMETROS'), ('firme', 'dejas', 'FIRME', 'PERO SIN FUERZA')],

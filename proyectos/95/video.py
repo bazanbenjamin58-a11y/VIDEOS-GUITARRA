@@ -42,7 +42,8 @@ SPEC = dict(
     error="cincuenta",
     sello=("¡150 AÑOS!", CYAN),
     sello_sfx="boom",
-    fondos=[(None, 8), ("plug", 12), ("Por", 40)],
+    fondos=[(None, 117), ("plug", 111), ("Por", 120)],
+    vivo=True, transicion="barrido", ambiente="luces",
     poses=[(None, "señala"), ("cincuenta", "susto"), ("plug", "explica"), ("Por", "explica"), ("sabias", "señala")],
     caras=[(None, None, "feliz")],
     cards=[

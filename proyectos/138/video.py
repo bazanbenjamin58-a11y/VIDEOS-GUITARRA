@@ -31,7 +31,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     138, "rojo", "rock", ['DOS NOTAS CON', 'UN SOLO GOLPE', 'DE PÚA'], 'llama', 'pua', '¡HAMMER-ON!',
-    fondos=[(None, 62), ('Tocas', 71), ('Fuerte', 68)],
+    fondos=[(None, 87), ('Tocas', 99), ('Fuerte', 140)],
     poses=[(None, 'señala'), ('pua', 'festeja'), ('Tocas', 'explica'), ('Fuerte', 'explica'), ('sale', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Tocas', 'dejas', 'TOCÁ EL TRASTE 5', 'CON EL ÍNDICE'), ('dejas', 'Fuerte', 'DEJÁ CAER EL ANULAR', 'EN EL TRASTE 7'), ('Fuerte', 'sale', 'FUERTE Y PEGADO', 'AL TRASTE')],

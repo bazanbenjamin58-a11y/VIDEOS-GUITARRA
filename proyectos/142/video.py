@@ -25,7 +25,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     142, "verde", "pop", ['HACÉ LA ARAÑA', '1 MINUTO', 'ANTES DE TOCAR'], 'traste', 'despiertan', '¡DESPIERTAN!',
-    fondos=[(None, 69), ('traste', 71), ('Lento', 60)],
+    fondos=[(None, 85), ('traste', 96), ('Lento', 126)],
     poses=[(None, 'señala'), ('despiertan', 'festeja'), ('traste', 'explica'), ('Lento', 'explica'), ('velocidad', 'festeja'), ('calentas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('traste', 'Lento', 'UN DEDO POR TRASTE', '1, 2, 3 Y 4'), ('Lento', 'velocidad', 'LENTO Y SIN', 'LEVANTAR DE MÁS'), ('velocidad', 'calentas', 'LA VELOCIDAD', 'VIENE SOLA')],

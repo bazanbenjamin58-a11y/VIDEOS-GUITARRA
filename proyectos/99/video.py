@@ -39,7 +39,8 @@ SPEC = dict(
     error="arboles",
     sello=("¡COLGADAS!", TERRA),
     sello_sfx="boom",
-    fondos=[(None, 53), ("Estaban", 52), ("Siglos", 31)],
+    fondos=[(None, 150), ("Estaban", 154), ("Siglos", 92)],
+    vivo=True, transicion="fundido", ambiente="hojas",
     poses=[(None, "señala"), ("arboles", "susto"), ("Estaban", "encoge"), ("Siglos", "explica"), ("conocias", "señala")],
     caras=[(None, None, "feliz")],
     cards=[

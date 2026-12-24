@@ -29,7 +29,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     114, "verde", "pop", ['ESTÁS APRETANDO', 'LAS CUERDAS', '¡DEMASIADO!'], 'prueba', 'demasiado', '¡DE MÁS!',
-    fondos=[(None, 60), ('zumbe', 70)],
+    fondos=[(None, 141), ('zumbe', 85)],
     poses=[(None, 'señala'), ('demasiado', 'susto'), ('prueba', 'explica'), ('zumbe', 'piensa'), ('fuerza', 'festeja'), ('terminas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('prueba', 'zumbe', 'HACÉ ESTA PRUEBA', 'AFLOJÁ DE A POCO'), ('zumbe', 'fuerza', 'CUANDO ZUMBA', 'APRETÁ APENAS MÁS'), ('fuerza', 'terminas', 'ESA ES TODA', 'LA FUERZA')],

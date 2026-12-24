@@ -30,7 +30,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     115, "violeta", "lofi", ['LEÉ UNA TABLATURA', 'EN 15 SEGUNDOS', 'SIN PARTITURA'], 'lineas', 'quince', '¡15 SEGUNDOS!',
-    fondos=[(None, 63), ('numero', 62)],
+    fondos=[(None, 104), ('numero', 141)],
     poses=[(None, 'señala'), ('quince', 'festeja'), ('lineas', 'explica'), ('numero', 'explica'), ('izquierda', 'señala_arriba'), ('usas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('lineas', 'numero', '6 LÍNEAS = 6 CUERDAS', 'ABAJO, LA MÁS GRUESA'), ('numero', 'izquierda', 'EL NÚMERO = TRASTE', '0 = CUERDA AL AIRE'), ('izquierda', 'usas', 'SE LEE', 'DE IZQUIERDA A DERECHA')],

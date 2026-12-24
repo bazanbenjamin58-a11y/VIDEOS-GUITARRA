@@ -31,7 +31,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     139, "cian", "rock", ['POR ESTO EL ROCK', 'SUENA TAN', '¡PESADO!'], 'Apoyalo', 'canto', '¡LA MANO!',
-    fondos=[(None, 64), ('Apoyalo', 62), ('apaga', 33)],
+    fondos=[(None, 96), ('Apoyalo', 99), ('apaga', 103)],
     poses=[(None, 'señala'), ('canto', 'susto'), ('Apoyalo', 'explica'), ('llama', 'festeja'), ('apaga', 'explica'), ('usabas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Apoyalo', 'llama', 'CANTO DE LA MANO', 'AL LADO DEL PUENTE'), ('llama', 'apaga', 'SE LLAMA', 'PALM MUTE'), ('apaga', 'usabas', '¿NO SUENA NADA?', 'CORRELA AL PUENTE')],

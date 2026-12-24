@@ -39,7 +39,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     143, "azul", "lofi", ['ESTA NOTA SUENA', 'SIN APRETAR', 'LA CUERDA'], 'Apoya', 'apretar', '¡SIN APRETAR!',
-    fondos=[(None, 66), ('Apoya', 62), ('Tambien', 65)],
+    fondos=[(None, 135), ('Apoya', 111), ('Tambien', 113)],
     poses=[(None, 'señala'), ('apretar', 'susto'), ('Apoya', 'explica'), ('campanita', 'festeja'), ('Tambien', 'explica'), ('salio', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Apoya', 'campanita', 'APOYÁ SIN APRETAR', 'SOBRE EL METAL DEL 12'), ('campanita', 'Tambien', 'SUENA COMO UNA', 'CAMPANITA'), ('Tambien', 'salio', 'TAMBIÉN SALE', 'EN EL 7 Y EN EL 5')],

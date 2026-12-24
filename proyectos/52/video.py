@@ -69,6 +69,7 @@ def puesto(n, l1, l2, tira):
 
 
 SPEC = dict(
+    acabado=True,
     num=52,
     musica="lofi",
     tema=dict(barra=AZUL, num=CELESTE, num_txt=AZUL, gancho_borde=AZUL, card=PIZARRA, borde=MADERA, tinta=TIZA,
@@ -76,7 +77,8 @@ SPEC = dict(
     gancho=[("TOP 3", CELESTE), ("CUERDAS QUE", WHITE), ("DURAN MÁS", YEL)],
     gancho_hasta="tres",
     error=None,
-    fondos=[(None, 24), ("dos", 20), ("uno", 29)],
+    fondos=[(None, 120), ("dos", 90), ("uno", 88)],
+    vivo=True, transicion="persiana", ambiente="notas",
     poses=[("tres", "explica"), ("dos", "señala_arriba"), ("uno", "festeja"), ("pasales", "explica"),
            ("Mandaselo", "señala")],
     toca=[(None, "tres", "criolla")],

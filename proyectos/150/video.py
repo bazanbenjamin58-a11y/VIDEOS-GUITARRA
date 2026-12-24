@@ -27,7 +27,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     150, "cian", "lofi", ['OCÉANOS ESTUVO', '61 SEMANAS', 'EN EL N.º 1'], 'ranking', 'uno', '¡RÉCORD!',
-    fondos=[(None, 74), ('momento', 27), ('voz', 32)],
+    fondos=[(None, 131), ('momento', 127), ('voz', 103)],
     poses=[(None, 'señala'), ('uno', 'festeja'), ('ranking', 'explica'), ('momento', 'explica'), ('voz', 'explica'), ('Cual', 'señala')],
     dibujo=dibujo,
     tarjetas=[('ranking', 'momento', 'RANKING CRISTIANO', 'DE BILLBOARD'), ('momento', 'voz', 'EN ESE MOMENTO', 'FUE RÉCORD'), ('voz', 'Cual', 'LA VOZ ES DE', 'TAYA SMITH')],

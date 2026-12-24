@@ -26,7 +26,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     137, "azul", "pop", ['DE SOL A RE HAY', 'UN DEDO QUE', '¡NO SE MUEVE!'], 'anular', 'mueve', '¡QUIETO!',
-    fondos=[(None, 70), ('anular', 58), ('Practicalo', 67)],
+    fondos=[(None, 120), ('anular', 102), ('Practicalo', 99)],
     poses=[(None, 'señala'), ('mueve', 'susto'), ('anular', 'explica'), ('Practicalo', 'festeja'), ('levantabas', 'señala')],
     dibujo=dibujo,
     tarjetas=[('anular', 'demas', 'EL ANULAR SE QUEDA', '2ª CUERDA, TRASTE 3'), ('demas', 'Practicalo', 'LOS DEMÁS GIRAN', 'ALREDEDOR DE ÉL'), ('Practicalo', 'levantabas', 'MIRÁ SOLO', 'ESE DEDO')],

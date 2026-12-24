@@ -25,7 +25,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     145, "violeta", "blues", ['ENTRÓ AL FUEGO', 'PARA SALVAR', 'SU GUITARRA'], 'baile', 'salvar', '¡AL FUEGO!',
-    fondos=[(None, 73), ('baile', 59), ('Desde', 32)],
+    fondos=[(None, 161), ('baile', 93), ('Desde', 91)],
     poses=[(None, 'señala'), ('salvar', 'susto'), ('baile', 'explica'), ('Peleaban', 'explica'), ('Desde', 'festeja'), ('tuya', 'señala')],
     dibujo=dibujo,
     tarjetas=[('baile', 'Peleaban', 'UNA PELEA VOLCÓ', 'UN TACHO CON FUEGO'), ('Peleaban', 'Desde', 'PELEABAN POR', 'LUCILLE'), ('Desde', 'tuya', 'TODAS SUS GUITARRAS', 'SE LLAMAN LUCILLE')],

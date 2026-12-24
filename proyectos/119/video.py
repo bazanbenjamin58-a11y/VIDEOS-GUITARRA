@@ -35,7 +35,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     119, "cian", "blues", ['AFINÁ SIN AFINADOR', 'CON EL TRUCO', 'DEL TRASTE 5'], 'Apreta', 'quinto', '¡TRASTE 5!',
-    fondos=[(None, 58), ('Repeti', 69)],
+    fondos=[(None, 102), ('Repeti', 90)],
     poses=[(None, 'señala'), ('quinto', 'festeja'), ('Apreta', 'explica'), ('Repeti', 'explica'), ('Ojo', 'señala_arriba'), ('oido', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Apreta', 'Repeti', '6ª EN EL TRASTE 5', '= 5ª AL AIRE'), ('Repeti', 'Ojo', 'REPETÍ', 'CON LAS DEMÁS'), ('Ojo', 'oido', 'OJO: DE 3ª A 2ª', 'ES EL TRASTE 4')],

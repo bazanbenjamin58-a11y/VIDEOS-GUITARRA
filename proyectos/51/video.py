@@ -87,6 +87,7 @@ def apodo(tp, w, h, t, ki):
 
 
 SPEC = dict(
+    acabado=True,
     num=51,
     musica="blues",
     tema=dict(barra=(95, 52, 25), num=AMBAR, num_txt=MARRON, gancho_borde=MARRON, card=(252, 243, 220), borde=MARRON,
@@ -94,7 +95,8 @@ SPEC = dict(
     gancho=[("AÑO 1931", AMBAR), ("¿UNA GUITARRA", WHITE), ("SARTÉN?", TEJA)],
     gancho_hasta="Beauchamp",
     error=None,
-    fondos=[(None, 17), ("hawaiana", 14), ("apodo", 39)],
+    fondos=[(None, 111), ("hawaiana", 92), ("apodo", 102)],
+    vivo=True, transicion="barrido", ambiente="notas",
     poses=[("sarten", "brazos_arriba"), ("Beauchamp", "explica"), ("acostada", "señala_arriba"), ("microfono", "explica"),
            ("apodo", "encoge"), ("forma", "explica"), ("Mandaselo", "señala")],
     toca=[(None, "sarten", "electrica")],

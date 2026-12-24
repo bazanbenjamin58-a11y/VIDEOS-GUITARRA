@@ -39,7 +39,8 @@ SPEC = dict(
     error="oveja",
     sello=("¡DE OVEJA!", ROSA),
     sello_sfx="boom",
-    fondos=[(None, 15), ("cortaban", 45), ("Despues", 57)],
+    fondos=[(None, 110), ("cortaban", 80), ("Despues", 156)],
+    vivo=True, transicion="fundido", ambiente="hojas",
     poses=[(None, "señala"), ("oveja", "susto"), ("cortaban", "encoge"), ("Despues", "explica"), ("imaginas", "señala")],
     caras=[(None, None, "feliz")],
     cards=[

@@ -33,7 +33,7 @@ def dibujo(tp, w, h, t, ki):
 
 SPEC = P.spec(
     113, "rojo", "blues", ['TU ACORDE SUENA', 'APAGADO POR', 'UN SOLO DEDO'], 'Toca', 'dedo', '¡UN DEDO!',
-    fondos=[(None, 71), ('veces', 65)],
+    fondos=[(None, 90), ('veces', 96)],
     poses=[(None, 'encoge'), ('dedo', 'susto'), ('Toca', 'explica'), ('veces', 'piensa'), ('Arquea', 'festeja'), ('cuesta', 'señala')],
     dibujo=dibujo,
     tarjetas=[('Toca', 'veces', 'TOCÁ LAS CUERDAS', 'DE A UNA'), ('veces', 'Arquea', 'UN DEDO ACOSTADO', 'TAPA LA CUERDA'), ('Arquea', 'cuesta', 'ARQUEÁ EL DEDO', 'APOYÁ LA PUNTA')],
