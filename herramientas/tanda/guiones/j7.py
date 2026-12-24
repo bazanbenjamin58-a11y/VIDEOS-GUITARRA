@@ -170,8 +170,13 @@ v(483,"Una cuerda para encontrar todos los acordes","verde","rock",
  ("Cual te","¿Cuál te sale","mejor?"),"der","barrido","notas","""
     B = (24, 44, 34)
     L = ((1, "Fa"), (3, "Sol"), (5, "La"), (7, "Si"), (8, "Do"), (10, "Re"))
-    k = int(t / 1.25) % 6
-    f = (t / 1.25) % 1
+    k, f = int(t / 1.25) % 6, (t / 1.25) % 1
+    if TT:
+        ks = [TT[c] - 0.05 for c in "abcdef"]
+        k, f = int(t / 0.9) % 6, (t / 0.9) % 1
+        if ks[0] < t < TT["z"]:
+            k = sum(t > q for q in ks) - 1
+            f = min(1, (t - ks[k]) / 0.8)
     P.tit(tp, w, "TRASTE %d = %s" % (L[k][0], L[k][1].upper()), AC, m=42)
     x0, x1, y0, y1 = 34, 446, 118, 268
     fx = lambda n: x0 + (x1 - x0) * n / 11
@@ -203,7 +208,7 @@ v(483,"Una cuerda para encontrar todos los acordes","verde","rock",
         tp.text(x, yb, no, "arialblack", 17 if on else 14, WHITE if on else B)
     tp.text(240, 350, "SEXTA CUERDA (LA MÁS GRUESA)", "arialblack", 15, B)
 """,size=66,sfx="magia",tit="Una sola cuerda y encontrás cualquier acorde 🎸🗺️",alts=("El mapa que te falta para usar la cejilla","Siete acordes con la misma mano"),
- desc="Con la forma de Mi mayor y cejilla, la nota de la sexta cuerda le pone el nombre al acorde: traste 1 es Fa, 3 es Sol, 5 es La, 7 es Si, 8 es Do y 10 es Re. Al aire, Mi.",q="¿Cuál te sale mejor?",tags="#cejilla #acordes #guitarraprincipiante #clasesdeguitarra #curiosidadesdeguitarra")
+ desc="Con la forma de Mi mayor y cejilla, la nota de la sexta cuerda le pone el nombre al acorde: traste 1 es Fa, 3 es Sol, 5 es La, 7 es Si, 8 es Do y 10 es Re. Al aire, Mi.",q="¿Cuál te sale mejor?",tags="#cejilla #acordes #guitarraprincipiante #clasesdeguitarra #curiosidadesdeguitarra",tt={'a': 'uno', 'b': 'Tres', 'c': 'Cinco', 'd': 'Siete', 'e': 'Ocho', 'f': 'Diez', 'z': 'Pone ahi'})
 
 v(484,"Tu oído ya sabe intervalos","pizarra","pop",
  "¡Tu oído ya reconoce intervalos, y no lo sabías! La marcha de la novia arranca con una cuarta. Estrellita, ¿dónde estás?, salta una quinta. Y el Feliz cumpleaños sube apenas un tono. Cantala en tu cabeza, ¡y encontrás la distancia en la guitarra! ¿Qué canción te sirve a vos?",

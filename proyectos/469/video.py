@@ -16,7 +16,7 @@ CFG = dict(num=469, nombre='El platillo de la carta de Pablo', voz="Charon", rat
 
 def dibujo(tp, w, h, t, ki):
     c = (t % 5) / 5
-    am = c >= 0.52
+    am = TT["a"] - 0.1 < t < TT["b"] - 0.1 if TT else c >= 0.52
     P.tit(tp, w, "SIN AMOR: RUIDO" if not am else "CON AMOR: MÚSICA", AC if not am else (255, 120, 140), m=37)
     B = (22, 16, 12)
     tp.rect(34, 82, 446, 360, fill=(46, 34, 40) if not am else (70, 34, 50))
@@ -72,4 +72,4 @@ SPEC = P.spec(
     tarjetas=[('Primera', 'tengo', '1 CORINTIOS 13:1:', 'TODOS LOS IDIOMAS'), ('tengo', 'perfecto', 'SIN AMOR: METAL', 'QUE RESUENA'), ('perfecto', 'Quien toca', 'TOCAR PERFECTO', 'Y SONAR VACÍO')],
     preg=('Quien toca', '¿Quién toca', 'con el corazón?'),
     lado='der', transicion='circulo', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'Corintios', 'b': 'pero si'})

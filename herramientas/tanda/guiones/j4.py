@@ -10,6 +10,9 @@ v(456,"El color de tu guitarra salió de un auto","azul","rock",
     f = (t / 1.5) % 1
     e = smooth(min(1, f / 0.25))
     col = P.lerp3(cols[k - 1][1], cols[k][1], e)
+    if TT and t > TT["a"] - 0.1:
+        k = 2 if t > TT["b"] - 0.1 else 0
+        col = P.lerp3(cols[0][1] if k else cols[3][1], cols[k][1], (t - TT["b" if k else "a"] + 0.1) / 0.3)
     P.tit(tp, w, "MISMA PINTURA", AC, m=41)
     tp.rect(28, 80, 452, 362, fill=(255, 232, 196))
     tp.rect(28, 318, 452, 362, fill=(120, 124, 140))
@@ -55,7 +58,7 @@ v(456,"El color de tu guitarra salió de un auto","azul","rock",
     n = cols[k][0]
     tp.text(365, 149, n, "arialblack", 17 if len(n) < 12 else 12.5, B)
 """,size=66,sfx="magia",tit="El color de tu guitarra salió de un auto 🚗🎸",alts=("La Strato que se pintaba como un Cadillac","Por qué hay guitarras color Thunderbird"),
- desc="Fender usaba pinturas de DuPont hechas para autos: resistían bien y se conseguían en cualquier lado. Fiesta Red era de un Ford Thunderbird, y Olympic White y Lake Placid Blue, de Cadillac.",q="¿De qué color es la tuya?",tags="#fender #stratocaster #autos #guitarra #curiosidadesdeguitarra")
+ desc="Fender usaba pinturas de DuPont hechas para autos: resistían bien y se conseguían en cualquier lado. Fiesta Red era de un Ford Thunderbird, y Olympic White y Lake Placid Blue, de Cadillac.",q="¿De qué color es la tuya?",tags="#fender #stratocaster #autos #guitarra #curiosidadesdeguitarra",tt={'a': 'Fiesta', 'b': 'Olympic'})
 
 v(457,"El repuesto que terminó de cenicero","verde","blues",
  "¡Este repuesto de Fender terminó lleno de cenizas! La Telecaster venía con una tapa cromada sobre el puente. Pero molestaba para apoyar la mano, y casi todos la sacaban… ¡y la usaban de cenicero! Por eso se llama ashtray: cenicero, en inglés. ¿Vos se la dejarías puesta?",
@@ -280,7 +283,7 @@ v(461,"La canción hecha para relajarte","cian","lofi",
  ("Que cancion","¿Qué canción","te calma?"),"der","fundido","luces","""
     P.tit(tp, w, "RESPIRÁ HONDO…", AC, m=41)
     B = (14, 18, 34)
-    c = (t % 8) / 8
+    c = min(1, max(0, (t - TT["a"]) / max(1, TT["b"] - TT["a"]))) if TT else (t % 8) / 8
     bpm = 60 - 10 * c
     tp.rect(34, 82, 446, 360, fill=(34, 44, 92))
     tp.circle(376, 134, 28, fill=(255, 244, 206))
@@ -323,7 +326,7 @@ v(461,"La canción hecha para relajarte","cian","lofi",
     tp.text(402, 315, "%d" % round(bpm), "arialblack", 27, WHITE)
     tp.text(402, 337, "PULSOS", "arialblack", 11.5, (160, 190, 230))
 """,size=66,sfx="magia",tit="Hicieron una canción solo para relajarte 😌🎧",alts=("De 60 a 50 pulsos por minuto","La canción que armaron con terapeutas"),
- desc="Weightless, de Marconi Union, se compuso en 2011 junto a la Academia Británica de Terapia del Sonido. En un estudio chico, encargado por una marca, 40 mujeres mostraron un 65 % menos de ansiedad al escucharla. No es un tratamiento médico, pero vale la siesta.",q="¿Qué canción te calma a vos?",tags="#weightless #relax #musicaparadormir #ansiedad #curiosidadesdeguitarra")
+ desc="Weightless, de Marconi Union, se compuso en 2011 junto a la Academia Británica de Terapia del Sonido. En un estudio chico, encargado por una marca, 40 mujeres mostraron un 65 % menos de ansiedad al escucharla. No es un tratamiento médico, pero vale la siesta.",q="¿Qué canción te calma a vos?",tags="#weightless #relax #musicaparadormir #ansiedad #curiosidadesdeguitarra",tt={'a': 'sesenta', 'b': 'cincuenta'})
 
 v(462,"El que leía la música con los dedos","oro","blues",
  "¡Ray Charles leía la música con los dedos! Quedó ciego a los siete años, y aprendió piano en braille: leía con una mano, mientras tocaba con la otra. Después las cambiaba. Tenía que memorizar cada compás… ¡y recién ahí juntaba las dos! ¿Vos tocás de memoria, o leyendo?",

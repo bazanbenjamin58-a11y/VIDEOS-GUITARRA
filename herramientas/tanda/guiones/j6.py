@@ -4,7 +4,7 @@ v(472,"Cuando Dios no quiso escuchar las arpas","azul","epica",
  [(None,153),("pobres",137),("rio",133)],[(None,"señala"),("arpas","susto"),("Amos","explica"),("pobres","susto"),("justicia","festeja"),("Que cancion","señala")],
  [("Amos","pidio","AMÓS 5: CANTABAN","Y ESTAFABAN"),("pidio","Primero","QUE LA JUSTICIA","CORRA COMO UN RÍO"),("Primero","Que cancion","PRIMERO VIVIRLO,","DESPUÉS CANTARLO")],
  ("Que cancion","¿Qué canción te","hace mejor?"),"der","fundido","hojas","""
-    c = (t % 6) / 6
+    c = (t % 6) / 6 if not TT else 0.5 + min(0.49, (t - TT["x"]) / 6) if t > TT["x"] else (t % 2.9) / 6
     b_ = c >= 0.5
     P.tit(tp, w, "ESTO NO…" if not b_ else "¡ESTO SÍ!", (200, 50, 50) if not b_ else (24, 120, 190), m=44)
     B = (30, 40, 66)
@@ -74,7 +74,7 @@ v(472,"Cuando Dios no quiso escuchar las arpas","azul","epica",
         P.monigote(tp, 72, 352, 0.72, (150, 60, 80), pelo=(60, 40, 30), brazos=(110, 40), boca=1)
         P.monigote(tp, 408, 352, 0.72, (70, 110, 90), pelo=(120, 80, 50), brazos=(40, 110), boca=1)
 """,size=66,sfx="boom",tit="Dios dijo: no quiero oír más sus arpas 🤫⚖️",alts=("La canción que Dios sí quería escuchar","Amós y los músicos que cantaban de mentira"),
- desc="En Amós 5:23-24, Dios le dice al pueblo: «Quita de mí la multitud de tus cantares, pues no escucharé las salmodias de tus instrumentos. Pero corra el juicio como las aguas, y la justicia como impetuoso arroyo».",q="¿Qué canción te hace mejor persona?",tags="#amos #biblia #justicia #adoracion #curiosidadesdeguitarra")
+ desc="En Amós 5:23-24, Dios le dice al pueblo: «Quita de mí la multitud de tus cantares, pues no escucharé las salmodias de tus instrumentos. Pero corra el juicio como las aguas, y la justicia como impetuoso arroyo».",q="¿Qué canción te hace mejor persona?",tags="#amos #biblia #justicia #adoracion #curiosidadesdeguitarra",tt={'x': 'otra musica'})
 
 v(473,"La receta de Santiago para cada ánimo","turquesa","pop",
  "¡La Biblia trae una receta para cada estado de ánimo! Santiago cinco lo resume en dos preguntas. ¿Estás triste? Orá. ¿Estás contento? Cantá. ¡Así de simple! Se lo escribió a gente que vivía lejos de su casa, y sufría. ¿Hoy a vos qué te toca, orar o cantar?",

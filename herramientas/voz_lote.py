@@ -156,6 +156,9 @@ def separa(a, textos):
             cortes.append((len(a), True))
         else:
             p, q = datos[i - 1], datos[i]
+            if p["t1"] is not None and all(d["t0"] is None for d in datos[i:]) and len(a) / SR - p["t1"] < 3:
+                cortes.append((len(a), True))       # el modelo leyó solo los primeros: el último que leyó llega hasta el final
+                continue
             if p["t1"] is None or q["t0"] is None:
                 cortes.append((None, False))
                 continue
@@ -168,7 +171,9 @@ def separa(a, textos):
     sale = []
     for i, d in enumerate(datos):
         (c0, b0), (c1, b1) = cortes[i], cortes[i + 1]
-        if d["ok"] < (.55 if d["ini"] <= 1 and d["fin"] <= 1 else .7) or d["ini"] > 3 or d["fin"] > 3:
+        if d["t0"] is None:
+            sale.append((None, "no la leyó"))
+        elif d["ok"] < (.55 if d["ini"] <= 1 and d["fin"] <= 1 else .7) or d["ini"] > 3 or d["fin"] > 3:
             sale.append((None, f"no coincide con el guion ({d['ok']:.0%}, faltan {d['ini']} al principio y {d['fin']} al final)"))
         elif not (b0 and b1):
             sale.append((None, "no hay una pausa clara en el borde"))
@@ -207,7 +212,7 @@ if __name__ == "__main__":
         elif v is not None:
             v.astype("<i2").tofile(archivo(t) + ".tmp")
             os.replace(archivo(t) + ".tmp", archivo(t))
-        print(f"  {n}: {'BIEN' if v is not None else 'NO SE GUARDA'}, {nota}", flush=True)
+        print(f"  {n}: {'BIEN' if v is not None else 'QUEDA PENDIENTE' if nota == 'no la leyó' else 'NO SE GUARDA'}, {nota}", flush=True)
     if malos and not prueba and not lote:
         os.makedirs(REPO + "/trabajo/lotes", exist_ok=True)
         a.astype("<i2").tofile(f"{REPO}/trabajo/lotes/lote_{'_'.join(nums)}.pcm")   # queda para revisarla a mano

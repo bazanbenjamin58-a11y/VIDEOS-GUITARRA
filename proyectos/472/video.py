@@ -15,7 +15,7 @@ CFG = dict(num=472, nombre='Cuando Dios no quiso escuchar las arpas', voz="Charo
 
 
 def dibujo(tp, w, h, t, ki):
-    c = (t % 6) / 6
+    c = (t % 6) / 6 if not TT else 0.5 + min(0.49, (t - TT["x"]) / 6) if t > TT["x"] else (t % 2.9) / 6
     b_ = c >= 0.5
     P.tit(tp, w, "ESTO NO…" if not b_ else "¡ESTO SÍ!", (200, 50, 50) if not b_ else (24, 120, 190), m=44)
     B = (30, 40, 66)
@@ -94,4 +94,4 @@ SPEC = P.spec(
     tarjetas=[('Amos', 'pidio', 'AMÓS 5: CANTABAN', 'Y ESTAFABAN'), ('pidio', 'Primero', 'QUE LA JUSTICIA', 'CORRA COMO UN RÍO'), ('Primero', 'Que cancion', 'PRIMERO VIVIRLO,', 'DESPUÉS CANTARLO')],
     preg=('Que cancion', '¿Qué canción te', 'hace mejor?'),
     lado='der', transicion='fundido', ambiente='hojas', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'x': 'otra musica'})

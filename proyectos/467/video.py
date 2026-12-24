@@ -15,7 +15,7 @@ CFG = dict(num=467, nombre='Los músicos que Jesús mandó afuera', voz="Charon"
 
 
 def dibujo(tp, w, h, t, ki):
-    P.tit(tp, w, "SHHH… ESTÁ DORMIDA", AC, m=30)
+    P.tit(tp, w, "¡SE LEVANTÓ!" if TT and t > TT["b"] + 0.2 else "SHHH… ESTÁ DORMIDA", AC, m=30)
     B = (30, 34, 44)
     c = (t % 5) / 5
     tp.rect(44, 82, 450, 362, fill=(222, 190, 146))
@@ -29,7 +29,7 @@ def dibujo(tp, w, h, t, ki):
     tp.rect(304, 280, 412, 298, fill=(150, 100, 60), outline=B, w=4, r=4)
     for d in (314, 402):
         tp.line([(d, 298), (d, 310)], 6, B)
-    le = smooth(min(1, max(0, (c - 0.55) / 0.2)))
+    le = smooth(min(1, max(0, (t - TT["b"]) / 0.7 if TT else (c - 0.55) / 0.2)))
     an = -90 + 74 * le
     z = P.giro(396 - 40 * le * 0.2, 276, 1, 0)
     q = P.giro(388, 276, 1, -(90 - 82 * le))
@@ -49,10 +49,10 @@ def dibujo(tp, w, h, t, ki):
             tp.text(330 + 14 * u, 246 - 40 * u, "z", "arialblack", 12 + 9 * u, P.lerp3((90, 110, 150), (255, 236, 180), u))
     elif le > 0.9:
         P.rayos(tp, *q(0, -50), 24, 34, 10, (255, 200, 60), t, 4)
-    s = min(1, c / 0.55)
+    s = min(1, max(0, (t - TT["a"]) / 1.8)) if TT else min(1, c / 0.55)
     for k in range(3):
         x = 246 - k * 58 - 34 * s
-        pa = math.sin(t * 7 + k) * (1 if s < 1 else 0.1)
+        pa = math.sin(t * 7 + k) * (1 if 0 < s < 1 else 0.1)
         y = 352 - 2 * abs(pa)
         for d in (-1, 1):
             tp.line([(x, y - 30), (x + d * 9 * pa, y)], 9, B)
@@ -76,4 +76,4 @@ SPEC = P.spec(
     tarjetas=[('Mateo', 'dijo', 'FLAUTAS PARA LLORAR:', 'ERA LA COSTUMBRE'), ('dijo', 'tomo', '«LA NENA NO ESTÁ', 'MUERTA: DUERME»'), ('tomo', 'Lo sabias', '¡Y SE LEVANTÓ!', 'MATEO 9:23-25')],
     preg=('Lo sabias', '¿Conocías', 'este detalle?'),
     lado='der', transicion='persiana', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'salieran', 'b': 'levanto'})

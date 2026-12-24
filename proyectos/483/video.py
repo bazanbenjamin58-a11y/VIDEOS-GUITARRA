@@ -17,8 +17,13 @@ CFG = dict(num=483, nombre='Una cuerda para encontrar todos los acordes', voz="C
 def dibujo(tp, w, h, t, ki):
     B = (24, 44, 34)
     L = ((1, "Fa"), (3, "Sol"), (5, "La"), (7, "Si"), (8, "Do"), (10, "Re"))
-    k = int(t / 1.25) % 6
-    f = (t / 1.25) % 1
+    k, f = int(t / 1.25) % 6, (t / 1.25) % 1
+    if TT:
+        ks = [TT[c] - 0.05 for c in "abcdef"]
+        k, f = int(t / 0.9) % 6, (t / 0.9) % 1
+        if ks[0] < t < TT["z"]:
+            k = sum(t > q for q in ks) - 1
+            f = min(1, (t - ks[k]) / 0.8)
     P.tit(tp, w, "TRASTE %d = %s" % (L[k][0], L[k][1].upper()), AC, m=42)
     x0, x1, y0, y1 = 34, 446, 118, 268
     fx = lambda n: x0 + (x1 - x0) * n / 11
@@ -59,4 +64,4 @@ SPEC = P.spec(
     tarjetas=[('sexta', 'Pone ahi', 'LA SEXTA CUERDA', 'TE DA EL NOMBRE'), ('Pone ahi', 'misma mano', 'CEJILLA + FORMA', 'DE MI MAYOR'), ('misma mano', 'Cual te', 'LA MISMA MANO,', 'SIETE ACORDES')],
     preg=('Cual te', '¿Cuál te sale', 'mejor?'),
     lado='der', transicion='barrido', ambiente='notas', sfx='magia')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'uno', 'b': 'Tres', 'c': 'Cinco', 'd': 'Siete', 'e': 'Ocho', 'f': 'Diez', 'z': 'Pone ahi'})

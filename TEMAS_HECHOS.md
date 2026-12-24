@@ -562,5 +562,16 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 549 El arpa del hombre que más sufrió
 - 550 Se mudaron con doscientos cantantes
 - 551 Cantarle al de al lado
+- 552 El brazo que Les Paul pidió dejar doblado
+- 553 El nene que encontró a Bach en una tienda
+- 554 El número uno sin un solo instrumento
+- 555 La estrella que no sabía que era famosa
+- 556 Un guitarrista con nombre de boy scout
+- 557 El techo que rompió una guitarra
+- 558 El himno de las mujeres que escribió un hombre
+- 559 El disco que se grabó en dos días
+- 560 La música del Chavo es de Beethoven
+- 561 Las dos notas que hicieron reír a Spielberg
+- 562 La escena que casi sale sin música
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.

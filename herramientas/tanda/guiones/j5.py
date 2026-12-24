@@ -81,7 +81,8 @@ v(465,"El cuerno que inventó la palabra jubileo","naranja","folk",
         u = (t * 0.9 + j / 3) % 1
         tp.arc(mx, my + 8, 20 + 34 * u, -84, 0, 8 * (1 - u) + 2, P.lerp3(AC, (255, 226, 160), u))
     c = (t % 3) / 3
-    ab = smooth(min(1, max(0, (c - 0.35) / 0.2)))
+    ab = smooth(min(1, max(0, (t - TT["a"]) / 0.5 if TT else (c - 0.35) / 0.2)))
+    c = 0 if TT and not 0 < t - TT["a"] < 1.3 else 0.5 if TT else c
     for k, d in enumerate((-1, 1)):
         x, y = 330 + d * (24 + 34 * ab), 306 - 20 * math.sin(math.pi * ab) + 14 * ab
         q = P.giro(x, y, 1, d * 50 * ab)
@@ -96,7 +97,7 @@ v(465,"El cuerno que inventó la palabra jubileo","naranja","folk",
     tp.text(94, 113, "CADA", "arialblack", 16, B)
     tp.text(94, 137, "50 AÑOS", "arialblack", 17.5, AC)
 """,size=66,sfx="boom",tit="El cuerno que borraba todas las deudas 📯",alts=("De dónde salió la palabra jubileo","Cada cincuenta años sonaba la libertad"),
- desc="En Levítico 25, cada cincuenta años sonaba el cuerno por todo Israel: las tierras volvían a sus dueños y los esclavos quedaban libres. La palabra jubileo viene del hebreo yobel, el cuerno de carnero.",q="¿Qué deuda te gustaría que te perdonen?",tags="#jubileo #levitico #biblia #shofar #curiosidadesdeguitarra")
+ desc="En Levítico 25, cada cincuenta años sonaba el cuerno por todo Israel: las tierras volvían a sus dueños y los esclavos quedaban libres. La palabra jubileo viene del hebreo yobel, el cuerno de carnero.",q="¿Qué deuda te gustaría que te perdonen?",tags="#jubileo #levitico #biblia #shofar #curiosidadesdeguitarra",tt={'a': 'libres'})
 
 v(466,"El rey que no quiso música","violeta","lofi",
  "¡Un rey apagó la música por una noche entera! Daniel estaba en el foso de los leones, y Darío no podía dormir. No quiso comer, ni oír instrumentos. A la mañana salió corriendo… ¡y Daniel estaba vivo! ¿A vos la preocupación también te apaga la música?",
@@ -169,7 +170,7 @@ v(467,"Los músicos que Jesús mandó afuera","turquesa","folk",
  [(None,162),("flautistas",137),("levanto",159)],[(None,"señala"),("musicos","susto"),("Mateo","explica"),("flautistas","explica"),("levanto","festeja"),("Lo sabias","señala")],
  [("Mateo","dijo","FLAUTAS PARA LLORAR:","ERA LA COSTUMBRE"),("dijo","tomo","«LA NENA NO ESTÁ","MUERTA: DUERME»"),("tomo","Lo sabias","¡Y SE LEVANTÓ!","MATEO 9:23-25")],
  ("Lo sabias","¿Conocías","este detalle?"),"der","persiana","notas","""
-    P.tit(tp, w, "SHHH… ESTÁ DORMIDA", AC, m=30)
+    P.tit(tp, w, "¡SE LEVANTÓ!" if TT and t > TT["b"] + 0.2 else "SHHH… ESTÁ DORMIDA", AC, m=30)
     B = (30, 34, 44)
     c = (t % 5) / 5
     tp.rect(44, 82, 450, 362, fill=(222, 190, 146))
@@ -183,7 +184,7 @@ v(467,"Los músicos que Jesús mandó afuera","turquesa","folk",
     tp.rect(304, 280, 412, 298, fill=(150, 100, 60), outline=B, w=4, r=4)
     for d in (314, 402):
         tp.line([(d, 298), (d, 310)], 6, B)
-    le = smooth(min(1, max(0, (c - 0.55) / 0.2)))
+    le = smooth(min(1, max(0, (t - TT["b"]) / 0.7 if TT else (c - 0.55) / 0.2)))
     an = -90 + 74 * le
     z = P.giro(396 - 40 * le * 0.2, 276, 1, 0)
     q = P.giro(388, 276, 1, -(90 - 82 * le))
@@ -203,10 +204,10 @@ v(467,"Los músicos que Jesús mandó afuera","turquesa","folk",
             tp.text(330 + 14 * u, 246 - 40 * u, "z", "arialblack", 12 + 9 * u, P.lerp3((90, 110, 150), (255, 236, 180), u))
     elif le > 0.9:
         P.rayos(tp, *q(0, -50), 24, 34, 10, (255, 200, 60), t, 4)
-    s = min(1, c / 0.55)
+    s = min(1, max(0, (t - TT["a"]) / 1.8)) if TT else min(1, c / 0.55)
     for k in range(3):
         x = 246 - k * 58 - 34 * s
-        pa = math.sin(t * 7 + k) * (1 if s < 1 else 0.1)
+        pa = math.sin(t * 7 + k) * (1 if 0 < s < 1 else 0.1)
         y = 352 - 2 * abs(pa)
         for d in (-1, 1):
             tp.line([(x, y - 30), (x + d * 9 * pa, y)], 9, B)
@@ -221,7 +222,7 @@ v(467,"Los músicos que Jesús mandó afuera","turquesa","folk",
         if s < 1:
             tp.text(x - 38, y - 118 - 6 * abs(math.sin(t * 6 + k)), "?", "arialblack", 21, AC)
 """,size=66,sfx="magia",tit="Los músicos que Jesús mandó afuera 🚪🎶",alts=("«La nena duerme»: el detalle de los flautistas","Las flautas que se callaron de golpe"),
- desc="En Mateo 9:23-25, Jesús entra a la casa de un jefe judío y encuentra a los flautistas y a la gente llorando a una nena. Les pide que salgan, dice que duerme, se ríen de él… y ella se levanta.",q="¿Conocías este detalle?",tags="#jesus #mateo9 #biblia #flauta #curiosidadesdeguitarra")
+ desc="En Mateo 9:23-25, Jesús entra a la casa de un jefe judío y encuentra a los flautistas y a la gente llorando a una nena. Les pide que salgan, dice que duerme, se ríen de él… y ella se levanta.",q="¿Conocías este detalle?",tags="#jesus #mateo9 #biblia #flauta #curiosidadesdeguitarra",tt={'a': 'salieran', 'b': 'levanto'})
 
 v(468,"Cuándo NO hay que sacar la guitarra","azul","blues",
  "¡La Biblia avisa cuándo no conviene cantar! Proverbios veinticinco dice que cantarle a un corazón triste es como sacarle el abrigo a alguien en pleno frío. A veces, primero hay que escuchar y acompañar… ¡y después sacar la guitarra! ¿Qué canción te abrigó a vos?",
@@ -304,7 +305,7 @@ v(469,"El platillo de la carta de Pablo","oro","rock",
  [("Primera","tengo","1 CORINTIOS 13:1:","TODOS LOS IDIOMAS"),("tengo","perfecto","SIN AMOR: METAL","QUE RESUENA"),("perfecto","Quien toca","TOCAR PERFECTO","Y SONAR VACÍO")],
  ("Quien toca","¿Quién toca","con el corazón?"),"der","circulo","luces","""
     c = (t % 5) / 5
-    am = c >= 0.52
+    am = TT["a"] - 0.1 < t < TT["b"] - 0.1 if TT else c >= 0.52
     P.tit(tp, w, "SIN AMOR: RUIDO" if not am else "CON AMOR: MÚSICA", AC if not am else (255, 120, 140), m=37)
     B = (22, 16, 12)
     tp.rect(34, 82, 446, 360, fill=(46, 34, 40) if not am else (70, 34, 50))
@@ -351,7 +352,7 @@ v(469,"El platillo de la carta de Pablo","oro","rock",
         tp.rect(98, 314, 382, 350, fill=(250, 246, 236), outline=B, w=4, r=10)
         tp.text(240, 332, "1 CORINTIOS 13", "arialblack", 25, B)
 """,size=66,sfx="boom",tit="Sin esto, sos un platillo que hace ruido 🥁❤️",alts=("El platillo más famoso de la Biblia","Podés tocar perfecto y sonar vacío"),
- desc="En 1 Corintios 13:1, Pablo dice que si hablo las lenguas de los hombres y de los ángeles, pero no tengo amor, soy como un metal que resuena o un címbalo que retiñe. En Corinto fabricaban un bronce muy famoso.",q="¿Quién toca con el corazón en tu banda o en tu iglesia?",tags="#1corintios13 #biblia #amor #bateria #curiosidadesdeguitarra")
+ desc="En 1 Corintios 13:1, Pablo dice que si hablo las lenguas de los hombres y de los ángeles, pero no tengo amor, soy como un metal que resuena o un címbalo que retiñe. En Corinto fabricaban un bronce muy famoso.",q="¿Quién toca con el corazón en tu banda o en tu iglesia?",tags="#1corintios13 #biblia #amor #bateria #curiosidadesdeguitarra",tt={'a': 'Corintios', 'b': 'pero si'})
 
 v(470,"Los árboles que aplauden en la Biblia","verde","bossa",
  "¡En la Biblia, los árboles aplauden! Isaías cincuenta y cinco habla de un pueblo que vuelve a casa después de años. Los montes cantan de alegría a su paso, y todos los árboles del campo baten palmas. ¡La naturaleza entera hace de banda! ¿Qué sonido tiene tu lugar favorito?",

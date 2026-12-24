@@ -37,7 +37,8 @@ def dibujo(tp, w, h, t, ki):
         u = (t * 0.9 + j / 3) % 1
         tp.arc(mx, my + 8, 20 + 34 * u, -84, 0, 8 * (1 - u) + 2, P.lerp3(AC, (255, 226, 160), u))
     c = (t % 3) / 3
-    ab = smooth(min(1, max(0, (c - 0.35) / 0.2)))
+    ab = smooth(min(1, max(0, (t - TT["a"]) / 0.5 if TT else (c - 0.35) / 0.2)))
+    c = 0 if TT and not 0 < t - TT["a"] < 1.3 else 0.5 if TT else c
     for k, d in enumerate((-1, 1)):
         x, y = 330 + d * (24 + 34 * ab), 306 - 20 * math.sin(math.pi * ab) + 14 * ab
         q = P.giro(x, y, 1, d * 50 * ab)
@@ -61,4 +62,4 @@ SPEC = P.spec(
     tarjetas=[('Levitico', 'devolvian', 'LEVÍTICO 25:', 'CADA 50 AÑOS'), ('devolvian', 'yobel', 'TIERRAS DEVUELTAS', 'Y ESCLAVOS LIBRES'), ('yobel', 'Que deuda', 'YOBEL:', 'CUERNO DE CARNERO')],
     preg=('Que deuda', '¿Qué deuda te', 'perdonarían?'),
     lado='der', transicion='barrido', ambiente='luces', sfx='boom')
-setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={})
+setup, frame, final, draw_subs, audio = F.modulo(SPEC, TT, tt={'a': 'libres'})
