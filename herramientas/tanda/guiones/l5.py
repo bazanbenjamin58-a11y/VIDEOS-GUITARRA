@@ -617,3 +617,1100 @@ v(664,"El laúd más alto que vos","rojo","vals",
         tp.text(108, 112, "¡PERMISO!", "arialblack", 20, (200, 40, 50))
 """,size=76,sfx="chime",tit="¡Este laúd es más alto que vos! 🎻📏",alts=("Dos clavijeros en un solo mástil","Las cuerdas que no se pisan nunca"),
  desc="La tiorba, o chitarrone, nació en Italia a fines del 1500 para acompañar el canto. Tiene cuerdas cortas que se pisan y otras larguísimas que van a un segundo clavijero y se tocan al aire. Con cuerdas de tripa, el largo era la forma de lograr graves con cuerpo; al llegar las cuerdas entorchadas en metal, ya no hizo tanta falta.",q="¿Cómo la subirías al colectivo?",tags="#tiorba #laud #barroco #musicaantigua #curiosidadesdeguitarra",tt={"g":"Para qu","a":"Esas no"})
+
+v(665,"El cantito del Mundial era un rock","azul","rock",
+ "¡El cantito más famoso del Mundial era un rock de los sesenta! Se llama Bad Moon Rising, y es de Creedence. Y la letra original no es de fiesta: ¡anuncia terremotos y huracanes! En dos mil catorce, la hinchada argentina le cambió la letra y lo cantó por todo Brasil. ¿Y la banda? ¡El bajista lo celebró! ¿Te lo acordás entero?",
+ ["EL CANTITO DEL","MUNDIAL ERA","UN ROCK"],"Se llama","famoso","¿¡UN ROCK!?",
+ [(None,103),("Y la letra",96),("En dos mil",92)],[(None,"señala"),("famoso","susto"),("Se llama","explica"),("terremotos","susto"),("En dos mil","festeja"),("Y la banda","explica"),("lo celebro","festeja"),("Te lo","señala")],
+ [("Se llama","Y la letra","CREEDENCE,","AÑO 1969"),("Y la letra","En dos mil","¡AVISABA UNA","CATÁSTROFE!"),("En dos mil","Te lo","BRASIL 2014:","LETRA NUEVA")],
+ ("Te lo","¿Te lo acordás","entero?"),"izq","barrido","luces","""
+    k = P.fase(t, TT, ("h", "m"), 2.3)
+    B = (24, 34, 70)
+    P.tit(tp, w, ("LUNA MALA, 1969", "¡QUÉ FIESTA!", "¡DALE, DALE!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+    if k == 0:
+        tp.rect(28, 82, 452, 360, fill=(36, 40, 84))
+        for i in range(14):
+            tp.circle(44 + (i * 73) % 396, 94 + (i * 41) % 120, 2, fill=WHITE)
+        y = 178 - 10 * math.sin(t * 1.2)
+        tp.circle(330, y, 74, fill=(255, 226, 130), outline=B, w=6)
+        for a, b, r in ((364, 148, 10), (298, 226, 12), (372, 206, 7)):
+            tp.circle(a, y + b - 178, r, fill=(236, 200, 100))
+        for d in (-1, 1):
+            tp.line([(330 + d * 38, y - 28), (330 + d * 12, y - 12)], 8, B)
+            tp.circle(330 + d * 24, y, 7, fill=B)
+        tp.poly([(300, y + 26), (330, y + 18), (360, y + 26), (350, y + 40), (310, y + 40)], fill=(150, 40, 50), outline=B, w=4)
+        tp.poly([(28, 300), (120, 270), (230, 292), (340, 266), (452, 290), (452, 360), (28, 360)], fill=(24, 60, 60))
+        P.disco(tp, 130, 214, 74, (230, 120, 50), t, 0.5)
+        tp.text(130, 322, "CREEDENCE", "arialblack", 27, WHITE)
+    elif k == 1:
+        q = 4 * math.sin(t * 30)
+        tp.rect(28, 82, 452, 360, fill=(90, 100, 124))
+        for i in range(3):
+            tp.ellipse(40 + i * 130, 84 + (i % 2) * 8, 200 + i * 110, 136, fill=(60, 66, 90))
+        for i in range(8):
+            r = 58 - i * 6.4
+            x = 118 + 8 * math.sin(t * 5 + i * 0.7)
+            tp.ellipse(x - r, 134 + i * 21, x + r, 154 + i * 21, fill=((190, 200, 220), (160, 172, 196))[i % 2], outline=B, w=3)
+        tp.poly([(28, 318), (200, 318), (224, 340), (250, 312), (276, 338), (300, 318), (452, 318), (452, 360), (28, 360)], fill=(120, 90, 60))
+        tp.line([(200, 318), (224, 340), (250, 312), (276, 338), (300, 318)], 5, B)
+        z = P.giro(352 + q, 316, 1, 5 * math.sin(t * 17))
+        tp.poly([z(-46, 0), z(46, 0), z(46, -66), z(-46, -66)], fill=(250, 214, 150), outline=B, w=5)
+        tp.poly([z(-60, -62), z(60, -62), z(0, -112)], fill=(200, 70, 60), outline=B, w=5)
+        tp.poly([z(-12, 0), z(12, 0), z(12, -36), z(-12, -36)], fill=(120, 70, 50), outline=B, w=4)
+        for d in (-29, 29):
+            tp.poly([z(d - 9, -30), z(d + 9, -30), z(d + 9, -50), z(d - 9, -50)], fill=(170, 220, 240), outline=B, w=3)
+        if int(t * 5) % 3:
+            tp.poly([(252, 128), (228, 184), (246, 184), (232, 234), (274, 168), (254, 168), (272, 128)], fill=(255, 226, 90), outline=B, w=4)
+        tp.text(352, 172 - 0 * s, "¡AAAH!", "arialblack", 25, WHITE)
+    else:
+        tp.rect(28, 82, 452, 360, fill=(80, 170, 100))
+        for f in range(3):
+            y0 = 196 + f * 62
+            tp.rect(28, y0 - 16, 452, 360 if f == 2 else y0 + 60, fill=((60, 80, 130), (70, 92, 146), (80, 104, 160))[f])
+            for i in range(8):
+                x = 56 + i * 53 + (f % 2) * 18
+                if x > 436:
+                    continue
+                y = y0 - 10 * abs(math.sin(t * 5 + i * 0.9 + f))
+                c = (((130, 196, 240), WHITE)[(i + f) % 2])
+                for d in (-1, 1):
+                    tp.line([(x + d * 12, y + 14), (x + d * 19, y - 20)], 9, B)
+                    tp.line([(x + d * 12, y + 14), (x + d * 19, y - 20)], 5, ((244, 206, 170), (190, 134, 96), (120, 78, 56))[(i * 2 + f) % 3])
+                tp.rect(x - 15, y + 8, x + 15, min(358, y + 52), fill=c, outline=B, w=3, r=7 if f < 2 else 3)
+                if c == WHITE:
+                    tp.rect(x - 4, y + 12, x + 4, min(356, y + 50), fill=(130, 196, 240))
+                tp.circle(x, y - 4, 13, fill=((244, 206, 170), (190, 134, 96), (120, 78, 56))[(i * 2 + f) % 3], outline=B, w=3)
+                tp.ellipse(x - 5, y - 1, x + 5, y + 7, fill=(120, 30, 40))
+        a = 7 * math.sin(t * 3)
+        tp.line([(52, 170), (52, 90)], 6, B)
+        tp.poly([(55, 92), (120, 92 + a), (186, 92 - a), (186, 150 - a), (120, 150 + a), (55, 150)], fill=WHITE, outline=B, w=4)
+        for y0 in (92, 131):
+            tp.poly([(55, y0), (120, y0 + a), (186, y0 - a), (186, y0 + 19 - a), (120, y0 + 19 + a), (55, y0 + 19)], fill=(130, 196, 240))
+        tp.circle(120, 121 + a, 8, fill=(255, 206, 70), outline=(200, 140, 30), w=2)
+        P.notas(tp, t, 230, 430, 126, 170, 5, WHITE, 0.8)
+""",size=76,sfx="boom",tit="El cantito del Mundial era un rock de 1969 🎸⚽",alts=("Hablaba de terremotos, y lo hicimos fiesta","De Creedence a la tribuna"),
+ desc="La melodía de «Brasil, decime qué se siente» es la de «Bad Moon Rising», que John Fogerty escribió para Creedence Clearwater Revival en 1969. La letra original anuncia terremotos, rayos y huracanes. En el Mundial 2014, los hinchas argentinos la cantaron con letra propia en todo Brasil, y Stu Cook, el bajista de la banda, lo celebró en la prensa.",q="¿Te lo acordás entero?",tags="#creedence #mundial2014 #futbol #rock #curiosidadesdeguitarra",tt={"h":"Y la letra original","m":"En dos mil"})
+
+v(667,"Se robaron la guitarra de Vermeer","lacre","vals",
+ "¡Se robaron una guitarra que no suena! Es La guitarrista, un cuadro de Vermeer. Londres, mil novecientos setenta y cuatro: rompieron una ventana a mazazos y se la llevaron. Pasaron diez semanas. ¿Dónde apareció? ¡En el patio de una iglesia! Un poco húmeda, pero sana. Y hoy cuelga en la misma casa de siempre. ¿Qué harías si te roban la guitarra?",
+ ["SE ROBARON UNA","GUITARRA QUE","NO SUENA"],"Es La","robaron","¿¡NO SUENA!?",
+ [(None,107),("Londres",114),("Donde",108)],[(None,"señala"),("robaron","susto"),("Es La","explica"),("mazazos","susto"),("Donde","explica"),("iglesia","festeja"),("Y hoy","explica"),("Que harias","señala")],
+ [("Es La","Londres","LA GUITARRISTA,","DE VERMEER"),("Londres","Donde","ROBO EN LONDRES,","AÑO 1974"),("Donde","Que harias","EN EL PATIO DE","UNA IGLESIA")],
+ ("Que harias","¿Qué harías si te","roban la guitarra?"),"der","fundido","notas","""
+    k = P.fase(t, TT, ("r", "d"), 2.3)
+    B = (70, 26, 26)
+    P.tit(tp, w, ("NO SUENA, PERO VALE", "¡SE LA LLEVARON!", "¡ACÁ ESTÁ!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def cuadro(x, y, e, a, lleno=True):
+        z = P.giro(x, y, e, a)
+        tp.poly([z(-92, -106), z(92, -106), z(92, 106), z(-92, 106)], fill=(214, 160, 70), outline=B, w=5 * e)
+        tp.poly([z(-82, -96), z(82, -96), z(82, 96), z(-82, 96)], fill=(170, 116, 40))
+        tp.poly([z(-74, -88), z(74, -88), z(74, 88), z(-74, 88)], fill=(150, 140, 120) if lleno else (60, 40, 36), outline=B, w=3 * e)
+        if not lleno:
+            return z
+        tp.poly([z(6, -80), z(60, -80), z(60, -36), z(6, -36)], fill=(190, 150, 80), outline=B, w=2 * e)
+        tp.poly([z(11, -75), z(55, -75), z(55, -41), z(11, -41)], fill=(110, 150, 130))
+        tp.poly([z(-70, 88), z(-62, 30), z(-44, 2), z(-22, -6), z(0, 2), z(20, 34), z(30, 88)], fill=(236, 190, 60), outline=B, w=4 * e)
+        tp.poly([z(-46, 6), z(-22, -4), z(2, 6), z(-8, 18), z(-34, 18)], fill=(250, 246, 236), outline=B, w=3 * e)
+        tp.circle(*z(-22, -36), 25 * e, fill=(244, 208, 176), outline=B, w=4 * e)
+        tp.poly([z(-48, -34), z(-46, -56), z(-22, -66), z(2, -56), z(4, -34), z(-6, -48), z(-38, -48)], fill=(110, 66, 40), outline=B, w=3 * e)
+        for d in (-1, 1):
+            for j in range(3):
+                tp.circle(*z(-22 + d * 27, -36 + j * 11), 6 * e, fill=(110, 66, 40), outline=B, w=2 * e)
+            tp.circle(*z(-22 + d * 9, -36), 2.6 * e, fill=B)
+        tp.arc(*z(-22, -30), 9 * e, 20, 160, 3 * e, (170, 60, 50))
+        g = P.giro(*z(-26, 48), e, 64 + a)
+        tp.poly([g(-5, -20), g(5, -20), g(5, -96), g(-5, -96)], fill=(80, 46, 30), outline=B, w=2 * e)
+        tp.poly([g(-8, -94), g(8, -94), g(6, -114), g(-6, -114)], fill=(80, 46, 30), outline=B, w=2 * e)
+        tp.poly(P.suave([g(0, 32), g(20, 24), g(22, 6), g(13, -7), g(15, -20), g(0, -28), g(-15, -20), g(-13, -7), g(-22, 6), g(-20, 24)]), fill=(224, 166, 96), outline=B, w=3 * e)
+        tp.circle(*g(0, -4), 7 * e, fill=(80, 46, 30))
+        for c in (-60, 12):
+            tp.circle(*z(*((-56, 46) if c < 0 else (10, 42))), 7 * e, fill=(244, 208, 176), outline=B, w=2 * e)
+        return z
+    if k == 0:
+        tp.rect(40, 82, 440, 360, fill=(120, 60, 56))
+        for i in range(9):
+            tp.line([(62 + i * 45, 82), (62 + i * 45, 330)], 4, (134, 72, 66))
+        tp.rect(40, 330, 440, 360, fill=(90, 50, 40))
+        cuadro(240, 214, 1.06, 1.2 * s)
+        for x in (76, 404):
+            tp.line([(x, 330), (x, 270)], 6, (214, 160, 70))
+            tp.circle(x, 266, 9, fill=(240, 190, 90), outline=B, w=3)
+        tp.line([(76, 280), (150, 302), (240, 308), (330, 302), (404, 280)], 7, (190, 40, 50))
+    elif k == 1:
+        tp.rect(40, 82, 440, 360, fill=(34, 34, 62))
+        tp.rect(58, 104, 250, 330, fill=(20, 24, 50), outline=(214, 200, 180), w=9)
+        tp.circle(206, 146, 21, fill=(255, 244, 200))
+        tp.line([(154, 104), (154, 330)], 7, (214, 200, 180))
+        tp.line([(58, 216), (250, 216)], 7, (214, 200, 180))
+        P0 = (110, 262)
+        tp.poly([(P0[0] + r * math.cos(a), P0[1] + r * math.sin(a)) for r, a in [((44 if i % 2 else 25), i * math.pi / 7) for i in range(14)]], fill=(90, 120, 190), outline=WHITE, w=4)
+        for i in range(6):
+            u = (t * 0.7 + i / 6) % 1
+            a = i * 1.05 + 0.3
+            x, y = max(52, P0[0] + (30 + 62 * u) * math.cos(a)), min(346, P0[1] + (30 + 44 * u) * math.sin(a) + 26 * u * u)
+            tp.poly([(x, y - 8), (x + 8, y + 5), (x - 7, y + 6)], fill=(190, 220, 244), outline=B, w=2)
+        z = P.giro(196, 330, 1, -30 + 13 * math.sin(t * 6))
+        tp.line([z(0, 0), z(0, -92)], 12, B)
+        tp.line([z(0, 0), z(0, -92)], 6, (190, 130, 80))
+        tp.poly([z(-30, -112), z(30, -112), z(30, -78), z(-30, -78)], fill=(150, 156, 172), outline=B, w=5)
+        cuadro(350, 206, 0.76, -5 + 3 * s, False)
+        tp.text(350, 206, "?", "arialblack", 84, (240, 190, 90))
+        tp.text(350, 328, "23 / 2 / 1974", "arialblack", 21, (240, 214, 170))
+    else:
+        tp.rect(40, 82, 440, 360, fill=(170, 206, 226))
+        tp.poly([(210, 300), (210, 160), (262, 160), (262, 300)], fill=(190, 180, 170), outline=B, w=5)
+        tp.poly([(204, 162), (236, 96), (268, 162)], fill=(110, 90, 96), outline=B, w=5)
+        tp.line([(236, 98), (236, 84)], 4, B)
+        tp.rect(262, 214, 420, 300, fill=(204, 194, 182), outline=B, w=5)
+        tp.poly([(254, 216), (290, 176), (404, 176), (430, 216)], fill=(110, 90, 96), outline=B, w=5)
+        for x in (290, 334, 378):
+            tp.poly([(x - 12, 286), (x - 12, 248), (x, 232), (x + 12, 248), (x + 12, 286)], fill=(80, 120, 170), outline=B, w=4)
+        tp.circle(236, 194, 12, fill=(80, 120, 170), outline=B, w=4)
+        tp.rect(40, 296, 440, 360, fill=(110, 170, 96))
+        for x, y in ((392, 340), (70, 316)):
+            tp.poly([(x - 20, y), (x - 20, y - 34), (x - 12, y - 46), (x + 12, y - 46), (x + 20, y - 34), (x + 20, y)], fill=(170, 172, 180), outline=B, w=4)
+            tp.line([(x - 9, y - 26), (x + 9, y - 26)], 3, B)
+        cuadro(306, 296, 0.52, -8)
+        P.figura(tp, 140, 354, 1.0, (40, 54, 100), pelo=(120, 80, 50), brazos=(20, 78), codos=(24, 10), boca=0.9, falda=None, largo=False, pant=(30, 40, 80), borde=B)
+        tp.poly([(114, 174), (118, 136), (140, 122), (162, 136), (166, 174)], fill=(40, 54, 100), outline=B, w=5)
+        tp.rect(106, 170, 174, 180, fill=(30, 40, 80), outline=B, w=4)
+        tp.circle(140, 152, 7, fill=(240, 200, 90), outline=B, w=2)
+""",size=70,sfx="buzz",tit="Se robaron una guitarra… que no suena 🖼️🎸",alts=("La guitarra que apareció en el patio de una iglesia","A mazazos se llevaron un Vermeer"),
+ desc="En la noche del 23 de febrero de 1974 robaron «La guitarrista», de Johannes Vermeer, de Kenwood House, en Londres: rompieron una ventana con una maza. La policía la recuperó el 7 de mayo en el patio de la iglesia de San Bartolomé el Grande, con algo de humedad pero sin daños. Hoy se puede ver en la misma casa.",q="¿Qué harías si te roban la guitarra?",tags="#vermeer #arte #guitarra #londres #curiosidadesdeguitarra",tt={"r":"Londres","d":"Dónde aparec"})
+
+v(668,"Cinco notas cada cinco minutos","cian","pop",
+ "¡Estas cinco notas suenan en algún lugar cada cinco minutos! Eso calcula Intel, la de los procesadores. En mil novecientos noventa y cuatro le pidieron un sonido a Walter Werzowa, un músico austríaco. ¡Y tenía que durar tres segundos! ¿De dónde lo sacó? Leyó el eslogan, y las sílabas le cantaron solas la melodía. ¿Lo podés tararear?",
+ ["CINCO NOTAS","CADA CINCO","MINUTOS"],"Eso calcula","cinco minutos","¿¡CADA CUÁNTO!?",
+ [(None,99),("En mil nov",87),("De donde",111)],[(None,"señala"),("cinco minutos","susto"),("Eso calcula","explica"),("En mil nov","explica"),("tres segundos","susto"),("De donde","explica"),("melodia","festeja"),("Lo podes","señala")],
+ [("Eso calcula","En mil nov","EL SONIDO","DE INTEL"),("En mil nov","De donde","WERZOWA, 1994:","3 SEGUNDOS"),("De donde","Lo podes","LAS SÍLABAS","HICIERON LA MÚSICA")],
+ ("Lo podes","¿Lo podés","tararear?"),"izq","persiana","luces","""
+    k = P.fase(t, TT, ("s", "e"), 2.3)
+    B = (10, 34, 56)
+    P.tit(tp, w, ("¡TAN, TAN-TAN-TAN-TAN!", "¡CORTITO!", "SALIÓ DEL ESLOGAN")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+    if k == 0:
+        tp.rect(34, 82, 446, 360, fill=(16, 30, 64))
+        for i in range(12):
+            tp.circle(46 + (i * 83) % 392, 94 + (i * 47) % 256, 2, fill=WHITE)
+        x, y = 158, 226
+        for i in range(3):
+            u = (t * 0.7 + i / 3) % 1
+            tp.circle(x, y, 82 + 38 * u, outline=(90, 220, 255), w=5 * (1 - u) + 1)
+        tp.circle(x, y, 80, fill=(60, 140, 220), outline=B, w=5)
+        o = 8 * math.sin(t * 0.8)
+        for P0 in (((-54, -30), (-30, -56), (0, -50), (-8, -26), (-26, -14), (-20, 6), (-40, 4)), ((-14, 10), (8, 8), (18, 26), (4, 56), (-8, 46)), ((26, -46), (52, -30), (60, -4), (44, 10), (34, -8), (22, -20))):
+            tp.poly([(x + a + o, y + b) for a, b in P0], fill=(90, 190, 110), outline=B, w=3)
+        h = int(t * 2.4) % 6
+        for i in range(5):
+            xx = 280 + i * 35
+            yy = 210 - (0, 0, 24, 0, 36)[i]
+            P.nota(tp, xx, yy + (0 if i != h else -8), 0.8, (255, 206, 90) if i == h else (90, 220, 255))
+        tp.rect(276, 268, 432, 322, fill=(230, 246, 255), outline=B, w=4, r=10)
+        tp.text(354, 295, "CADA 5 MIN", "arialblack", 20, (20, 80, 160))
+    elif k == 1:
+        tp.rect(34, 82, 446, 360, fill=(230, 240, 250))
+        P.figura(tp, 124, 354, 1.08, (50, 60, 80), pelo=(90, 60, 40), brazos=(30, 62), codos=(50, 40), boca=0.3, falda=None, largo=False, pant=(60, 70, 110), lentes=True, borde=B)
+        tp.rect(170, 292, 430, 316, fill=(40, 50, 70), outline=B, w=4, r=5)
+        P.teclado(tp, 178, 266, 422, 294, 14, [int(t * 6) % 14], (90, 220, 255), B)
+        for x in (196, 404):
+            tp.line([(x, 316), (x, 356)], 8, B)
+        r_ = P.tramo(t, TT, "s", 1.6, 2.6)
+        n = min(3.0, 3.6 * r_)
+        x, y = 304, 176
+        tp.rect(x - 11, y - 82, x + 11, y - 62, fill=B)
+        tp.circle(x, y, 66, fill=WHITE, outline=B, w=7)
+        a = 2 * math.pi * n / 3
+        tp.poly([(x, y)] + [(x + 56 * math.sin(a * j / 24), y - 56 * math.cos(a * j / 24)) for j in range(25)], fill=(255, 206, 90))
+        tp.text(x, y, ("%.1f" % n).replace(".", ","), "arialblack", 40, B)
+        if n >= 3:
+            tp.text(400, 114, "¡LISTO!", "arialblack", 18, (220, 60, 50))
+    else:
+        tp.rect(34, 82, 446, 360, fill=(20, 60, 100))
+        h = int(t * 2.6) % 5
+        S = ("IN", "TEL", "IN", "SIDE")
+        Y = (222, 176, 222, 150)
+        tp.line([(84 + i * 104, Y[i] - 34) for i in range(4)], 4, (90, 150, 200))
+        for i in range(4):
+            x, y = 84 + i * 104, Y[i]
+            on = i == h
+            e = 1.1 if on else 1.0
+            tp.rect(x - 44 * e, y - 27 * e, x + 44 * e, y + 27 * e, fill=(255, 206, 90) if on else (230, 246, 255), outline=B, w=5, r=10)
+            tp.text(x, y, S[i], "arialblack", 29 * e, B)
+            P.nota(tp, x - 4, y + 70, 0.95 if on else 0.75, (255, 206, 90) if on else (90, 220, 255))
+        for i in range(5):
+            tp.line([(48, 300 + i * 11), (432, 300 + i * 11)], 2, (120, 180, 220))
+        for i in range(4):
+            x = 84 + i * 104
+            y = 338 - (0, 22, 0, 33)[i]
+            tp.ellipse(x - 10, y - 7, x + 10, y + 7, fill=(255, 206, 90) if i == h else WHITE)
+""",size=78,sfx="chime",tit="¿Reconocés estas 5 notas? Suenan cada 5 minutos 💻🎶",alts=("3 segundos que escuchó todo el planeta","Las sílabas le dictaron la melodía"),
+ desc="El sonido de Intel lo compuso en 1994 el austríaco Walter Werzowa: cinco notas en tres segundos. Contó que la melodía le salió del ritmo del eslogan «Intel Inside». La empresa calcula que suena en algún lugar del mundo cada cinco minutos, y él la fue actualizando cada dos o tres años.",q="¿Lo podés tararear?",tags="#intel #jingle #sonido #90s #curiosidadesdeguitarra",tt={"s":"Y tenía que","e":"De dónde lo"})
+
+v(669,"El instrumento que se llama gansito","verde","folk",
+ "¡Este instrumento se llama gansito! Eso quiere decir ocarina en el dialecto de Bolonia. Cuentan que la creó Giuseppe Donati en mil ochocientos cincuenta y tres: tenía diecisiete años y hacía ladrillos. ¡Y la hizo de barro! ¿Cómo suena? Soplás, y tapás los agujeritos. Un siglo y medio después, un videojuego la hizo famosa: Zelda. ¿La jugaste?",
+ ["ESTE","INSTRUMENTO ES","UN GANSITO"],"Eso quiere","gansito","¿¡GANSITO!?",
+ [(None,110),("Cuentan",98),("Un siglo",99)],[(None,"señala"),("gansito","susto"),("Eso quiere","explica"),("Cuentan","explica"),("de barro","festeja"),("Soplas","explica"),("Un siglo","festeja"),("La jugaste","señala")],
+ [("Eso quiere","Cuentan","OCARINA =","GANSITO"),("Cuentan","Un siglo","DONATI, 17 AÑOS,","AÑO 1853"),("Un siglo","La jugaste","1998: SALTÓ","AL VIDEOJUEGO")],
+ ("La jugaste","¿La","jugaste?"),"der","circulo","hojas","""
+    k = P.fase(t, TT, ("d", "z"), 2.3)
+    B = (24, 60, 44)
+    P.tit(tp, w, ("¡CUAC, CUAC!", "¡DE LADRILLOS A ESTO!", "¡SUBIÓ DE NIVEL!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def oca(x, y, e, a, c):
+        z = P.giro(x, y, e, a)
+        tp.poly([z(-22, -28), z(-30, -64), z(-8, -68), z(2, -32)], fill=c, outline=B, w=5 * e)
+        tp.poly(P.suave([z(-84, 4), z(-50, -28), z(0, -36), z(54, -24), z(96, 6), z(54, 28), z(0, 36), z(-54, 28)]), fill=c, outline=B, w=6 * e)
+        h = int(t * 3) % 6
+        for i, (a_, b_) in enumerate(((-46, -8), (-20, -14), (26, -12), (50, -6), (-32, 12), (38, 12))):
+            tp.circle(*z(a_, b_), 6.6 * e, fill=(255, 226, 120) if i == h else (70, 40, 30), outline=B, w=2 * e)
+        return z
+    if k == 0:
+        tp.rect(28, 82, 452, 360, fill=(190, 230, 246))
+        tp.rect(28, 316, 452, 360, fill=(120, 190, 100))
+        x, y = 128, 262 + 3 * s
+        for d in (-12, 14):
+            tp.line([(x + d, y + 38), (x + d, y + 66)], 7, (240, 150, 50))
+            tp.line([(x + d - 12, y + 67), (x + d + 8, y + 67)], 6, (240, 150, 50))
+        tp.poly(P.suave([(x - 74, y - 20), (x - 44, y - 14), (x, y - 32), (x + 46, y - 16), (x + 56, y + 14), (x + 24, y + 42), (x - 26, y + 40), (x - 60, y + 14)]), fill=WHITE, outline=B, w=6)
+        tp.line([(x + 38, y - 4), (x + 50, y - 60), (x + 42, y - 98)], 35, B)
+        tp.line([(x + 38, y - 4), (x + 50, y - 60), (x + 42, y - 98)], 24, WHITE)
+        tp.circle(x + 44, y - 108, 23, fill=WHITE, outline=B, w=5)
+        tp.poly([(x + 62, y - 118), (x + 96, y - 108 + 3 * s), (x + 62, y - 98)], fill=(240, 150, 50), outline=B, w=4)
+        tp.circle(x + 50, y - 113, 4, fill=B)
+        tp.poly([(x - 34, y - 6), (x + 12, y - 10), (x + 26, y + 10), (x - 8, y + 22)], fill=(230, 236, 244), outline=B, w=4)
+        tp.text(238, 236, "=", "arialblack", 48, (220, 80, 40))
+        oca(352, 240, 0.86, 0, (206, 120, 80))
+        P.notas(tp, t, 300, 420, 124, 180, 3, (220, 80, 40), 0.9)
+    elif k == 1:
+        tp.rect(28, 82, 452, 360, fill=(250, 222, 180))
+        tp.rect(28, 330, 452, 360, fill=(200, 150, 100))
+        tp.poly([(320, 330), (320, 210), (334, 170), (370, 146), (406, 170), (420, 210), (420, 330)], fill=(190, 90, 70), outline=B, w=6)
+        for i in range(5):
+            for j in range(3):
+                xx = 330 + j * 32 + (i % 2) * 12
+                if xx < 404:
+                    tp.rect(xx, 212 + i * 23, min(416, xx + 24), 228 + i * 23, fill=(214, 112, 86))
+        f = 8 * math.sin(t * 9)
+        tp.poly([(342, 330), (342, 280), (370, 256), (398, 280), (398, 330)], fill=(60, 30, 30), outline=B, w=5)
+        tp.poly([(350, 328), (356, 294 - f), (368, 306), (376, 280 + f), (390, 328)], fill=(255, 170, 50))
+        for i, (x, y) in enumerate(((44, 306), (92, 306), (68, 282))):
+            tp.rect(x, y, x + 44, y + 22, fill=(206, 100, 74), outline=B, w=4)
+        P.figura(tp, 200, 354, 1.0, (240, 236, 224), pelo=(80, 50, 36), brazos=(40, 74), codos=(96, 86), boca=0.8, falda=None, largo=False, pant=(110, 80, 60), faja=(200, 60, 50), borde=B)
+        oca(206, 236, 0.5, 6 * s, (206, 120, 80))
+        tp.text(94, 128, "1853", "arialblack", 35, (200, 60, 40))
+    else:
+        tp.rect(28, 82, 452, 360, fill=(70, 60, 110))
+        tp.rect(56, 94, 334, 286, fill=(40, 40, 52), outline=B, w=6, r=14)
+        tp.rect(72, 108, 318, 270, fill=(130, 210, 160))
+        tp.poly([(72, 236), (130, 210), (200, 230), (260, 206), (318, 226), (318, 270), (72, 270)], fill=(70, 150, 90))
+        oca(196, 180 + 5 * s, 0.86, 0, (90, 150, 230))
+        P.notas(tp, t, 88, 300, 146, 200, 4, (255, 240, 150), 0.7)
+        tp.line([(270, 300), (300, 330), (340, 322)], 5, B)
+        z = P.giro(376, 310, 1, -8)
+        tp.poly(P.suave([z(-56, -20), z(0, -26), z(56, -20), z(66, 22), z(44, 30), z(22, 10), z(-22, 10), z(-44, 30), z(-66, 22)]), fill=(214, 218, 228), outline=B, w=5)
+        tp.line([z(-46, -4), z(-24, -4)], 9, B)
+        tp.line([z(-35, -15), z(-35, 7)], 9, B)
+        h = int(t * 4) % 4
+        for i, (a, b, c) in enumerate(((36, -14, (255, 206, 70)), (48, -3, (230, 70, 60)), (36, 7, (90, 190, 110)), (24, -3, (90, 140, 230)))):
+            tp.circle(*z(a, b), 7 if i == h else 5.4, fill=c, outline=B, w=2)
+        tp.text(392, 130, "1998", "arialblack", 29, (255, 226, 120))
+""",size=72,sfx="magia",tit="Este instrumento se llama «gansito» 🪿🎶",alts=("De una fábrica de ladrillos a Zelda","El instrumento de barro que se hizo videojuego"),
+ desc="«Ocarina» viene del dialecto boloñés y quiere decir gansito, por la forma. La tradición dice que Giuseppe Donati creó la versión moderna en Budrio, Italia, en 1853, a los 17 años, cuando trabajaba haciendo ladrillos. En 1998 el videojuego «The Legend of Zelda: Ocarina of Time» la volvió famosa en todo el mundo. Hay flautas de barro parecidas mucho más antiguas en América y Asia.",q="¿La jugaste?",tags="#ocarina #zelda #instrumentos #italia #curiosidadesdeguitarra",tt={"d":"Cuentan que","z":"Un siglo"})
+
+v(670,"El instrumento que nació en la guerra","violeta","lofi",
+ "¡Este instrumento nació de los ruidos de la guerra! Maurice Martenot era chelista, y en la Primera Guerra fue operador de radio. Los aparatos chillaban, ¡y esos chillidos tenían notas! En mil novecientos veintiocho presentó las ondas Martenot: se tocan moviendo un anillo sobre un hilo. ¿Quién las usa hoy? El guitarrista de Radiohead. ¿Te suena a fantasma?",
+ ["NACIÓ DE LOS","RUIDOS DE","LA GUERRA"],"Maurice","ruidos","¿¡DE LA GUERRA!?",
+ [(None,148),("En mil nov",87),("Quien las",89)],[(None,"señala"),("ruidos","susto"),("Maurice","explica"),("Los aparatos","susto"),("En mil nov","explica"),("un anillo","explica"),("Radiohead","festeja"),("Te suena","señala")],
+ [("Maurice","En mil nov","MARTENOT: CHELO","Y RADIO"),("En mil nov","Quien las","ONDAS MARTENOT,","AÑO 1928"),("Quien las","Te suena","LAS USA JONNY","GREENWOOD")],
+ ("Te suena","¿Te suena","a fantasma?"),"izq","fundido","notas","""
+    k = P.fase(t, TT, ("a", "r"), 2.3)
+    B = (30, 16, 56)
+    P.tit(tp, w, ("¡PIIII-UUUU!", "UN ANILLO, UN HILO", "¡UUUUH!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+    if k == 0:
+        tp.rect(34, 82, 446, 360, fill=(110, 100, 90))
+        tp.rect(34, 326, 446, 360, fill=(80, 66, 54))
+        P.figura(tp, 128, 352, 1.06, (110, 120, 80), pelo=(70, 46, 34), brazos=(24, 72), codos=(20, 14), boca=-0.2, falda=None, largo=False, pant=(90, 100, 70), borde=B)
+        tp.arc(128, 176, 36, 180, 360, 8, B)
+        for d in (-1, 1):
+            tp.ellipse(128 + d * 35 - 10, 170, 128 + d * 35 + 10, 200, fill=(60, 50, 60), outline=B, w=4)
+        tp.rect(222, 224, 426, 336, fill=(130, 90, 60), outline=B, w=6, r=6)
+        for i in range(3):
+            a = t * (1 + i) + i
+            x, y = 258 + i * 48, 306
+            tp.circle(x, y, 15, fill=(60, 46, 40), outline=B, w=3)
+            tp.line([(x, y), (x + 13 * math.cos(a), y + 13 * math.sin(a))], 4, (255, 226, 150))
+        tp.rect(238, 238, 376, 280, fill=(30, 50, 40), outline=B, w=4)
+        tp.line([(242 + i * 4.3, 259 + 15 * math.sin(i * (0.35 + 0.25 * math.sin(t * 1.5)) + t * 9)) for i in range(31)], 4, (130, 255, 160))
+        for i in range(2):
+            tp.rect(388 + i * 18, 238, 400 + i * 18, 278, fill=(255, 200, 110), outline=B, w=3, r=5)
+        tp.line([(400, 224), (412, 120)], 5, B)
+        P.notas(tp, t, 210, 390, 126, 200, 5, (220, 140, 255), 0.95)
+    elif k == 1:
+        tp.rect(34, 82, 446, 360, fill=(240, 226, 206))
+        u = 0.5 + 0.5 * math.sin(t * 1.5)
+        x = 100 + 280 * u
+        P.onda(tp, 60, 420, 134, 27, t, (150, 50, 160), 6, 0.03 + 0.09 * u, 0)
+        tp.rect(48, 256, 432, 346, fill=(140, 90, 60), outline=B, w=6, r=6)
+        P.teclado(tp, 60, 270, 420, 340, 15, [int(15 * (x - 60) / 360)], (220, 140, 255), B)
+        for d in (56, 424):
+            tp.circle(d, 236, 9, fill=(214, 190, 120), outline=B, w=3)
+        tp.line([(56, 236), (424, 236)], 4, B)
+        tp.line([(x + 40, 198 - 26), (x + 8, 220)], 33, B)
+        tp.line([(x + 40, 198 - 26), (x + 8, 220)], 24, (244, 206, 170))
+        tp.line([(x + 8, 220), (x, 246)], 27, B)
+        tp.line([(x + 8, 220), (x, 246)], 18, (244, 206, 170))
+        tp.circle(x + 3, 236, 15, outline=(255, 200, 70), w=8)
+        tp.circle(x + 3, 236, 19, outline=B, w=2)
+    else:
+        tp.rect(34, 82, 446, 360, fill=(40, 26, 74))
+        for x, c in ((110, (90, 60, 160)), (380, (160, 60, 130))):
+            tp.poly([(x - 14, 82), (x + 14, 82), (x + 66, 330), (x - 66, 330)], fill=(56, 38, 100) if x < 200 else (66, 36, 92))
+        tp.rect(34, 330, 446, 360, fill=(24, 16, 44))
+        P.figura(tp, 172, 354, 1.08, (60, 60, 76), pelo=(30, 24, 30), brazos=(26, 60), codos=(30, 24), boca=0.0, falda=None, largo=False, pant=(50, 50, 80), borde=(14, 8, 26))
+        y = 354 - 176 * 1.08
+        tp.poly([(138, y + 12), (142, y - 24), (172, y - 36), (204, y - 22), (208, y + 16), (194, y + 2), (182, y + 22), (168, y + 4), (156, y + 24), (148, y + 6)], fill=(30, 24, 30), outline=(14, 8, 26), w=4)
+        tp.rect(214, 258, 420, 286, fill=(140, 90, 60), outline=(14, 8, 26), w=5, r=4)
+        P.teclado(tp, 222, 240, 412, 260, 12, [int(6 + 5 * s)], (220, 140, 255), (14, 8, 26))
+        for x in (232, 404):
+            tp.line([(x, 286), (x, 354)], 8, (14, 8, 26))
+        for i, (x, y0, e) in enumerate(((330, 166, 1.0), (92, 150, 0.62))):
+            y = y0 + 8 * math.sin(t * 2 + i * 2)
+            P0 = [(x + 40 * e * math.cos(math.pi + j * math.pi / 14), y - 6 * e + 46 * e * math.sin(math.pi + j * math.pi / 14)) for j in range(15)]
+            P0 += [(x + (40 - j * 13.3) * e, y + (54 + (12 if j % 2 else 0) + 4 * math.sin(t * 5 + j)) * e) for j in range(7)]
+            tp.poly(P0, fill=(236, 230, 252), outline=(14, 8, 26), w=5 * e)
+            for d in (-1, 1):
+                tp.ellipse(x + d * 14 * e - 5 * e, y - 14 * e, x + d * 14 * e + 5 * e, y + 2 * e, fill=(40, 26, 74))
+            tp.ellipse(x - 8 * e, y + 10 * e, x + 8 * e, y + (24 + 4 * s) * e, fill=(40, 26, 74))
+""",size=78,sfx="magia",tit="Nació de los ruidos de la guerra y suena a fantasma 👻🎶",alts=("El anillo que hace llorar a una máquina","De las trincheras a Radiohead"),
+ desc="El chelista Maurice Martenot fue telegrafista en la Primera Guerra Mundial y le llamaron la atención los tonos que salían de los equipos de radio. En 1928 presentó en París las ondas Martenot, que se tocan con un teclado o deslizando un anillo unido a un hilo. Jonny Greenwood, de Radiohead, es uno de sus grandes difusores.",q="¿Te suena a fantasma?",tags="#ondasmartenot #radiohead #sintetizador #historia #curiosidadesdeguitarra",tt={"a":"En mil novecientos v","r":"Quién las"})
+
+v(671,"Castañuelas: macho y hembra","rojo","milonga",
+ "¡Las castañuelas vienen en pareja: macho y hembra! El macho es más grave, va en la mano izquierda y marca el ritmo. La hembra es más aguda, va en la derecha, y hace el repiqueteo. ¿Y el nombre? Viene de castaña, ¡porque se parecen! Y cuentan que los fenicios ya las tocaban hace tres mil años. ¿Probaste alguna vez?",
+ ["CASTAÑUELAS:","HAY MACHO","Y HEMBRA"],"El macho","pareja","¿¡MACHO Y HEMBRA!?",
+ [(None,156),("Y el nombre",85),("Y cuentan",163)],[(None,"señala"),("pareja","susto"),("El macho","explica"),("La hembra","explica"),("Y el nombre","susto"),("se parecen","festeja"),("Y cuentan","explica"),("Probaste","señala")],
+ [("El macho","Y el nombre","GRAVE: IZQUIERDA","AGUDA: DERECHA"),("Y el nombre","Y cuentan","VIENE DE","CASTAÑA"),("Y cuentan","Probaste","¿DE LOS FENICIOS?","3000 AÑOS")],
+ ("Probaste","¿Probaste","alguna vez?"),"izq","circulo","hojas","""
+    k = P.fase(t, TT, ("n", "f"), 2.3)
+    B = (60, 24, 30)
+    P.tit(tp, w, ("ÉL Y ELLA", "¡SE PARECEN!", "¡TACA-TACA A BORDO!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def cast(x, y, e, ab, c, c2, cara=0):
+        for d in (-1, 1):
+            z = P.giro(x, y, e, d * ab)
+            P0 = P.suave([z(d * 6, -58), z(d * 30, -44), z(d * 38, -8), z(d * 34, 30), z(d * 18, 54), z(d * 3, 44), z(d * 3, -40)])
+            tp.poly(P0, fill=c if d < 0 else c2, outline=B, w=5 * e)
+        tp.line([(x - 13 * e, y - 54 * e), (x, y - 70 * e), (x + 13 * e, y - 54 * e)], 7 * e, (200, 40, 50))
+        tp.circle(x, y - 72 * e, 7 * e, fill=(255, 206, 70), outline=B, w=3 * e)
+        if cara:
+            for d in (-1, 1):
+                q = P.giro(x, y, e, d * ab)(d * 18, -10)
+                tp.circle(*q, 5.4 * e, fill=WHITE, outline=B, w=2 * e)
+                tp.circle(q[0], q[1] + 1, 2.4 * e, fill=B)
+                if cara == 2:
+                    for j in (-1, 0, 1):
+                        tp.line([(q[0] + j * 4 * e, q[1] - 6 * e), (q[0] + j * 7 * e, q[1] - 12 * e)], 2.4 * e, B)
+            if cara == 1:
+                q = (x, y + 14 * e)
+                for d in (-1, 1):
+                    tp.poly([(q[0], q[1]), (q[0] + d * 12 * e, q[1] - 6 * e), (q[0] + d * 26 * e, q[1] + 2 * e), (q[0] + d * 12 * e, q[1] + 5 * e)], fill=B)
+            else:
+                tp.ellipse(x - 9 * e, y + 12 * e, x + 9 * e, y + 22 * e, fill=(230, 60, 80), outline=B, w=2 * e)
+    if k == 0:
+        for i, (x0, c) in enumerate(((44, (180, 210, 236)), (245, (255, 206, 206)))):
+            tp.rect(x0, 82, x0 + 201, 360, fill=c)
+        a1 = 9 * max(0, math.sin(t * 6)) + 2
+        a2 = 9 * max(0, math.sin(t * 22)) + 2
+        cast(144, 224, 1.12, a1, (120, 70, 44), (140, 84, 54), 1)
+        cast(346, 220, 0.94, a2, (196, 110, 70), (212, 128, 84), 2)
+        tp.text(144, 316, "GRAVE", "arialblack", 27, (40, 80, 150))
+        tp.text(144, 344, "IZQUIERDA", "arialblack", 18, B)
+        tp.text(346, 316, "AGUDA", "arialblack", 27, (200, 40, 90))
+        tp.text(346, 344, "DERECHA", "arialblack", 18, B)
+        tp.line([(245, 82), (245, 360)], 5, WHITE)
+        if a1 < 3:
+            tp.text(144, 112, "¡TAC!", "arialblack", 25, (40, 80, 150))
+        tp.text(346, 112, "TIRIRÍ", "arialblack", 21 + 2 * s, (200, 40, 90))
+    elif k == 1:
+        tp.rect(44, 82, 446, 360, fill=(255, 226, 180))
+        for i in range(6):
+            u = (t * 0.25 + i / 6) % 1
+            x, y = 70 + i * 68 + 14 * math.sin(t * 2 + i), 92 + 230 * u
+            z = P.giro(x, y, 1, 40 * math.sin(t * 2 + i))
+            tp.poly([z(0, -12), z(9, 0), z(0, 12), z(-9, 0)], fill=((230, 140, 50), (210, 90, 40))[i % 2])
+        x, y = 134, 226 + 3 * s
+        tp.poly(P.suave([(x, y - 66), (x + 34, y - 44), (x + 58, y - 4), (x + 48, y + 38), (x, y + 50), (x - 48, y + 38), (x - 58, y - 4), (x - 34, y - 44)]), fill=(130, 66, 36), outline=B, w=6)
+        tp.poly(P.suave([(x - 46, y + 30), (x, y + 18), (x + 46, y + 30), (x + 30, y + 46), (x, y + 50), (x - 30, y + 46)]), fill=(220, 180, 130), outline=B, w=4)
+        tp.poly([(x - 34, y - 6), (x - 22, y - 34), (x - 15, y - 32), (x - 26, y - 2)], fill=(190, 120, 80))
+        tp.text(240, 226, "=", "arialblack", 48, (200, 40, 50))
+        cast(346, 228, 1.1, 3 + 6 * max(0, math.sin(t * 9)), (120, 70, 44), (140, 84, 54))
+        tp.text(134, 322, "CASTAÑA", "arialblack", 24, B)
+        tp.text(346, 322, "CASTAÑUELA", "arialblack", 22, B)
+    else:
+        tp.rect(44, 82, 446, 360, fill=(160, 214, 236))
+        tp.circle(396, 122, 24, fill=(255, 226, 120))
+        o = 5 * math.sin(t * 1.6)
+        for i in range(2):
+            y0 = 300 + i * 26
+            tp.poly([(44, 360)] + [(44 + j * 13.4, y0 + 6 * math.sin(j * 0.8 + t * 2 + i * 1.6)) for j in range(31)] + [(446, 360)], fill=((60, 130, 190), (40, 104, 166))[i]) if i == 0 else None
+        z = P.giro(244, 270 + o, 1, 2 * math.sin(t * 1.3))
+        tp.line([z(0, 20), z(0, -170)], 11, B)
+        tp.poly([z(-78, -156), z(78, -156), z(86, -64), z(0, -52), z(-86, -64)], fill=(140, 50, 140), outline=B, w=5)
+        for d in (-52, 0, 52):
+            tp.poly([z(d - 11, -155), z(d + 11, -155), z(d + 12, -58), z(d - 12, -58)], fill=(240, 220, 200))
+        tp.poly([z(-150, -20), z(-128, 34), z(120, 34), z(156, -36), z(132, -2), z(-126, -2)], fill=(160, 96, 56), outline=B, w=6)
+        tp.circle(*z(136, 6), 8, fill=WHITE, outline=B, w=3)
+        tp.circle(*z(137, 6), 3.4, fill=B)
+        for i, d in enumerate((-92, -30, 36, 92)):
+            x, y = z(d, -20)
+            y -= 4 * abs(math.sin(t * 6 + i))
+            for q in (-1, 1):
+                tp.line([(x + q * 9, y + 14), (x + q * 21, y - 12)], 9, B)
+                tp.line([(x + q * 9, y + 14), (x + q * 21, y - 12)], 5, (200, 146, 106))
+                g = 4 + 5 * abs(math.sin(t * 12 + i))
+                for r in (-1, 1):
+                    zz = P.giro(x + q * 22, y - 22, 1, r * g)
+                    tp.poly([zz(r, -9), zz(r * 9, -5), zz(r * 9, 7), zz(r, 10)], fill=(120, 70, 44), outline=B, w=2)
+            tp.circle(x, y - 2, 14, fill=(200, 146, 106), outline=B, w=3)
+            tp.poly([(x - 13, y + 1), (x + 13, y + 1), (x + 9, y + 14), (x, y + 18), (x - 9, y + 14)], fill=(40, 30, 30))
+            tp.ellipse(x - 4, y + 4, x + 4, y + 10, fill=(200, 60, 60))
+        tp.poly([(44, 360)] + [(44 + j * 13.4, 318 + 6 * math.sin(j * 0.8 + t * 2.4 + 1.6)) for j in range(31)] + [(446, 360)], fill=(40, 104, 166))
+""",size=76,sfx="chime",tit="Las castañuelas son macho y hembra 💃🌰",alts=("Una marca, la otra repiquetea","Se llaman así por una castaña"),
+ desc="En cada par de castañuelas, la más grave se llama macho y suele ir en la mano izquierda; la más aguda es la hembra y va en la derecha. El nombre es un diminutivo de «castaña», por el parecido. La tradición les atribuye el invento a los fenicios, hace unos 3000 años, aunque hay instrumentos parecidos en el antiguo Egipto.",q="¿Probaste alguna vez?",tags="#castañuelas #flamenco #percusion #españa #curiosidadesdeguitarra",tt={"n":"Y el nombre","f":"Y cuentan que"})
+
+v(672,"El grito que vendió un millón","naranja","bossa",
+ "¡El grito de un vendedor de maní vendió un millón de discos! La Habana, hacia mil novecientos veintiocho: los maniseros cantaban por la calle para vender cucuruchos, y Moisés Simons hizo de eso una canción. En mil novecientos treinta, Don Azpiazú la grabó en Nueva York, ¡y explotó! El mundo entero bailó El manisero. ¿Qué vendedor cantaba en tu barrio?",
+ ["UN GRITO","DE ¡MANÍ!","VENDIÓ MILLONES"],"La Habana","un millon","¿¡CON MANÍ!?",
+ [(None,98),("y Moises",102),("En mil novecientos tre",89)],[(None,"señala"),("un millon","susto"),("La Habana","explica"),("y Moises","explica"),("En mil novecientos tre","explica"),("exploto","festeja"),("El mundo","festeja"),("Que vendedor","señala")],
+ [("La Habana","y Moises","LOS PREGONES","DE LA HABANA"),("y Moises","En mil novecientos tre","MOISÉS SIMONS","LO HIZO CANCIÓN"),("En mil novecientos tre","Que vendedor","NUEVA YORK, 1930:","¡EXPLOTÓ!")],
+ ("Que vendedor","¿Qué vendedor cantaba","en tu barrio?"),"der","barrido","notas","""
+    k = P.fase(t, TT, ("m", "g"), 2.3)
+    B = (64, 36, 24)
+    P.tit(tp, w, ("¡MANÍ, MANÍ!", "DE LA CALLE AL PAPEL", "¡UN MILLÓN!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def cucu(x, y, e, a=0):
+        z = P.giro(x, y, e, a)
+        for i, (p_, q_) in enumerate(((-9, -24), (3, -28), (12, -22), (-2, -20))):
+            tp.ellipse(*z(p_ - 7, q_ - 5), *z(p_ + 7, q_ + 5), fill=(224, 170, 100), outline=B, w=2 * e) if abs(a) < 1 else tp.circle(*z(p_, q_), 6 * e, fill=(224, 170, 100), outline=B, w=2 * e)
+        tp.poly([z(-19, -20), z(19, -20), z(0, 28)], fill=WHITE, outline=B, w=4 * e)
+        tp.line([z(-11, -10), z(8, 6)], 3 * e, (230, 110, 60))
+    if k == 0:
+        tp.rect(28, 82, 452, 360, fill=(255, 226, 180))
+        for i, (x0, c) in enumerate(((28, (240, 150, 130)), (134, (150, 206, 190)), (240, (250, 206, 110)), (346, (170, 180, 226)))):
+            tp.rect(x0, 98 + (i % 2) * 14, x0 + 106, 318, fill=c)
+            for j in range(2):
+                tp.rect(x0 + 20 + j * 42, 122 + (i % 2) * 14, x0 + 44 + j * 42, 162 + (i % 2) * 14, fill=(250, 246, 236), outline=B, w=3, r=8)
+        tp.rect(28, 318, 452, 360, fill=(190, 160, 130))
+        P.figura(tp, 178, 354, 1.08, WHITE, pelo=(40, 30, 30), piel=(150, 98, 70), brazos=(152, 62), codos=(40, 40), boca=1.0, falda=None, largo=False, pant=(240, 236, 226), sombrero=(236, 206, 140), faja=(220, 60, 50), borde=B)
+        tp.rect(232, 250, 336, 284, fill=(200, 140, 80), outline=B, w=5, r=5)
+        for i in range(3):
+            cucu(252 + i * 32, 236 + 2 * math.sin(t * 5 + i), 0.86)
+        cucu(110, 134, 0.8)
+        for i in range(3):
+            u = (t * 0.8 + i / 3) % 1
+            P.nota(tp, 236 + 130 * u + i * 12, 178 - 50 * u, 0.7 + 0.4 * u, (220, 60, 50))
+        tp.text(392, 226 + 4 * s, "¡MANÍ!", "arialblack", 25, (190, 50, 40))
+    elif k == 1:
+        tp.rect(28, 82, 452, 360, fill=(240, 214, 180))
+        tp.rect(28, 326, 452, 360, fill=(190, 130, 90))
+        P.figura(tp, 124, 354, 1.06, (240, 236, 224), pelo=(50, 36, 30), brazos=(30, 60), codos=(60, 30), boca=0.7, falda=None, largo=False, pant=(80, 60, 60), faja=None, borde=B)
+        tp.ellipse(176, 266, 436, 296, fill=(160, 100, 60), outline=B, w=5)
+        tp.line([(306, 294), (306, 356)], 14, B)
+        z = P.giro(310, 218, 1, -5)
+        tp.poly([z(-74, -72), z(74, -72), z(74, 54), z(-74, 54)], fill=WHITE, outline=B, w=5)
+        r_ = min(1, P.tramo(t, TT, "m", 2.2, 2.8) * 1.2)
+        for j in range(2):
+            for i in range(5):
+                tp.line([z(-62, -52 + j * 54 + i * 8), z(62, -52 + j * 54 + i * 8)], 1.8, (150, 130, 120))
+        for i in range(10):
+            if i < r_ * 10:
+                q = z(-50 + (i % 5) * 25, -44 + (i // 5) * 54 + ((i * 7) % 5) * 6)
+                tp.ellipse(q[0] - 7, q[1] - 5, q[0] + 7, q[1] + 5, fill=B)
+                tp.line([(q[0] + 6, q[1]), (q[0] + 6, q[1] - 22)], 3, B)
+        tp.line([z(30, 40), z(66, -8 + 6 * s)], 7, B)
+        tp.rect(398, 236, 424, 268, fill=WHITE, outline=B, w=4, r=5)
+        tp.arc(426, 252, 9, -90, 90, 4, B)
+        for i in range(2):
+            tp.line([(406 + i * 10 + 3 * math.sin(t * 4 + i + j * 0.6), 226 - j * 6) for j in range(5)], 3, (200, 180, 160))
+        cucu(208, 254, 0.9)
+    else:
+        tp.rect(28, 82, 452, 360, fill=(50, 40, 90))
+        for i, (x, h) in enumerate(((34, 120), (84, 170), (140, 100), (300, 110), (352, 190), (404, 140))):
+            tp.rect(x, 360 - h, x + 46, 360, fill=(80, 66, 130))
+            if h > 160:
+                tp.poly([(x + 6, 360 - h), (x + 23, 330 - h), (x + 40, 360 - h)], fill=(80, 66, 130))
+                tp.line([(x + 23, 332 - h), (x + 23, 314 - h)], 4, (80, 66, 130))
+            for a in range(int(h / 24)):
+                for b in range(3):
+                    if (a * 3 + b + i) % 4:
+                        tp.rect(x + 7 + b * 12, 368 - h + a * 24, x + 14 + b * 12, 380 - h + a * 24, fill=(255, 220, 120))
+        P.rayos(tp, 240, 200, 92, 114, 14, (255, 206, 90), t)
+        P.disco(tp, 240, 200, 84, (220, 70, 50), t, 0.7)
+        n = int(1000000 * min(1, P.tramo(t, TT, "g", 2.2, 2.8) * 1.25))
+        tp.rect(122, 300, 358, 346, fill=WHITE, outline=B, w=5, r=9)
+        tp.text(240, 323, f"{n:,}".replace(",", "."), "arialblack", 35, (200, 50, 40))
+""",size=80,sfx="boom",tit="Un grito de «¡maní!» vendió un millón de discos 🥜💿",alts=("El pregón que se bailó en todo el mundo","De la calle de La Habana a Nueva York"),
+ desc="«El manisero» nació de los pregones de los vendedores ambulantes de La Habana. Lo compuso Moisés Simons, y Rita Montaner lo grabó primero, hacia 1927 o 1928. En 1930 lo grabó en Nueva York la orquesta de Don Azpiazú, con la voz de Antonio Machín, y se lo considera el primer éxito cubano en pasar el millón de copias.",q="¿Qué vendedor cantaba en tu barrio?",tags="#elmanisero #cuba #son #pregon #curiosidadesdeguitarra",tt={"m":"Moisés Si","g":"En mil novecientos treint"})
+
+v(673,"El kazoo no se sopla","turquesa","reggae",
+ "¡El kazoo no se sopla: se canta! Si soplás, no suena nada. Hay que tararear, y una membranita hace vibrar tu voz como la de un pato. ¿Quién lo inventó? Durante años se contó que fue Alabama Vest, con un relojero alemán, en mil ochocientos cincuenta y dos. ¡Pero nadie encontró pruebas! La primera patente es de mil ochocientos ochenta y tres. ¿Tuviste uno?",
+ ["EL KAZOO","NO SE SOPLA:","SE CANTA"],"Si soplas","no se sopla","¿¡NO SE SOPLA!?",
+ [(None,128),("Quien lo",130),("Pero nadie",107)],[(None,"señala"),("no se sopla","susto"),("Si soplas","explica"),("un pato","festeja"),("Quien lo","explica"),("Pero nadie","susto"),("La primera","explica"),("Tuviste","señala")],
+ [("Si soplas","Quien lo","NO SOPLES:","¡TARAREÁ!"),("Quien lo","Pero nadie","¿ALABAMA VEST,","AÑO 1852?"),("Pero nadie","Tuviste","PRIMERA PATENTE:","AÑO 1883")],
+ ("Tuviste","¿Tuviste","uno?"),"izq","persiana","hojas","""
+    k = P.fase(t, TT, ("i", "d"), 2.3)
+    B = (20, 50, 56)
+    P.tit(tp, w, ("¡DU DU DUUU!", "ESO CUENTAN…", "¡SIN PRUEBAS!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def kazoo(x, y, e, a, c=(230, 70, 60)):
+        z = P.giro(x, y, e, a)
+        tp.poly([z(-88, -13), z(-60, -20), z(40, -20), z(88, -9), z(88, 9), z(40, 20), z(-60, 20), z(-88, 13)], fill=c, outline=B, w=6 * e)
+        tp.poly([z(-14, -20), z(-10, -40), z(30, -40), z(34, -20)], fill=(255, 206, 70), outline=B, w=5 * e)
+        q = 2.4 * math.sin(t * 40)
+        tp.line([z(-6, -31 + q), z(26, -31 - q)], 4 * e, WHITE)
+        return z
+    if k == 0:
+        for i, (y0, c) in enumerate(((82, (216, 222, 230)), (221, (255, 230, 160)))):
+            tp.rect(44, y0, 446, y0 + 139, fill=c)
+            x, y = 118, y0 + 74
+            tp.circle(x, y, 44, fill=((244, 206, 170), (190, 134, 96))[i], outline=B, w=5)
+            tp.poly([(x - 44, y - 4), (x - 38, y - 38), (x, y - 56), (x + 38, y - 38), (x + 44, y - 4), (x + 26, y - 26), (x - 26, y - 26)], fill=((110, 70, 44), (40, 28, 30))[i], outline=B, w=4)
+            for d in (-1, 1):
+                tp.circle(x + d * 14, y - 6, 4.6, fill=B)
+            if i == 0:
+                for d in (-1, 1):
+                    tp.circle(x + d * 26, y + 14, 11, fill=(250, 170, 150))
+            else:
+                for d in (-1, 1):
+                    tp.arc(x + d * 14, y - 6, 7, 180, 360, 4, B)
+            tp.circle(x + 6, y + 20, 7, fill=(150, 40, 50), outline=B, w=3)
+            kazoo(222, y + 18, 0.92, 0)
+            if i == 0:
+                for j in range(3):
+                    tp.line([(314, y + 6 + j * 12), (314 + 26 + 8 * math.sin(t * 6 + j), y + 6 + j * 12)], 4, (150, 160, 180))
+                tp.text(398, y + 18, "NADA", "arialblack", 23, (110, 120, 140))
+            else:
+                for j in range(3):
+                    P.nota(tp, 326 + j * 42, y + 24 - 20 * abs(math.sin(t * 4 + j)), 0.9, (220, 60, 50))
+        tp.line([(44, 221), (446, 221)], 5, WHITE)
+        tp.text(330, 108, "SOPLAR", "arialblack", 22, B)
+        tp.text(330, 246, "TARAREAR", "arialblack", 22, B)
+    elif k == 1:
+        tp.rect(44, 82, 446, 360, fill=(240, 214, 170))
+        tp.rect(44, 328, 446, 360, fill=(190, 140, 90))
+        for i in range(6):
+            tp.poly([(62 + i * 61, 150), (123 + i * 61, 150), (106 + i * 46 + 30, 92), (106 + i * 46 - 16, 92)], fill=((220, 70, 60), WHITE)[i % 2], outline=B, w=3)
+        P.figura(tp, 142, 354, 0.86, (90, 130, 190), pelo=(40, 28, 30), piel=(120, 78, 56), brazos=(26, 70), codos=(24, 30), boca=0.7, falda=None, largo=False, pant=(110, 80, 60), borde=B)
+        P.figura(tp, 350, 354, 0.86, (110, 90, 70), pelo=(214, 210, 204), barba=(214, 210, 204), brazos=(70, 26), codos=(30, 24), boca=0.4, falda=None, largo=False, pant=(70, 60, 60), lentes=True, borde=B)
+        kazoo(246, 250, 0.6, -8 + 4 * s)
+        x, y = 246, 312
+        for i in range(8):
+            a = t * 0.8 + i * math.pi / 4
+            tp.line([(x, y), (x + 27 * math.cos(a), y + 27 * math.sin(a))], 9, B)
+        tp.circle(x, y, 20, fill=(214, 180, 90), outline=B, w=5)
+        tp.circle(x, y, 7, fill=B)
+        z = P.giro(246, 188, 1, -9)
+        tp.text(246, 190 + 3 * s, "¿?", "arialblack", 40, (200, 50, 40))
+    else:
+        tp.rect(44, 82, 446, 360, fill=(120, 150, 160))
+        z = P.giro(142, 222, 1, -5)
+        tp.poly([z(-74, -112), z(74, -112), z(74, 112), z(-74, 112)], fill=(250, 244, 226), outline=B, w=5)
+        tp.text(*z(0, -88), "LEYENDA", "arialblack", 21, B)
+        for i in range(6):
+            tp.line([z(-54, -56 + i * 24), z(54 - (i * 37) % 50, -56 + i * 24)], 5, (190, 180, 160))
+        q = (142 + 26 * math.sin(t * 1.4), 222 + 34 * math.cos(t * 1.1))
+        tp.line([(q[0] + 24, q[1] + 24), (q[0] + 60, q[1] + 60)], 17, B)
+        tp.line([(q[0] + 24, q[1] + 24), (q[0] + 60, q[1] + 60)], 9, (170, 100, 60))
+        tp.circle(q[0], q[1], 35, fill=(206, 232, 246), outline=B, w=7)
+        tp.text(q[0], q[1], "¿?", "arialblack", 28, (200, 50, 40))
+        z = P.giro(340, 222, 1, 4)
+        tp.poly([z(-80, -112), z(80, -112), z(80, 112), z(-80, 112)], fill=(255, 252, 240), outline=B, w=5)
+        tp.text(*z(0, -88), "PATENTE", "arialblack", 22, B)
+        kazoo(*z(0, -34), 0.68, 4)
+        for i in range(2):
+            tp.line([z(-58, 12 + i * 17), z(58 - i * 30, 12 + i * 17)], 5, (190, 180, 160))
+        tp.circle(*z(0, 74), 31, fill=(200, 50, 40), outline=B, w=4)
+        tp.text(*z(0, 74), "1883", "arialblack", 21, WHITE)
+""",size=80,sfx="boom",tit="El kazoo no se sopla: ¡se canta! 🎶🦆",alts=("La historia de su invento… sin una sola prueba","Si soplás, no suena"),
+ desc="El kazoo es un membranófono: hay que tararear adentro, y una membrana finita vibra y transforma la voz. Durante décadas se repitió que lo inventaron Alabama Vest y el relojero Thaddeus von Clegg en Georgia, hacia 1852, pero ningún documento lo respalda. La primera patente de un instrumento parecido es la de Warren Frost, de 1883.",q="¿Tuviste uno?",tags="#kazoo #instrumentos #mitos #musica #curiosidadesdeguitarra",tt={"i":"Quién lo inv","d":"Pero nadie"})
+
+v(674,"El triángulo no está roto","cian","vals",
+ "¡El triángulo no está roto: esa punta abierta es a propósito! Si lo cerrás del todo, da una nota fija. Con la punta abierta salen un montón de sonidos juntos, y no se distingue ninguna nota. ¡Por eso combina con cualquier canción! Liszt lo usó tanto en un concierto, que un crítico lo llamó concierto para triángulo. ¿Lo tocaste en la escuela?",
+ ["EL TRIÁNGULO","NO ESTÁ ROTO:","ES A PROPÓSITO"],"Si lo cerras","no esta roto","¿¡A PROPÓSITO!?",
+ [(None,91),("Con la punta",111),("Liszt",90)],[(None,"señala"),("no esta roto","susto"),("Si lo cerras","explica"),("Con la punta","explica"),("Por eso","festeja"),("Liszt","explica"),("un critico","susto"),("Lo tocaste","señala")],
+ [("Si lo cerras","Con la punta","CERRADO:","UNA NOTA FIJA"),("Con la punta","Liszt","ABIERTO: MIL","SONIDOS JUNTOS"),("Liszt","Lo tocaste","¡CONCIERTO PARA","TRIÁNGULO!")],
+ ("Lo tocaste","¿Lo tocaste","en la escuela?"),"der","circulo","luces","""
+    k = P.fase(t, TT, ("p", "l"), 2.3)
+    B = (10, 34, 56)
+    P.tit(tp, w, ("¿Y ESE AGUJERO?", "¡MIL SONIDOS JUNTOS!", "¡TIN, TIN, TIN!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def tri(x, y, e, a, g=5.0, ab=True, c=(214, 222, 236)):
+        z = P.giro(x, y, e, a)
+        L = [z(-66, 58), z(0, -62), z(70, 58), z(-44 if ab else -66, 58)]
+        tp.line(L, (g + 5) * e * 2, B)
+        for q in (L[0], L[-1]):
+            tp.circle(*q, (g + 5) * e, fill=B)
+        for q in L[1:3]:
+            tp.circle(*q, (g + 5) * e, fill=B)
+        tp.line(L, g * e * 2, c)
+        for q in L:
+            tp.circle(*q, g * e, fill=c)
+        return z
+    if k == 0:
+        tp.rect(34, 82, 446, 360, fill=(40, 70, 120))
+        v_ = 2.4 * math.sin(t * 34) * max(0, math.cos(t * 2.2))
+        x, y = 226, 236
+        tp.line([(x + v_, y - 62), (x, 116)], 4, (255, 206, 90))
+        tp.line([(x + 44, 101), (x + 4, 113)], 32, B)
+        tp.line([(x + 44, 101), (x + 4, 113)], 23, (244, 206, 170))
+        z = tri(x, y, 1.1, v_, 5.4)
+        q = z(-55, 58)
+        tp.circle(*q, 30, outline=(255, 90, 90), w=6)
+        tp.line([(66, 196), (q[0] - 34, q[1] - 34)], 8, (255, 90, 90))
+        tp.poly([(q[0] - 20, q[1] - 24), (q[0] - 46, q[1] - 26), (q[0] - 26, q[1] - 48)], fill=(255, 90, 90))
+        tp.text(96, 176, "¿ACÁ?", "arialblack", 25, WHITE)
+        u = max(0, math.cos(t * 2.2 + 0.4))
+        zz = P.giro(376 - 40 * u, 250, 1, -52)
+        tp.line([zz(0, -40), zz(0, 60)], 13, B)
+        tp.line([zz(0, -40), zz(0, 60)], 6, (190, 200, 220))
+        P.notas(tp, t, 330, 426, 126, 196, 3, (120, 230, 255), 0.9)
+    elif k == 1:
+        for i, (y0, c) in enumerate(((82, (226, 236, 246)), (223, (255, 236, 190)))):
+            tp.rect(34, y0, 446, y0 + 137, fill=c)
+        tri(108, 158, 0.66, 0, 6, False, (170, 180, 200))
+        tri(108, 298, 0.66, 1.6 * math.sin(t * 30), 6, True, (170, 180, 200))
+        P.onda(tp, 186, 426, 140, 17, t, (40, 100, 190), 7, 0.06, 0)
+        tp.text(306, 194, "UNA NOTA FIJA", "arialblack", 22, B)
+        for i, (c, f, a) in enumerate((((220, 60, 60), 0.05, 20), ((240, 150, 30), 0.09, 16), ((40, 150, 90), 0.14, 14), ((60, 90, 210), 0.21, 12), ((160, 60, 190), 0.30, 9))):
+            P.onda(tp, 186, 426, 270 + (i - 2) * 4, a, t * (1 + 0.3 * i) + i, c, 4, f, 0)
+        tp.text(306, 332, "¡TODAS A LA VEZ!", "arialblack", 21, B)
+        tp.line([(34, 221), (446, 221)], 5, WHITE)
+    else:
+        tp.rect(34, 82, 446, 360, fill=(110, 50, 60))
+        tp.rect(34, 322, 446, 360, fill=(80, 36, 44))
+        tp.poly([(44, 322), (44, 236), (64, 224), (196, 224), (196, 246), (214, 246), (214, 262), (176, 262), (176, 322)], fill=(30, 26, 34), outline=B, w=5)
+        tp.rect(150, 246, 212, 254, fill=WHITE, outline=B, w=2)
+        P.figura(tp, 246, 352, 0.86, (40, 40, 56), pelo=(224, 206, 170), brazos=(62, 24), codos=(-20, 20), boca=-0.4, falda=None, largo=True, pant=(40, 40, 56), borde=B)
+        z = tri(182, 172, 1.02, 3 * math.sin(t * 4), 7, True, (255, 220, 110))
+        P.figura(tp, 376, 352, 0.98, (90, 70, 60), pelo=(110, 100, 96), barba=(110, 100, 96), brazos=(74, 26), codos=(96, 30), boca=1.0, falda=None, largo=False, pant=(70, 56, 60), lentes=True, borde=B)
+        tp.text(376, 118 + 3 * s, "¡JA, JA!", "arialblack", 25, WHITE)
+""",size=74,sfx="chime",tit="El triángulo no está roto: es a propósito 🔺🎶",alts=("Por eso combina con cualquier canción","El concierto que terminó siendo «para triángulo»"),
+ desc="Un triángulo cerrado sonaría con una altura definida. Al dejar una esquina abierta aparecen muchos armónicos que no encajan entre sí, y el oído no distingue una nota: por eso no choca con la armonía. En 1855, Liszt lo usó tanto en su Concierto para piano nº 1 que el crítico Eduard Hanslick se burló llamándolo «concierto para triángulo».",q="¿Lo tocaste en la escuela?",tags="#triangulo #percusion #orquesta #liszt #curiosidadesdeguitarra",tt={"p":"Con la punta","l":"Liszt lo"})
+
+v(675,"Once personas para un órgano","lacre","epica",
+ "¡Para tocar este órgano hacían falta once personas! Una en las teclas, y diez pisando los fuelles. Pasó en Halberstadt, Alemania, en mil trescientos sesenta y uno: tenía veinte fuelles para mandarles aire a los tubos. Si los pisadores se cansaban, ¡el órgano se quedaba mudo! Así fue durante siglos, hasta que llegó el motor eléctrico. ¿Vos tocarías o pisarías?",
+ ["HACÍAN FALTA","ONCE PERSONAS","PARA TOCARLO"],"Una en las","once personas","¿¡ONCE!?",
+ [(None,108),("Si los pisa",157),("Asi fue",81)],[(None,"señala"),("once personas","susto"),("Una en las","explica"),("Paso en","explica"),("Si los pisa","susto"),("Asi fue","explica"),("motor","festeja"),("Vos tocarias","señala")],
+ [("Una en las","Si los pisa","VEINTE FUELLES,","AÑO 1361"),("Si los pisa","Asi fue","SIN AIRE NO","HAY MÚSICA"),("Asi fue","Vos tocarias","HASTA QUE LLEGÓ","EL MOTOR")],
+ ("Vos tocarias","¿Vos tocarías","o pisarías?"),"izq","fundido","notas","""
+    k = P.fase(t, TT, ("c", "m"), 2.3)
+    B = (70, 26, 26)
+    P.tit(tp, w, ("¡UNO TOCA, DIEZ PISAN!", "¡NO DAMOS MÁS!", "¡ENCHUFALO!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def tubos(x, y, on=True):
+        H = (70, 92, 112, 128, 112, 92, 70)
+        for i, h in enumerate(H):
+            xx = x + (i - 3) * 22
+            tp.poly([(xx - 9, y), (xx - 9, y - h), (xx + 9, y - h), (xx + 9, y)], fill=(214, 220, 232) if i % 2 else (190, 198, 214), outline=B, w=3)
+            tp.poly([(xx - 7, y - 16), (xx + 7, y - 16), (xx, y - 25)], fill=B)
+        tp.rect(x - 84, y, x + 84, y + 12, fill=(150, 90, 56), outline=B, w=4)
+        tp.rect(x - 70, y + 12, x + 70, y + 66, fill=(170, 106, 66), outline=B, w=4)
+        P.teclado(tp, x - 50, y + 34, x + 50, y + 48, 10, [int(t * 5) % 10] if on else [], (255, 206, 90), B)
+
+    def chico(x, y, e, ropa, pelo, d=0.0, cansado=False):
+        piel = (244, 206, 170)
+        if cansado:
+            tp.ellipse(x - 30 * e, y - 16 * e, x + 14 * e, y, fill=ropa, outline=B, w=3 * e)
+            tp.circle(x + 24 * e, y - 11 * e, 13 * e, fill=piel, outline=B, w=3 * e)
+            tp.poly([(x + 20 * e, y - 23 * e), (x + 36 * e, y - 20 * e), (x + 38 * e, y - 6 * e), (x + 31 * e, y - 13 * e)], fill=pelo, outline=B, w=2 * e)
+            tp.line([(x + 17 * e, y - 11 * e), (x + 23 * e, y - 11 * e)], 2.4 * e, B)
+            return
+        tp.line([(x - 6 * e, y - 24 * e), (x - 7 * e, y - d * 0.4)], 8 * e, B)
+        tp.line([(x + 6 * e, y - 24 * e), (x + 8 * e, y - 12 * e + d), (x + 6 * e, y + d - 2)], 8 * e, B)
+        tp.poly([(x - 12 * e, y - 24 * e), (x - 9 * e, y - 50 * e), (x + 9 * e, y - 50 * e), (x + 12 * e, y - 24 * e)], fill=ropa, outline=B, w=3 * e)
+        for q in (-1, 1):
+            tp.line([(x + q * 9 * e, y - 46 * e), (x + q * 15 * e, y - 62 * e)], 5 * e, B)
+        tp.circle(x, y - 62 * e, 13 * e, fill=piel, outline=B, w=3 * e)
+        tp.poly([(x - 13 * e, y - 62 * e), (x - 10 * e, y - 75 * e), (x + 10 * e, y - 75 * e), (x + 13 * e, y - 62 * e), (x, y - 69 * e)], fill=pelo, outline=B, w=2 * e)
+        for q in (-1, 1):
+            tp.circle(x + q * 4.6 * e, y - 60 * e, 1.8 * e, fill=B)
+    R = ((90, 130, 190), (200, 80, 60), (110, 160, 90), (220, 160, 60), (140, 90, 160))
+    H_ = ((90, 60, 40), (60, 40, 30), (190, 140, 80), (120, 70, 40), (50, 40, 40))
+    if k == 0:
+        tp.rect(40, 82, 440, 360, fill=(230, 206, 176))
+        tubos(136, 218)
+        tp.rect(40, 296, 440, 360, fill=(170, 130, 96))
+        chico(136, 316, 0.98, (60, 70, 110), (110, 70, 40), 0)
+        for f in range(2):
+            for i in range(5 if f else 5):
+                x = 262 + i * 38 - (0 if f else 0)
+                y = 214 + f * 122
+                u = 0.5 + 0.5 * math.sin(t * 5 + i * 1.3 + f * 2)
+                h = 9 + 17 * u
+                tp.poly([(x - 16, y + 20), (x + 16, y + 20), (x + 16, y + 20 - h), (x - 16, y + 17)], fill=(200, 140, 90), outline=B, w=3)
+                tp.line([(x - 16, y + 17), (x + 17, y + 19 - h)], 6, (120, 70, 44))
+                chico(x, y + 15 - h * 0.6, 0.92, R[(i + f * 2) % 5], H_[(i * 2 + f) % 5], 3 * u)
+        tp.line([(212, 238), (440, 238)], 5, (120, 70, 44))
+    elif k == 1:
+        tp.rect(40, 82, 440, 360, fill=(190, 176, 170))
+        tubos(136, 218, False)
+        tp.rect(40, 296, 440, 360, fill=(140, 110, 90))
+        chico(136, 316, 0.98, (60, 70, 110), (110, 70, 40), 0)
+        tp.text(334, 108 + 2 * s, "¿Y EL AIRE?", "arialblack", 25, (190, 50, 40))
+        for f in range(3):
+            for i in range(2):
+                chico(292 + i * 86 + (f % 2) * 14, 226 + f * 56 + 1.6 * math.sin(t * 3 + i + f), 1.0, R[(i * 2 + f) % 5], H_[(i + f) % 5], 0, True)
+        tp.line([(232, 232), (440, 232)], 5, (120, 70, 44))
+        for i in range(3):
+            u = (t * 0.5 + i / 3) % 1
+            tp.text(310 + 80 * u, 192 - 44 * u, "Z", "arialblack", 16 + 14 * u, (90, 60, 90))
+    else:
+        tp.rect(40, 82, 440, 360, fill=(250, 226, 170))
+        tubos(136, 218)
+        tp.rect(40, 296, 440, 360, fill=(190, 140, 96))
+        chico(136, 316, 0.98, (60, 70, 110), (110, 70, 40), 0)
+        g = 1.6 * math.sin(t * 40)
+        tp.line([(220, 270), (252, 270 + g)], 26, B)
+        tp.line([(220, 270), (252, 270 + g)], 18, (190, 198, 214))
+        tp.rect(250, 226 + g, 392, 318 + g, fill=(70, 140, 130), outline=B, w=6, r=14)
+        for i in range(5):
+            tp.line([(274 + i * 24, 238 + g), (274 + i * 24, 306 + g)], 5, (50, 110, 104))
+        tp.circle(392, 272 + g, 25, fill=(214, 220, 232), outline=B, w=5)
+        for i in range(3):
+            a = t * 14 + i * 2.09
+            tp.line([(392, 272 + g), (392 + 21 * math.cos(a), 272 + g + 21 * math.sin(a))], 7, B)
+        for x in (274, 368):
+            tp.rect(x - 13, 318, x + 13, 330, fill=B)
+        tp.line([(322, 226), (322, 176), (372, 176), (372, 156)], 6, B)
+        tp.rect(354, 126, 390, 158, fill=WHITE, outline=B, w=4, r=5)
+        for q in (-7, 7):
+            tp.line([(372 + q, 126), (372 + q, 112)], 5, B)
+        if int(t * 6) % 2:
+            for q in (-26, 0, 26):
+                tp.line([(372 + q, 106), (372 + q * 1.4, 92)], 4, (230, 140, 30))
+        P.notas(tp, t, 220, 320, 126, 190, 3, (190, 50, 40), 0.9)
+""",size=78,sfx="buzz",tit="Hacían falta 11 personas para tocar este órgano ⛪💨",alts=("Uno en las teclas y diez pisando fuelles","Si se cansaban, se quedaba mudo"),
+ desc="El gran órgano de la catedral de Halberstadt, Alemania, de 1361, tenía veinte fuelles que movían diez hombres. A esos pisadores se los llamaba calcantes. Hasta que se generalizaron los motores, cada órgano necesitó al menos una persona dedicada a darle aire.",q="¿Vos tocarías o pisarías?",tags="#organo #iglesia #historia #musica #curiosidadesdeguitarra",tt={"c":"Si los pisad","m":"motor el"})
+
+v(676,"La canción que se llama Pochoclo","oro","pop",
+ "¡Esta canción se llama Pochoclo! O Popcorn, en inglés. La compuso Gershon Kingsley en mil novecientos sesenta y nueve, con un sintetizador. ¿Por qué ese nombre? Mezcló pop con corn, que en inglés es maíz, pero también algo cursi. Tres años después, la versión de Hot Butter fue un éxito mundial, ¡y sin cantante! ¿Te la acordás?",
+ ["ESTA CANCIÓN","SE LLAMA","¡POCHOCLO!"],"O Popcorn","pochoclo","¿¡POCHOCLO!?",
+ [(None,104),("Por que ese",87),("Tres anos",120)],[(None,"señala"),("pochoclo","susto"),("O Popcorn","explica"),("La compuso","explica"),("Por que ese","susto"),("cursi","festeja"),("Tres anos","festeja"),("Te la","señala")],
+ [("O Popcorn","Por que ese","G. KINGSLEY,","AÑO 1969"),("Por que ese","Tres anos","POP + CORN:","MAÍZ… Y CURSI"),("Tres anos","Te la","HOT BUTTER, 1972:","SIN CANTANTE")],
+ ("Te la","¿Te la","acordás?"),"der","circulo","luces","""
+    k = P.fase(t, TT, ("p", "h"), 2.3)
+    B = (30, 24, 14)
+    P.tit(tp, w, ("¡POP, POP, POP!", "¿Y EL NOMBRE?", "¡SALTÓ A TODOS LADOS!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def palo(x, y, e, i=0):
+        for a, b, r in ((-8, 2, 9), (8, 3, 9), (0, -8, 10), (-3, 9, 8), (6, -3, 8)):
+            tp.circle(x + a * e, y + b * e, (r + 2.4) * e, fill=B)
+        for a, b, r in ((-8, 2, 9), (8, 3, 9), (0, -8, 10), (-3, 9, 8), (6, -3, 8)):
+            tp.circle(x + a * e, y + b * e, r * e, fill=(255, 250, 230) if (i + a) % 3 else (255, 240, 190))
+        tp.circle(x + 1 * e, y + 3 * e, 3.4 * e, fill=(230, 170, 60))
+    if k == 0:
+        tp.rect(34, 82, 446, 360, fill=(120, 60, 130))
+        for i in range(9):
+            u = (t * 0.75 + i * 0.37) % 1
+            x = 240 + (i - 4) * 42 * (0.35 + 0.65 * u)
+            y = 226 - 250 * u * (1 - u) * (0.86 + 0.14 * (i % 3)) - 14
+            palo(x, y, 0.95 + 0.3 * (i % 2), i)
+        tp.rect(92, 218, 388, 306, fill=(150, 96, 60), outline=B, w=6, r=6)
+        tp.rect(104, 228, 376, 296, fill=(40, 40, 52), outline=B, w=3)
+        for i in range(6):
+            a = t * (0.6 + 0.2 * i) + i
+            x = 126 + i * 45
+            tp.circle(x, 246, 11, fill=(220, 224, 236), outline=B, w=3)
+            tp.line([(x, 246), (x + 9 * math.cos(a), 246 + 9 * math.sin(a))], 3, (220, 60, 50))
+        for i, c in enumerate(((255, 90, 90), (90, 210, 255), (255, 210, 90), (120, 230, 140))):
+            x0, x1 = 124 + i * 52, 170 + i * 58
+            tp.line([(x0 + (x1 - x0) * j / 10, 276 + 18 * math.sin(math.pi * j / 10)) for j in range(11)], 5, c)
+            for x in (x0, x1):
+                tp.circle(x, 276, 5, fill=c, outline=B, w=2)
+        P.teclado(tp, 84, 312, 396, 350, 16, [int(t * 7) % 16], (255, 206, 70), B)
+    elif k == 1:
+        tp.rect(34, 82, 446, 360, fill=(255, 236, 200))
+        P.rayos(tp, 122, 196, 58, 74, 12, (255, 120, 90), t)
+        tp.circle(122, 196, 50, fill=(230, 60, 110), outline=B, w=6)
+        tp.text(122, 196, "POP", "arialblack", 35, WHITE)
+        tp.text(222, 196, "+", "arialblack", 58, B)
+        x, y = 336, 200 + 3 * s
+        tp.poly(P.suave([(x, y - 92), (x + 28, y - 50), (x + 30, y + 14), (x, y + 62), (x - 30, y + 14), (x - 28, y - 50)]), fill=(255, 206, 60), outline=B, w=5)
+        for a in range(7):
+            for b in range(3):
+                q = 9 if a not in (0, 6) else 5
+                if a in (0, 6) and b != 1:
+                    continue
+                tp.circle(x + (b - 1) * 17, y - 66 + a * 17, 6.4, fill=(255, 230, 120), outline=(214, 160, 40), w=2)
+        for d in (-1, 1):
+            tp.poly(P.suave([(x + d * 4, y + 66), (x + d * 42, y + 44), (x + d * 54, y - 14), (x + d * 34, y + 6), (x + d * 24, y + 34)]), fill=(110, 180, 80), outline=B, w=5)
+        for d in (-1, 1):
+            tp.poly([(x, y + 34), (x + d * 25, y + 20), (x + d * 25, y + 48)], fill=(230, 60, 110), outline=B, w=4)
+        tp.circle(x, y + 34, 7, fill=(230, 60, 110), outline=B, w=3)
+        tp.text(122, 306, "MÚSICA POP", "arialblack", 21, B)
+        tp.text(336, 306, "CORN: MAÍZ", "arialblack", 21, B)
+        tp.text(336, 336, "…Y CURSI", "arialblack", 21, (210, 40, 90))
+        P.corazon(tp, 412, 116 + 3 * s, 14, (230, 60, 110))
+        P.corazon(tp, 264, 128 - 3 * s, 11, (230, 60, 110))
+    else:
+        tp.rect(34, 82, 446, 360, fill=(230, 120, 60))
+        for c in ():
+            pass
+        for i in range(12):
+            a = i * math.pi / 6 + t * 0.2
+            pts = [(240, 236)] + [(240 + 330 * math.cos(a + d), 236 + 330 * math.sin(a + d)) for d in (0, 0.26)]
+            tp.poly([(min(446, max(34, p_)), min(360, max(82, q_))) for p_, q_ in pts], fill=(240, 150, 70))
+        P.disco(tp, 122, 200, 70, (255, 206, 70), t, 0.8)
+        tp.text(122, 306, "1972", "arialblack", 36, WHITE)
+        x, y = 326, 346
+        for i in range(8):
+            u = (t * 0.7 + i * 0.29) % 1
+            palo(x + (i - 3.5) * 24 * (0.5 + 0.7 * u), 232 - 380 * u * (1 - u) * 0.9 - 10, 0.9, i)
+        for i in range(7):
+            palo(x - 54 + i * 18, 232 - 5 * (i % 2), 1.0, i)
+        for i in range(6):
+            a0, a1 = -66 + i * 22, -66 + (i + 1) * 22
+            tp.poly([(x + a0, 236), (x + a1, 236), (x + a1 * 0.74, y), (x + a0 * 0.74, y)], fill=((220, 50, 50), WHITE)[i % 2], outline=B, w=4)
+""",size=78,sfx="chime",tit="Esta canción se llama «Pochoclo» 🍿🎹",alts=("Pop + maíz = un hit sin cantante","El tema que salta en la cabeza"),
+ desc="«Popcorn» la compuso Gershon Kingsley en 1969 para sintetizador Moog. El título junta «pop» con «corn», que en inglés es maíz pero también «cursi». En 1972, la versión instrumental de Hot Butter llegó al puesto 9 en Estados Unidos y fue número uno en varios países.",q="¿Te la acordás?",tags="#popcorn #sintetizador #70s #musicaelectronica #curiosidadesdeguitarra",tt={"p":"Mezcl","h":"Tres años"})
+
+v(677,"El guitarrón mexicano","rojo","folk",
+ "¡Esta guitarra gigante es el bajo del mariachi, y no se enchufa! Es el guitarrón. Tiene seis cuerdas, y esa panza enorme hace de parlante. ¿El truco? Se tiran dos cuerdas a la vez, la misma nota en octavas: una grave y una aguda. ¡Así se escucha entre trompetas y violines! ¿Te animás a cargarlo toda la noche?",
+ ["ES EL BAJO","DEL MARIACHI Y","NO SE ENCHUFA"],"Es el guitarron","no se enchufa","¿¡SIN CABLE!?",
+ [(None,116),("El truco",80),("Asi se",100)],[(None,"señala"),("no se enchufa","susto"),("Es el guitarron","explica"),("panza","explica"),("El truco","explica"),("Asi se","festeja"),("Te animas","señala")],
+ [("Es el guitarron","El truco","SU PANZA ES","EL PARLANTE"),("El truco","Asi se","DOS CUERDAS","A LA VEZ"),("Asi se","Te animas","ENTRE TROMPETAS","Y VIOLINES")],
+ ("Te animas","¿Te animás a cargarlo","toda la noche?"),"izq","barrido","notas","""
+    k = P.fase(t, TT, ("o", "e"), 2.3)
+    B = (60, 24, 30)
+    P.tit(tp, w, ("¡QUÉ PANZA!", "LA MISMA, DOS VECES", "¡BUM, BUM!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+
+    def guitarron(z, e):
+        tp.poly([z(-15, -70), z(15, -70), z(12, -176), z(-12, -176)], fill=(80, 46, 30), outline=B, w=5 * e)
+        tp.poly([z(-14, -174), z(14, -174), z(20, -216), z(-20, -216)], fill=(120, 70, 44), outline=B, w=5 * e)
+        for i in range(3):
+            for d in (-1, 1):
+                tp.circle(*z(d * 24, -182 - i * 13), 5 * e, fill=(230, 226, 214), outline=B, w=2 * e)
+        tp.poly(P.suave([z(0, 84), z(62, 70), z(88, 24), z(64, -14), z(52, -34), z(48, -62), z(22, -80), z(-22, -80), z(-48, -62), z(-52, -34), z(-64, -14), z(-88, 24), z(-62, 70)]), fill=(232, 178, 104), outline=B, w=7 * e)
+        tp.circle(*z(0, -22), 23 * e, fill=(80, 40, 30), outline=(170, 90, 50), w=5 * e)
+        tp.line([z(-30, 42), z(30, 42)], 11 * e, (80, 46, 30))
+        for i in range(6):
+            v_ = 1.5 * math.sin(t * 26 + i) if i in (1, 4) else 0
+            tp.line([z(-12.5 + i * 5, 42), z(-12.5 + i * 5 + v_, -40), z(-8 + i * 3.2, -174)], 1.8 * e, (252, 246, 230))
+
+    def manga(pts, e, piel=(196, 138, 98)):
+        tp.line(list(pts), 27 * e, B)
+        tp.line(list(pts), 18 * e, (62, 48, 68))
+        tp.circle(*pts[-1], 11 * e, fill=piel, outline=B, w=4 * e)
+
+    def sombrero(x, y, e, c=(60, 36, 60), c2=(255, 206, 90)):
+        tp.poly([(x - 21 * e, y), (x - 13 * e, y - 44 * e), (x + 13 * e, y - 44 * e), (x + 21 * e, y)], fill=c, outline=B, w=5 * e)
+        tp.ellipse(x - 62 * e, y - 13 * e, x + 62 * e, y + 11 * e, fill=c, outline=B, w=5 * e)
+        tp.ellipse(x - 50 * e, y - 8 * e, x + 50 * e, y + 5 * e, outline=c2, w=3 * e)
+        tp.line([(x - 18 * e, y - 13 * e), (x + 18 * e, y - 13 * e)], 5 * e, c2)
+    if k == 0:
+        tp.rect(44, 82, 446, 360, fill=(255, 220, 160))
+        for i in range(9):
+            x = 60 + i * 46
+            tp.line([(x - 23, 88), (x + 23, 88)], 2, B)
+            tp.poly([(x - 17, 90), (x + 17, 90), (x + 17, 108), (x, 116 + 2 * math.sin(t * 4 + i)), (x - 17, 108)], fill=((230, 70, 110), (90, 180, 170), (250, 180, 60), (130, 90, 190))[i % 4])
+        tp.rect(44, 326, 446, 360, fill=(200, 130, 90))
+        P.figura(tp, 176, 354, 1.0, (40, 30, 44), pelo=(30, 22, 24), piel=(196, 138, 98), brazos=(-30, -30), codos=(-30, -30), boca=0.9, falda=None, largo=False, pant=(40, 30, 44), borde=B)
+        sombrero(176, 354 - 184, 0.86)
+        g_ = P.giro(222, 268, 0.88, 62 + 2 * s)
+        guitarron(g_, 0.88)
+        q = 7 * math.sin(t * 8)
+        manga(((150, 218), (118, 268), (196, 270 + q)), 1.0)
+        manga(((204, 214), (262, 232), g_(-6, -128)), 1.0)
+        for i in range(3):
+            u = (t * 0.9 + i / 3) % 1
+            tp.arc(348, 296, 18 + 36 * u, -40, 60, 6, (220, 60, 50))
+    elif k == 1:
+        tp.rect(44, 82, 446, 360, fill=(232, 178, 104))
+        tp.circle(300, 230, 96, fill=(80, 40, 30), outline=(170, 90, 50), w=12)
+        g = max(0, math.sin(t * 4))
+        for i in range(6):
+            y = 130 + i * 40
+            on = i in (1, 4)
+            v_ = 10 * math.sin(t * 40) * (1 - g) if on else 0
+            c = (255, 236, 120) if on else (240, 232, 214)
+            th = (9, 8, 7, 5.6, 4.6, 4)[i]
+            tp.line([(52, y), (300, y + v_ - (15 * g if on and i == 1 else -15 * g if on else 0) * -1), (438, y)], th + 3, B)
+            tp.line([(52, y), (300, y + v_ - (15 * g if on and i == 1 else -15 * g if on else 0) * -1), (438, y)], th, c)
+        for i, y in ((1, 170), (4, 290)):
+            d = 1 if i == 1 else -1
+            yy = y + 15 * g * d
+            tp.line([(420, yy - 30 * d + 14), (350, yy - 22 * d), (306, yy - 9 * d)], 30, B)
+            tp.line([(420, yy - 30 * d + 14), (350, yy - 22 * d), (306, yy - 9 * d)], 22, (196, 138, 98))
+        for y, n, m_ in ((170, "LA", "GRAVE"), (290, "LA", "AGUDA")):
+            tp.rect(60, y - 25, 170, y + 25, fill=WHITE, outline=B, w=5, r=10)
+            tp.text(115, y - 6, n, "arialblack", 26, (200, 40, 40))
+            tp.text(115, y + 14, m_, "arialblack", 14, B)
+    else:
+        tp.rect(44, 82, 446, 360, fill=(96, 100, 170))
+        for i in range(14):
+            tp.circle(58 + (i * 67) % 380, 92 + (i * 31) % 70, 2, fill=WHITE)
+        tp.rect(44, 326, 446, 360, fill=(120, 80, 70))
+        P.figura(tp, 108, 354, 0.86, (40, 30, 44), pelo=(30, 22, 24), piel=(196, 138, 98), brazos=(-115, 98), codos=(-5, 70), boca=0.2, falda=None, largo=False, pant=(40, 30, 44), borde=B)
+        P.trompeta(tp, 108 + 92, 354 - 139, 0.62, (255, 206, 70), B, -7)
+        sombrero(108, 354 - 158, 0.66)
+        P.figura(tp, 254, 354, 0.86, (40, 30, 44), pelo=(30, 22, 24), piel=(160, 104, 72), brazos=(-30, -30), codos=(-30, -30), boca=0.9, falda=None, largo=False, pant=(40, 30, 44), borde=B)
+        sombrero(254, 354 - 158, 0.66)
+        g_ = P.giro(280, 286, 0.58, 58 + 2 * s)
+        guitarron(g_, 0.58)
+        manga(((234, 240), (212, 276), (262, 284 + 5 * math.sin(t * 8))), 0.78, (160, 104, 72))
+        manga(((274, 238), (306, 256), g_(-6, -120)), 0.78, (160, 104, 72))
+        P.figura(tp, 384, 354, 0.86, (40, 30, 44), pelo=(30, 22, 24), piel=(196, 138, 98), brazos=(-60, 60), codos=(-30, 60), boca=0.5, falda=None, largo=False, pant=(40, 30, 44), borde=B)
+        z = P.giro(392, 226, 0.5, 76)
+        tp.poly(P.suave([z(0, 44), z(24, 34), z(26, 12), z(13, 0), z(20, -16), z(14, -34), z(0, -40), z(-14, -34), z(-20, -16), z(-13, 0), z(-26, 12), z(-24, 34)]), fill=(200, 110, 60), outline=B, w=3)
+        tp.poly([z(-4, -38), z(4, -38), z(4, -84), z(-4, -84)], fill=(70, 40, 30), outline=B, w=2)
+        a = 10 * math.sin(t * 7)
+        tp.line([(364 + a, 184), (416 + a, 262)], 4, (250, 236, 200))
+        sombrero(384, 354 - 158, 0.56)
+        r = 5 * abs(math.sin(t * 5))
+        tp.text(262, 128, "¡BUM!", "arialblack", 33 + r, (255, 206, 90))
+""",size=72,sfx="boom",tit="La guitarra gigante que no necesita amplificador 🎸🇲🇽",alts=("El bajo del mariachi se toca de a dos cuerdas","Su panza es el parlante"),
+ desc="El guitarrón mexicano es el bajo acústico del mariachi: seis cuerdas, sin trastes y una caja muy honda. Se pellizcan dos cuerdas a la vez para dar la misma nota en octavas, y así el bajo se distingue entre trompetas y violines sin amplificación.",q="¿Te animás a cargarlo toda la noche?",tags="#guitarron #mariachi #mexico #bajo #curiosidadesdeguitarra",tt={"o":"El truco","e":"Así se esc"})
+
+v(678,"La guitarra de diez cuerdas","verde","vals",
+ "¡A este guitarrista seis cuerdas no le alcanzaban: pidió diez! Narciso Yepes notaba algo raro: en la guitarra común, unas notas quedan resonando y otras se apagan enseguida. En mil novecientos sesenta y cuatro, con el luthier José Ramírez, sumó cuatro cuerdas graves, para que las doce notas resonaran igual. Decía que no había inventado nada. ¿Te animás a afinarla?",
+ ["SEIS CUERDAS","NO ALCANZAN:","¡PIDIÓ DIEZ!"],"Narciso","pidio diez","¿¡DIEZ CUERDAS!?",
+ [(None,156),("En mil nov",80),("para que las",91)],[(None,"señala"),("pidio diez","susto"),("Narciso","explica"),("unas notas","explica"),("En mil nov","explica"),("para que las","festeja"),("Decia que","explica"),("Te animas","señala")],
+ [("Narciso","En mil nov","UNAS SUENAN MÁS","QUE OTRAS"),("En mil nov","para que las","JOSÉ RAMÍREZ,","AÑO 1964"),("para que las","Te animas","LAS 12 NOTAS","POR IGUAL")],
+ ("Te animas","¿Te animás","a afinarla?"),"der","persiana","hojas","""
+    k = P.fase(t, TT, ("d", "i"), 2.3)
+    B = (24, 60, 44)
+    P.tit(tp, w, ("NO TODAS RESUENAN", "SEIS + CUATRO", "¡AHORA SÍ, PAREJITAS!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+    N = ("DO", "", "RE", "", "MI", "FA", "", "SOL", "", "LA", "", "SI")
+
+    def barras(H, c0, c1):
+        tp.rect(28, 82, 452, 360, fill=(230, 244, 226))
+        tp.line([(46, 318), (434, 318)], 5, B)
+        for i in range(12):
+            x = 64 + i * 32
+            h = 0.9 * H[i] * (1 + 0.04 * math.sin(t * 9 + i))
+            tp.rect(x - 12, 318 - h, x + 12, 318, fill=c1 if H[i] > 90 else c0, outline=B, w=4, r=4)
+            if N[i]:
+                tp.text(x, 338, N[i], "arialblack", 17, B)
+            else:
+                tp.text(x, 337, "#", "arialblack", 13, (110, 140, 120))
+    if k == 0:
+        barras((56, 22, 150, 26, 190, 40, 20, 140, 24, 178, 24, 160), (190, 200, 190), (60, 170, 90))
+        tp.text(150, 112, "RESUENA", "arialblack", 21, (30, 130, 60))
+        tp.text(338, 112, "SE APAGA", "arialblack", 21, (150, 90, 80))
+    elif k == 1:
+        tp.rect(28, 82, 452, 360, fill=(250, 226, 180))
+        for q, (x, n) in enumerate(((128, 6), (338, 10))):
+            wd = 27 if n == 6 else 47
+            tp.poly([(x + 97 * math.cos(math.pi + a * math.pi / 24), 360 + 104 * math.sin(math.pi + a * math.pi / 24)) for a in range(25)], fill=(226, 160, 90), outline=B, w=6)
+            tp.circle(x, 324, 30 + n, fill=(80, 46, 30), outline=(160, 96, 56), w=6)
+            tp.rect(x - wd, 132, x + wd, 296, fill=(70, 42, 32), outline=B, w=5)
+            for i in range(6):
+                tp.line([(x - wd + 3, 152 + i * 25), (x + wd - 3, 152 + i * 25)], 4, (214, 206, 190))
+            for i in range(n):
+                xx = x - wd + 7 + i * (2 * wd - 14) / (n - 1)
+                new = n == 10 and i < 4
+                v_ = 1.4 * math.sin(t * 28 + i) if new else 0
+                tp.line([(xx, 132), (xx + v_, 246), (xx, 360)], 4.4 if new else 2.4, (255, 210, 70) if new else (246, 240, 226))
+            tp.rect(x - 34, 92, x + 34, 128, fill=(30, 130, 60) if n == 10 else WHITE, outline=B, w=5, r=9)
+            tp.text(x, 110, str(n), "arialblack", 28, WHITE if n == 10 else B)
+        tp.line([(208, 206), (246, 206)], 11, (220, 80, 40))
+        tp.poly([(242, 188), (268, 206), (242, 224)], fill=(220, 80, 40))
+    else:
+        barras((172, 166, 176, 170, 180, 168, 172, 178, 166, 176, 170, 174), (60, 170, 90), (255, 190, 60))
+        tp.text(240, 112 + 2 * s, "¡TODAS RESUENAN!", "arialblack", 24, (30, 130, 60))
+""",size=76,sfx="magia",tit="A este guitarrista 6 cuerdas no le alcanzaban 🎸🔟",alts=("Las doce notas tenían que sonar igual","Cuatro cuerdas más, por una razón"),
+ desc="Narciso Yepes y el luthier José Ramírez III hicieron una guitarra de diez cuerdas, estrenada en 1964. Las cuatro cuerdas graves extra se afinaban para que las doce notas de la escala tuvieran una resonancia pareja, algo que la guitarra de seis no logra. Yepes la tocó desde entonces, incluso en el Concierto de Aranjuez.",q="¿Te animás a afinarla?",tags="#narcisoyepes #guitarraclasica #luthier #10cuerdas #curiosidadesdeguitarra",tt={"d":"En mil novecientos s","i":"para que las"})
+
+v(680,"La murga nació de un fracaso","violeta","folk",
+ "¡La murga uruguaya nació de un fracaso! Eso cuentan: hacia mil novecientos nueve llegó a Montevideo una compañía de zarzuela, de Cádiz. No iba nadie, y se quedaron sin plata para volver. ¿Qué hicieron? Salieron a cantar por la calle, con humor y pasando la gorra. Al carnaval siguiente, ¡los uruguayos los imitaron! ¿Bombo, platillo o redoblante?",
+ ["UN FRACASO","INVENTÓ LA","MURGA URUGUAYA"],"Eso cuentan","fracaso","¿¡DE UN FRACASO!?",
+ [(None,91),("Que hicieron",98),("Al carnaval",128)],[(None,"señala"),("fracaso","susto"),("Eso cuentan","explica"),("No iba nadie","susto"),("Que hicieron","explica"),("la gorra","festeja"),("Al carnaval","festeja"),("Bombo","señala")],
+ [("Eso cuentan","Que hicieron","DE CÁDIZ A","MONTEVIDEO"),("Que hicieron","Al carnaval","A LA CALLE,","CON LA GORRA"),("Al carnaval","Bombo","¡Y LOS URUGUAYOS","LOS COPIARON!")],
+ ("Bombo","¿Bombo, platillo","o redoblante?"),"izq","circulo","luces","""
+    k = P.fase(t, TT, ("c", "m"), 2.3)
+    B = (30, 16, 56)
+    P.tit(tp, w, ("¿Y EL PÚBLICO?", "¡A LA GORRA!", "¡MURGA, MURGA!")[k], AC, m=46)
+    s = math.sin(t * 2.4)
+    if k == 0:
+        tp.rect(34, 82, 446, 360, fill=(70, 30, 50))
+        for d in (0, 1):
+            for i in range(4):
+                x0 = 34 + i * 17 if d == 0 else 446 - i * 17
+                x1 = x0 + 17 if d == 0 else x0 - 17
+                tp.rect(min(x0, x1), 82, max(x0, x1), 262, fill=((190, 40, 60), (160, 30, 50))[i % 2])
+        tp.rect(34, 246, 446, 262, fill=(200, 140, 80), outline=B, w=4)
+        P.figura(tp, 180, 250, 0.6, (250, 206, 90), pelo=(50, 30, 30), brazos=(70, 96), codos=(40, 30), boca=0.9, falda="larga", borde=B)
+        P.figura(tp, 298, 250, 0.6, (90, 60, 150), pelo=(40, 30, 40), barba=(40, 30, 40), brazos=(96, 70), codos=(30, 40), boca=0.9, falda=None, largo=False, pant=(40, 30, 60), sombrero=(60, 40, 90), borde=B)
+        for f in range(2):
+            for i in range(8 - f):
+                x = 66 + i * 50 + f * 25
+                y = 292 + f * 40
+                tp.rect(x - 19, y - 16, x + 19, y + 24 if f == 0 else 360, fill=((200, 60, 80), (176, 44, 66))[f], outline=B, w=4, r=7)
+        tp.line([(400, 262), (424, 282), (446, 268)], 2, (220, 210, 230))
+        tp.line([(424, 282), (420, 262)], 2, (220, 210, 230))
+        tp.text(240, 104, "CRI… CRI…", "arialblack", 20, (230, 210, 250))
+    elif k == 1:
+        tp.rect(34, 82, 446, 360, fill=(180, 220, 240))
+        for i, (x0, c, h) in enumerate(((34, (240, 200, 150), 210), (172, (230, 160, 150), 236), (310, (190, 210, 170), 200))):
+            tp.rect(x0, 330 - h + 0, x0 + 137, 330, fill=c, outline=B, w=4)
+            for j in range(2):
+                tp.rect(x0 + 22 + j * 56, 330 - h + 24, x0 + 56 + j * 56, 330 - h + 74, fill=(120, 150, 180), outline=B, w=4)
+        tp.rect(34, 326, 446, 360, fill=(150, 140, 150))
+        P.figura(tp, 112, 352, 0.92, (250, 206, 90), pelo=(50, 30, 30), brazos=(26, 62), codos=(30, 60), boca=1.0, falda="larga", borde=B)
+        P.figura(tp, 226, 352, 0.92, (90, 60, 150), pelo=(40, 30, 40), barba=(40, 30, 40), brazos=(60, 60), codos=(66, 66), boca=1.0, falda=None, largo=False, pant=(40, 30, 60), borde=B)
+        x, y = 356, 306
+        tp.poly([(x - 34, y), (x - 27, y + 40), (x + 27, y + 40), (x + 34, y)], fill=(60, 40, 90), outline=B, w=5)
+        tp.ellipse(x - 52, y - 10, x + 52, y + 10, fill=(60, 40, 90), outline=B, w=5)
+        tp.ellipse(x - 32, y - 6, x + 32, y + 6, fill=(30, 18, 50))
+        for i in range(4):
+            u = (t * 0.8 + i / 4) % 1
+            yy = 190 + 112 * u * u
+            tp.circle(x - 20 + i * 13, yy, 11, fill=(255, 206, 70), outline=B, w=3)
+            tp.text(x - 20 + i * 13, yy, "$", "arialblack", 12, B)
+        P.notas(tp, t, 150, 320, 126, 190, 4, (150, 50, 170), 0.9)
+    else:
+        tp.rect(34, 82, 446, 360, fill=(250, 190, 90))
+        for i in range(26):
+            x = 44 + (i * 61) % 396
+            y = 86 + (i * 47 + t * 60) % 240
+            tp.rect(x, y, x + 8, y + 5, fill=((230, 60, 110), (60, 160, 200), (90, 180, 90), WHITE)[i % 4])
+        tp.rect(34, 330, 446, 360, fill=(150, 90, 110))
+        for i, (x, c1, c2) in enumerate(((108, (220, 50, 110), (255, 226, 90)), (240, (60, 110, 200), (250, 250, 250)), (372, (60, 160, 100), (255, 150, 60)))):
+            y = 352 - 5 * abs(math.sin(t * 5 + i))
+            P.figura(tp, x, y, 0.94, c1, pelo=(40, 30, 40), piel=(250, 244, 240), brazos=((34, 34), (34, 34), (34, 34))[i], codos=((-74, -74), (-84, -84), (-74, -74))[i], boca=1.0, falda=None, largo=False, pant=c2, borde=B)
+            h = y - 165
+            for d in (-1, 1):
+                tp.poly([(x + d * 9, h - 4), (x + d * 18, h - 14), (x + d * 24, h + 2), (x + d * 15, h + 8)], fill=c1)
+            tp.poly([(x - 28, h - 24), (x - 40, h - 60), (x - 14, h - 44), (x, h - 76), (x + 14, h - 44), (x + 40, h - 60), (x + 28, h - 24)], fill=c2, outline=B, w=4)
+            for a, b in ((-40, -62), (0, -78), (40, -62)):
+                tp.circle(x + a, h + b, 6, fill=c1, outline=B, w=2)
+            if i == 0:
+                tp.circle(x + 4, y - 74, 40, fill=(250, 240, 220), outline=B, w=6)
+                tp.circle(x + 4, y - 74, 30, outline=c1, w=4)
+                a = 14 * abs(math.sin(t * 7))
+                tp.line([(x + 46, y - 112 - a), (x + 20, y - 82 - a * 0.4)], 6, B)
+                tp.circle(x + 20, y - 82 - a * 0.4, 9, fill=(220, 60, 60), outline=B, w=3)
+            elif i == 1:
+                a = 13 * abs(math.sin(t * 7))
+                for d in (-1, 1):
+                    tp.ellipse(x + d * (5 + a) - 7, y - 122, x + d * (5 + a) + 7, y - 58, fill=(255, 206, 70), outline=B, w=4)
+            else:
+                tp.rect(x - 34, y - 88, x + 34, y - 50, fill=(230, 60, 60), outline=B, w=5)
+                tp.ellipse(x - 34, y - 98, x + 34, y - 78, fill=(250, 246, 236), outline=B, w=4)
+                for d in (-1, 1):
+                    a = 10 * abs(math.sin(t * 14 + d))
+                    tp.line([(x + d * 40, y - 116 - a), (x + d * 6, y - 90 - a * 0.3)], 5, B)
+""",size=76,sfx="buzz",tit="La murga uruguaya nació de un fracaso 🎭🥁",alts=("No fue nadie a verlos… e inventaron la murga","Sin público, sin plata y con mucha gracia"),
+ desc="La historia más contada dice que hacia 1908 o 1909 una compañía de zarzuela de Cádiz fracasó en Montevideo y salió a cantar a la calle para juntar plata. Un grupo de uruguayos la parodió en el carnaval siguiente con el nombre «La Gaditana que se va». Los historiadores discuten los detalles, pero el nombre y la fecha quedaron en la memoria.",q="¿Bombo, platillo o redoblante?",tags="#murga #uruguay #carnaval #historia #curiosidadesdeguitarra",tt={"c":"Qué hicieron","m":"Al carnaval"})

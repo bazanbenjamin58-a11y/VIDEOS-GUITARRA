@@ -675,5 +675,19 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 662 El pianista que se arruinó la mano
 - 663 La guitarra con forma de pera
 - 664 El laúd más alto que vos
+- 665 El cantito del Mundial era un rock
+- 667 Se robaron la guitarra de Vermeer
+- 668 Cinco notas cada cinco minutos
+- 669 El instrumento que se llama gansito
+- 670 El instrumento que nació en la guerra
+- 671 Castañuelas: macho y hembra
+- 672 El grito que vendió un millón
+- 673 El kazoo no se sopla
+- 674 El triángulo no está roto
+- 675 Once personas para un órgano
+- 676 La canción que se llama Pochoclo
+- 677 El guitarrón mexicano
+- 678 La guitarra de diez cuerdas
+- 680 La murga nació de un fracaso
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
