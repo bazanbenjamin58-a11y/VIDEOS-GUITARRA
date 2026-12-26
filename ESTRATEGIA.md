@@ -21,7 +21,7 @@ Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 - Entre las historias, **cómo nació una canción o un riff** rinde; las de guitarras perdidas o subastadas, casi nunca (Frampton 158, Cobain 213; Lennon 1.072).
 - Flojos de guitarra: La 440 273, 5 cosas de una usada 282, cuerdas nuevas 316, suena apagada 338.
 - **Los que se van en los primeros segundos no predicen las vistas** (se corrige lo anotado el 24-12): de ocho videos de guitarra con 45-47 % de abandono, seis hicieron entre 868 y 1.475 y dos, unas 300. La hora tampoco cambia nada claro.
-- **Tope por día en las otras dos redes** (medición propia; ni Meta ni TikTok publican un número):
+- **Tope por día en las otras dos redes** (medición propia; el 26-12 no encontré un número publicado por Meta ni por TikTok):
   - Facebook: el 24 y el 25-12 los primeros 6 reels del día tuvieron 194-341 vistas y del séptimo en adelante, 0-2. Al día siguiente vuelve a repartir.
   - TikTok: el 24-12 los primeros 6 tuvieron 137-505 y desde el séptimo, 0-26, incluido todo el 25-12. El 23/24-11 pasó lo mismo: de 11 videos seguidos, 6 con vistas y 5 con 4-13. Instagram no muestra ese corte con 6 por día.
 - Para comparar: día 1/semana 2/mes 1 (1-12) 3.722 vistas y 30 guardados; tripa de oveja 2.577.
