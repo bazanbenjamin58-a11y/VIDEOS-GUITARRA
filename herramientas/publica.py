@@ -13,8 +13,12 @@ COLA, CARRUSELES, HISTORIAS, PASADA = (os.path.join(RAIZ, f) for f in ('cola_pub
 HORAS = ['09:47', '12:47', '15:47', '18:47', '20:47', '22:47']
 CUENTA = {'instagram': ('instagram', '17841427154665383'), 'facebook': ('facebook_organic', '1477187898804599'),
           'tiktok': ('tiktok_organic', '_000pKmXlhkW61Do1VVBb8LfNlr58FHlKvaJ')}
-# Lo que mejor anduvo en Instagram y las otras dos todavía no tienen. Facebook: uno extra por pasada. TikTok: dos por día (12:47 y 20:47).
-EXTRA = '123 32 04 151 03 110 120 90 02 91 17 23 48 59 34 05 49 13 21 12'.split()
+# Cuántos reparte cada red por día (medido el 26/12/2026): los primeros 6 tienen vistas y del séptimo en adelante, cero. En TikTok el corte
+# siguió todo el día siguiente, así que van 3 por día, separados, y solo lo que ya funcionó en Instagram. La revisión semanal suma a la lista.
+TOPE = {'facebook': 6, 'tiktok': 3}
+HORAS_TIKTOK = (9, 10, 11, 15, 16, 17, 20, 21)  # pasadas de las 9:47, 15:47 y 20:47
+TIKTOK_DESDE = '2026-12-27'
+TIKTOK = '48 120 110 02 56 90 91 34 23 05 59 49 17 13 01 21 58 93 12 19'.split()
 FRASES = {'facebook': ('Seguí Mundo Guitarra y', 'Más curiosidades en Mundo Guitarra', 'Seguí Mundo Guitarra para más'),
           'tiktok': ('Seguinos y', 'Más curiosidades en el perfil', 'Seguinos para más')}
 
@@ -66,15 +70,22 @@ def clave(x): return x.get('num') or x['id']
 def estado(x, red): return x.get(red) or 'pendiente'
 
 
+def cuentas(h):
+    """Videos que ya salieron hoy en las redes con tope."""
+    p = json.load(open(PASADA)) if os.path.exists(PASADA) else {}
+    return {r: p.get('hoy', {}).get(r, 0) if p.get('dia') == h.strftime('%Y-%m-%d') else 0 for r in TOPE}
+
+
 def toca(h, C, K, H):
     """Lista de (red, pieza) de esta pasada."""
-    L, hoy = [], h.strftime('%Y-%m-%d')
+    L, hoy, van = [], h.strftime('%Y-%m-%d'), cuentas(h)
     pend = [v for v in C if estado(v, 'instagram') == 'pendiente']
-    if pend: L += [(r, pend[0]) for r in CUENTA if estado(pend[0], r) == 'pendiente']
+    if pend: L.append(('instagram', pend[0]))
+    fb = [v for v in pend[:1] or C if estado(v, 'facebook') == 'pendiente']  # sin nada nuevo, lo que Facebook todavía no tuvo
+    if van['facebook'] < TOPE['facebook']: L += [('facebook', v) for v in fb[:1]]
     d = {v['num']: v for v in C}
-    for red in ('facebook', 'tiktok'):
-        if red == 'tiktok' and h.hour not in (12, 13, 14, 20, 21): continue
-        L += [(red, d[n]) for n in EXTRA if n in d and estado(d[n], 'instagram') == 'publicado' and estado(d[n], red) == 'pendiente'][:1]
+    if h.hour in HORAS_TIKTOK and hoy >= TIKTOK_DESDE and van['tiktok'] < TOPE['tiktok']:
+        L += [('tiktok', d[n]) for n in TIKTOK if n in d and estado(d[n], 'instagram') == 'publicado' and estado(d[n], 'tiktok') == 'pendiente'][:1]
     for c in K:
         if c['dia'] < hoy or (c['dia'] == hoy and h.hour >= 12):
             faltan = [(r, c) for r in ('instagram', 'facebook') if estado(c, r) == 'pendiente']
@@ -111,8 +122,9 @@ def sube(asunto):
     g = lambda *a: subprocess.run(['git', '-C', RAIZ, *a], capture_output=True, text=True, timeout=120)
     g('add', *[f for f in (COLA, CARRUSELES, HISTORIAS, PASADA) if os.path.exists(f)])
     if g('diff', '--cached', '--quiet').returncode == 0: return
-    g('commit', '-q', '-m', asunto + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n'
+    r = g('commit', '-q', '-m', asunto + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n'
       'Claude-Session: https://claude.ai/code/session_011irzyc1qxRW5GYt5rwz7Ve')
+    if r.returncode: print('NO SE PUDO ANOTAR (git commit): ' + (r.stderr or r.stdout).strip()[-200:]); return
     for i in range(4):
         g('pull', '-q', '--rebase', '--autostash', 'origin', 'main'); r = g('push', '-q', 'origin', 'main')
         if r.returncode == 0: print('(anotado en GitHub)'); return
@@ -145,13 +157,20 @@ def sale():
     if vid:
         carr = next((x for r, x in todas if 'items' in x), None)
         t = re.sub(r'[^\w\s¿?¡!:,.…$%/()-]', '', vid['titulo']).strip()
-        print(f"NOTIFICACIÓN: Ya salió el #{vid['num']} en Instagram, Facebook y TikTok: {t}{' + un carrusel' if carr else ''}. Próximo: {(prox or 'ninguno').split()[0]} {hora}")
+        redes = 'Instagram y Facebook' if ('facebook', vid) in todas else 'Instagram'
+        tk = ', '.join('#' + x['num'] for r, x in todas if r == 'tiktok')
+        print(f"NOTIFICACIÓN: Ya salió el #{vid['num']} en {redes}: {t}{' + un carrusel' if carr else ''}.{f' En TikTok, el {tk}.' if tk else ''} Próximo: {(prox or 'ninguno').split()[0]} {hora}")
+    if not any(v['num'] in TIKTOK and estado(v, 'instagram') == 'publicado' and estado(v, 'tiktok') == 'pendiente' for v in C if v not in [x for _, x in nuevas]):
+        print('AVISO: a TikTok no le quedan videos probados. Sumá a la lista TIKTOK de publica.py los que mejor anduvieron en Instagram.')
     print('COMENTARIOS: una sola lectura por red. Windsor entrega una copia que puede tener horas (cache_age) y force_refresh no entra en este plan.')
     print(f'Quedan {n} en Instagram después de este.')
     if nuevas:
-        for r, x in nuevas: x[r] = 'enviando'
+        van = cuentas(h)
+        for r, x in nuevas:
+            x[r] = 'enviando'
+            if r in van and 'url' in x: van[r] += 1
         for f, (crudo, X) in archivos.items(): graba(crudo, X, f)
-        json.dump({'hora': h.isoformat(timespec='seconds')}, open(PASADA, 'w'))
+        json.dump({'hora': h.isoformat(timespec='seconds'), 'dia': h.strftime('%Y-%m-%d'), 'hoy': van}, open(PASADA, 'w'))
         sube('Pasada ' + h.strftime('%d/%m %H:%M'))
 
 
@@ -163,6 +182,7 @@ def marca(args):
         x = next((x for x in archivos[f][1] if clave(x) == a), None)
         assert red and x, f'no entiendo {a}'
         x[red] = 'enviado' if red == 'tiktok' else 'publicado'; hechos.append(f'{red} {a}')
+        if red == 'instagram' and 'url' in x: x['salio'] = ahora().isoformat(timespec='minutes')
     for f, (crudo, X) in archivos.items(): graba(crudo, X, f)
     print('marcado: ' + ', '.join(hechos)); sube('Publicado: ' + ', '.join(hechos))
 

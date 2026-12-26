@@ -1,19 +1,19 @@
-"""Reordena los pendientes de cola_publicacion.json según lo que rinde (análisis del 24/12/2026).
+"""Reordena los pendientes de cola_publicacion.json según lo que rinde (análisis del 24/12/2026, revisado el 26/12).
 
 Uso: python3 herramientas/tanda/orden.py           muestra el calendario
      python3 herramientas/tanda/orden.py aplicar   lo guarda
 Plantilla del día (hora de Argentina): 9:47 práctica, 12:47 historia de guitarra, 15:47 Biblia o música general,
 18:47 práctica, 20:47 equipo, 22:47 historia de guitarra. Los domingos la de Biblia va a la mañana.
-Dentro de cada lista, primero lo más fuerte. Lo que no esté en ninguna lista avisa y va al final."""
+Dentro de cada lista, primero lo más fuerte: en HISTORIA, cómo nació una canción o un riff; las guitarras perdidas, robadas o subastadas, al final. Lo que no esté en ninguna lista avisa y va al final."""
 import json, os, re, sys, datetime as D
 
 PRACTICA = '''155 119 116 113 115 137 122 202 112 121 114 197 141 198 269 208 199 282 61 153 118 111 140 154 200 142 156 203 152
 201 138 207 206 204 143 369 370 373 385 372 376 383 371 379 377 234 378 268 381 384 52 35 169 104'''.split()
 EQUIPO = '''166 102 209 175 168 210 162 213 217 405 214 160 211 176 220 212 407 215 409 219 158 159 221 95 103 107 51 394
 256 257 244 161 245 335 389 139 100 101 106 94'''.split()
-HISTORIA = '''167 224 177 174 173 157 228 185 339 57 60 225 222 337 393 178 396 303 411 231 299 412 341 331 179 163 233 298
-170 226 55 338 223 229 302 171 227 230 240 414 241 292 242 293 247 294 248 295 249 297 291 296 243 410 328 388 391 304
-255 148 144 145 146 147 50'''.split()
+HISTORIA = '''167 224 177 174 173 157 228 185 339 60 225 222 337 393 178 396 303 411 231 412 341 179 163 233 298 170 226 55 338 229 302 171
+227 230 240 414 241 292 242 293 247 294 248 295 249 297 291 296 243 410 328 388 391 304 255 299 57 331 223 148 144 145 146
+147 50'''.split()
 BIBLIA = '''187 164 108 63 149 186 68 188 78 150 99 189 88 195 190 192 193 53 165 191 77 86 278 76 235 89 279 64 238 75 280
 87 109 236 275 79 65 277 276 271 272 273 274 281 305 306 348 354 351 342 355 367 360 359 358 357 364 356'''.split()
 MUSICA = '''183 184 266 252 194 333 254 261 332 322 327 267 181 232 246 258 239 318 326 260 250 237 270 262 263 319 264 265

@@ -76,7 +76,9 @@ if __name__ == '__main__':
     crudo, C = P.lee(); pedidos = sys.argv[1:]
     V = [v for v in C if (v['num'] in pedidos if pedidos else v.get('tiktok') == 'enviado')]
     if not V: sys.exit('No hay nada para controlar en TikTok.')
-    lista = [l.split('\t', 1) for l in yt('--flat-playlist', '--playlist-end', '40', '--print', '%(id)s\t%(title)s', PERFIL).stdout.decode().splitlines() if '\t' in l]
+    crudas = [l.split('\t', 2) for l in yt('--flat-playlist', '--playlist-end', '40', '--print', '%(id)s\t%(view_count)s\t%(title)s', PERFIL).stdout.decode().splitlines() if l.count('\t') > 1]
+    lista = [(i, t) for i, _, t in crudas]
+    if crudas: print('Vistas de los últimos en TikTok: ' + ' | '.join(f'{n} {t[:28]}' for _, n, t in crudas[:6]))
     with ThreadPoolExecutor(3) as ex: R = list(ex.map(lambda v: controla(v, lista), V))
     for _, texto in R: print(texto)
     if not pedidos and any(e != 'falta' for e, _ in R):

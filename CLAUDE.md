@@ -161,7 +161,9 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 ## Publicación (Instagram, página de Facebook y TikTok, automática 6 veces por día)
 - `python3 herramientas/publica.py` muestra qué toca (vista previa); `... sale` arranca la pasada con los parámetros listos y anota "enviando"; `... marca instagram 117 facebook 117 tiktok 117` anota lo confirmado.
   Los dos últimos hacen commit y push solos.
-- `python3 herramientas/tiktok_audio.py` compara el audio de lo publicado en TikTok con el nuestro (pedido del usuario: una vez salió con un sonido ajeno pegado).
+- `python3 herramientas/tiktok_audio.py` compara el audio de lo publicado en TikTok con el nuestro (pedido del usuario: una vez salió con un sonido ajeno pegado) y muestra las vistas de los últimos.
+- Topes por día (medidos el 2026-12-26, ver `ESTRATEGIA.md`): Facebook 6 reels y TikTok 3, este solo con la lista `TIKTOK` de `publica.py` (lo que ya funcionó en Instagram).
+- `python3 herramientas/semana.py` arma las tablas de la revisión semanal con lo que devolvió Windsor en la sesión.
 - El orden de la cola se cambia en `herramientas/tanda/orden.py` (vista previa sin argumentos, `aplicar` para guardar).
 - **Carruseles e historias**: `herramientas/carruseles/`. `personaje_png.py CARPETA` saca al personaje con fondo transparente (`PERSONAJES=CARPETA` para lo demás). Cada ficha es un archivo de `fichas/`
   (día, texto, primer comentario y láminas con `alt`), con las piezas de `piezas.js`: `acorde`, `rasgueo`, `tab`, `junto`, `lab`, `pasos`, `tip`, `sello`. `node hace.js SALIDA id` la dibuja (1440x1800) y avisa si algo

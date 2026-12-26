@@ -2,29 +2,48 @@
 El usuario delegó el manejo completo del perfil (2026-12-22) y el 2026-12-24 pidió más visibilidad, presencia y seguidores, "como el mejor profesional de marketing".
 Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 
-## Qué dicen los números (40 reels del 11-12 al 24-12)
-- 64 seguidores (52 el 22-12), 68 publicaciones. El 97-99 % del alcance es gente que no nos sigue: cada video es una primera impresión.
-- **Guitarra práctica**: 1.000-1.600 vistas y 10-40 guardados cada 1.000 alcanzados. Lo mejor: el acorde que hace abandonar (3.086 vistas, 63 guardados, 18 compartidos),
-  Fa sin cejilla (1.607 / 17), practicar rápido (1.011 / 33), Noche de Paz nota por nota (1.387 / 29), Do a La menor (1.521), power chord (1.467 / 16), Strato con 2 perillas (1.474 / 15).
-- **Navidad y Biblia sin guitarra**: 154-354 vistas y 0-1 guardados.
-- Flojos de guitarra: subasta de Cobain 212, La 440 270, 5 cosas de una usada 279, cuerdas nuevas 313, suena apagada 335.
-- Si más de 43-45 % se va en los primeros segundos (skip rate), el video casi nunca pasa de 360 vistas. Decide el tema y el gancho: 5-6 por día no diluyen y la hora no cambia nada claro.
+## Qué dicen los números (revisión del 26-12, 56 publicaciones de Instagram desde el 11-12)
+- **Seguidores**: Instagram 71 (52 el 22-12, 64 el 24-12), Facebook 11 (6 el 23-12), TikTok 15 (13 el 23-12). El 97-99 % del alcance es gente que no nos sigue: cada video es una primera impresión.
+- **Qué red rinde más**: Instagram, unas 1.300-1.400 vistas por video de guitarra. Facebook 200-340, TikTok 140-500.
+- **Por tema en Instagram** (semana del 19 al 26-12; mitad de los videos por encima de ese número, y guardados cada 1.000 alcanzados):
+
+| Tema | Vistas | Guardados | Semana anterior |
+|---|---|---|---|
+| Guitarra práctica | 1.420 | 14,5 | 1.320 y 17,1 |
+| Historias de guitarra | 1.322 | 4,4 | (un solo video) |
+| Equipo y cómo funciona | 1.270 | 5,7 | 1.330 y 4,9 |
+| Biblia | 248 | 1,1 | (ninguno) |
+| Navidad y música sin guitarra | 165 | 1,2 | 216 y 0 |
+| Carruseles | 50 (12-17 personas) | 0 | (ninguno) |
+
+- Lo mejor de la semana: cómo nació Nothing Else Matters (1.716 vistas, 18 compartidos), Fa sin cejilla (1.692, 21 guardados), cómo nació De Música Ligera (1.558), un ritmo para mil canciones (1.349, 22 guardados),
+  afinar sin afinador (1.258, 21 guardados, 6 compartidos). El récord sigue siendo el acorde que hace abandonar (3.199 vistas, 64 guardados, 19 compartidos).
+- Entre las historias, **cómo nació una canción o un riff** rinde; las de guitarras perdidas o subastadas, casi nunca (Frampton 158, Cobain 213; Lennon 1.072).
+- Flojos de guitarra: La 440 273, 5 cosas de una usada 282, cuerdas nuevas 316, suena apagada 338.
+- **Los que se van en los primeros segundos no predicen las vistas** (se corrige lo anotado el 24-12): de ocho videos de guitarra con 45-47 % de abandono, seis hicieron entre 868 y 1.475 y dos, unas 300. La hora tampoco cambia nada claro.
+- **Tope por día en las otras dos redes** (medición propia; ni Meta ni TikTok publican un número):
+  - Facebook: el 24 y el 25-12 los primeros 6 reels del día tuvieron 194-341 vistas y del séptimo en adelante, 0-2. Al día siguiente vuelve a repartir.
+  - TikTok: el 24-12 los primeros 6 tuvieron 137-505 y desde el séptimo, 0-26, incluido todo el 25-12. El 23/24-11 pasó lo mismo: de 11 videos seguidos, 6 con vistas y 5 con 4-13. Instagram no muestra ese corte con 6 por día.
 - Para comparar: día 1/semana 2/mes 1 (1-12) 3.722 vistas y 30 guardados; tripa de oveja 2.577.
 
 ## Plan
 1. **Orden de la cola** (`herramientas/tanda/orden.py`): cada día 5 de guitarra + 1 bíblico o de música. 9:47 práctica, 12:47 historia, 15:47 Biblia/música, 18:47 práctica, 20:47 equipo, 22:47 historia.
-   Los domingos la bíblica va a las 9:47. Del 25-12 al 6-1, principiantes y "me regalaron una guitarra" (Navidad y Reyes). Los de guitarra alcanzan hasta fin de enero.
-2. **Facebook** (pedido del usuario 2026-12-24): lo mismo que en Instagram, más un "extra" por pasada con lo que mejor anduvo antes. La página arrancó con 6 seguidores.
+   Los domingos la bíblica va a las 9:47. Del 25-12 al 6-1, principiantes y "me regalaron una guitarra" (Navidad y Reyes). Los de guitarra alcanzan hasta el 25-1. Desde el 26-12, en las historias van primero las de canciones y riffs, y al final las de guitarras perdidas, robadas o subastadas.
+2. **Facebook** (pedido del usuario 2026-12-24): lo mismo que en Instagram, hasta 6 reels por día (`TOPE` en `publica.py`). Los "extras" se sacaron el 26-12: gastaban los lugares y los videos de la noche quedaban en cero. Ahí lo bíblico rinde igual o mejor que la guitarra (341, el más visto).
    Facebook no tiene etiqueta de IA por esta vía: se dice en el texto.
 3. **Carruseles "fichas para guardar"** (`carruseles.json`, los hace `herramientas/carruseles/`): cada 3 días, en la pasada de las 12:47. Ya hay 6: 8 acordes (24-12), 7 días (25-12),
    qué acordes van juntos (28-12), 15 minutos por día (1-1), símbolos de la tablatura (4-1), 5 ritmos (7-1). Son imágenes: no contradicen la pausa de videos.
+   Con 71 seguidores un carrusel alcanza a 12-17 personas: se publican los que ya están y no se hacen más hasta que el número cambie. Sirven como fichas fijadas en el perfil.
 4. **Historia diaria "Acorde del día"** (`historias.json`): 22 listas, del 24-12 al 14-1. Mantiene activo el círculo del perfil.
 5. **Primer comentario propio** en cada publicación de Instagram: un dato extra o una pregunta. Y todos los comentarios se contestan.
 6. **Reels de prueba** (solo a no seguidores): Instagram los da a cuentas más grandes; revisar al llegar a 200 seguidores.
-7. **TikTok** (ok del usuario el 24-12, cuidando el audio): los mismos videos que Instagram, más dos por día de los que mejor anduvieron (12:47 y 20:47). Se publica con Windsor, sin formulario ni música agregada.
+7. **TikTok** (ok del usuario el 24-12, cuidando el audio): 3 por día (9:47, 15:47 y 20:47), solo de guitarra y solo lo que ya funcionó en Instagram: lista `TIKTOK` de `publica.py`, que se completa en cada revisión semanal (hacen falta 21 por semana).
+   Se publica con Windsor, sin formulario ni música agregada. El 26-12 descansa y arranca el 27-12.
    El 11-12 el #48 (capo) había salido por el formulario de Higgsfield con un sonido de TikTok pegado ("Vacuum cleaner… sucking sound") en los primeros 7 s y nuestra voz 6 dB más baja: 394 vistas y 2,7 s de
    permanencia. Sigue en el perfil y Windsor no puede borrarlo: si lo borra el usuario, volver a subirlo (en la cola está como `audio_mal`; pasarlo a `pendiente`). `herramientas/tiktok_audio.py` compara cada
    publicación con nuestro archivo. Primera prueba limpia (24-12): el #32, 393 vistas, 22 me gusta y 10,2 s de permanencia en tres horas y media. La cuenta arrancó con 13 seguidores.
+   Quedaron publicados casi sin vistas: #04 #178 #155 #167 #151 #187 #119 #166 #03 #224 #116. Si para el 2-1 siguen así y los nuevos se ven bien, pedirle al usuario que los borre y volver a subir los mejores (#151, #167, #119, #155, #04, #03).
+   Si los del 27 y 28-12 tampoco tienen vistas, pedirle que mire en la app el estado de la cuenta (TikTok Studio): desde Windsor no se ve.
 
 8. **Perfil** (solo lo puede cambiar el usuario en la app; pedido el 24-12): Nombre "Mundo Guitarra: acordes y tips" (Instagram lo usa en las búsquedas) y tres fijados:
    DhFwkeVBFJB (el acorde que hace abandonar), DgY4TpNBGoR (día 1, semana 2, mes 1) y DhVSbcMDFfG (carrusel de los 8 acordes).
@@ -41,7 +60,7 @@ Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 7. Cada video publicado: notificación al celular del usuario con número y título (pedido del usuario 2026-12-24).
 
 ## Revisión semanal (sábados)
-Comparar por tema: vistas, retención, guardados, compartidos y seguidores, en las tres redes y separando reels de carruseles. Reordenar la cola con `orden.py`, reponer carruseles e historias
-y proponer los temas de la próxima tanda (los videos nuevos, solo con ok del usuario).
+Pedir los números con los campos mínimos que dice `herramientas/semana.py` y correrlo: arma las tablas por video y por tema, contra la semana anterior. Con eso: reordenar la cola con `orden.py`, sumar a la lista `TIKTOK`
+lo que pasó las 1.000 vistas en Instagram, mirar si los topes por red siguen igual, reponer historias y proponer los temas de la próxima tanda (los videos nuevos, solo con ok del usuario).
 
 Windsor: la prueba termina cerca del 10-1-2027. El plan gratis deja una sola red conectada; Instagram, Facebook y TikTok juntas entran en el Basic (US$23 por mes, 3 redes). Decide el usuario.
