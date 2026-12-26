@@ -157,9 +157,10 @@ def sale():
     if vid:
         carr = next((x for r, x in todas if 'items' in x), None)
         t = re.sub(r'[^\w\s¿?¡!:,.…$%/()-]', '', vid['titulo']).strip()
+        t += ' + un carrusel' if carr else ''; t += '' if t[-1] in '!?….' else '.'
         redes = 'Instagram y Facebook' if ('facebook', vid) in todas else 'Instagram'
         tk = ', '.join('#' + x['num'] for r, x in todas if r == 'tiktok')
-        print(f"NOTIFICACIÓN: Ya salió el #{vid['num']} en {redes}: {t}{' + un carrusel' if carr else ''}.{f' En TikTok, el {tk}.' if tk else ''} Próximo: {(prox or 'ninguno').split()[0]} {hora}")
+        print(f"NOTIFICACIÓN: Ya salió el #{vid['num']} en {redes}: {t}{f' En TikTok, el {tk}.' if tk else ''} Próximo: {(prox or 'ninguno').split()[0]} {hora}")
     if not any(v['num'] in TIKTOK and estado(v, 'instagram') == 'publicado' and estado(v, 'tiktok') == 'pendiente' for v in C if v not in [x for _, x in nuevas]):
         print('AVISO: a TikTok no le quedan videos probados. Sumá a la lista TIKTOK de publica.py los que mejor anduvieron en Instagram.')
     print('COMENTARIOS: una sola lectura por red. Windsor entrega una copia que puede tener horas (cache_age) y force_refresh no entra en este plan.')
