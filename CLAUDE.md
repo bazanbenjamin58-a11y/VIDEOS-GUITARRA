@@ -180,6 +180,9 @@ y la visualización media bajó de ~14 s a ~11 s. Desde el #54:
 - Antes de grabar la voz: confirmar en la web el #708 (Queen y Peter Gabriel con la LM-1), el #712 (apretar las cuerdas sube la nota) y el #715 (18 millones); corregir en el #696 la nota sobre el mástil y la bandera griega.
   Los viejos de la cola (#50-#149) se rehicieron con fondos 3D: vale el link de la cola, no el MP4 de `listos/`. Temas: solo música, guitarras e historias bíblicas de música (pedido del usuario 2026-12-22). Desde el #90, mitad de cada tanda con gancho "tu guitarra… + giro" y caption estilo soniko (gancho, dato, pregunta 👇, "Seguí @mundoguitarrab…", 5 hashtags); la cola publica 6 por día.
 
+## Skill para compartir
+- `compartir/videos-dibujados-3d.zip` (2026-12-28): la skill con el estilo de la serie, sin guitarras ni datos de la cuenta, preparada para una empresa de cobranzas. Si el usuario la vuelve a pedir, mandarle ese zip.
+
 ## Créditos
 El motor es la skill gratuita "Videos animados" (`skill/videos-animados`, ver su LEEME). Su licencia
 permite modificarla para uso propio y no permite revenderla. `herramientas/gemini_voz.py` reemplaza su
