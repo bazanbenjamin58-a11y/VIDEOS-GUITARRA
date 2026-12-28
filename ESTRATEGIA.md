@@ -65,4 +65,4 @@ Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 Pedir los números con los campos mínimos que dice `herramientas/semana.py` y correrlo: arma las tablas por video y por tema, contra la semana anterior. Con eso: reordenar la cola con `orden.py`, sumar a la lista `TIKTOK`
 lo que pasó las 1.000 vistas en Instagram, mirar si los topes por red siguen igual, reponer historias y proponer los temas de la próxima tanda (los videos nuevos, solo con ok del usuario).
 
-Windsor: la prueba termina cerca del 10-1-2027. El plan gratis deja una sola red conectada; Instagram, Facebook y TikTok juntas entran en el Basic (US$23 por mes, 3 redes). Decide el usuario.
+Windsor: la prueba terminó el 28-12-2026 y quedó el plan gratis. Publicar y comentar en lo propio siguió andando ese día; leer (comentarios, métricas) da error de plan. El usuario eligió "solo publicando": no leer con get_data (`LECTURAS = False` en `publica.py`); los comentarios los contesta el usuario, o los pega acá y se le escribe la respuesta. Las vistas de TikTok se siguen viendo con `tiktok_audio.py`. Si un envío falla por el plan, no insistir y avisarle.

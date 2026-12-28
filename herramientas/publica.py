@@ -19,6 +19,7 @@ TOPE = {'facebook': 6, 'tiktok': 3}
 HORAS_TIKTOK = (9, 10, 11, 15, 16, 17, 20, 21)  # pasadas de las 9:47, 15:47 y 20:47
 TIKTOK_DESDE = '2026-12-27'
 # Windsor renueva su copia de los comentarios cada unas 8 horas en Instagram y Facebook y cada 6 en TikTok (medido del 24 al 27/12): entre medio trae lo mismo
+LECTURAS = False   # 28/12: Windsor pasó al plan gratis y no deja leer. Si el usuario paga el plan, poner True
 LEER = {**dict.fromkeys((9, 10, 11), 'Instagram, Facebook y TikTok'), **dict.fromkeys((18, 19), 'Instagram y Facebook'),
         **dict.fromkeys((15, 16, 17, 22, 23), 'TikTok')}
 FB_AVISADOS = '2446650846139329'.split()  # final del comment_id de los comentarios de Facebook cuya respuesta ya se le pasó al usuario
@@ -167,8 +168,8 @@ def sale():
         print(f"NOTIFICACIÓN: Ya salió el #{vid['num']} en {redes}: {t}{f' En TikTok, el {tk}.' if tk else ''} Próximo: {(prox or 'ninguno').split()[0]} {hora}")
     if not any(v['num'] in TIKTOK and estado(v, 'instagram') == 'publicado' and estado(v, 'tiktok') == 'pendiente' for v in C if v not in [x for _, x in nuevas]):
         print('AVISO: a TikTok no le quedan videos probados. Sumá a la lista TIKTOK de publica.py los que mejor anduvieron en Instagram.')
-    redes = LEER.get(h.hour, '')
-    print(f"COMENTARIOS: {f'en esta pasada, {redes}: una sola lectura por red y sin los nuestros' if redes else 'en esta pasada no se leen, porque Windsor tiene la misma copia'}.")
+    redes = LEER.get(h.hour, '') if LECTURAS else ''
+    print(f"COMENTARIOS: {f'en esta pasada, {redes}: una sola lectura por red y sin los nuestros' if redes else ('en esta pasada no se leen, porque Windsor tiene la misma copia' if LECTURAS else 'NO se leen en ninguna red (plan gratis de Windsor, el usuario eligió solo publicar): saltear el paso 7')}.")
     if 'Facebook' in redes:
         print(f"  Los de Facebook se leen pero no se pueden contestar (Meta no le dio a Windsor el permiso pages_manage_engagement). Si hay uno nuevo, dejale al usuario la respuesta lista para pegar, avisale con PushNotification y sumalo a FB_AVISADOS. Ya avisados: {', '.join(FB_AVISADOS)}")
     print(f'Quedan {n} en Instagram después de este.')
