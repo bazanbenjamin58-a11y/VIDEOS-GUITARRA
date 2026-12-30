@@ -12,7 +12,7 @@ export default function arranca(raiz) {
   const orden = (p) => { const v = [], ya = new Set(); for (let s = 32; s >= p; s /= 2) for (let i = 0; i <= N; i += s) if (!ya.has(i)) { ya.add(i); v.push(i); } return v; };
   function carga() {
     const r = innerWidth > innerHeight ? "h" : "v"; if (r === red) return; red = r; cu = []; hechas = 0; ult = "";
-    paso = r === "h" && !(navigator.connection && navigator.connection.saveData) ? 1 : 2;
+    paso = 2;
     const L = orden(paso), mio = cu; let i = 0;
     const sig = () => { if (i >= L.length || cu !== mio) return; const n = L[i++], im = new Image(); im.decoding = "async"; const sigue = () => { hechas++; $(".carga").style.cssText = `transform:scaleX(${hechas / L.length});opacity:${hechas >= L.length ? 0 : 1}`; sig(); }; im.onload = () => { mio[n] = im; ult = ""; pide(); sigue(); }; im.onerror = sigue; im.src = `/f/${r}/${String(n).padStart(3, "0")}.webp`; };
     for (let k = 0; k < 6; k++) sig();
