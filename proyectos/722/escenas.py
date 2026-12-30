@@ -136,7 +136,8 @@ def cuadro_D(t):
     flota(pol, t); u = t / 2.7; mira(L3((90, -430, 210), (50, -330, 180), sm(u)), L3((4, 0, 118), (4, 0, 132), sm(u)), (0, 0, 1), 40, (6, 0, 126), .9, -.03)
 
 if toma == 'F':
-    m, nt, b = mat('bronce', 'b9822f', .3, 1); x = nodo(nt, 'ShaderNodeTexNoise', Scale=1.0, Detail=9, Roughness=.7, Distortion=.6); nt.links.new(coords(nt, (2.2, 2.2, 1.4)), x.inputs[0]); nt.links.new(rampa(nt, x.outputs[0], [(.3, '3a1f0c'), (.48, 'b07a2c'), (.62, 'd9a24a'), (.75, '5a3416')]).outputs[0], b.inputs['Base Color']); nt.links.new(rampa(nt, x.outputs[0], [(.35, .62), (.6, .22)]).outputs[0], b.inputs['Roughness']); relieve(nt, b, x.outputs[0], .3, .02)
+    m, nt, b = mat('bronce', 'b9822f', .3, 1); x = nodo(nt, 'ShaderNodeTexNoise', Scale=1.0, Detail=3, Roughness=.5); nt.links.new(coords(nt, (2.6, 2.6, 2.6)), x.inputs[0]); nt.links.new(rampa(nt, x.outputs[0], [(.3, '6b3f16'), (.5, 'b57c2c'), (.7, 'd8a048')]).outputs[0], b.inputs['Base Color']); nt.links.new(rampa(nt, x.outputs[0], [(.35, .42), (.65, .2)]).outputs[0], b.inputs['Roughness'])
+    ab = nodo(nt, 'ShaderNodeTexVoronoi', Scale=1.0); ab.feature = 'SMOOTH_F1'; ab.inputs['Smoothness'].default_value = .35; nt.links.new(coords(nt, (8, 8, 9)), ab.inputs['Vector']); relieve(nt, b, ab.outputs['Distance'], .16, .05)  # abollado a martillo
     PV = bpy.data.objects.new('pv', None); S.collection.objects.link(PV); PV.location = (0, 0, 130 * E); n = 120; v_ = []; Z = [(0, 1.0), (4, 1.0), (10, .955), (60, .82), (100, .7), (114, .62), (120, .45), (122, .02)]
     for z, e in Z:
         for q in np.linspace(0, 2 * math.pi, n, endpoint=False):
