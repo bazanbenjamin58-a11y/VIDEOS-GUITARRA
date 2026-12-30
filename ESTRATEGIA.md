@@ -48,6 +48,10 @@ Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 8. **Perfil** (solo lo puede cambiar el usuario en la app; pedido el 24-12): Nombre "Mundo Guitarra: acordes y tips" (Instagram lo usa en las búsquedas) y tres fijados:
    DhFwkeVBFJB (el acorde que hace abandonar), DgY4TpNBGoR (día 1, semana 2, mes 1) y DhVSbcMDFfG (carrusel de los 8 acordes).
 
+9. **Colaboraciones** (el usuario pidió la lista el 30-12): se le ofrece a profes, luthiers, tiendas y marcas chicas un video ya hecho para publicarlo en los dos perfiles. Los mensajes los manda el usuario, a mano.
+   Hay 15 videos guardados para eso (`"instagram": "reservado"`). Cuando alguien acepta: `publica.py colab NUM usuario` y sale en la próxima pasada con la invitación de colaborador. Los que no se usen: `publica.py suelta NUM`; revisar el 13-1.
+   Meta a 30 días: 4 colaboraciones publicadas y unos 15 seguidores nuevos por día. La lista está en una página privada del usuario, no en este repo (es público).
+
 ## Reglas
 1. Temas: solo música, guitarras e historias bíblicas de música (1 por día como máximo). Sin repetir temas ni personas (`TEMAS_HECHOS.md`).
 2. Caption: gancho, dato, pregunta, invitación a seguir y 5 hashtags.

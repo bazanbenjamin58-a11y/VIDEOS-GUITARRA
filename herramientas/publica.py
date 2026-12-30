@@ -3,6 +3,9 @@
 python3 herramientas/publica.py          vista previa: qué toca ahora y qué sigue (no cambia nada)
 python3 herramientas/publica.py sale     arranca la pasada: parámetros listos para execute_action, anota "enviando" y lo sube a GitHub
 python3 herramientas/publica.py marca instagram 117 facebook 117 123 tiktok 117     anota lo confirmado y lo sube
+python3 herramientas/publica.py reserva 210 158     los guarda para una colaboración: no salen hasta usar `colab` o `suelta`
+python3 herramientas/publica.py colab 210 usuario   el otro aceptó: sale en la próxima pasada con la invitación de colaborador
+python3 herramientas/publica.py suelta 210          vuelve a la cola común, primero en salir
 Claves: número de video, id de carrusel (carruseles.json) o historia_NN (historias.json).
 Estados: pendiente > enviando > publicado. En TikTok: enviando > enviado > publicado, cuando tiktok_audio.py comprobó el sonido (o audio_mal).
 No publica nada por sí sola: eso lo hace Claude con Windsor. Horas en hora de Argentina."""
@@ -60,7 +63,7 @@ def texto_para(red, caption, aviso='Animación y voz hechas con IA.'):
 def accion(red, x):
     """(acción de Windsor, parámetros) para un video, un carrusel o una historia."""
     if 'url' in x:
-        if red == 'instagram': return 'create_video_post', {'video_url': x['url'], 'caption': x['caption'], 'share_to_feed': True, 'is_ai_generated': True}
+        if red == 'instagram': return 'create_video_post', {'video_url': x['url'], 'caption': x['caption'], 'share_to_feed': True, 'is_ai_generated': True, **({'collaborators': [x['colab']]} if x.get('colab') else {})}
         if red == 'facebook': return 'create_reel', {'video_url': x['url'], 'description': texto_para(red, x['caption'])}
         return 'create_video_post', {'video_url': x['url'], 'caption': texto_para(red, x['caption'])}
     if 'items' in x:
@@ -86,7 +89,7 @@ def toca(h, C, K, H):
     L, hoy, van = [], h.strftime('%Y-%m-%d'), cuentas(h)
     pend = [v for v in C if estado(v, 'instagram') == 'pendiente']
     if pend: L.append(('instagram', pend[0]))
-    fb = [v for v in pend[:1] or C if estado(v, 'facebook') == 'pendiente']  # sin nada nuevo, lo que Facebook todavía no tuvo
+    fb = [v for v in pend[:1] or C if estado(v, 'facebook') == 'pendiente' and estado(v, 'instagram') != 'reservado']  # sin nada nuevo, lo que Facebook todavía no tuvo
     if van['facebook'] < TOPE['facebook']: L += [('facebook', v) for v in fb[:1]]
     d = {v['num']: v for v in C}
     if h.hour in HORAS_TIKTOK and hoy >= TIKTOK_DESDE and van['tiktok'] < TOPE['tiktok']:
@@ -196,6 +199,19 @@ def marca(args):
     print('marcado: ' + ', '.join(hechos)); sube('Publicado: ' + ', '.join(hechos))
 
 
+def aparta(orden, args):
+    crudo, C = lee()
+    nums = args[:1] if orden == 'colab' else args
+    for n in nums:
+        v = next(v for v in C if v.get('num') == n)
+        if estado(v, 'instagram') not in ('pendiente', 'reservado'): sys.exit(f'#{n} está {estado(v, "instagram")}: no se toca')
+        v['instagram'] = 'reservado' if orden == 'reserva' else 'pendiente'
+        if orden == 'colab': v['colab'] = args[1].lstrip('@')
+        if orden != 'reserva':
+            C.remove(v); C.insert(next((i for i, w in enumerate(C) if estado(w, 'instagram') == 'pendiente'), len(C)), v)
+    graba(crudo, C); print(orden, *args); sube(f'Cola: {orden} ' + ' '.join(nums))
+
+
 def previa():
     h = ahora(); C, K, H = (lee(f)[1] for f in (COLA, CARRUSELES, HISTORIAS))
     for r, x in toca(h, C, K, H): print(f"{r:10} {clave(x):14} {x['titulo']}")
@@ -207,5 +223,6 @@ def previa():
 if __name__ == '__main__':
     if sys.argv[1:2] == ['sale']: sale()
     elif sys.argv[1:2] == ['marca'] and len(sys.argv) > 3: marca(sys.argv[2:])
+    elif sys.argv[1:2] and sys.argv[1] in ('reserva', 'colab', 'suelta') and len(sys.argv) > 2 + (sys.argv[1] == 'colab'): aparta(sys.argv[1], sys.argv[2:])
     elif len(sys.argv) == 1: previa()
     else: sys.exit(__doc__)
