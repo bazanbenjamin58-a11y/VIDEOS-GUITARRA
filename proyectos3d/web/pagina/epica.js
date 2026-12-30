@@ -38,10 +38,21 @@ export default function arranca(raiz) {
       const cuerpo = ctx.createBiquadFilter(); cuerpo.type = "peaking"; cuerpo.frequency.value = 190; cuerpo.gain.value = 5; cuerpo.Q.value = .9;
       const alto = ctx.createBiquadFilter(); alto.type = "highshelf"; alto.frequency.value = 3800; alto.gain.value = -5; const comp = ctx.createDynamicsCompressor();
       const sala = ctx.createConvolver(), b = ctx.createBuffer(2, r * 2.2, r); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let l = 0; for (let i = 0; i < d.length; i++) { l += .28 * ((Math.random() * 2 - 1) - l); d[i] = l * Math.exp(-i / r * 3.1); } } sala.buffer = b;
-      const m = ctx.createGain(); m.gain.value = .5; sal = cuerpo; cuerpo.connect(alto); alto.connect(comp); alto.connect(sala); sala.connect(m); m.connect(comp); comp.connect(ctx.destination);
+      const m = ctx.createGain(); m.gain.value = .5; sal = cuerpo; cuerpo.connect(alto); alto.connect(comp); alto.connect(sala); sala.connect(m); m.connect(comp); const fu = ctx.createGain(), tope = ctx.createDynamicsCompressor(); fu.gain.value = 2; tope.threshold.value = -4; tope.ratio.value = 20; tope.knee.value = 0; tope.attack.value = .002; tope.release.value = .12; comp.connect(fu); fu.connect(tope); tope.connect(ctx.destination);
+      ctx.onstatechange = anda;
     }
-    if (ctx.state === "suspended") ctx.resume();
+    altavoz(); if (ctx.state !== "running") { const p = ctx.resume(); if (p && p.then) p.then(anda, () => {}); } else anda();
   }
+  // el iPhone en silencio apaga WebAudio salvo que la página se declare "reproductor"; en los que no tienen audioSession lo logra un audio mudo sonando
+  const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); let mudo, espera = false; const act = $(".activa");
+  function altavoz() {
+    try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) {}
+    if (!iOS) return;
+    if (!mudo) { const n = 4000, v = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0))); w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true); for (let i = 0; i < n; i++) v.setUint8(44 + i, 128); mudo = new Audio(URL.createObjectURL(new Blob([v], { type: "audio/wav" }))); mudo.loop = true; mudo.setAttribute("playsinline", ""); }
+    if (mudo.paused) { const p = mudo.play(); if (p && p.catch) p.catch(() => {}); }
+  }
+  // cuando el navegador habilita el sonido: se va el botón y suena lo que se había tocado
+  function anda() { const si = !!ctx && ctx.state === "running"; act.hidden = si; if (si && espera) { espera = false; rasgueo(); } }
   function nota(n) { // cuerda pulsada (Karplus-Strong), afinada con retardo fraccionario
     if (bufs[n]) return bufs[n]; const r = ctx.sampleRate, fr = 440 * 2 ** ((n - 69) / 12), T = r / fr - .5, L = Math.floor(T), fz = T - L, out = ctx.createBuffer(1, r * 4, r), d = out.getChannelData(0), z = new Float32Array(L + 1);
     let l = 0; for (let i = 0; i <= L; i++) { l += .55 * ((Math.random() * 2 - 1) - l); z[i] = l; } const q = Math.max(1, Math.floor(L * .17)), z2 = z.map((v, i) => v - z[(i + q) % (L + 1)]);
@@ -51,7 +62,7 @@ export default function arranca(raiz) {
   }
   const suena = [];
   function pulsa(i, esp = 0, v = 1) {
-    if (ac[2][i] < 0) return; audio(); vib[i] = { t: performance.now() + esp * 1000, a: v }; pide(); if (!ctx) return;
+    if (ac[2][i] < 0) return; audio(); vib[i] = { t: performance.now() + esp * 1000, a: v }; pide(); if (!ctx) return; if (ctx.state !== "running") { espera = true; return; }
     const t = ctx.currentTime + .01 + esp; if (suena[i]) { suena[i].gain.cancelScheduledValues(t); suena[i].gain.setTargetAtTime(0, t, .012); }
     const s = ctx.createBufferSource(), w = ctx.createGain(), pn = ctx.createStereoPanner ? ctx.createStereoPanner() : null; s.buffer = nota(AIRE[i] + ac[2][i]); w.gain.value = .55 * v; s.connect(w); if (pn) { pn.pan.value = (i - 2.5) * .12; w.connect(pn); pn.connect(sal); } else w.connect(sal); s.start(t); suena[i] = w;
   }
@@ -61,7 +72,9 @@ export default function arranca(raiz) {
   let px = null; const donde = (e) => { const r = cc.getBoundingClientRect(), al = r.width / (9 / 16); return [(e.clientX - r.left) / r.width, 663 - (e.clientY - r.top) / al * 150]; };
   const barre = (e) => { const [x, y] = donde(e); if (px !== null) for (let i = 0; i < 6; i++) { const s = xs(i, y); if ((px - s) * (x - s) < 0) pulsa(i, 0, lim(.55 + Math.abs(x - px) * 5, 0, 1)); } px = x; };
   oye(cc, "pointerdown", (e) => { audio(); const [x, y] = donde(e); let m = 0; for (let i = 1; i < 6; i++) if (Math.abs(xs(i, y) - x) < Math.abs(xs(m, y) - x)) m = i; if (Math.abs(xs(m, y) - x) < .06) pulsa(m); px = x; });
-  oye(cc, "pointermove", (e) => { if (e.pointerType === "mouse" && !ctx) { px = donde(e)[0]; return; } for (const q of e.getCoalescedEvents ? [...e.getCoalescedEvents(), e] : [e]) barre(q); }); for (const e of ["pointerleave", "pointercancel"]) oye(cc, e, () => { px = null; }); oye(raiz, "touchend", () => ctx && ctx.state === "suspended" && ctx.resume());
+  oye(cc, "pointermove", (e) => { if (e.pointerType === "mouse" && !ctx) { px = donde(e)[0]; return; } for (const q of e.getCoalescedEvents ? [...e.getCoalescedEvents(), e] : [e]) barre(q); }); for (const e of ["pointerleave", "pointercancel"]) oye(cc, e, () => { px = null; });
+  for (const e of ["touchend", "pointerup"]) oye(cc, e, () => audio()); oye(act, "click", () => { espera = true; audio(); });
+  oye(document, "visibilitychange", () => { if (document.hidden) { if (mudo) mudo.pause(); } else if (ctx && ctx.state !== "running") act.hidden = false; });
   function dibuja(t) {
     const r = cc.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return false; const viva = vib.some((v) => t - v.t < 3200); if (!viva && !sucio) return false; sucio = false;
     const d = Math.min(devicePixelRatio || 1, 2), W = Math.round(r.width * d), H = Math.round(r.height * d); if (cc.width !== W || cc.height !== H) { cc.width = W; cc.height = H; } const L = W * 16 / 9, Y = (y) => mm(y) * L, u = L / 150;
@@ -94,5 +107,5 @@ export default function arranca(raiz) {
     const v = dibuja(t); if (v || va !== meta) pide();
   }
   oye(window, "scroll", () => { sucio = true; medir(); }); oye(window, "resize", () => { sucio = true; mide(); }); mide(); va = meta; if (document.fonts) document.fonts.ready.then(() => { sucio = true; pide(); });
-  return () => { fin.abort(); cancelAnimationFrame(pid); if (ctx) ctx.close(); };
+  return () => { fin.abort(); cancelAnimationFrame(pid); if (mudo) mudo.pause(); if (ctx) { ctx.onstatechange = null; ctx.close(); } };
 }
