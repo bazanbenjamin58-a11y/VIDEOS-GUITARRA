@@ -27,7 +27,7 @@ def capa(t):
             for i, l in enumerate(ls):
                 k = 1 if a == 0 else ease((t - a - .08 * i) / .55); f = gl(s); letra(d, (X0, y + (1 - k) * 46), l, f, CREMA, k * sale); y += int(s * 1.02)
             for a2, b2, q in PIE:
-                if a2 >= a and b2 <= b and t >= a2: letra(d, (X0 + 4, y + 34), q, ins(38, 500), CREMA, .85 * ease((t - a2) / .5) * sale)
+                if a2 >= a and b2 <= b and t >= a2: letra(d, (X0 + 4 + d.textlength(chico + '  ', font=ins(40, 600)), 250), q, ins(40, 500), CREMA, .85 * ease((t - a2) / .5) * sale)
     if t > 26.65:
         k = ease((t - 27.1) / .5); letra(d, (X0, 1240), 'Mundo Guitarra', gl(76), CREMA, k); letra(d, (X0 + 3, 1340), '@mundoguitarrab', ins(40, 500), AMBAR, k)
     for i, g in enumerate(GR):
@@ -74,6 +74,6 @@ if __name__ == '__main__':
         return out
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(3) as ex: Q = dict(zip(F, ex.map(suelto, F)))
-    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-i', banda, '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(DUR), sal], stdin=subprocess.PIPE)
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-i', banda, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '18M', '-bufsize', '36M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(DUR), sal], stdin=subprocess.PIPE)
     for n in range(int(DUR * FPS)): t = n / FPS; l, u, _ = toma(t); k = min(Q[l], key=lambda q: abs(q - round(u * 30))); ff.stdin.write(compone(Image.open(Q[l][k]), t, n).tobytes())
     ff.stdin.close(); ff.wait()
