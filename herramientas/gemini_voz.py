@@ -23,6 +23,9 @@ MODELOS = ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-3.8-f
 
 # estilo de voz opcional: CFG(estilo_voz="energica") en el video.py (desde el #58)
 ESTILOS = {
+    "documental": "Read this Spanish text from Argentina aloud, in a Rioplatense accent, like the narrator of a premium film documentary: "
+                  "warm, close to the microphone, calm and confident, a little mysterious, natural pace, short pauses at the full stops, "
+                  "never shouting and never salesy. Read only the text after the colon, nothing else:\n",
     "energica": "Read this Spanish text from Argentina aloud, in a Rioplatense accent, like an enthusiastic, "
                 "high-energy viral short-video narrator: fast pace, lively and expressive, punchy emphasis on key "
                 "words, short dramatic pause before the reveal, sounding excited and talking directly to the viewer. "
@@ -37,6 +40,7 @@ def estilo_del_video(path):
 
 
 ESTILO = estilo_del_video(sys.argv[1]) if len(sys.argv) > 1 else ""
+LENTO = 0.60 if ESTILO and "documentary" in ESTILO else 0.50   # el documental habla más pausado
 
 
 def gemini_pcm(text, voice, cache_dir):
@@ -46,7 +50,7 @@ def gemini_pcm(text, voice, cache_dir):
     path = os.path.join(cache_dir, f"gemini_{voice}_{key}.pcm")
     n_pal = max(1, len(text[len(ESTILO):].split()) if ESTILO else len(text.split()))
     if os.path.exists(path) and os.path.getsize(path) > 0:
-        if 0.22 <= os.path.getsize(path) / 48000 / n_pal <= 0.50:
+        if 0.22 <= os.path.getsize(path) / 48000 / n_pal <= LENTO:
             return path
         print("   la toma guardada tiene un ritmo raro: se pide de nuevo", flush=True)
     body = {"contents": [{"parts": [{"text": text}]}],
@@ -82,7 +86,7 @@ def gemini_pcm(text, voice, cache_dir):
                                        "-i", "-", "-ar", "24000", "-f", "s16le", "-"], input=data,
                                       capture_output=True, check=True).stdout
         spp = len(data) / 48000 / n_pal
-        if spp > 0.50 and ESTILO and os.environ.get("RECORTA_PY"):
+        if spp > LENTO and ESTILO and os.environ.get("RECORTA_PY"):
             # toma el doble de larga: casi siempre es que leyó la instrucción en voz alta antes del guion
             larga = path + ".larga"
             open(larga, "wb").write(data)
@@ -94,7 +98,7 @@ def gemini_pcm(text, voice, cache_dir):
                 spp = len(data) / 48000 / n_pal
                 os.remove(larga + "2")
             os.remove(larga)
-        if not 0.22 <= spp <= 0.50:
+        if not 0.22 <= spp <= LENTO:
             print(f"   toma descartada de {m}: {len(data) / 48000:.1f}s para {n_pal} palabras", flush=True)
             tomas.append((abs(spp - 0.35), data, m))
             if m == MODELOS[-1]:
