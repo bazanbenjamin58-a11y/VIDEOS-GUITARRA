@@ -71,3 +71,5 @@ Pedir los números con los campos mínimos que dice `herramientas/semana.py` y c
 lo que pasó las 1.000 vistas en Instagram, mirar si los topes por red siguen igual, reponer historias y proponer los temas de la próxima tanda (los videos nuevos, solo con ok del usuario).
 
 Windsor: la prueba terminó el 28-12-2026 y quedó el plan gratis. Publicar y comentar en lo propio siguió andando ese día; leer (comentarios, métricas) da error de plan. El usuario eligió "solo publicando": no leer con get_data (`LECTURAS = False` en `publica.py`); los comentarios los contesta el usuario, o los pega acá y se le escribe la respuesta. Las vistas de TikTok se siguen viendo con `tiktok_audio.py`. Si un envío falla por el plan, no insistir y avisarle.
+
+10. **Cuaderno de acordes gratis** (pedido el 30-12): `compartir/cuaderno_de_acordes_mundo_guitarra.pdf`, 12 páginas, lo dibuja `herramientas/carruseles/cuaderno.js`. Va como enlace del perfil, que lo pega el usuario desde el celular. **Recién cuando confirme que el enlace funciona**, sumar "Cuaderno de acordes gratis en el perfil" a los textos de los videos prácticos y a las historias. Medirlo dos semanas.
