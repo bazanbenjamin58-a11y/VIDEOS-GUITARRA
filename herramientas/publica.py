@@ -69,7 +69,7 @@ def accion(red, x):
     if 'items' in x:
         if red == 'instagram': return 'create_carousel_post', {'items': x['items'], 'caption': x['caption'], 'is_ai_generated': True}
         return 'create_multi_photo_post', {'photos': [{'image_url': i['image_url']} for i in x['items']], 'message': texto_para(red, x['caption'], 'Imágenes hechas con IA.')}
-    return ('create_story' if red == 'instagram' else 'create_photo_story'), {'image_url': x['image_url']}
+    return ('create_story' if red == 'instagram' else 'create_photo_story'), {'image_url': x['image_url'], **({'user_tags': [{'username': x['etiqueta']}]} if red == 'instagram' and x.get('etiqueta') else {})}
 
 
 def clave(x): return x.get('num') or x['id']
@@ -98,7 +98,7 @@ def toca(h, C, K, H):
         if c['dia'] < hoy or (c['dia'] == hoy and h.hour >= 12):
             faltan = [(r, c) for r in ('instagram', 'facebook') if estado(c, r) == 'pendiente']
             if faltan: L += faltan; break
-    L += [(r, x) for x in H if x['dia'] == hoy for r in ('instagram', 'facebook') if estado(x, r) == 'pendiente']
+    L += [(r, x) for x in H if x['dia'] == hoy and h.hour >= x.get('hora', 0) for r in ('instagram', 'facebook') if estado(x, r) == 'pendiente']
     return L
 
 

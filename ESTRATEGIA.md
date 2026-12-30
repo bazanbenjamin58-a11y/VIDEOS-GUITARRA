@@ -34,7 +34,8 @@ Objetivo: seguidores reales y, más adelante, colaboraciones con marcas.
 3. **Carruseles "fichas para guardar"** (`carruseles.json`, los hace `herramientas/carruseles/`): cada 3 días, en la pasada de las 12:47. Ya hay 6: 8 acordes (24-12), 7 días (25-12),
    qué acordes van juntos (28-12), 15 minutos por día (1-1), símbolos de la tablatura (4-1), 5 ritmos (7-1). Son imágenes: no contradicen la pausa de videos.
    Con 71 seguidores un carrusel alcanza a 12-17 personas: se publican los que ya están y no se hacen más hasta que el número cambie. Sirven como fichas fijadas en el perfil.
-4. **Historia diaria "Acorde del día"** (`historias.json`): 22 listas, del 24-12 al 14-1. Mantiene activo el círculo del perfil.
+4. **Historias, dos por día** (`historias.json`, del 31-12 al 14-1; el usuario pidió el 30-12 acordes más lindos, más historias y nombrar marcas conocidas, con libertad para sumar): a las 9:47 un acorde que llame la atención (Em9, Bm7 sin cejilla, el de Hendrix) y a las 18:47 un dato de marca o un "vos elegís"/"adiviná".
+   Las dibuja `herramientas/carruseles/historias2.js`, que controla que las notas sean las del acorde. `etiqueta` es la cuenta que se etiqueta en Instagram: por ahora solo @fender, la única comprobada; si falla por la etiqueta, sacarla y mandar igual. Son datos, no publicidad: no decir que hay un acuerdo con la marca.
 5. **Primer comentario propio** en cada publicación de Instagram: un dato extra o una pregunta. Y todos los comentarios se contestan.
 6. **Reels de prueba** (solo a no seguidores): Instagram los da a cuentas más grandes; revisar al llegar a 200 seguidores.
 7. **TikTok** (ok del usuario el 24-12, cuidando el audio): 3 por día (9:47, 15:47 y 20:47), solo de guitarra y solo lo que ya funcionó en Instagram: lista `TIKTOK` de `publica.py`, que se completa en cada revisión semanal (hacen falta 21 por semana).

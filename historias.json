@@ -56,122 +56,273 @@
     "facebook": "publicado"
   },
   {
-    "id": "historia_08",
+    "id": "historia_23",
     "dia": "2026-12-31",
-    "titulo": "Fa fácil (Fmaj7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/664824ff-efe5-4d0d-974e-dc74eb6f56e5.jpg",
+    "hora": 9,
+    "titulo": "Mi menor 9 (Em9)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/0a8bfa8f-d117-4e44-84ef-ce1f76225575.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_09",
+    "id": "historia_24",
+    "dia": "2026-12-31",
+    "hora": 18,
+    "titulo": "Vos elegís: Stratocaster o Les Paul",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/a366fd17-3d06-4f92-a961-28f9044b987c.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_25",
     "dia": "2027-01-01",
-    "titulo": "Re menor (Dm)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/78471f69-3091-4d9c-be56-2bb7aba2e805.jpg",
+    "hora": 9,
+    "titulo": "Do maj9 (Cmaj9)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/c3c105cb-33ac-4b9a-9cc1-eb804cf8e6b3.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_10",
+    "id": "historia_26",
+    "dia": "2027-01-01",
+    "hora": 18,
+    "titulo": "Dato de marca: Leo Fender",
+    "etiqueta": "fender",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/43ae1d97-5b64-42a0-8d82-2be091c6fc3c.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_27",
     "dia": "2027-01-02",
-    "titulo": "La séptima (A7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/872cfeeb-1381-4216-acb6-41439bd816f4.jpg",
+    "hora": 9,
+    "titulo": "Si menor 7 (Bm7)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/79412838-1bb6-4c38-9c0c-2b896caa3a56.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_11",
+    "id": "historia_28",
+    "dia": "2027-01-02",
+    "hora": 18,
+    "titulo": "Vos elegís: ¿Púa o dedos?",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/4bd3be3e-d0ae-4b3c-aec5-fe117e1e31b3.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_29",
     "dia": "2027-01-03",
-    "titulo": "Mi séptima (E7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/b13cd9a6-e505-4da6-b8ab-6c1f9ecc2d8f.jpg",
+    "hora": 9,
+    "titulo": "Re maj7 (Dmaj7)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/93b0f2e8-37dc-44ec-be01-946e6a7f5863.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_12",
+    "id": "historia_30",
+    "dia": "2027-01-03",
+    "hora": 18,
+    "titulo": "Dato de marca: BOSS DS-1",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/3279d4c4-5b8c-45f4-b10e-f5666770980e.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_31",
     "dia": "2027-01-04",
-    "titulo": "Re séptima (D7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/213d66e5-f418-4017-a8f2-3ca75eaa8eeb.jpg",
+    "hora": 9,
+    "titulo": "Mi 7#9 (E7#9)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/6d7f5a41-9f5e-4ce8-8d55-066005b37173.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_13",
+    "id": "historia_32",
+    "dia": "2027-01-04",
+    "hora": 18,
+    "titulo": "Adiviná: ¿Qué acorde es?",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/3e7f6722-ba81-4282-b4c6-d42566a90a96.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_33",
     "dia": "2027-01-05",
-    "titulo": "Sol séptima (G7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/6199240d-d706-4edb-8beb-9904d2034397.jpg",
+    "hora": 9,
+    "titulo": "Sol maj7 (Gmaj7)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/85c7c1eb-b567-45c3-ac2d-e7a599c2cf8a.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_14",
+    "id": "historia_34",
+    "dia": "2027-01-05",
+    "hora": 18,
+    "titulo": "Dato de marca: Ernie Ball",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/e68da9a7-03cc-4090-9854-2b61f74b60f8.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_35",
     "dia": "2027-01-06",
-    "titulo": "Si séptima (B7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/9ec21b84-ead7-417a-be16-5b5b8b6efb96.jpg",
+    "hora": 9,
+    "titulo": "Mi menor add9 (Em(add9))",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/a25641ae-1909-4a75-81ed-5b1bdccfe764.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_15",
+    "id": "historia_36",
+    "dia": "2027-01-06",
+    "hora": 18,
+    "titulo": "Vos elegís: Tu primera guitarra",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/d2b5c0de-9239-4d7a-be69-361b2a7f4a93.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_37",
     "dia": "2027-01-07",
-    "titulo": "Do séptima (C7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/aa4e4fd5-a342-4015-aa0a-3689e00ea238.jpg",
+    "hora": 9,
+    "titulo": "Fa maj7#11 (Fmaj7#11)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/f3318cb4-e856-4cd5-b8c1-ef67567efaf8.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_16",
+    "id": "historia_38",
+    "dia": "2027-01-07",
+    "hora": 18,
+    "titulo": "Dato de marca: Gretsch",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/ac0f98d8-fd74-4c13-975e-ae14143e4e73.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_39",
     "dia": "2027-01-08",
-    "titulo": "Mi menor séptima (Em7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/39a64031-4ca2-47df-a804-48266782edf3.jpg",
+    "hora": 9,
+    "titulo": "La maj7 (Amaj7)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/424005fb-772a-404c-857d-cc53731e1d8c.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_17",
+    "id": "historia_40",
+    "dia": "2027-01-08",
+    "hora": 18,
+    "titulo": "Vos elegís: ¿Qué te cuesta más?",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/12593758-cee3-4667-93cc-10809bbdbe46.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_41",
     "dia": "2027-01-09",
-    "titulo": "La menor séptima (Am7)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/afa42510-9fa9-4656-802c-ab5b0c976e5a.jpg",
+    "hora": 9,
+    "titulo": "Fa# 7 add11 (F#7(add11))",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/923a9678-fbd3-4d1c-8ace-783b306b84a0.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_18",
+    "id": "historia_42",
+    "dia": "2027-01-09",
+    "hora": 18,
+    "titulo": "Dato de marca: Martin",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/2c099255-0808-471c-8e6f-8bcfe34d233b.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_43",
     "dia": "2027-01-10",
-    "titulo": "Do con novena (Cadd9)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/7bd7da75-2906-4399-ba53-d180d8d9a7fc.jpg",
+    "hora": 9,
+    "titulo": "Do# menor 7 (C#m7)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/fbb02a61-65ac-4580-88a6-eb8fd61f37c0.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_19",
+    "id": "historia_44",
+    "dia": "2027-01-10",
+    "hora": 18,
+    "titulo": "Adiviná: ¿Qué acorde es?",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/840b763d-3b9f-480d-b80e-b4467e3953ad.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_45",
     "dia": "2027-01-11",
-    "titulo": "La sus2 (Asus2)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/530ba0b1-4174-41dc-a31c-bbe3b51b0269.jpg",
+    "hora": 9,
+    "titulo": "Re add9 / Fa# (Dadd9/F#)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/0b7ee7ae-ddb0-47d7-865b-8f48f171f6ec.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_20",
+    "id": "historia_46",
+    "dia": "2027-01-11",
+    "hora": 18,
+    "titulo": "Dato de marca: Epiphone",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/096819a8-a9b9-45e1-ba02-8d06988b6f53.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_47",
     "dia": "2027-01-12",
-    "titulo": "Re sus4 (Dsus4)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/1f3bff80-a2a1-4de5-b704-ffcea388a926.jpg",
+    "hora": 9,
+    "titulo": "La menor add9 (Am(add9))",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/7e13bd25-09cc-43ce-9c04-9aca1f044c57.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_21",
+    "id": "historia_48",
+    "dia": "2027-01-12",
+    "hora": 18,
+    "titulo": "Vos elegís: Una para toda la vida",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/bb9b44a2-8941-4024-a623-f11f68f26262.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_49",
     "dia": "2027-01-13",
-    "titulo": "Re sus2 (Dsus2)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/dc947d55-39d9-49b5-bc48-05cddc120d51.jpg",
+    "hora": 9,
+    "titulo": "La 7 sus4 (A7sus4)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/0d20724d-9b33-4e2e-a288-8234ffc98895.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   },
   {
-    "id": "historia_22",
+    "id": "historia_50",
+    "dia": "2027-01-13",
+    "hora": 18,
+    "titulo": "Dato de marca: Rickenbacker",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/f2dc9445-49dc-4c87-af35-e865d1f448ab.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_51",
     "dia": "2027-01-14",
-    "titulo": "Fa chiquito (F)",
-    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/8f106af9-427a-4955-81e7-737101fc747e.jpg",
+    "hora": 9,
+    "titulo": "Do maj7 (Cmaj7)",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/1088b78b-913d-4b30-bca7-24eddf1af3be.jpg",
+    "instagram": "pendiente",
+    "facebook": "pendiente"
+  },
+  {
+    "id": "historia_52",
+    "dia": "2027-01-14",
+    "hora": 18,
+    "titulo": "Vos elegís: ¿Cuánto hace que tocás?",
+    "image_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JT7jOtR1wdHDYLLqaGTLJhBvdz/3aecff66-e748-44c3-8799-a70192b6707b.jpg",
     "instagram": "pendiente",
     "facebook": "pendiente"
   }
