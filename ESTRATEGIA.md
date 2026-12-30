@@ -81,3 +81,8 @@ Windsor: la prueba terminó el 28-12-2026 y quedó el plan gratis. Publicar y co
    - **Zona segura** en 1080x1920: texto entre y=230 y y=1440, y libres los 230 px de la derecha. Los videos de la cola tienen los subtítulos en y=1545-1680 y la etiqueta en y=195: pueden quedar en parte tapados por Instagram. Corregirlo en todo video nuevo.
    - **Decidir a los 7 días** contra la mediana propia: 3x o más, 2 o 3 variantes con otro gancho; entre 1,5x y 3x, una; menos, no repetir el ángulo. Necesita números (Windsor pago o capturas del usuario).
    No usamos lo que choca con lo que el usuario ya eligió: voz de ElevenLabs, narrador de gorra roja, pedir permiso por cada video.
+12. **Reels de estilo adulto, de a poco y de noche** (ok del usuario el 30-12; el primero es el #722, `proyectos/722/`). La cola de siempre se sigue publicando y estos se acumulan para cuando se termine.
+   - Condiciones del usuario: la misma calidad en todo el video y que no lo deje sin límite para el día siguiente. El render usa la máquina, no el límite: lo que gasta es escribir y revisar. Por eso, uno o dos videos por noche, guiones y escenas en un solo paso, una hoja de borrador y una revisión final por video.
+   - **Biblioteca de tomas** (unas 30 o 40, con `proyectos3d/web/guitarra.py` y la eléctrica de `proyectos/722/escenas.py`): cada reel usa 4 o 5 y 1 o 2 nuevas. Cambiar color, encuadre y dirección para que no se note.
+   - Los cuadros que valen se suben apenas terminan: el contenedor se puede reciclar de noche y se pierde lo que no se guardó.
+   - Publicar el #722 y 4 más, y comparar con los de siempre antes de pasar todo a este estilo.
