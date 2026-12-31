@@ -65,6 +65,7 @@ if __name__ == '__main__':
             d = f'{tmp}/{l}{L[0]}'; os.makedirs(d); [os.symlink(os.path.abspath(F[l][k]), f'{d}/e{n:04}.png') for n, k in enumerate(L + [L[-1]])]
             subprocess.run(['ffmpeg', '-v', 'error', '-framerate', str(30 / p), '-i', f'{d}/e%04d.png', '-vf', 'minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1', f'{d}/s%04d.png'], check=True)
             for n, q in enumerate(sorted(glob.glob(d + '/s*.png'))): out.setdefault(L[0] + n, q)
+            out.update({k: F[l][k] for k in L})  # donde hay cuadro real, va el real
         return out
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(3) as ex: Q = dict(zip(F, ex.map(suelto, F)))
