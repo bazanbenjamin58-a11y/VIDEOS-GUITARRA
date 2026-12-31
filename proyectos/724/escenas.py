@@ -139,4 +139,4 @@ def cuadro_P(t):
 if os.environ.get('SUELTOS'):
     os.makedirs(sal, exist_ok=True); ajustes(1080, 1920)
     for n in map(int, os.environ['SUELTOS'].split()): cuadro_P(n / 30); S.render.filepath = f'{sal}/P_{n:03}.png'; bpy.ops.render.render(write_still=True)
-else: filma(sal, toma, de, a, paso)
+else: filma(sal, toma, *map(int, sys.argv[3:6]))  # no usar "a": guitarra.py la pisa
