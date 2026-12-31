@@ -14,5 +14,5 @@ g = T(5.5); cin = filtra(rng.normal(size=len(g)), 2500, 9000) * .02 + .012 * np.
 lata = lambda x: filtra(x, 380, 2300)                                # suena desde la cinta
 arpegio((41, 53, 57, 60, 64, 60, 57, 53), 17.1, .2, .36, lata, .15); doble(20.77, .3, 1, .13, .1, lata); doble(21.07, .34, 1, .2, .1, lata); doble(21.85, .26, 1, .2, .1, lata)
 [pon(cuerda(n, 3.4) * np.minimum(1, np.arange(int(3.4 * SR))[::-1] / 20000), 23.62 + .015 * i, .16, -.4 + .16 * i, .7) for i, n in enumerate((41, 48, 53, 57, 60, 64))]; pon(golpe(.6), 23.62, .3)
-arpegio((38, 50, 57, 60), 25.6, .09, .34); g = T(2.7); pon(filtra(rng.normal(size=len(g)), 500, 5000) * (g / 2.7) ** 3 * .16, 26.45, 1, 0, .1); pon(reves(2.6) * .5, 26.55, .5, 0, .2)
+arpegio((38, 50, 57, 60), 25.6, .09, .34); g = T(2.7); pon(filtra(rng.normal(size=len(g)), 500, 5000) * (g / 2.7) ** 7 * .13, 26.45, 1, 0, .1); pon(reves(2.6) * .5, 26.55, .2, 0, .2)
 termina()
