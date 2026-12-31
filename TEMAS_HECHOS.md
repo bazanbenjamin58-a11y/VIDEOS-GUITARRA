@@ -731,5 +731,7 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 - 719 La loba marina con ritmo
 - 720 La guitarra del tamaño de una célula
 - 721 La última trompeta
+- 722 El sonido de Netflix esconde una guitarra (estilo adulto; reemplaza al 414)
+- 723 El golpe de guitarra de Creep, Radiohead (estilo adulto)
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
