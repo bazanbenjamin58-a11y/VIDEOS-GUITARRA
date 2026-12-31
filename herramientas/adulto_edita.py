@@ -1,5 +1,5 @@
 """Edición de los reels adultos: python3 herramientas/adulto_edita.py NUM CUADROS BANDA.wav SALIDA.mp4   |   … NUM CUADROS prueba SALIDA.jpg 0.1 5 …   (imágenes sueltas)
-Lee proyectos/NUM/montaje.py: DUR, TOMAS (letra, desde), TIT (desde, hasta, renglones, chico, tamaño), CORTES (subtítulos), VOZ (corrimientos de la voz) y MARCA (cuándo aparece el nombre). Texto a la izquierda, dentro de la zona segura (y 230-1440, 230 px libres a la derecha)."""
+Lee proyectos/NUM/montaje.py: DUR, TOMAS (letra, desde), TIT (desde, hasta, renglones, chico, tamaño), CORTES (subtítulos), VOZ (corrimientos de la voz), MARCA (cuándo aparece el nombre) y, si hace falta, SOMBRA (desde, hasta, cuánto): oscurece arriba para leer un título sobre algo claro. Texto a la izquierda, dentro de la zona segura (y 230-1440, 230 px libres a la derecha)."""
 import sys, os, glob, json, re, subprocess, tempfile, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 R_ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); AQ = f'{R_}/proyectos/{sys.argv.pop(1)}'; W, H, FPS, X0, ANCHO = 1080, 1920, 30, 72, 778
@@ -42,6 +42,7 @@ RU = np.random.default_rng(3).normal(0, 3.2, (8, H, W, 1)).astype(np.float32)
 def compone(im, t, n):
     q = np.asarray(im.convert('RGB').resize((W, H), Image.LANCZOS) if im.size != (W, H) else im.convert('RGB'), np.float32) * SOM; c = np.asarray(capa(t), np.float32); a = c[..., 3:] / 255
     som = np.asarray(Image.fromarray(c[..., 3].astype(np.uint8)).resize((W // 12, H // 12)).resize((W, H), Image.BICUBIC), np.float32)[..., None] / 255
+    for a_, b_, k_ in globals().get('SOMBRA', []): q = q * (1 - k_ * ease((t - a_) / .5) * (1 - ease((t - b_) / .5)) * np.clip((900 - yy) / 420, 0, 1)[..., None]) if a_ <= t < b_ + .5 else q
     q = q * (1 - .55 * som); return np.clip(q * (1 - a) + c[..., :3] * a + RU[n % 8] * (1 - a), 0, 255).astype(np.uint8)
 def toma(t): k = max(i for i, (_, a) in enumerate(TOMAS) if t >= a - 1e-6); return TOMAS[k][0], t - TOMAS[k][1], (TOMAS[k + 1][1] if k + 1 < len(TOMAS) else DUR) - TOMAS[k][1]
 if __name__ == '__main__':
