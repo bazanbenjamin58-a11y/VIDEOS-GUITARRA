@@ -75,5 +75,5 @@ if __name__ == '__main__':
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(3) as ex: Q = dict(zip(F, ex.map(suelto, F)))
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-i', banda, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '18M', '-bufsize', '36M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(DUR), sal], stdin=subprocess.PIPE)
-    for n in range(int(DUR * FPS)): t = n / FPS; l, u, _ = toma(t); k = min(Q[l], key=lambda q: abs(q - round(u * 30))); ff.stdin.write(compone(Image.open(Q[l][k]), t, n).tobytes())
+    for n in range(int(DUR * FPS)): t = n / FPS; l, u, _ = toma(t); k = min(Q[l], key=lambda q: abs(q - int(u * 30 + .501))); ff.stdin.write(compone(Image.open(Q[l][k]), t, n).tobytes())
     ff.stdin.close(); ff.wait()

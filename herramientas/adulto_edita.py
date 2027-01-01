@@ -1,5 +1,5 @@
 """Edición de los reels adultos: python3 herramientas/adulto_edita.py NUM CUADROS BANDA.wav SALIDA.mp4   |   … NUM CUADROS prueba SALIDA.jpg 0.1 5 …   (imágenes sueltas)
-Lee proyectos/NUM/montaje.py: DUR, TOMAS (letra, desde), TIT (desde, hasta, renglones, chico, tamaño), CORTES (subtítulos), VOZ (corrimientos de la voz), MARCA (cuándo aparece el nombre) y, si hace falta, SOMBRA (desde, hasta, cuánto): oscurece arriba para leer un título sobre algo claro; SUBY(t): hasta qué altura llegan los subtítulos (1372); SOMK(t): cuánto oscurece abajo y arriba (1, 1). Texto a la izquierda, dentro de la zona segura (y 230-1440, 230 px libres a la derecha)."""
+Lee proyectos/NUM/montaje.py: DUR, TOMAS (letra, desde), TIT (desde, hasta, renglones, chico, tamaño), CORTES (subtítulos), VOZ (corrimientos de la voz), MARCA (cuándo aparece el nombre) y, si hace falta, TOPE (segundos donde un subtítulo se corta aunque le falte), SOMBRA (desde, hasta, cuánto): oscurece arriba para leer un título sobre algo claro; SUBY(t): hasta qué altura llegan los subtítulos (1372); SOMK(t): cuánto oscurece abajo y arriba (1, 1). Texto a la izquierda, dentro de la zona segura (y 230-1440, 230 px libres a la derecha)."""
 import sys, os, glob, json, re, subprocess, tempfile, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 R_ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); AQ = f'{R_}/proyectos/{sys.argv.pop(1)}'; W, H, FPS, X0, ANCHO = 1080, 1920, 30, 72, 778
@@ -25,6 +25,7 @@ def capa(t):
     if t >= MARCA: k = ease((t - MARCA) / .5); letra(d, (X0, 250), 'Mundo Guitarra', gl(92), CREMA, k); letra(d, (X0 + 4, 366), '@mundoguitarrab', ins(42, 500), AMBAR, k)
     for i, g in enumerate(GR):
         ini = g[0][1] - .06; fin = min(g[-1][2] + .45, GR[i + 1][0][1] - .06) if i + 1 < len(GR) else g[-1][2] + .3
+        fin = min([fin] + [x for x in globals().get('TOPE', []) if x > ini])
         if ini <= t < fin:
             ren, x = [[]], 0
             for w in g:
@@ -71,5 +72,5 @@ if __name__ == '__main__':
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(3) as ex: Q = dict(zip(F, ex.map(suelto, F)))
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-i', banda, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '18M', '-bufsize', '36M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(DUR), sal], stdin=subprocess.PIPE)
-    for n in range(int(DUR * FPS)): t = n / FPS; l, u, _ = toma(t); k = min(Q[l], key=lambda q: abs(q - round(u * 30))); ff.stdin.write(compone(Image.open(Q[l][k]), t, n).tobytes())
+    for n in range(int(DUR * FPS)): t = n / FPS; l, u, _ = toma(t); k = min(Q[l], key=lambda q: abs(q - int(u * 30 + .501))); ff.stdin.write(compone(Image.open(Q[l][k]), t, n).tobytes())
     ff.stdin.close(); ff.wait()
