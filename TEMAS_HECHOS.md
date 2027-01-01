@@ -736,3 +736,4 @@ Comparar por tema o persona, no por título. Al terminar una tanda, sumarla acá
 
 Repetidos que ya existen: 144=44, 145=45, 146=46, 147=47, 148=15, 50=14, 100=38, 101=37, 106=41, 91=36.
 - 724 La guitarra escondida en la radio, Wish You Were Here, Pink Floyd (estilo adulto)
+- 725 Seis guitarras iguales, seis maderas atrás, probadas a ciegas (estudio de Lancaster; estilo adulto)

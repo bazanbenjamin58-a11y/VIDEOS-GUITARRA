@@ -1,5 +1,5 @@
 """Edición de los reels adultos: python3 herramientas/adulto_edita.py NUM CUADROS BANDA.wav SALIDA.mp4   |   … NUM CUADROS prueba SALIDA.jpg 0.1 5 …   (imágenes sueltas)
-Lee proyectos/NUM/montaje.py: DUR, TOMAS (letra, desde), TIT (desde, hasta, renglones, chico, tamaño), CORTES (subtítulos), VOZ (corrimientos de la voz), MARCA (cuándo aparece el nombre) y, si hace falta, SOMBRA (desde, hasta, cuánto): oscurece arriba para leer un título sobre algo claro. Texto a la izquierda, dentro de la zona segura (y 230-1440, 230 px libres a la derecha)."""
+Lee proyectos/NUM/montaje.py: DUR, TOMAS (letra, desde), TIT (desde, hasta, renglones, chico, tamaño), CORTES (subtítulos), VOZ (corrimientos de la voz), MARCA (cuándo aparece el nombre) y, si hace falta, SOMBRA (desde, hasta, cuánto): oscurece arriba para leer un título sobre algo claro; SUBY(t): hasta qué altura llegan los subtítulos (1372); SOMK(t): cuánto oscurece abajo y arriba (1, 1). Texto a la izquierda, dentro de la zona segura (y 230-1440, 230 px libres a la derecha)."""
 import sys, os, glob, json, re, subprocess, tempfile, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 R_ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); AQ = f'{R_}/proyectos/{sys.argv.pop(1)}'; W, H, FPS, X0, ANCHO = 1080, 1920, 30, 72, 778
@@ -31,15 +31,16 @@ def capa(t):
                 n = d.textlength(w[0] + ' ', font=FS)
                 if x + n > ANCHO: ren.append([]); x = 0
                 ren[-1].append((w, x)); x += n
-            y = 1372 - 74 * len(ren); al = ease((t - ini) / .12)
+            y = globals().get('SUBY', lambda t: 1372)(t) - 74 * len(ren); al = ease((t - ini) / .12)
             for r in ren:
                 for (w, a, b), x in r: letra(d, (X0 + x, y), w, FS, AMBAR if a - .03 <= t < b + .05 else CREMA, al * (1 if t >= a - .03 else .5))
                 y += 74
     return im
 # degradés para que el texto se lea siempre + viñeta
-yy = np.arange(H)[:, None]; SOM = 1 - .62 * np.clip((yy - 1080) / 230, 0, 1) * np.clip((1620 - yy) / 160, 0, 1) - .45 * np.clip((620 - yy) / 330, 0, 1); SOM = np.repeat(SOM, W, 1)[..., None].astype(np.float32)
+yy = np.arange(H)[:, None]; SB, SA = [np.repeat(q, W, 1)[..., None].astype(np.float32) for q in (.62 * np.clip((yy - 1080) / 230, 0, 1) * np.clip((1620 - yy) / 160, 0, 1), .45 * np.clip((620 - yy) / 330, 0, 1))]
 RU = np.random.default_rng(3).normal(0, 3.2, (8, H, W, 1)).astype(np.float32)
 def compone(im, t, n):
+    kb, ka = globals().get('SOMK', lambda t: (1, 1))(t); SOM = 1 - kb * SB - ka * SA
     q = np.asarray(im.convert('RGB').resize((W, H), Image.LANCZOS) if im.size != (W, H) else im.convert('RGB'), np.float32) * SOM; c = np.asarray(capa(t), np.float32); a = c[..., 3:] / 255
     som = np.asarray(Image.fromarray(c[..., 3].astype(np.uint8)).resize((W // 12, H // 12)).resize((W, H), Image.BICUBIC), np.float32)[..., None] / 255
     for a_, b_, k_ in globals().get('SOMBRA', []): q = q * (1 - k_ * ease((t - a_) / .5) * (1 - ease((t - b_) / .5)) * np.clip((900 - yy) / 420, 0, 1)[..., None]) if a_ <= t < b_ + .5 else q
