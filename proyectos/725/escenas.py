@@ -109,7 +109,7 @@ def cuadro_B(t):  # el fondo de la cinco, con la luz que lo recorre
     ver(g=1); giro([math.pi] * 6); u = t / DB; luces(.85, .8, .12, 950); SOL.visible_glossy = False; CA.scale = (.55, 1, 1); CA.location = ((-1500 + 2100 * u) * E, 200 * E, 1300 * E); CA.rotation_euler = (Vector((0, -800, 0)) - Vector((-1500 + 2100 * u, 200, 1300))).to_track_quat('-Z', 'Y').to_euler()
     k = sm(u) * .5 + u * .5; mira(L3((380, -1360, 640), (190, -760, 520), k), L3((20, -930, 40), (-5, -745, 40), k), (-.12 + .1 * u, 1, 0), 34, (0, -850, 60), 2.2, 0)
 def cuadro_C(t):  # antiparras; se va la luz
-    k = 1 - sm(t, T_NOCHE, T_NOCHE + 1.1); ver(an=1, ref=1); luces(.9 * k, .8 * k, .03 + .12 * k, 0, 800 * (1 - k) + 40, .3 + .7 * k); u = t / DC
+    k = 1 - sm(t, T_NOCHE, T_NOCHE + 1.1); bpy.context.scene.cycles.light_sampling_threshold = 0; ver(an=1, ref=1); luces(.9 * k, .8 * k, .03 + .12 * k, 0, 800 * (1 - k) + 40, .3 + .7 * k); u = t / DC
     AN.rotation_euler = (-.1 + .05 * math.sin(t * .9), .34 - .5 * u, .05 * math.sin(t * .7 + 1)); AN.location = (0, .04 * math.sin(t * 1.1), 0); mira((0, 20, 660 - 90 * u), (0, 8, 0), (0, 1, 0), 52, (0, 0, 20), 2.6, 0)
 def cuadro_D(t):  # las notas
     ver(tub=1); luces(.02, .09, .035); u = t / DD
