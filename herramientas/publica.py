@@ -26,7 +26,7 @@ LECTURAS = False   # 28/12: Windsor pasó al plan gratis y no deja leer. Si el u
 LEER = {**dict.fromkeys((9, 10, 11), 'Instagram, Facebook y TikTok'), **dict.fromkeys((18, 19), 'Instagram y Facebook'),
         **dict.fromkeys((15, 16, 17, 22, 23), 'TikTok')}
 FB_AVISADOS = '2446650846139329'.split()  # final del comment_id de los comentarios de Facebook cuya respuesta ya se le pasó al usuario
-TIKTOK = '48 120 110 02 56 90 91 34 23 05 59 49 17 13 01 21 58 93 12 19'.split()
+TIKTOK = '48 120 110 02 56 90 91 34 23 05 59 49 17 13 01 21 58 93 12 19 92 31 20 25 54 33 18 98 16 62 282 212 302 153 61 217'.split()  # hasta el 62, por números de Instagram; los seis últimos, por tema (desde el 28/12 no se leen números)
 FRASES = {'facebook': ('Seguí Mundo Guitarra y', 'Más curiosidades en Mundo Guitarra', 'Seguí Mundo Guitarra para más'),
           'tiktok': ('Seguinos y', 'Más curiosidades en el perfil', 'Seguinos para más')}
 
